@@ -1,0 +1,784 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Clase 2 - Kernel parte 2</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37d92e76-6b9d-8098-a43d-dda381357b6f" class="page sans"><header><h1 class="page-title" dir="auto">Clase 2 - Kernel parte 2</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37d92e76-6b9d-8015-a4cd-ca1e4839ad74" class="" dir="auto">Perfecto. Esta segunda parte es bastante distinta de la anterior. La Parte 1 era más conceptual (&quot;¿qué es un SO?&quot;, &quot;¿qué es un kernel?&quot;). En cambio, esta clase está enfocada en <strong>GNU/Linux como proyecto real</strong>, su historia, organización, desarrollo y compilación.</p><p id="37d92e76-6b9d-8067-b473-c5ab6cab6718" class="" dir="auto">Voy a explicártela como una clase universitaria, destacando qué suele tomar un profesor en parcial.</p><hr id="37d92e76-6b9d-8048-b0d4-ce803c785803" dir="auto"/><h1 id="37d92e76-6b9d-8025-8867-ee8244c9a7be" class="" dir="auto">Tema 1 - Kernel (Parte 2)</h1><h2 id="37d92e76-6b9d-8075-a736-fff87a1d09e3" class="" dir="auto">¿Qué busca enseñar esta clase?</h2><p id="37d92e76-6b9d-8099-afe0-f2e9f96c1b37" class="" dir="auto">La pregunta central es:</p><blockquote id="37d92e76-6b9d-80fe-b228-e45d5f2f98a3" class="" dir="auto">¿Cómo está construido y cómo evoluciona el Kernel Linux?</blockquote><p id="37d92e76-6b9d-806d-9273-e3a8b7330a3a" class="" dir="auto">La idea es pasar de la teoría a la práctica.</p><p id="37d92e76-6b9d-8021-9460-f38081e753a4" class="" dir="auto">Hasta ahora sabíamos:</p><ul id="37d92e76-6b9d-80f6-a3f6-cc56a9528951" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué es un kernel</li></ul><ul id="37d92e76-6b9d-80ed-9409-f733f6672267" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué hace</li></ul><ul id="37d92e76-6b9d-8008-817b-caa6a9754186" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cómo interactúa con el hardware</li></ul><p id="37d92e76-6b9d-80ee-a00b-fff05b3847b0" class="" dir="auto">Ahora vamos a ver:</p><ul id="37d92e76-6b9d-8099-a858-ecd2ae883b0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">quién lo desarrolla</li></ul><ul id="37d92e76-6b9d-8024-a8f2-c87a9ec1816a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cómo se organiza</li></ul><ul id="37d92e76-6b9d-80ff-8c42-f736e801a01a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cómo evolucionó</li></ul><ul id="37d92e76-6b9d-8055-b6d6-e9fcf5b37db2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cómo se compila</li></ul><hr id="37d92e76-6b9d-8069-aac2-c09f627f07d8" dir="auto"/><h1 id="37d92e76-6b9d-80ec-b1ed-c8047f974cdf" class="" dir="auto">1. ¿Qué es el Kernel Linux?</h1><p id="37d92e76-6b9d-80b9-a2de-de9d94de45ce" class="" dir="auto">La definición es prácticamente la misma que vimos en la Parte 1:</p><ul id="37d92e76-6b9d-8093-a500-f354c2d28e97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecuta programas</li></ul><ul id="37d92e76-6b9d-8010-9ca3-ddb249888f64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gestiona hardware</li></ul><ul id="37d92e76-6b9d-808c-acc5-fb6837baa3c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Administra memoria</li></ul><ul id="37d92e76-6b9d-801e-add4-e89a685aef37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Administra CPU</li></ul><ul id="37d92e76-6b9d-80e8-b5ba-cf2160c241df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite que software y hardware trabajen juntos</li></ul><hr id="37d92e76-6b9d-80c3-80dd-c4a81456507a" dir="auto"/><h2 id="37d92e76-6b9d-8028-a92d-d6cd8cabb667" class="" dir="auto">¿Por qué está escrito principalmente en C?</h2><p id="37d92e76-6b9d-80a3-9e22-d9fef7b3cc01" class="" dir="auto">Porque un kernel necesita:</p><h3 id="37d92e76-6b9d-801d-9749-ced1f4b2dd75" class="" dir="auto">Mucho control del hardware</h3><p id="37d92e76-6b9d-80cd-b0bb-c9b1ed716a95" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37d92e76-6b9d-80ff-a126-eee911686549" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">struct task_struct {
+    ...
+};</code></pre><p id="37d92e76-6b9d-809d-bd43-da6668a0755e" class="" dir="auto">El kernel manipula:</p><ul id="37d92e76-6b9d-80c0-916b-e1d95eaf97f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registros</li></ul><ul id="37d92e76-6b9d-802d-b73a-c62701093332" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="37d92e76-6b9d-8036-9e67-d15cc4f021e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">interrupciones</li></ul><ul id="37d92e76-6b9d-80a2-b79d-d9930e01956a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dispositivos</li></ul><p id="37d92e76-6b9d-805a-b684-f48cc64fdb03" class="" dir="auto">C permite hacerlo eficientemente.</p><hr id="37d92e76-6b9d-8008-aaf6-dd64c0cdc083" dir="auto"/><h2 id="37d92e76-6b9d-8081-a847-c23df0efface" class="" dir="auto">¿Por qué también usa Assembler?</h2><p id="37d92e76-6b9d-806d-bb9d-d3b4f0806431" class="" dir="auto">Hay instrucciones que C no puede expresar directamente.</p><p id="37d92e76-6b9d-8057-8c72-f81d6acdab59" class="" dir="auto">Por ejemplo:</p><ul id="37d92e76-6b9d-80c9-9bd2-f1abe7cf8ab8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cambio de contexto</li></ul><ul id="37d92e76-6b9d-80c8-bc71-e867719521ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceso a registros especiales</li></ul><ul id="37d92e76-6b9d-802b-a2fe-d8cc79c20a76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">instrucciones privilegiadas</li></ul><p id="37d92e76-6b9d-80eb-a95d-ce5e12ec9dbd" class="" dir="auto">Por eso ciertas partes están escritas en Assembly.</p><hr id="37d92e76-6b9d-80ba-b97e-dcd7a57f392f" dir="auto"/><h2 id="37d92e76-6b9d-8030-9858-d9690858759a" class="" dir="auto">¿Y Rust?</h2><p id="37d92e76-6b9d-8016-ac23-c211c0e8d13f" class="" dir="auto">A partir de Linux 6.1 se comenzó a permitir Rust para módulos.</p><p id="37d92e76-6b9d-8039-8eaa-e9979d61f759" class="" dir="auto">La razón principal:</p><h3 id="37d92e76-6b9d-807d-aaee-cb1c2d53759c" class="" dir="auto">Seguridad de memoria</h3><p id="37d92e76-6b9d-80c0-95d0-ecb1d66b4f9b" class="" dir="auto">Muchísimos bugs históricos del kernel vienen de:</p><pre id="37d92e76-6b9d-803f-bdf6-fed3ede2baf7" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">punteros inválidos
+buffer overflows
+use-after-free</code></pre><p id="37d92e76-6b9d-8048-9ef8-e4569a4c17a8" class="" dir="auto">Rust evita muchos de esos errores automáticamente.</p><hr id="37d92e76-6b9d-80a9-b48c-f0b28f56203b" dir="auto"/><h1 id="37d92e76-6b9d-802d-82f3-d284fd07417a" class="" dir="auto">2. ¿Cómo se desarrolla Linux?</h1><p id="37d92e76-6b9d-8075-9fbe-ca89c680bdb6" class="" dir="auto">Esta parte suele aparecer en preguntas teóricas.</p><p id="37d92e76-6b9d-80bc-9ed8-e3e509176b33" class="" dir="auto">Muchos creen que Linux lo hace Linus Torvalds solo.</p><p id="37d92e76-6b9d-8045-85ca-c4b624175cba" class="" dir="auto">Eso es falso.</p><p id="37d92e76-6b9d-8000-aecd-da0fcb28667b" class="" dir="auto">La diapositiva explica que participan:</p><ul id="37d92e76-6b9d-80e7-8a1f-cd086728e890" class="bulleted-list" dir="auto"><li style="list-style-type:disc">empresas</li></ul><ul id="37d92e76-6b9d-805b-9977-e99ecf889323" class="bulleted-list" dir="auto"><li style="list-style-type:disc">universidades</li></ul><ul id="37d92e76-6b9d-8092-aaa5-d7a78d7cb382" class="bulleted-list" dir="auto"><li style="list-style-type:disc">desarrolladores independientes</li></ul><hr id="37d92e76-6b9d-80e0-a40f-e45583e4a0cf" dir="auto"/><h2 id="37d92e76-6b9d-809b-aa5f-e31d1b82cd57" class="" dir="auto">Ejemplos reales</h2><p id="37d92e76-6b9d-8056-ad75-ed7afb28c79e" class="" dir="auto">Empresas que contribuyen:</p><ul id="37d92e76-6b9d-80cf-9a41-fa236139096f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Intel</li></ul><ul id="37d92e76-6b9d-802c-8e46-c4c6d54f6a31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AMD</li></ul><ul id="37d92e76-6b9d-8045-bc77-ec7853ba2521" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Google</li></ul><ul id="37d92e76-6b9d-8015-acc4-cff115a92007" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Red Hat</li></ul><ul id="37d92e76-6b9d-80a6-a043-f8c5bf8300e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IBM</li></ul><ul id="37d92e76-6b9d-80b7-bac1-d4186ca16e3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NVIDIA</li></ul><p id="37d92e76-6b9d-80b1-9223-e9e61119c503" class="" dir="auto">Porque todas usan Linux.</p><hr id="37d92e76-6b9d-80c2-b96c-d8404c442a28" dir="auto"/><h1 id="37d92e76-6b9d-80bb-b106-e8f192dae21b" class="" dir="auto">3. Ciclo de desarrollo</h1><p id="37d92e76-6b9d-808a-b786-ee596b3a938c" class="" dir="auto">Linux trabaja por versiones.</p><p id="37d92e76-6b9d-80eb-adec-ee4199790b8c" class="" dir="auto">La clase menciona ciclos de aproximadamente:</p><pre id="37d92e76-6b9d-8083-9787-f671086a174d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">3 o 4 meses</code></pre><hr id="37d92e76-6b9d-8094-8513-f5362dfe96a5" dir="auto"/><h2 id="37d92e76-6b9d-8039-b60a-fa07b4729aa1" class="" dir="auto">Merge Window</h2><p id="37d92e76-6b9d-8004-90f8-ec073e1317b5" class="" dir="auto">Concepto importante.</p><p id="37d92e76-6b9d-80a0-a729-f708db18fdc1" class="" dir="auto">Cuando termina una versión estable:</p><p id="37d92e76-6b9d-8006-b135-d0aca8151e6f" class="" dir="auto">se abre una ventana llamada:</p><pre id="37d92e76-6b9d-80c0-bda0-c4011074e766" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Merge Window</code></pre><p id="37d92e76-6b9d-80c6-8294-c5c5e3eb8262" class="" dir="auto">Durante ella se agregan:</p><ul id="37d92e76-6b9d-80c2-a3b3-ee78b3e22c6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nuevas funcionalidades</li></ul><ul id="37d92e76-6b9d-80ae-9809-cb438e3706ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nuevos drivers</li></ul><ul id="37d92e76-6b9d-805d-a390-caf0ac8913af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nuevas características</li></ul><hr id="37d92e76-6b9d-809e-924d-f153cef5509b" dir="auto"/><h2 id="37d92e76-6b9d-8061-8bd5-db388aff691a" class="" dir="auto">Release Candidates (rc)</h2><p id="37d92e76-6b9d-804d-bc1a-f12e80287b63" class="" dir="auto">Luego aparecen:</p><pre id="37d92e76-6b9d-8067-bee2-f9ce707ac323" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rc1
+rc2
+rc3
+...</code></pre><p id="37d92e76-6b9d-8091-bb73-ec51455ded9e" class="" dir="auto">Significa:</p><pre id="37d92e76-6b9d-8031-b25b-f0e26ad54f8e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Release Candidate</code></pre><p id="37d92e76-6b9d-8084-890b-f73035f3a2a6" class="" dir="auto">Versiones candidatas a convertirse en estables.</p><hr id="37d92e76-6b9d-8092-9b04-c0526b894fd5" dir="auto"/><h3 id="37d92e76-6b9d-80e1-9298-e7fd49b957b7" class="" dir="auto">Ejemplo</h3><pre id="37d92e76-6b9d-80b1-b6c2-d39ef9b91356" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Linux 7.0-rc1</code></pre><p id="37d92e76-6b9d-805a-94ab-c530217a99c6" class="" dir="auto">Significa:</p><p id="37d92e76-6b9d-8050-bb82-fd231099e556" class="" dir="auto">Primera versión de prueba de Linux 7.0.</p><hr id="37d92e76-6b9d-804d-b091-d7673161e55a" dir="auto"/><h1 id="37d92e76-6b9d-80b7-8507-d421bea6155e" class="" dir="auto">4. El rol de Linus Torvalds</h1><p id="37d92e76-6b9d-8019-bf67-dd279d375da0" class="" dir="auto">Pregunta clásica.</p><h3 id="37d92e76-6b9d-807e-80dd-c843ea49d071" class="" dir="auto">¿Linus programa todo?</h3><p id="37d92e76-6b9d-80fd-9c71-da28f90cd607" class="" dir="auto">No.</p><p id="37d92e76-6b9d-80da-afcb-cbfe7aee2fb0" class="" dir="auto">Su función principal hoy es:</p><h3 id="37d92e76-6b9d-8091-9818-c9e019eef92d" class="" dir="auto">Mantener el árbol principal</h3><p id="37d92e76-6b9d-80d9-9f3f-d237ccf78e57" class="" dir="auto">Es decir:</p><ul id="37d92e76-6b9d-8071-ada3-ead305e74e28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">revisar cambios</li></ul><ul id="37d92e76-6b9d-806f-aca5-d53c43301c78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aceptar o rechazar modificaciones</li></ul><ul id="37d92e76-6b9d-802b-b77d-caa4222299fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">coordinar el proyecto</li></ul><hr id="37d92e76-6b9d-8059-be86-c76897fe4d16" dir="auto"/><h1 id="37d92e76-6b9d-804c-90a7-e94d42d054f2" class="" dir="auto">5. Subsistemas del Kernel</h1><p id="37d92e76-6b9d-8011-a65d-f9dc6fb13848" class="" dir="auto">El kernel es gigantesco.</p><p id="37d92e76-6b9d-8010-a5b2-ede2293d1f6a" class="" dir="auto">Millones de líneas de código.</p><p id="37d92e76-6b9d-8079-8722-dabed1338567" class="" dir="auto">Por eso se divide en subsistemas.</p><hr id="37d92e76-6b9d-8065-9efa-d780e9af0091" dir="auto"/><h2 id="37d92e76-6b9d-80b9-b412-d851d59ad841" class="" dir="auto">Algunos ejemplos</h2><h3 id="37d92e76-6b9d-80e0-b1ce-ed15ff79a348" class="" dir="auto">Scheduler</h3><p id="37d92e76-6b9d-80bb-b59d-c57dd5d2744c" class="" dir="auto">Decide qué proceso ejecuta la CPU.</p><hr id="37d92e76-6b9d-8032-baea-e75786d8454f" dir="auto"/><h3 id="37d92e76-6b9d-80cf-b4c2-c0327a4af69a" class="" dir="auto">Memory Management</h3><p id="37d92e76-6b9d-8005-bd6e-df1316a36910" class="" dir="auto">Administra RAM.</p><hr id="37d92e76-6b9d-8003-af7b-ec06408abe53" dir="auto"/><h3 id="37d92e76-6b9d-8053-b970-e6e45cffa97f" class="" dir="auto">Networking</h3><p id="37d92e76-6b9d-801f-a32f-cc634e8f8a78" class="" dir="auto">Administra red.</p><hr id="37d92e76-6b9d-805e-b532-f3e60441c434" dir="auto"/><h3 id="37d92e76-6b9d-8062-ad38-f701c7d77b81" class="" dir="auto">Filesystems</h3><p id="37d92e76-6b9d-80d6-bddf-cd5c2b6ba8fb" class="" dir="auto">Administra sistemas de archivos.</p><hr id="37d92e76-6b9d-809a-bd40-eac2b861d609" dir="auto"/><h3 id="37d92e76-6b9d-801f-8a66-d4f0ad6d0646" class="" dir="auto">Drivers</h3><p id="37d92e76-6b9d-80a4-bb68-cebf55358ecf" class="" dir="auto">Controlan dispositivos.</p><hr id="37d92e76-6b9d-80b4-9649-ebb08308fb45" dir="auto"/><p id="37d92e76-6b9d-80c6-95c0-c289a315eaee" class="" dir="auto">Cada subsistema tiene mantenedores propios.</p><hr id="37d92e76-6b9d-80e7-846e-eca275532df1" dir="auto"/><h1 id="37d92e76-6b9d-8020-91c5-fd2183ec7381" class="" dir="auto">6. ¿Linux es monolítico o híbrido?</h1><p id="37d92e76-6b9d-80ae-a19b-e9abcd3bad7d" class="" dir="auto">Acá hay una pregunta interesante.</p><p id="37d92e76-6b9d-800b-9b2b-d210f4c47d98" class="" dir="auto">En la Parte 1 vimos:</p><blockquote id="37d92e76-6b9d-8012-bccf-dcf3b3c43ee8" class="" dir="auto">Linux es monolítico.</blockquote><p id="37d92e76-6b9d-8099-b871-ffac574070b9" class="" dir="auto">Pero acá aparece:</p><blockquote id="37d92e76-6b9d-8068-9077-e96a12fa77d2" class="" dir="auto">Monolítico híbrido.</blockquote><hr id="37d92e76-6b9d-80ab-8efd-f9d59c2d9943" dir="auto"/><h2 id="37d92e76-6b9d-8007-9c67-dca947773dba" class="" dir="auto">¿Hay contradicción?</h2><p id="37d92e76-6b9d-80bf-bb30-e644529d1183" class="" dir="auto">No.</p><p id="37d92e76-6b9d-8024-9abf-efbcdd54dfb5" class="" dir="auto">La explicación correcta sería:</p><p id="37d92e76-6b9d-80b4-a869-d9b0069f85c9" class="" dir="auto">Linux es fundamentalmente:</p><h3 id="37d92e76-6b9d-804d-9c2c-eb68adb9d0f0" class="" dir="auto">Kernel Monolítico</h3><p id="37d92e76-6b9d-8066-a0ba-ee89ebd3bdd6" class="" dir="auto">Porque:</p><ul id="37d92e76-6b9d-80b7-abb1-eb72c495dafc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers</li></ul><ul id="37d92e76-6b9d-8035-bd61-ce2b8aa8f52e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scheduler</li></ul><ul id="37d92e76-6b9d-801a-9ff7-e96dd9032fe3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="37d92e76-6b9d-80cb-827c-e165267cd070" class="bulleted-list" dir="auto"><li style="list-style-type:disc">filesystem</li></ul><p id="37d92e76-6b9d-80cd-8606-e7062b0da3d7" class="" dir="auto">corren en modo kernel.</p><hr id="37d92e76-6b9d-8030-b242-cfa6c3b015d6" dir="auto"/><h3 id="37d92e76-6b9d-803d-9b5c-f6593fa905b0" class="" dir="auto">¿Por qué algunos dicen híbrido?</h3><p id="37d92e76-6b9d-80a4-8c69-e8e1767a59e4" class="" dir="auto">Porque permite:</p><pre id="37d92e76-6b9d-8008-a087-dc96ebeeda91" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cargar módulos
+descargar módulos</code></pre><p id="37d92e76-6b9d-80c9-ba69-c4ebb8f06160" class="" dir="auto">sin recompilar todo el kernel.</p><p id="37d92e76-6b9d-8039-9a5b-cf424a1c7528" class="" dir="auto">Por ejemplo:</p><pre id="37d92e76-6b9d-807d-8251-f8137c3ff00e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">driver Nvidia
+driver WiFi
+filesystem</code></pre><p id="37d92e76-6b9d-80e5-b464-c731454d0242" class="" dir="auto">se pueden agregar dinámicamente.</p><hr id="37d92e76-6b9d-8053-a77d-f04069d85810" dir="auto"/><h1 id="37d92e76-6b9d-80b4-8513-d85c1edaac32" class="" dir="auto">7. Software Libre</h1><p id="37d92e76-6b9d-807b-967e-f8f93f74f41a" class="" dir="auto">Muy importante.</p><p id="37d92e76-6b9d-80e4-9f46-d82097e99f33" class="" dir="auto">Linux es Software Libre.</p><hr id="37d92e76-6b9d-8000-b885-f3f51d4c2645" dir="auto"/><p id="37d92e76-6b9d-8013-b03f-faebbbb90e52" class="" dir="auto">Las cuatro libertades:</p><ol type="1" id="37d92e76-6b9d-80d5-8a1e-c0d5ef442a26" class="numbered-list" start="1" dir="auto"><li>Usar</li></ol><ol type="1" id="37d92e76-6b9d-80df-896e-ea81de2ffd64" class="numbered-list" start="2" dir="auto"><li>Estudiar</li></ol><ol type="1" id="37d92e76-6b9d-80ef-b00e-ec30f51aaedf" class="numbered-list" start="3" dir="auto"><li>Distribuir</li></ol><ol type="1" id="37d92e76-6b9d-80f2-9377-c3128fb3af65" class="numbered-list" start="4" dir="auto"><li>Mejorar y publicar</li></ol><hr id="37d92e76-6b9d-809e-b67c-dfa811a4042c" dir="auto"/><h3 id="37d92e76-6b9d-801d-b31b-f06f6d75d906" class="" dir="auto">Diferencia con software propietario</h3><p id="37d92e76-6b9d-802a-a143-fb1da90e6c06" class="" dir="auto">Windows:</p><p id="37d92e76-6b9d-8093-aa57-f1bc59b1c1e3" class="" dir="auto">❌ no podés ver el código</p><p id="37d92e76-6b9d-805e-8aaf-d5f425d081e4" class="" dir="auto">Linux:</p><p id="37d92e76-6b9d-8054-aacc-c2edcde24023" class="" dir="auto">✅ podés ver el código</p><hr id="37d92e76-6b9d-80f2-be50-e0fd356b197e" dir="auto"/><h1 id="37d92e76-6b9d-805e-a329-d490f08cb798" class="" dir="auto">8. Historia de Linux</h1><p id="37d92e76-6b9d-803f-a77a-d8d0f9274ae7" class="" dir="auto">Acá aparecen muchas fechas.</p><p id="37d92e76-6b9d-8024-839c-ee443f9b86f4" class="" dir="auto">No hace falta memorizar todas.</p><p id="37d92e76-6b9d-8057-93da-f9ea05b29552" class="" dir="auto">Hay que entender la evolución.</p><hr id="37d92e76-6b9d-80c5-9856-eca2a745692d" dir="auto"/><h2 id="37d92e76-6b9d-80da-8d09-c118ba31f647" class="" dir="auto">1991</h2><p id="37d92e76-6b9d-8052-bdab-e3a66675dad8" class="" dir="auto">Linus Torvalds comienza Linux inspirado en:</p><p id="37d92e76-6b9d-80cb-add3-cdf153140499" class="" dir="auto">MINIX</p><hr id="37d92e76-6b9d-800b-8da0-e08bbc47f04d" dir="auto"/><h3 id="37d92e76-6b9d-8070-add3-eab865c3fbf0" class="" dir="auto">Curiosidad</h3><p id="37d92e76-6b9d-80c1-ab10-f9940704b9e6" class="" dir="auto">En su primer mensaje dijo:</p><blockquote id="37d92e76-6b9d-80c3-9a29-df680da6d8f5" class="" dir="auto">Es solo un hobby.</blockquote><p id="37d92e76-6b9d-8012-9208-dfc401734c54" class="" dir="auto">Claramente se equivocó.</p><p id="37d92e76-6b9d-806f-8f93-df4352749693" class="" dir="auto">Hoy Linux domina:</p><ul id="37d92e76-6b9d-804e-a5aa-f559c50a9eff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">servidores</li></ul><ul id="37d92e76-6b9d-8018-bef2-f7f9001c2e56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">supercomputadoras</li></ul><ul id="37d92e76-6b9d-8013-b5d4-f9712f93582e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Android</li></ul><ul id="37d92e76-6b9d-80e1-a31e-e0028a1293dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nube</li></ul><hr id="37d92e76-6b9d-80d2-a8c6-c31bc7640a20" dir="auto"/><h2 id="37d92e76-6b9d-800e-9c00-d425c43c1b07" class="" dir="auto">Linux 0.02</h2><p id="37d92e76-6b9d-808b-b2ce-d481821046a2" class="" dir="auto">Primera versión pública.</p><p id="37d92e76-6b9d-8061-9bf2-ce7319b29b53" class="" dir="auto">Podía ejecutar herramientas GNU básicas.</p><hr id="37d92e76-6b9d-80c6-963c-d469e373847e" dir="auto"/><h2 id="37d92e76-6b9d-803d-8f8c-c3c4d47b7b5c" class="" dir="auto">Linux 1.0 (1994)</h2><p id="37d92e76-6b9d-80f8-9f13-cda9e78ced2f" class="" dir="auto">Primer kernel considerado maduro.</p><hr id="37d92e76-6b9d-808a-8820-cdca373c7ebc" dir="auto"/><h2 id="37d92e76-6b9d-80a9-a8d3-de38662f0cdb" class="" dir="auto">Linux 2.0 (1996)</h2><p id="37d92e76-6b9d-80b7-8344-fd56ce9737bb" class="" dir="auto">Soporte multiprocesador.</p><hr id="37d92e76-6b9d-8019-8c11-ecf7ca512fcc" dir="auto"/><h3 id="37d92e76-6b9d-805b-b410-c1ee034d02e3" class="" dir="auto">¿Por qué fue importante?</h3><p id="37d92e76-6b9d-8008-a33c-f89b83aae679" class="" dir="auto">Porque ya podían utilizarse varias CPUs.</p><p id="37d92e76-6b9d-800f-bada-f424ffc358eb" class="" dir="auto">Hoy esto parece normal.</p><p id="37d92e76-6b9d-8074-b5f5-cbed753e8306" class="" dir="auto">En esa época era una mejora enorme.</p><hr id="37d92e76-6b9d-806e-9710-cefb6d6db3e0" dir="auto"/><h2 id="37d92e76-6b9d-8069-9962-fbfc7de13bc0" class="" dir="auto">Linux 2.4</h2><p id="37d92e76-6b9d-80c1-86a8-c36e49953e04" class="" dir="auto">Consolidó Linux como sistema robusto.</p><hr id="37d92e76-6b9d-801c-b6d4-e357f23c649b" dir="auto"/><h2 id="37d92e76-6b9d-80c2-bfc0-ee3115fcfeb9" class="" dir="auto">Linux 2.6</h2><p id="37d92e76-6b9d-8049-ae31-f8c851f24ffc" class="" dir="auto">Gran salto tecnológico.</p><p id="37d92e76-6b9d-8025-b54d-d0a63f3272ee" class="" dir="auto">Incorporó mejoras en:</p><ul id="37d92e76-6b9d-8047-aeaa-f18e3407d238" class="bulleted-list" dir="auto"><li style="list-style-type:disc">threads</li></ul><ul id="37d92e76-6b9d-8091-b316-d4b8121777fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scheduler</li></ul><ul id="37d92e76-6b9d-80ab-aba9-c44313b6af15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hardware</li></ul><hr id="37d92e76-6b9d-80ba-97eb-f03038a522eb" dir="auto"/><h2 id="37d92e76-6b9d-80b7-9b9c-f2555015873e" class="" dir="auto">Linux 3.0</h2><p id="37d92e76-6b9d-80dc-89f4-f688e16f3ea0" class="" dir="auto">Sale en 2011.</p><p id="37d92e76-6b9d-8002-93da-ce7b17698ad3" class="" dir="auto">No tuvo cambios revolucionarios.</p><p id="37d92e76-6b9d-80b3-b3de-fb639281684b" class="" dir="auto">El cambio de nombre fue más simbólico:</p><pre id="37d92e76-6b9d-805c-8ab9-d05b14e803e7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">20 años de Linux</code></pre><hr id="37d92e76-6b9d-807d-9a21-c4471a265019" dir="auto"/><h2 id="37d92e76-6b9d-8032-9b74-f239fdc0103b" class="" dir="auto">Linux 4.x</h2><p id="37d92e76-6b9d-80ac-a563-d22b803cd71c" class="" dir="auto">Introdujo Live Patching.</p><hr id="37d92e76-6b9d-801c-b4bc-d2b4e34e8061" dir="auto"/><h3 id="37d92e76-6b9d-8058-b1ca-ce9e8c31cb8a" class="" dir="auto">¿Qué es eso?</h3><p id="37d92e76-6b9d-805e-8d83-daf3d87d243e" class="" dir="auto">Poder corregir partes del kernel sin reiniciar.</p><p id="37d92e76-6b9d-8024-867e-f67417d965f3" class="" dir="auto">Muy útil en servidores.</p><hr id="37d92e76-6b9d-8048-9140-c49bd81fb21a" dir="auto"/><h2 id="37d92e76-6b9d-80d0-9aac-e307040d7b65" class="" dir="auto">Linux 5.x</h2><p id="37d92e76-6b9d-8006-814e-ff14360ae250" class="" dir="auto">Trajo muchísimas mejoras.</p><p id="37d92e76-6b9d-80e8-963c-f5164bdbefca" class="" dir="auto">Por ejemplo:</p><ul id="37d92e76-6b9d-8091-b474-ec1a963675b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">USB4</li></ul><ul id="37d92e76-6b9d-806d-b1fd-c76873a1d964" class="bulleted-list" dir="auto"><li style="list-style-type:disc">seguridad</li></ul><ul id="37d92e76-6b9d-80a3-941a-f526024158cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Android</li></ul><ul id="37d92e76-6b9d-8041-abf8-e3df3ca9a1d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nuevas syscalls</li></ul><hr id="37d92e76-6b9d-805f-bc98-cd7ab61a4b60" dir="auto"/><h2 id="37d92e76-6b9d-8079-86ca-fecab8da625e" class="" dir="auto">Linux 6.x</h2><p id="37d92e76-6b9d-8094-918f-c5a82790870d" class="" dir="auto">Muy importante.</p><p id="37d92e76-6b9d-804d-9e56-dfdfcc0a8a37" class="" dir="auto">Destacan:</p><h3 id="37d92e76-6b9d-8052-8738-dd8dcac14595" class="" dir="auto">Soporte para Rust</h3><h3 id="37d92e76-6b9d-8026-8ca2-ee667a2fb5a7" class="" dir="auto">Nuevo Scheduler EEVDF</h3><p id="37d92e76-6b9d-808c-ab35-e387b318040d" class="" dir="auto">Reemplaza al histórico CFS.</p><hr id="37d92e76-6b9d-8051-82c5-d670f6518ec4" dir="auto"/><h3 id="37d92e76-6b9d-800c-8d4a-d36ed3a7e6b0" class="" dir="auto">¿Qué hace un scheduler?</h3><p id="37d92e76-6b9d-807d-b993-c39169336245" class="" dir="auto">Decide:</p><pre id="37d92e76-6b9d-8089-a5f8-c2b409a3d232" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">quién usa la CPU
+cuándo
+por cuánto tiempo</code></pre><p id="37d92e76-6b9d-80b0-892f-ca7df3ea5efe" class="" dir="auto">Lo veremos más adelante en la materia.</p><hr id="37d92e76-6b9d-80b9-9f56-c7c8b19d904d" dir="auto"/><h1 id="37d92e76-6b9d-804a-9e5a-f5eea8029e52" class="" dir="auto">9. Versionado Linux</h1><p id="37d92e76-6b9d-80dd-99f3-db132878fe6f" class="" dir="auto">Tema típico de examen.</p><hr id="37d92e76-6b9d-80c3-b382-f6a3e4cc1d28" dir="auto"/><h2 id="37d92e76-6b9d-8015-a3e2-ecb83828d25d" class="" dir="auto">Antes de Linux 2.6</h2><p id="37d92e76-6b9d-8090-831f-f232ba40fdff" class="" dir="auto">Formato:</p><pre id="37d92e76-6b9d-802b-a95a-c67cf082407a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">X.Y.Z</code></pre><hr id="37d92e76-6b9d-80ba-a85e-ea9d399ffbdc" dir="auto"/><h3 id="37d92e76-6b9d-80e5-a081-c1f464d013f7" class="" dir="auto">Regla importante</h3><p id="37d92e76-6b9d-8087-8e06-d0259fed72fb" class="" dir="auto">Y par:</p><pre id="37d92e76-6b9d-8026-a813-e8803102459d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">estable</code></pre><p id="37d92e76-6b9d-80ba-b333-fc6a32420d0e" class="" dir="auto">Y impar:</p><pre id="37d92e76-6b9d-8086-9857-d8652fe9eaf4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">desarrollo</code></pre><hr id="37d92e76-6b9d-80b3-9e3e-cd596c59bffb" dir="auto"/><p id="37d92e76-6b9d-80cf-b5df-fc557e81c833" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-803d-acb1-e1ea7b5ddcb4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">2.4.x → estable
+2.5.x → desarrollo</code></pre><hr id="37d92e76-6b9d-80b4-b752-ef1413ad0bc6" dir="auto"/><h2 id="37d92e76-6b9d-80c7-abd5-c8aa7710845a" class="" dir="auto">Desde Linux 3.0</h2><p id="37d92e76-6b9d-803d-9b5b-dbeb4eb7f4fa" class="" dir="auto">Formato:</p><pre id="37d92e76-6b9d-8095-a3a1-db08bee27a64" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">A.B.C</code></pre><p id="37d92e76-6b9d-807e-b681-c7863296ef5d" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-805b-934e-cad38e48d7bd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">6.8.3</code></pre><ul id="37d92e76-6b9d-8015-94f3-f51fbe84c544" class="bulleted-list" dir="auto"><li style="list-style-type:disc">6 = versión principal</li></ul><ul id="37d92e76-6b9d-8015-b98a-c0f9d4bf768b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">8 = revisión menor</li></ul><ul id="37d92e76-6b9d-80ea-a5fd-d032e2deb95f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3 = corrección</li></ul><hr id="37d92e76-6b9d-8000-a3dd-e797d9fadd14" dir="auto"/><h2 id="37d92e76-6b9d-8032-8583-e6379fc77c3d" class="" dir="auto">Release Candidate</h2><pre id="37d92e76-6b9d-8004-8b2f-c43327df767a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">7.0-rc4</code></pre><p id="37d92e76-6b9d-809d-9bc7-cf89a47caf9e" class="" dir="auto">significa:</p><p id="37d92e76-6b9d-803e-af13-c8252f1b7c37" class="" dir="auto">Cuarta versión candidata.</p><hr id="37d92e76-6b9d-80a3-b8c8-cbbda74c3a65" dir="auto"/><h1 id="37d92e76-6b9d-80e4-809c-c73835fc6443" class="" dir="auto">10. ¿Por qué recompilar un Kernel?</h1><p id="37d92e76-6b9d-80d3-a438-e7896c263b50" class="" dir="auto">Pregunta frecuente.</p><p id="37d92e76-6b9d-80be-aad8-d72b57d1eb99" class="" dir="auto">La diapositiva enumera varias razones.</p><hr id="37d92e76-6b9d-8049-8dc6-c8e7ea78ee49" dir="auto"/><h2 id="37d92e76-6b9d-8018-a041-eb59d7889ebd" class="" dir="auto">Agregar hardware</h2><p id="37d92e76-6b9d-80d5-8ab6-faf015fdae55" class="" dir="auto">Ejemplo:</p><p id="37d92e76-6b9d-8004-a798-fdd1000d8877" class="" dir="auto">Nueva placa de video.</p><hr id="37d92e76-6b9d-80c4-83f4-c0deaab5c390" dir="auto"/><h2 id="37d92e76-6b9d-8063-9fed-dce3cc0bc134" class="" dir="auto">Agregar funcionalidades</h2><p id="37d92e76-6b9d-8081-a33d-c80c8c3d06e9" class="" dir="auto">Ejemplo:</p><p id="37d92e76-6b9d-8004-b0c2-f5b9aa52073c" class="" dir="auto">Nuevo filesystem.</p><hr id="37d92e76-6b9d-8034-a7a9-e19cf54c3641" dir="auto"/><h2 id="37d92e76-6b9d-80df-9349-ea2515e6c97a" class="" dir="auto">Optimizar</h2><p id="37d92e76-6b9d-802f-b03e-fb3c7d4d27c5" class="" dir="auto">Si tu máquina nunca usa cierto hardware:</p><p id="37d92e76-6b9d-8050-9d18-e21f1f027d3a" class="" dir="auto">podés eliminar soporte y reducir tamaño.</p><hr id="37d92e76-6b9d-80e7-9c46-d8ba06790ea9" dir="auto"/><h2 id="37d92e76-6b9d-8073-a371-ecd97c81121e" class="" dir="auto">Corregir bugs</h2><p id="37d92e76-6b9d-80be-927d-eb9db93592b1" class="" dir="auto">Actualizar seguridad.</p><hr id="37d92e76-6b9d-8063-a1f0-e963563c39e3" dir="auto"/><h1 id="37d92e76-6b9d-808f-8b9b-c5bedb40ab72" class="" dir="auto">11. Herramientas necesarias</h1><p id="37d92e76-6b9d-808f-98f0-fc7916904330" class="" dir="auto">Para compilar Linux necesitás:</p><ul id="37d92e76-6b9d-80d4-a00e-c0316cdaf19b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">gcc</li></ul><ul id="37d92e76-6b9d-8027-91e2-f19fa86b55db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">make</li></ul><ul id="37d92e76-6b9d-804f-ab46-c5c47a880913" class="bulleted-list" dir="auto"><li style="list-style-type:disc">binutils</li></ul><ul id="37d92e76-6b9d-80c3-9a8b-d5d3e6f59adf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">libc</li></ul><ul id="37d92e76-6b9d-8026-91cb-d131ababe72c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ncurses</li></ul><ul id="37d92e76-6b9d-8005-b85b-f19ad788fa45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">herramientas initrd</li></ul><hr id="37d92e76-6b9d-802a-a783-ee2cc59b8310" dir="auto"/><h2 id="37d92e76-6b9d-80b4-8b02-c8484b8e6b08" class="" dir="auto">¿Por qué?</h2><p id="37d92e76-6b9d-8027-b50d-cda6b6bf4365" class="" dir="auto">Porque el kernel es un programa gigantesco.</p><p id="37d92e76-6b9d-8022-adfc-ed874820d6d8" class="" dir="auto">Hay que:</p><pre id="37d92e76-6b9d-8083-8a92-f3032c47cb76" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">compilar
+enlazar
+configurar
+instalar</code></pre><hr id="37d92e76-6b9d-805d-bf24-e7ab61694066" dir="auto"/><h1 id="37d92e76-6b9d-80bf-a834-fb10513b11b3" class="" dir="auto">12. Proceso de compilación</h1><p id="37d92e76-6b9d-808a-bffb-c4f049ce19a5" class="" dir="auto">La diapositiva resume los pasos.</p><hr id="37d92e76-6b9d-8004-a749-db8787a76fea" dir="auto"/><h2 id="37d92e76-6b9d-80e4-bc64-c4e7c1f52391" class="" dir="auto">Paso 1</h2><p id="37d92e76-6b9d-8012-9b45-fa67ca7d5172" class="" dir="auto">Obtener código fuente.</p><hr id="37d92e76-6b9d-80f7-b08a-c3fa56fc41ce" dir="auto"/><h2 id="37d92e76-6b9d-8029-ba59-ff20fcf6af9d" class="" dir="auto">Paso 2</h2><p id="37d92e76-6b9d-80b5-88c8-cf52adaab103" class="" dir="auto">Preparar árbol de fuentes.</p><hr id="37d92e76-6b9d-8026-acad-c40742c83104" dir="auto"/><h2 id="37d92e76-6b9d-805e-b67c-d97052729479" class="" dir="auto">Paso 3</h2><p id="37d92e76-6b9d-804f-bdb6-cd62bbfe69e5" class="" dir="auto">Configurar.</p><p id="37d92e76-6b9d-8052-b76a-cabbf8151958" class="" dir="auto">Elegir:</p><ul id="37d92e76-6b9d-80b4-988a-e1d1e8b1362b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers</li></ul><ul id="37d92e76-6b9d-80bf-83d8-c44360e46118" class="bulleted-list" dir="auto"><li style="list-style-type:disc">arquitecturas</li></ul><ul id="37d92e76-6b9d-800c-88f2-f31698ccb891" class="bulleted-list" dir="auto"><li style="list-style-type:disc">módulos</li></ul><hr id="37d92e76-6b9d-80bc-90af-e43dbadc8b96" dir="auto"/><h2 id="37d92e76-6b9d-80cd-8758-df4db3c071dc" class="" dir="auto">Paso 4</h2><p id="37d92e76-6b9d-8018-a217-f82092194854" class="" dir="auto">Compilar.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37d92e76-6b9d-8070-9b39-d4209ad09d29" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><hr id="37d92e76-6b9d-80c8-a6bd-d8c4a280d81f" dir="auto"/><h2 id="37d92e76-6b9d-8039-8bf8-c9e89c7cc4f7" class="" dir="auto">Paso 5</h2><p id="37d92e76-6b9d-8036-8b9c-e1a31b524355" class="" dir="auto">Instalar kernel.</p><hr id="37d92e76-6b9d-806c-a441-f68896f43198" dir="auto"/><h2 id="37d92e76-6b9d-80c1-8772-d885943fdde4" class="" dir="auto">Paso 6</h2><p id="37d92e76-6b9d-800a-8138-e0e4d924977e" class="" dir="auto">Crear initramfs.</p><hr id="37d92e76-6b9d-80d7-bffd-de67c8e2954e" dir="auto"/><h3 id="37d92e76-6b9d-80b0-99a5-f30b6b662e40" class="" dir="auto">¿Qué es initramfs?</h3><p id="37d92e76-6b9d-80ac-82c9-efb8881a8efc" class="" dir="auto">Un sistema de archivos mínimo que se carga antes del kernel completo.</p><p id="37d92e76-6b9d-8069-a54e-c5c61a53d79c" class="" dir="auto">Sirve para:</p><ul id="37d92e76-6b9d-8038-932f-ffe35f4db8da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">detectar discos</li></ul><ul id="37d92e76-6b9d-8015-9f00-da9832d6831c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cargar drivers iniciales</li></ul><ul id="37d92e76-6b9d-80ec-b07b-f4a2c5c596ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">montar filesystem raíz</li></ul><hr id="37d92e76-6b9d-80c7-9b04-e09ff88234d7" dir="auto"/><h2 id="37d92e76-6b9d-80fd-abd8-db715c24ef04" class="" dir="auto">Paso 7</h2><p id="37d92e76-6b9d-80bb-9bf1-f5754ecc660a" class="" dir="auto">Configurar GRUB.</p><hr id="37d92e76-6b9d-80df-adbb-eaa0838278aa" dir="auto"/><h3 id="37d92e76-6b9d-80d3-adeb-dff0d1f7ace8" class="" dir="auto">¿Qué es GRUB?</h3><p id="37d92e76-6b9d-8010-bd82-fbae38640710" class="" dir="auto">Bootloader.</p><p id="37d92e76-6b9d-80f9-8095-f6bcbf85aa2b" class="" dir="auto">Es el programa que aparece antes de arrancar Linux.</p><hr id="37d92e76-6b9d-8000-ae85-ca37fa4da5f9" dir="auto"/><h2 id="37d92e76-6b9d-80b1-8b12-e00744e3a097" class="" dir="auto">Paso 8</h2><p id="37d92e76-6b9d-8036-8eec-d8cdac564bc7" class="" dir="auto">Reiniciar y probar.</p><hr id="37d92e76-6b9d-80fd-96b6-c5b9d55a15eb" dir="auto"/><h1 id="37d92e76-6b9d-806a-bde2-d2e5a6b384a4" class="" dir="auto">Lo más importante para el parcial</h1><p id="37d92e76-6b9d-80ee-a795-f7c361ad8c95" class="" dir="auto">Si tuviera que resumirte la clase en 10 puntos:</p><ol type="1" id="37d92e76-6b9d-807e-b847-c9f95c76035c" class="numbered-list" start="1" dir="auto"><li>Linux es software libre bajo GPL.</li></ol><ol type="1" id="37d92e76-6b9d-807d-8cf1-ca56488bea5a" class="numbered-list" start="2" dir="auto"><li>Está escrito principalmente en C.</li></ol><ol type="1" id="37d92e76-6b9d-800a-9bdc-f3f1c9b45a6a" class="numbered-list" start="3" dir="auto"><li>Usa Assembly para tareas de bajo nivel.</li></ol><ol type="1" id="37d92e76-6b9d-80d7-9479-f3d53a9f413a" class="numbered-list" start="4" dir="auto"><li>Desde Linux 6.1 incorpora Rust.</li></ol><ol type="1" id="37d92e76-6b9d-800e-8933-f9c4be987b0c" class="numbered-list" start="5" dir="auto"><li>El desarrollo es colaborativo y coordinado por Linus Torvalds.</li></ol><ol type="1" id="37d92e76-6b9d-8082-bc02-ee9da37103e2" class="numbered-list" start="6" dir="auto"><li>El kernel se divide en subsistemas mantenidos por especialistas.</li></ol><ol type="1" id="37d92e76-6b9d-8089-a90e-c377769d12ae" class="numbered-list" start="7" dir="auto"><li>Linux es esencialmente monolítico, aunque soporta módulos dinámicos.</li></ol><ol type="1" id="37d92e76-6b9d-8039-a656-c0e173e7f870" class="numbered-list" start="8" dir="auto"><li>Las versiones rc (release candidate) son versiones de prueba.</li></ol><ol type="1" id="37d92e76-6b9d-80dd-887a-d86b6589fd15" class="numbered-list" start="9" dir="auto"><li>Recompilar el kernel permite agregar hardware, optimizar o corregir errores.</li></ol><ol type="1" id="37d92e76-6b9d-8005-bd9b-ceb685e4e937" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>El proceso general es: obtener código → configurar → compilar → instalar → actualizar GRUB → reiniciar.</li></ol><p id="37e92e76-6b9d-801f-a882-f8dda9990e95" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

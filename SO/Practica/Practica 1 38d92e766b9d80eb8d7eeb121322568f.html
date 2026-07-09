@@ -1,0 +1,924 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="38d92e76-6b9d-80eb-8d7e-eb121322568f" class="page sans"><header><h1 class="page-title" dir="auto">Practica 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="38d92e76-6b9d-802a-a14d-d5efa14ce940" class="" dir="auto">Clase 1: GCC, Make y el proceso de compilación</h1><p id="38d92e76-6b9d-8009-9acb-db9c31c200ba" class="" dir="auto">Antes de hablar del kernel, hay que entender <strong>cómo se construye un programa en C</strong>, porque el kernel de Linux es un programa gigantesco escrito principalmente en C.</p><hr id="38d92e76-6b9d-808a-804b-e24b312c637e" dir="auto"/><h1 id="38d92e76-6b9d-804b-9d0c-e7a0b355521c" class="" dir="auto">1. ¿Qué es GCC?</h1><p id="38d92e76-6b9d-8079-8721-dc2122ece21f" class="" dir="auto"><strong>GCC (GNU Compiler Collection)</strong> es el compilador del proyecto GNU.</p><p id="38d92e76-6b9d-8039-8599-ca85be04e0e1" class="" dir="auto">Su función es transformar código fuente en un programa ejecutable.</p><p id="38d92e76-6b9d-80d3-aed3-fe0e52ee5987" class="" dir="auto">Por ejemplo, si tenemos:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="38d92e76-6b9d-80d0-b1d7-eabc78f05cea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;
+
+intmain() {
+printf(&quot;Hola\n&quot;);
+}</code></pre><p id="38d92e76-6b9d-8091-82db-ceee6f3e487c" class="" dir="auto">guardado como:</p><pre id="38d92e76-6b9d-800f-82d4-f24630ab9b0a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hola.c</code></pre><p id="38d92e76-6b9d-800f-914a-cb197f770d19" class="" dir="auto">podemos compilarlo con:</p><pre id="38d92e76-6b9d-8073-bb3f-fb85b7fb8dfb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">gcc hola.c-o hola</code></pre><p id="38d92e76-6b9d-808f-9f25-e8f693094294" class="" dir="auto">y obtenemos un ejecutable:</p><pre id="38d92e76-6b9d-8013-88c9-c9a59df41fae" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hola</code></pre><hr id="38d92e76-6b9d-8049-be55-fe66b3a2d57b" dir="auto"/><h2 id="38d92e76-6b9d-80f3-9f4e-e132b15a1625" class="" dir="auto">¿Qué hace realmente GCC?</h2><p id="38d92e76-6b9d-803d-ad31-d6fc92c8d4a8" class="" dir="auto">Mucha gente piensa que GCC simplemente &quot;compila&quot;.</p><p id="38d92e76-6b9d-8031-bb3f-e581c582ed8d" class="" dir="auto">En realidad realiza varias etapas.</p><pre id="38d92e76-6b9d-80b3-a4d2-df70a3efd1eb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Código fuente (.c)
+
+        │
+        ▼
+Preprocesador
+        │
+        ▼
+Compilador
+        │
+        ▼
+Assembler
+        │
+        ▼
+Linker
+        │
+        ▼
+Ejecutable</code></pre><hr id="38d92e76-6b9d-80c1-ad5b-c33e09bb4058" dir="auto"/><h3 id="38d92e76-6b9d-803e-bcc3-d072c7aecccc" class="" dir="auto">1) Preprocesador</h3><p id="38d92e76-6b9d-80e9-8828-feca17a20152" class="" dir="auto">Procesa:</p><pre id="38d92e76-6b9d-8076-9656-d8344de733d1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">#include
+
+#define
+#ifdef</code></pre><p id="38d92e76-6b9d-8078-8157-e84e3a121ad5" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-8084-b352-c647c01284ab" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">#include &lt;stdio.h&gt;</code></pre><p id="38d92e76-6b9d-8067-8bce-f71c2507350c" class="" dir="auto">es reemplazado por el contenido del archivo correspondiente.</p><hr id="38d92e76-6b9d-8059-8d77-c95306291e8b" dir="auto"/><h3 id="38d92e76-6b9d-8098-a33d-c5ffbe8dad89" class="" dir="auto">2) Compilador</h3><p id="38d92e76-6b9d-80ef-9dbc-e3d28e44f6f3" class="" dir="auto">Convierte C en lenguaje ensamblador.</p><hr id="38d92e76-6b9d-8096-8e8b-e51e7f97810c" dir="auto"/><h3 id="38d92e76-6b9d-80bb-9739-f807644d7ee3" class="" dir="auto">3) Assembler</h3><p id="38d92e76-6b9d-8031-a993-d58a2ffb4101" class="" dir="auto">Convierte el assembler en código máquina.</p><p id="38d92e76-6b9d-8090-bda1-d48b1865a86b" class="" dir="auto">Genera archivos:</p><pre id="38d92e76-6b9d-807a-b63b-c7ce6b8a9234" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.o</code></pre><p id="38d92e76-6b9d-80d5-98d0-ec8b3d6cf82a" class="" dir="auto">(objetos)</p><hr id="38d92e76-6b9d-80b6-be8f-e65f0094b328" dir="auto"/><h3 id="38d92e76-6b9d-80c9-96a0-c192ce7f5782" class="" dir="auto">4) Linker</h3><p id="38d92e76-6b9d-8099-bb9c-f4d1bb542480" class="" dir="auto">Une todos los <code>.o</code> junto con bibliotecas (<code>libc</code>, por ejemplo) y genera el ejecutable final.</p><hr id="38d92e76-6b9d-8074-8fe0-d9701f3b5d70" dir="auto"/><h2 id="38d92e76-6b9d-8098-8c63-c35dc86c599f" class="" dir="auto">¿Por qué esto importa para el kernel?</h2><p id="38d92e76-6b9d-80cb-b853-e257f6f36f50" class="" dir="auto">Porque el kernel tiene aproximadamente:</p><ul id="38d92e76-6b9d-8037-b1f2-ee38a11b2523" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más de <strong>30 millones de líneas de código</strong></li></ul><ul id="38d92e76-6b9d-805e-b6ce-d943e0b3c89d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">decenas de miles de archivos <code>.c</code></li></ul><p id="38d92e76-6b9d-80cb-8521-c0265bf74c20" class="" dir="auto">Compilar uno por uno sería imposible.</p><p id="38d92e76-6b9d-803c-9425-f5dde5bd0728" class="" dir="auto">Por eso existe <strong>Make</strong>.</p><hr id="38d92e76-6b9d-808e-ad30-cc9e2e9feec2" dir="auto"/><h1 id="38d92e76-6b9d-80be-9f82-d00c1d9de84d" class="" dir="auto">2. ¿Qué es Make?</h1><p id="38d92e76-6b9d-80a8-bb7a-cf3096d07cd4" class="" dir="auto">Make es una herramienta que <strong>automatiza la compilación</strong>.</p><p id="38d92e76-6b9d-80cc-bd48-e48fd5e98deb" class="" dir="auto">En vez de escribir:</p><pre id="38d92e76-6b9d-8058-9f64-d69136b2a6aa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">gcc archivo1.c
+gcc archivo2.c
+gcc archivo3.c
+...</code></pre><p id="38d92e76-6b9d-8094-b084-e7e42bd59298" class="" dir="auto">Make lee un archivo llamado:</p><pre id="38d92e76-6b9d-80da-b410-eebf9a776646" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Makefile</code></pre><p id="38d92e76-6b9d-80f4-9f97-d228fe426e69" class="" dir="auto">y ejecuta automáticamente los comandos necesarios.</p><hr id="38d92e76-6b9d-80fa-931f-ea53077ccfa6" dir="auto"/><h1 id="38d92e76-6b9d-8085-b9ef-e70f6e4cf692" class="" dir="auto">Ejemplo sencillo</h1><p id="38d92e76-6b9d-805f-841a-e0ab43ff28cf" class="" dir="auto">Supongamos:</p><pre id="38d92e76-6b9d-80c9-becc-de929313e32c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">main.c</code></pre><p id="38d92e76-6b9d-8001-8632-cebaddb37c80" class="" dir="auto">y un Makefile:</p><pre id="38d92e76-6b9d-8019-b85c-d3c0f4553aff" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">main: main.c
+	gcc main.c -o main</code></pre><p id="38d92e76-6b9d-80f4-a182-e402a995bdd6" class="" dir="auto">Ahora alcanza con escribir:</p><pre id="38d92e76-6b9d-80ac-b111-fab47ee98cab" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="38d92e76-6b9d-8050-9790-f83be51232e5" class="" dir="auto">y Make ejecuta:</p><pre id="38d92e76-6b9d-80c0-8885-e68349ce0b48" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">gcc main.c-o main</code></pre><hr id="38d92e76-6b9d-8064-8967-d3513dadcb82" dir="auto"/><h2 id="38d92e76-6b9d-8063-a8c1-d06333a16dc0" class="" dir="auto">¿Por qué no ejecutar directamente GCC?</h2><p id="38d92e76-6b9d-8030-a104-e20887996a7f" class="" dir="auto">Porque en proyectos grandes hay cientos o miles de archivos.</p><p id="38d92e76-6b9d-80ed-8c5d-f20abf28e8c0" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-8034-ab1b-c6b7edf26591" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">kernel/
+
+arch/
+
+drivers/
+
+fs/
+
+mm/
+
+net/
+
+ipc/
+
+...</code></pre><p id="38d92e76-6b9d-80f8-ab5b-c86630d5f227" class="" dir="auto">Compilar todo manualmente sería inviable.</p><hr id="38d92e76-6b9d-802f-b401-fee4c2de0572" dir="auto"/><h1 id="38d92e76-6b9d-808e-8008-ccf9eb14a292" class="" dir="auto">Lo más importante de Make</h1><p id="38d92e76-6b9d-80be-b155-e828605487f2" class="" dir="auto">Make <strong>NO recompila todo</strong>.</p><p id="38d92e76-6b9d-808f-9279-c0282046ef9c" class="" dir="auto">Solo recompila aquello que cambió.</p><p id="38d92e76-6b9d-8015-a2c7-f1cd54f3265b" class="" dir="auto">Supongamos:</p><pre id="38d92e76-6b9d-803e-aedd-f1589f9ccc16" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">main.c
+lista.c
+lista.h</code></pre><p id="38d92e76-6b9d-804e-a984-e804f4f0b4a3" class="" dir="auto">La primera vez:</p><pre id="38d92e76-6b9d-802e-af5c-f5c74cbbef0b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="38d92e76-6b9d-80cd-98df-ff58365aa39c" class="" dir="auto">compila todo.</p><p id="38d92e76-6b9d-8061-9b64-d625d3874fc0" class="" dir="auto">La segunda vez:</p><pre id="38d92e76-6b9d-8067-a660-cbe1f985d8d3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="38d92e76-6b9d-80e1-beb2-fe96055cdf3c" class="" dir="auto">no hace absolutamente nada.</p><p id="38d92e76-6b9d-8020-9a71-fc275657f44e" class="" dir="auto">¿Por qué?</p><p id="38d92e76-6b9d-8039-9034-e40f2aefe0bc" class="" dir="auto">Porque detecta que ningún archivo fue modificado desde la última compilación.</p><hr id="38d92e76-6b9d-800a-9ab4-f3c23d1ae048" dir="auto"/><h2 id="38d92e76-6b9d-80da-9d1b-d28567164380" class="" dir="auto">¿Cómo lo sabe?</h2><p id="38d92e76-6b9d-80f6-a961-eff6130c0c74" class="" dir="auto">Mira la <strong>fecha de modificación</strong>.</p><p id="38d92e76-6b9d-8025-b849-df70bf262fad" class="" dir="auto">Por eso en la guía preguntan:</p><blockquote id="38d92e76-6b9d-8050-8fcc-c4b747045d7e" class="" dir="auto">Ejecutar nuevamente <code>make</code>.<p id="38d92e76-6b9d-80a0-b4cf-fee6745d76cc" class="" dir="auto">¿Se recompiló?</p></blockquote><p id="38d92e76-6b9d-8046-b079-e339c0e1ec88" class="" dir="auto">La respuesta es:</p><p id="38d92e76-6b9d-8023-bbb2-e5984287dd3a" class="" dir="auto"><strong>No.</strong></p><p id="38d92e76-6b9d-8004-81df-c39c66c8c66a" class="" dir="auto">Porque los archivos fuente no cambiaron. Make compara las fechas de modificación del ejecutable y de sus dependencias y, al ver que todo está actualizado, no vuelve a compilar.</p><hr id="38d92e76-6b9d-8052-a3a1-cc55c3972ebd" dir="auto"/><h2 id="38d92e76-6b9d-802f-81a4-c339f9324091" class="" dir="auto">¿Qué pasa si hago?</h2><pre id="38d92e76-6b9d-800c-9829-e74034bde83b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">touch main.c</code></pre><p id="38d92e76-6b9d-80a9-ad71-d4b298f993e8" class="" dir="auto">Aunque no cambie el contenido...</p><p id="38d92e76-6b9d-8058-8576-e0fa79616e4e" class="" dir="auto">...la fecha cambia.</p><p id="38d92e76-6b9d-8039-bd4a-d6813c3acdc8" class="" dir="auto">Entonces Make piensa:</p><blockquote id="38d92e76-6b9d-80ef-bd49-c14312ccc049" class="" dir="auto">&quot;Este archivo es más nuevo que el ejecutable.&quot;</blockquote><p id="38d92e76-6b9d-8075-963c-e110c41dee5f" class="" dir="auto">y recompila.</p><p id="38d92e76-6b9d-8024-861f-d9a7855a8d4c" class="" dir="auto">Eso responde otra pregunta de la guía.</p><hr id="38d92e76-6b9d-8007-90ae-dd2a99a8e893" dir="auto"/><h1 id="38d92e76-6b9d-80b5-a7ba-eddee01bc040" class="" dir="auto">¿Qué es un Makefile?</h1><p id="38d92e76-6b9d-8053-9862-c4788ce1a084" class="" dir="auto">Es un archivo que contiene reglas.</p><p id="38d92e76-6b9d-80cc-9608-c74b4da1c172" class="" dir="auto">Cada regla tiene esta estructura:</p><pre id="38d92e76-6b9d-80b4-a483-fa58bc9f2adf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">objetivo: dependencias
+	comandos</code></pre><p id="38d92e76-6b9d-8044-bbab-e042ab89fadd" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-8003-828d-c75178d7ac23" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">programa: main.o lista.o
+	gcc main.o lista.o -o programa</code></pre><p id="38d92e76-6b9d-8053-a10d-eeda83eda491" class="" dir="auto">Significa:</p><blockquote id="38d92e76-6b9d-80be-9d14-e2d57ee3cf18" class="" dir="auto">Para construir <code>programa</code> necesito <code>main.o</code> y <code>lista.o</code>.</blockquote><hr id="38d92e76-6b9d-809f-8ecf-cc6ed009844c" dir="auto"/><h1 id="38d92e76-6b9d-8084-aab1-e840596b5004" class="" dir="auto">¿Qué es una dependencia?</h1><p id="38d92e76-6b9d-80b7-b5d3-f1b2f028947e" class="" dir="auto">Una dependencia es un archivo que debe existir antes de poder construir otro.</p><p id="38d92e76-6b9d-80cf-b455-d38d93abf854" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-802e-bd2c-f38645eb1d96" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">programa
+│
+├── main.o
+└── lista.o</code></pre><p id="38d92e76-6b9d-8083-845d-e4f257b4c6a8" class="" dir="auto">Y:</p><pre id="38d92e76-6b9d-8085-a28c-fe44bf348d23" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">lista.o
+│
+├── lista.c
+└── lista.h</code></pre><p id="38d92e76-6b9d-802c-8ad1-e5deb7aaa5b2" class="" dir="auto">Si cambia <code>lista.h</code>...</p><p id="38d92e76-6b9d-8036-a703-d7243fefed1e" class="" dir="auto">...Make recompila <code>lista.o</code>.</p><p id="38d92e76-6b9d-80ae-90b4-c25920e370e3" class="" dir="auto">Después vuelve a generar <code>programa</code>.</p><p id="38d92e76-6b9d-80ee-b39d-e2636f46a194" class="" dir="auto">No recompila <code>main.o</code> porque no cambió.</p><hr id="38d92e76-6b9d-8099-abe6-f83c18b93eb0" dir="auto"/><h1 id="38d92e76-6b9d-80b2-aebe-ffb5e1e910d5" class="" dir="auto">¿Qué es un target &quot;phony&quot;?</h1><p id="38d92e76-6b9d-80f5-97b9-fd33e46aa6cd" class="" dir="auto">En la guía preguntan:</p><blockquote id="38d92e76-6b9d-802a-b9d3-d8589ae2632c" class="" dir="auto">¿Por qué <code>run</code> es un target phony?</blockquote><p id="38d92e76-6b9d-80c5-b303-c5be04eee0bc" class="" dir="auto">Un <strong>target phony</strong> es un objetivo que <strong>no representa un archivo real</strong>.</p><p id="38d92e76-6b9d-8032-bb17-f8b5a15ee9bf" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-8041-9f35-f97a3ebd334e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">run:
+	./programa</code></pre><p id="38d92e76-6b9d-8064-a76c-d345b58c48c7" class="" dir="auto">No existe un archivo llamado <code>run</code>.</p><p id="38d92e76-6b9d-806f-a307-cd681b64edfc" class="" dir="auto">Es simplemente una acción.</p><p id="38d92e76-6b9d-8076-bead-f94dc1893f21" class="" dir="auto">Por eso suele declararse:</p><pre id="38d92e76-6b9d-80bd-a012-d5c1fde893c9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.PHONY: run</code></pre><p id="38d92e76-6b9d-80dc-8394-ca505e59def0" class="" dir="auto">Así Make sabe que siempre debe ejecutar esa regla y no buscar un archivo llamado <code>run</code>.</p><hr id="38d92e76-6b9d-80db-b21c-c9e90708c1d0" dir="auto"/><h1 id="38d92e76-6b9d-8082-b457-cf5580b4104b" class="" dir="auto">Relación con el kernel</h1><p id="38d92e76-6b9d-80db-a5f7-de2119bdf56b" class="" dir="auto">Todo el kernel Linux se compila usando Make.</p><p id="38d92e76-6b9d-8080-9a20-c6c509585691" class="" dir="auto">Cuando ejecutás:</p><pre id="38d92e76-6b9d-80bc-b216-f1761159576d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="38d92e76-6b9d-800e-9889-d7f2b936b41b" class="" dir="auto">en el código fuente del kernel, Make analiza miles de dependencias y recompila únicamente lo necesario.</p><p id="38d92e76-6b9d-801f-9f40-f50897e7c96e" class="" dir="auto">Sin Make, compilar el kernel sería prácticamente imposible.</p><hr id="38d92e76-6b9d-8005-826d-e806f64ee566" dir="auto"/><h2 id="38d92e76-6b9d-8043-8baa-c7b12dfdbe32" class="" dir="auto">Lo importante para recordar</h2><ul id="38d92e76-6b9d-80b8-9e82-fd24b111ebae" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>GCC</strong> transforma código fuente en ejecutables.</li></ul><ul id="38d92e76-6b9d-8036-a0e7-d62b703bf1b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Make</strong> automatiza la compilación.</li></ul><ul id="38d92e76-6b9d-8008-8257-c86a2fb3cf7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Makefile</strong> define reglas y dependencias.</li></ul><ul id="38d92e76-6b9d-80d5-874e-e6f5cdb71323" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Make usa las <strong>fechas de modificación</strong> para decidir qué recompilar.</li></ul><ul id="38d92e76-6b9d-80f1-b057-dcede4c5a2e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un <strong>target phony</strong> representa una acción, no un archivo.</li></ul><hr id="38d92e76-6b9d-8020-abe1-d0be400f31c2" dir="auto"/><h3 id="38d92e76-6b9d-80e4-94eb-e06f8fc0cebd" class="" dir="auto">Para comprobar que quedó claro, respondé estas tres preguntas sin mirar arriba:</h3><ol type="1" id="38d92e76-6b9d-803e-9611-f3308ef8a949" class="numbered-list" start="1" dir="auto"><li>¿Por qué <code>make</code> normalmente no recompila todo cuando lo ejecutás por segunda vez?</li></ol><ol type="1" id="38d92e76-6b9d-805f-a3c5-f0288634ce3e" class="numbered-list" start="2" dir="auto"><li>¿Qué efecto tiene ejecutar <code>touch archivo.c</code> antes de volver a ejecutar <code>make</code>?</li></ol><ol type="1" id="38d92e76-6b9d-8074-899a-cced606a9513" class="numbered-list" start="3" dir="auto"><li>¿Cuál es la diferencia entre GCC y Make?</li></ol><p id="38d92e76-6b9d-80da-8de5-f31a27ac787b" class="" dir="auto">Cuando las respondas, seguimos con la <strong>Clase 2</strong>, donde veremos <strong>qué es realmente el kernel Linux, cómo está organizado y por qué se lo considera un kernel monolítico modular</strong></p><p id="38d92e76-6b9d-805c-a237-d0bfefdf8542" class="" dir="auto">Perfecto. Vamos a hacerlo como si fuera una clase de la facultad. La idea no es memorizar comandos, sino entender <strong>por qué existen</strong>.</p><hr id="38d92e76-6b9d-8031-a42d-c96aa3605496" dir="auto"/><p id="38d92e76-6b9d-80f8-a61f-e99168d2aa1b" class="" dir="auto">Excelente. Esa respuesta está al nivel de un buen examen de Sistemas Operativos. Se nota que ya relacionaste varios temas (kernel, modo usuario, syscalls).</p><p id="38d92e76-6b9d-80d9-8caf-e5acf9c30aa3" class="" dir="auto">Solo la ordenaría un poco para que quede más sólida:</p><blockquote id="38d92e76-6b9d-8048-998d-f759fd6ef5c4" class="" dir="auto">Los programas de usuario solicitan operaciones como leer archivos, crear procesos o reservar memoria, pero no pueden ejecutarlas directamente porque requieren instrucciones privilegiadas. Para ello utilizan <strong>system calls (syscalls)</strong>, que permiten transferir el control al <strong>kernel</strong>, el cual se ejecuta en modo privilegiado y es el encargado de acceder al hardware y administrar los recursos del sistema.</blockquote><hr id="38d92e76-6b9d-8051-8c78-ca395dd35fc5" dir="auto"/><h1 id="38d92e76-6b9d-80c2-bc34-c51fab550d29" class="" dir="auto">Entonces... ¿qué es el kernel?</h1><p id="38d92e76-6b9d-80d3-9471-f82272f3c71f" class="" dir="auto">El <strong>kernel</strong> es el núcleo del sistema operativo.</p><p id="38d92e76-6b9d-8096-b4ca-e0882b5d44fe" class="" dir="auto">Es el primer software importante que se carga después del bootloader y permanece en memoria durante toda la ejecución del sistema.</p><p id="38d92e76-6b9d-80b5-a83b-e8275cb110df" class="" dir="auto">Su función es actuar como intermediario entre:</p><pre id="38d92e76-6b9d-808e-98bf-d13f6279fd9c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Programas de usuario
+        │
+        │  syscalls
+        ▼
++---------------------+
+|       Kernel        |
++---------------------+
+        │
+        ▼
+Hardware</code></pre><p id="38d92e76-6b9d-802a-9331-f7e2544debdf" class="" dir="auto">Ningún programa de usuario habla directamente con el hardware (salvo casos muy particulares como algunos drivers en user space).</p><hr id="38d92e76-6b9d-8059-8c6f-c769fb86fe25" dir="auto"/><h1 id="38d92e76-6b9d-804f-a4a2-ece2945bb5c7" class="" dir="auto">¿Por qué existe el kernel?</h1><p id="38d92e76-6b9d-80dc-ac58-eb93944df620" class="" dir="auto">Imaginá que no existiera.</p><p id="38d92e76-6b9d-80dd-99e5-fc3bc115070f" class="" dir="auto">Supongamos que Chrome quisiera escribir directamente en el disco.</p><p id="38d92e76-6b9d-80fd-8965-e52dd1010962" class="" dir="auto">Y al mismo tiempo PostgreSQL también.</p><p id="38d92e76-6b9d-808e-a5b6-cddcd66bf1a7" class="" dir="auto">Y además otro programa quisiera mover el cabezal del disco.</p><p id="38d92e76-6b9d-807a-8c6a-edd9c2ffe7dc" class="" dir="auto">Cada programa haría lo que quisiera.</p><p id="38d92e76-6b9d-8099-a84b-f952882dadea" class="" dir="auto">Sería un caos.</p><p id="38d92e76-6b9d-8089-88f7-d24cc24830df" class="" dir="auto">El kernel existe justamente para:</p><ul id="38d92e76-6b9d-801e-a0ca-dce47a55e8e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">arbitrar quién usa la CPU;</li></ul><ul id="38d92e76-6b9d-80a3-a175-f76884ffae78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar la memoria;</li></ul><ul id="38d92e76-6b9d-8066-b16f-e568dcb71224" class="bulleted-list" dir="auto"><li style="list-style-type:disc">controlar el acceso al disco;</li></ul><ul id="38d92e76-6b9d-8006-a629-d268bd12ac17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">controlar los dispositivos;</li></ul><ul id="38d92e76-6b9d-8033-9adb-fcecc79f59e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">proteger los procesos entre sí.</li></ul><p id="38d92e76-6b9d-804e-956c-fa0e301bdd15" class="" dir="auto">En otras palabras:</p><blockquote id="38d92e76-6b9d-8081-893e-ca4a1f8e807c" class="" dir="auto"><strong>El kernel administra todos los recursos de la computadora.</strong></blockquote><hr id="38d92e76-6b9d-800a-9625-f83ea548c0a5" dir="auto"/><h1 id="38d92e76-6b9d-802e-aae3-d085e2fdb707" class="" dir="auto">¿Qué hace concretamente?</h1><p id="38d92e76-6b9d-80c3-83e0-ea2c03f56963" class="" dir="auto">Las cinco funciones más importantes son:</p><h2 id="38d92e76-6b9d-8057-96fc-c6035a10249b" class="" dir="auto">1. Administración de procesos</h2><p id="38d92e76-6b9d-8036-8cd8-e242b684e22f" class="" dir="auto">Cuando hacés:</p><pre id="38d92e76-6b9d-8088-941a-fd78d94c8079" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">firefox &amp;</code></pre><p id="38d92e76-6b9d-80a9-8355-e248c11fd10f" class="" dir="auto">el kernel crea un proceso nuevo.</p><p id="38d92e76-6b9d-8012-b7fc-f1d28d44b7b4" class="" dir="auto">También:</p><ul id="38d92e76-6b9d-8089-a1cc-d73f90b9efd7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hace los cambios de contexto;</li></ul><ul id="38d92e76-6b9d-8005-9b47-c047b6d373b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">planifica la CPU (scheduler);</li></ul><ul id="38d92e76-6b9d-800c-ab71-c8f18d89fd8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea hilos;</li></ul><ul id="38d92e76-6b9d-8006-8155-d3799ea1a2fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">finaliza procesos.</li></ul><hr id="38d92e76-6b9d-80b1-bcba-e1bc87b81156" dir="auto"/><h2 id="38d92e76-6b9d-8010-983f-c52688a6b210" class="" dir="auto">2. Administración de memoria</h2><p id="38d92e76-6b9d-8003-a3f6-f55599ddb14f" class="" dir="auto">Cuando un programa hace:</p><pre id="38d92e76-6b9d-807d-9eaa-c9485fec8c25" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">malloc(...)</code></pre><p id="38d92e76-6b9d-80fa-a246-fada1081e306" class="" dir="auto">no obtiene memoria directamente.</p><p id="38d92e76-6b9d-80ca-be9a-d023bf4d8143" class="" dir="auto">La biblioteca C termina realizando una syscall (<code>brk</code>, <code>mmap</code>, etc.), y el kernel decide si puede asignar memoria y dónde hacerlo.</p><p id="38d92e76-6b9d-8048-bb54-ff6bf96ce9f0" class="" dir="auto">También administra:</p><ul id="38d92e76-6b9d-80ef-be3c-c9e31eff9186" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria virtual;</li></ul><ul id="38d92e76-6b9d-8078-8d6c-eac1e178a1bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">paginación;</li></ul><ul id="38d92e76-6b9d-80b9-bdd0-c0bd76e30e6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">swapping;</li></ul><ul id="38d92e76-6b9d-8040-b9c1-d7a701bace15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">protección entre procesos.</li></ul><hr id="38d92e76-6b9d-8014-8522-f1ab75f9e5a3" dir="auto"/><h2 id="38d92e76-6b9d-8046-8d18-d33e0c158913" class="" dir="auto">3. Sistema de archivos</h2><p id="38d92e76-6b9d-8069-99f3-e5458f195be6" class="" dir="auto">Cuando hacés:</p><pre id="38d92e76-6b9d-8055-9406-cf1ac6d41f33" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cat archivo.txt</code></pre><p id="38d92e76-6b9d-80e7-86c4-d9c170f0290c" class="" dir="auto">el kernel:</p><ul id="38d92e76-6b9d-802e-ab9a-fa08cbbcbd78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">encuentra el archivo;</li></ul><ul id="38d92e76-6b9d-80e6-b427-d1616012e81c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">lee el disco;</li></ul><ul id="38d92e76-6b9d-80dd-8646-ff2f5d80e99f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">copia los datos al proceso.</li></ul><p id="38d92e76-6b9d-80d5-a40f-ce693dd45748" class="" dir="auto">El programa nunca habla con el disco directamente.</p><hr id="38d92e76-6b9d-8079-86dc-f5e43888ac38" dir="auto"/><h2 id="38d92e76-6b9d-80d7-bf24-e7477b6e2f71" class="" dir="auto">4. Drivers</h2><p id="38d92e76-6b9d-802b-a8c0-d483b4f65ced" class="" dir="auto">El kernel contiene (o carga) los controladores de dispositivos.</p><p id="38d92e76-6b9d-8036-9919-c5dd14401242" class="" dir="auto">Por ejemplo:</p><ul id="38d92e76-6b9d-80b0-9cd9-dec006679232" class="bulleted-list" dir="auto"><li style="list-style-type:disc">teclado;</li></ul><ul id="38d92e76-6b9d-802b-a53c-dd60a7841028" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mouse;</li></ul><ul id="38d92e76-6b9d-809b-82e3-c57ebef18859" class="bulleted-list" dir="auto"><li style="list-style-type:disc">USB;</li></ul><ul id="38d92e76-6b9d-80d6-8d96-da4eb2d2edf4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disco;</li></ul><ul id="38d92e76-6b9d-80ca-ac3b-fa5c8fabc812" class="bulleted-list" dir="auto"><li style="list-style-type:disc">placa de red;</li></ul><ul id="38d92e76-6b9d-808d-83bf-d935ccbd90fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GPU (en muchos casos).</li></ul><p id="38d92e76-6b9d-8020-af66-c20bb73244b6" class="" dir="auto">Los drivers traducen las operaciones genéricas del kernel a instrucciones específicas del hardware.</p><hr id="38d92e76-6b9d-806d-b1cf-c9f827cc23fc" dir="auto"/><h2 id="38d92e76-6b9d-807a-b23d-d45c33e1efa4" class="" dir="auto">5. Redes</h2><p id="38d92e76-6b9d-8091-8bf3-fe7a9dcfde01" class="" dir="auto">Cuando enviás un paquete TCP/IP:</p><ul id="38d92e76-6b9d-80d5-aaef-fdb48c9a420f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el kernel arma el paquete;</li></ul><ul id="38d92e76-6b9d-80b8-826f-d64fabc6d5c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">calcula checksums;</li></ul><ul id="38d92e76-6b9d-80f4-9d73-fe4302d35f51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administra sockets;</li></ul><ul id="38d92e76-6b9d-8020-a557-ff82e929425d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usa la placa de red.</li></ul><p id="38d92e76-6b9d-803c-a70a-c6aa910bb1a0" class="" dir="auto">Todo eso ocurre dentro del kernel.</p><hr id="38d92e76-6b9d-8072-b877-e4392505c3cc" dir="auto"/><h1 id="38d92e76-6b9d-801f-b5ac-f9228648b810" class="" dir="auto">Entonces, ¿qué hace libc?</h1><p id="38d92e76-6b9d-8065-8388-c2fd22a159cd" class="" dir="auto">Esto conecta con una pregunta que ya habías hecho.</p><p id="38d92e76-6b9d-806f-8be3-c0e0d90ddf3f" class="" dir="auto">Cuando escribís:</p><pre id="38d92e76-6b9d-8018-9eb7-f181f17596a4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">printf(&quot;Hola&quot;);</code></pre><p id="38d92e76-6b9d-80a6-a0fc-eb76197e5512" class="" dir="auto"><code><strong>printf</strong></code><strong> no pertenece al kernel.</strong></p><p id="38d92e76-6b9d-80ff-bc59-dd0ee58e9dea" class="" dir="auto">Pertenece a <strong>libc</strong>.</p><p id="38d92e76-6b9d-8078-bb05-ec46a470c610" class="" dir="auto">La secuencia es:</p><pre id="38d92e76-6b9d-80f1-8aa9-d8b368fa1144" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Tu programa
+     │
+     ▼
+ printf()
+     │
+     ▼
+ libc
+     │
+     ▼
+ write()
+     │
+     ▼
+ syscall
+     │
+     ▼
+ Kernel
+     │
+     ▼
+ Pantalla</code></pre><p id="38d92e76-6b9d-80ee-a794-d7316760af54" class="" dir="auto">Por eso <strong>libc es una biblioteca</strong>, mientras que el <strong>kernel es el sistema operativo</strong>.</p><hr id="38d92e76-6b9d-8055-b85d-eadf1d276889" dir="auto"/><h1 id="38d92e76-6b9d-8058-9516-ec8242896f97" class="" dir="auto">¿Qué significa que Linux sea un kernel monolítico?</h1><p id="38d92e76-6b9d-8006-b23a-fa61963af3c4" class="" dir="auto">Esta es una de las preguntas clásicas de examen.</p><p id="38d92e76-6b9d-8007-8bc3-e7d09aef1dbb" class="" dir="auto">Hay varias arquitecturas de kernels.</p><h2 id="38d92e76-6b9d-8064-b327-d70cf6042de0" class="" dir="auto">Monolítico</h2><p id="38d92e76-6b9d-808c-9dd5-ea8109475d0c" class="" dir="auto">Todo corre dentro del kernel.</p><pre id="38d92e76-6b9d-80de-9f90-f229184dd3af" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel
+
+Scheduler
+
+Memoria
+
+Drivers
+
+Filesystem
+
+Red
+
+IPC</code></pre><p id="38d92e76-6b9d-80dd-872a-c3ec3dfdff73" class="" dir="auto">Todo comparte el mismo espacio de memoria del kernel.</p><hr id="38d92e76-6b9d-8013-87c6-c4c5c788c5de" dir="auto"/><h3 id="38d92e76-6b9d-8001-8128-e8cd8069f7a0" class="" dir="auto">Ventaja</h3><p id="38d92e76-6b9d-802c-b737-dfae9d3d3c77" class="" dir="auto">Muy rápido.</p><p id="38d92e76-6b9d-8062-b032-d9e1e0ba1eb0" class="" dir="auto">No hay tantos cambios entre procesos ni intercambio de mensajes.</p><hr id="38d92e76-6b9d-801c-8e03-fb38ddd91cd7" dir="auto"/><h3 id="38d92e76-6b9d-80c0-97a7-ed40e4ee0563" class="" dir="auto">Desventaja</h3><p id="38d92e76-6b9d-805e-8a38-e4b5f334bf74" class="" dir="auto">Si un driver tiene un bug importante...</p><p id="38d92e76-6b9d-8026-8785-ea2cfde14174" class="" dir="auto">...puede tirar abajo todo el sistema (kernel panic).</p><hr id="38d92e76-6b9d-8064-87ce-fc5fcd84e815" dir="auto"/><h1 id="38d92e76-6b9d-80a6-aaa9-e5a9eef548c9" class="" dir="auto">Entonces... ¿por qué Linux también se llama &quot;modular&quot;?</h1><p id="38d92e76-6b9d-80ec-bb20-d24b727002a2" class="" dir="auto">Porque permite cargar partes del kernel dinámicamente.</p><p id="38d92e76-6b9d-8063-af03-e2ba04c9557c" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-8043-9ec9-f51c0b15942e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">modprobe usb_storage</code></pre><p id="38d92e76-6b9d-80e5-80f7-de22b1f0ee29" class="" dir="auto">o</p><pre id="38d92e76-6b9d-8081-9c38-f0cfc67db338" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">insmod modulo.ko</code></pre><p id="38d92e76-6b9d-805c-81f5-d2b0f67f8d64" class="" dir="auto">No hace falta recompilar ni reiniciar el kernel para agregar soporte a un dispositivo.</p><p id="38d92e76-6b9d-80c9-999c-d2531f1b98c6" class="" dir="auto">Los módulos (<code>.ko</code>) se cargan y descargan cuando son necesarios.</p><p id="38d92e76-6b9d-806f-9b9c-e4576523878f" class="" dir="auto">Por eso se dice que Linux es un <strong>kernel monolítico modular</strong>.</p><p id="38d92e76-6b9d-80a1-80ed-c8e032813ad7" class="" dir="auto">No deja de ser monolítico: los módulos, una vez cargados, pasan a ejecutarse dentro del espacio del kernel y tienen los mismos privilegios que el resto.</p><hr id="38d92e76-6b9d-80fc-96a2-eaba846f58ff" dir="auto"/><h1 id="38d92e76-6b9d-8060-bce5-faec780b5c89" class="" dir="auto">Espacio de usuario vs espacio del kernel</h1><p id="38d92e76-6b9d-803c-b0b6-e111a44d132a" class="" dir="auto">Este concepto aparece una y otra vez.</p><pre id="38d92e76-6b9d-8052-9c08-f0a647bc0599" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">+-----------------------------+
+|      User Space             |
+|                             |
+| Firefox                     |
+| Bash                        |
+| Chrome                      |
+| Docker                      |
+| nginx                       |
++-------------▲---------------+
+              │
+          System Calls
+              │
++-------------▼---------------+
+|      Kernel Space           |
+|                             |
+| Scheduler                   |
+| Drivers                     |
+| VFS                         |
+| Memoria                     |
+| Red                         |
++-----------------------------+</code></pre><p id="38d92e76-6b9d-80e7-a0ea-dee0f4a57149" class="" dir="auto">Todo lo que vimos de Docker, cgroups y namespaces ocurre en <strong>kernel space</strong>.</p><p id="38d92e76-6b9d-80a3-b510-f2477b54d143" class="" dir="auto">Docker solo hace llamadas al kernel para usar esas funcionalidades.</p><hr id="38d92e76-6b9d-804e-8121-f7e0f9f47004" dir="auto"/><h2 id="38d92e76-6b9d-808e-9765-c64d9ac38dc0" class="" dir="auto">Relación con lo que ya estudiaste</h2><p id="38d92e76-6b9d-8013-a938-d7ea1f96be27" class="" dir="auto">Fijate cómo ahora empiezan a unirse muchos temas:</p><ul id="38d92e76-6b9d-801b-a3b6-e089dbbf7a17" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Syscalls</strong> → son la puerta de entrada al kernel.</li></ul><ul id="38d92e76-6b9d-8000-b784-cb0b378e0539" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>cgroups</strong> → los implementa el kernel para limitar recursos.</li></ul><ul id="38d92e76-6b9d-8044-97d3-c2acb2ec06fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>namespaces</strong> → los implementa el kernel para aislar procesos.</li></ul><ul id="38d92e76-6b9d-801b-8d9c-efd55f541b72" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Docker</strong> → usa cgroups y namespaces del kernel.</li></ul><ul id="38d92e76-6b9d-809f-ab79-e2c7bae2e98f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>libc</strong> → envuelve muchas syscalls con funciones más fáciles de usar.</li></ul><ul id="38d92e76-6b9d-8084-944b-eb89b7946810" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Drivers</strong> → forman parte del kernel o se cargan como módulos.</li></ul><hr id="38d92e76-6b9d-8075-b8cc-e270a1107adb" dir="auto"/><h3 id="38d92e76-6b9d-8046-8029-e24ab20794cb" class="" dir="auto">Para comprobar que quedó claro, respondeme estas cuatro preguntas:</h3><ol type="1" id="38d92e76-6b9d-8047-a3e8-dc3921602951" class="numbered-list" start="1" dir="auto"><li>¿Por qué se dice que Linux es un <strong>kernel monolítico modular</strong> y no simplemente &quot;monolítico&quot;?</li></ol><ol type="1" id="38d92e76-6b9d-80d9-814e-d6045210f1d4" class="numbered-list" start="2" dir="auto"><li>¿Cuál es la diferencia entre <strong>libc</strong> y el <strong>kernel</strong>?</li></ol><ol type="1" id="38d92e76-6b9d-802c-8c4d-e6393086b9f7" class="numbered-list" start="3" dir="auto"><li>Si un proceso ejecuta <code>open(&quot;archivo.txt&quot;)</code>, ¿quién termina leyendo realmente el disco?</li></ol><ol type="1" id="38d92e76-6b9d-80f6-90f7-dd01bffd937e" class="numbered-list" start="4" dir="auto"><li>¿Por qué un programa de usuario no puede ejecutar instrucciones privilegiadas directamente?</li></ol><p id="38d92e76-6b9d-803c-83c6-d767c4b14402" class="" dir="auto">Excelente respuesta. Esta es, hasta ahora, la mejor de las cuatro. Se nota que ya estás pensando como alguien que entiende el diseño de un sistema operativo y no solo repite definiciones.</p><p id="38d92e76-6b9d-80ea-9b06-eff50c7c6461" class="" dir="auto">Le daría un <strong>9,5/10</strong>. Solo agregaría un concepto que suele gustar mucho en los parciales: <strong>la protección entre procesos</strong>.</p><p id="38d92e76-6b9d-80ad-8184-ff2102a8d8ba" class="" dir="auto">Una respuesta de examen podría quedar así:</p><blockquote id="38d92e76-6b9d-80fb-83ab-d2dd055ac258" class="" dir="auto">Los programas de usuario no pueden ejecutar instrucciones privilegiadas porque eso comprometería la seguridad, estabilidad y correcto funcionamiento del sistema operativo. Si cualquier proceso pudiera acceder directamente al hardware o modificar estructuras internas del kernel, podría alterar el funcionamiento del sistema, acceder a información de otros procesos, apropiarse indefinidamente de recursos o ejecutar código malicioso. Por eso, las operaciones privilegiadas solo pueden ejecutarse en modo kernel mediante system calls, permitiendo que el kernel controle y proteja los recursos del sistema.</blockquote><hr id="38d92e76-6b9d-80b9-a6a8-eb9214399796" dir="auto"/><h2 id="38d92e76-6b9d-8062-b453-fc8892135c38" class="" dir="auto">Hay una idea muy importante detrás de todo esto</h2><p id="38d92e76-6b9d-805d-b035-e1858efa19fe" class="" dir="auto">Fijate que todo lo que estudiamos hasta ahora puede resumirse en una sola frase:</p><blockquote id="38d92e76-6b9d-8014-b502-ed9c30f75792" class="" dir="auto"><strong>El kernel existe para administrar y proteger los recursos del sistema.</strong></blockquote><p id="38d92e76-6b9d-803c-a230-c2f6e9ed0351" class="" dir="auto">Todo lo demás se desprende de esa idea.</p><p id="38d92e76-6b9d-8065-a7fc-dca1149c69de" class="" dir="auto">Por ejemplo:</p><ul id="38d92e76-6b9d-8017-bc8f-c74078105244" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Scheduler</strong> → protege el uso de la CPU.</li></ul><ul id="38d92e76-6b9d-80fa-a571-c81150450a23" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Memoria virtual</strong> → protege la memoria de cada proceso.</li></ul><ul id="38d92e76-6b9d-8002-bd50-c61ba73a5ee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Sistema de archivos</strong> → protege los datos y permisos.</li></ul><ul id="38d92e76-6b9d-8069-b45b-cceb5a097b3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Drivers</strong> → controlan el acceso al hardware.</li></ul><ul id="38d92e76-6b9d-80b2-89fd-f3ffbfc7b1c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>cgroups</strong> → limitan el uso de recursos.</li></ul><ul id="38d92e76-6b9d-807b-b376-c5a4829d175f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Namespaces</strong> → aíslan procesos.</li></ul><ul id="38d92e76-6b9d-8092-8d4e-ef17f3788c84" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Docker</strong> → aprovecha esas funcionalidades del kernel.</li></ul><p id="38d92e76-6b9d-8086-a754-dc0b18011aae" class="" dir="auto">Es decir, Docker no &quot;inventa&quot; nada; simplemente usa mecanismos que el kernel ya proporciona.</p><hr id="38d92e76-6b9d-8025-a832-c79dcd6c67dd" dir="auto"/><h1 id="38d92e76-6b9d-803f-af9c-f6fa0423f49f" class="" dir="auto">Cierre de la Clase 2</h1><p id="38d92e76-6b9d-801a-96ed-e1d1899b78c8" class="" dir="auto">Quiero destacar algo que noté en tus respuestas.</p><p id="38d92e76-6b9d-80e2-8e00-c9a0082ee441" class="" dir="auto">Al principio de nuestras conversaciones (cuando empezamos con cgroups y Docker) respondías principalmente con definiciones. Ahora estás <strong>razonando</strong>. Eso es exactamente lo que buscan en un examen oral o en preguntas de desarrollo.</p><p id="38d92e76-6b9d-80a5-a197-d68eb86062bf" class="" dir="auto">Por ejemplo, cuando explicaste por qué un proceso no puede ejecutar instrucciones privilegiadas, no dijiste solo &quot;porque está en modo usuario&quot;. Explicaste <strong>qué consecuencias tendría</strong>. Esa es una respuesta mucho más sólida.</p><hr id="38d92e76-6b9d-8048-82bd-d66e9c7f492a" dir="auto"/><h1 id="38d92e76-6b9d-801c-99a2-ee1d7d47d735" class="" dir="auto">Lo que viene ahora (Clase 3)</h1><p id="38d92e76-6b9d-80f9-9963-d41c3cda4f48" class="" dir="auto">Ahora que ya entendés qué es el kernel, vamos a meternos en la práctica propiamente dicha:</p><h2 id="38d92e76-6b9d-8067-98af-e2dfec340429" class="" dir="auto">¿Cómo se construye un kernel Linux?</h2><p id="38d92e76-6b9d-8029-b8fb-dc430f6ea577" class="" dir="auto">Vamos a responder preguntas como:</p><ul id="38d92e76-6b9d-80cd-a12d-d4b2d0ecbb3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué contiene el código fuente del kernel?</li></ul><ul id="38d92e76-6b9d-8000-94d9-d643e355f571" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué significan las versiones del kernel (<code>6.1.0</code>, <code>6.6</code>, <code>6.16-rc1</code>, etc.)?</li></ul><ul id="38d92e76-6b9d-8067-82db-d6a622ec7cc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué es un parche (<em>patch</em>) y por qué se aplica antes de compilar?</li></ul><ul id="38d92e76-6b9d-8074-839a-d67824a1b676" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué hace <code>make olddefconfig</code>?</li></ul><ul id="38d92e76-6b9d-8071-96cc-c9b3c1037768" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué diferencia hay entre <code>olddefconfig</code>, <code>localmodconfig</code> y <code>menuconfig</code>?</li></ul><ul id="38d92e76-6b9d-80dd-92a8-c0c1e811c0b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué significa marcar una opción como <code>&lt;*&gt;</code>, <code>&lt;M&gt;</code> o dejarla deshabilitada?</li></ul><ul id="38d92e76-6b9d-8016-8dc0-fc3bab4a4fe4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Qué son realmente los módulos <code>.ko</code> y dónde quedan almacenados?</li></ul><p id="38d92e76-6b9d-80e1-97d2-df75155fad2b" class="" dir="auto">Cuando terminemos esa clase, vas a entender perfectamente <strong>qué está pasando en cada comando</strong> de la guía de compilación del kernel, en lugar de ejecutarlos &quot;porque lo dice el enunciado&quot;. Ahí recién empezaremos a compilar tu propio kernel y todo va a tener sentido.</p><h1 id="38d92e76-6b9d-8041-b100-de33ce837062" class="" dir="auto">Clase 3 - ¿Cómo está construido Linux?</h1><p id="38d92e76-6b9d-80d6-afb5-d6adf7190b6a" class="" dir="auto">Hasta ahora sabemos que Linux es un <strong>kernel monolítico y modular</strong>.</p><p id="38d92e76-6b9d-80b1-b992-db222bce8f33" class="" dir="auto">Pero... <strong>¿qué es exactamente un kernel?</strong></p><p id="38d92e76-6b9d-8085-8146-c7f6b07f5eab" class="" dir="auto">No es un único archivo gigante escrito por una persona.</p><p id="38d92e76-6b9d-8080-890c-d9c825688a42" class="" dir="auto">Es un proyecto enorme compuesto por millones de líneas de código C (y algo de ensamblador), organizado en directorios.</p><p id="38d92e76-6b9d-80e6-9013-d3e00f60a57a" class="" dir="auto">Si descargás el código fuente del kernel (<code>linux-6.x.tar.xz</code>) y lo descomprimís, vas a ver algo parecido a esto:</p><pre id="38d92e76-6b9d-8040-97a3-ce483411137c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">linux/
+
+arch/
+block/
+certs/
+crypto/
+Documentation/
+drivers/
+fs/
+include/
+init/
+ipc/
+kernel/
+lib/
+mm/
+net/
+samples/
+scripts/
+security/
+sound/
+tools/
+virt/</code></pre><p id="38d92e76-6b9d-80ba-aa09-e58ab7d46325" class="" dir="auto">Cada directorio tiene una responsabilidad distinta.</p><hr id="38d92e76-6b9d-8059-b973-f2ee8a462e6c" dir="auto"/><h1 id="38d92e76-6b9d-803b-a39b-f6ac51289774" class="" dir="auto">Veamos los más importantes</h1><h2 id="38d92e76-6b9d-804a-9f34-fe2965a0b51f" class="" dir="auto">arch/</h2><p id="38d92e76-6b9d-80df-a3fb-e4fbaecc5af0" class="" dir="auto">Contiene el código específico de cada arquitectura de CPU.</p><p id="38d92e76-6b9d-8044-b440-fb1fbe8ad54d" class="" dir="auto">Ejemplos:</p><pre id="38d92e76-6b9d-8086-adfc-c0f836cac34e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">arch/x86
+arch/arm
+arch/arm64
+arch/riscv
+arch/mips</code></pre><p id="38d92e76-6b9d-80a6-bbf7-f26f3ece5ede" class="" dir="auto">¿Por qué existe?</p><p id="38d92e76-6b9d-80ac-a421-e722ffdaece3" class="" dir="auto">Porque cambiar de una CPU Intel a una ARM implica que muchas instrucciones de bajo nivel cambian.</p><p id="38d92e76-6b9d-800a-8a5e-f20007841d8b" class="" dir="auto">El planificador puede ser el mismo.</p><p id="38d92e76-6b9d-8068-b8f6-eadf55d67a56" class="" dir="auto">El manejo de procesos también.</p><p id="38d92e76-6b9d-8060-b8ce-c7997f340db3" class="" dir="auto">Pero arrancar el procesador o atender interrupciones depende totalmente de la arquitectura.</p><hr id="38d92e76-6b9d-80d7-a818-c632a3404a16" dir="auto"/><h2 id="38d92e76-6b9d-8057-aac3-e7f8d018bfda" class="" dir="auto">drivers/</h2><p id="38d92e76-6b9d-8025-a7fb-c451f74e8d48" class="" dir="auto">Es uno de los directorios más grandes.</p><p id="38d92e76-6b9d-806f-be66-e5414dea2efe" class="" dir="auto">Contiene los controladores de hardware.</p><p id="38d92e76-6b9d-8021-8637-dec918d667d8" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-80f9-9f84-d5a63df58445" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">drivers/net
+drivers/usb
+drivers/gpu
+drivers/scsi
+drivers/bluetooth
+drivers/tty</code></pre><p id="38d92e76-6b9d-80b6-8d6f-c8fb1bf6ed31" class="" dir="auto">Cada dispositivo necesita un driver para que el kernel pueda hablar con él.</p><p id="38d92e76-6b9d-80b7-8842-d489c0864128" class="" dir="auto">Por eso el kernel soporta miles de dispositivos distintos.</p><hr id="38d92e76-6b9d-80d8-824e-f7cbe36844ff" dir="auto"/><h2 id="38d92e76-6b9d-8031-b5b0-cbe97d1f419f" class="" dir="auto">fs/</h2><p id="38d92e76-6b9d-8013-b111-d9669da1b547" class="" dir="auto">Todo lo relacionado con sistemas de archivos.</p><p id="38d92e76-6b9d-80b8-87b5-ff3809385988" class="" dir="auto">Ahí están implementaciones como</p><pre id="38d92e76-6b9d-8068-a55c-d406a56529dc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ext4
+xfs
+btrfs
+fat
+ntfs
+tmpfs
+procfs
+sysfs</code></pre><p id="38d92e76-6b9d-8081-9ae4-e726c3dce959" class="" dir="auto">Cuando hacés</p><pre id="38d92e76-6b9d-804c-af0f-d493adcef4fe" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cat archivo.txt</code></pre><p id="38d92e76-6b9d-80fc-8521-c117ac65bcb3" class="" dir="auto">terminás ejecutando código que vive aquí.</p><hr id="38d92e76-6b9d-8013-86e3-fe1aa0d85ab6" dir="auto"/><h2 id="38d92e76-6b9d-80f0-9129-e31a1e49decc" class="" dir="auto">mm/</h2><p id="38d92e76-6b9d-805f-9731-e25a15db19ab" class="" dir="auto">Memory Management.</p><p id="38d92e76-6b9d-80c3-8ec4-d0c146d9a733" class="" dir="auto">Todo lo relacionado con</p><ul id="38d92e76-6b9d-804b-95b7-f5a3a78d301e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria virtual</li></ul><ul id="38d92e76-6b9d-80c0-ad1c-ecacb0713a66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">paginación</li></ul><ul id="38d92e76-6b9d-80a1-96c3-d7b4131b3cdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">swapping</li></ul><ul id="38d92e76-6b9d-8098-ad6d-c89098da5425" class="bulleted-list" dir="auto"><li style="list-style-type:disc">asignación de memoria</li></ul><p id="38d92e76-6b9d-807c-ab92-e1126c5eafa0" class="" dir="auto">Cuando hacés</p><pre id="38d92e76-6b9d-8021-ad43-f0033a311df9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">malloc()</code></pre><p id="38d92e76-6b9d-8052-aa3d-fe146ac2097e" class="" dir="auto">eventualmente el kernel termina ejecutando código de este directorio.</p><hr id="38d92e76-6b9d-8079-a2c4-e9c36d78c3e2" dir="auto"/><h2 id="38d92e76-6b9d-8058-aecd-c9b815a0ce10" class="" dir="auto">net/</h2><p id="38d92e76-6b9d-8037-803d-c8490452c609" class="" dir="auto">Toda la pila de red.</p><p id="38d92e76-6b9d-8060-b673-dd654a0c9a6f" class="" dir="auto">Implementa</p><ul id="38d92e76-6b9d-8067-9c79-c2c5053ea1ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TCP</li></ul><ul id="38d92e76-6b9d-80ec-a89b-fae2c73bddf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UDP</li></ul><ul id="38d92e76-6b9d-805a-b28c-e83c7a3fef6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPv4</li></ul><ul id="38d92e76-6b9d-80bc-b662-e100f427cf35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPv6</li></ul><ul id="38d92e76-6b9d-801a-9be7-e9a769e66d80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sockets</li></ul><ul id="38d92e76-6b9d-803b-a608-dc06dbd912b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">routing</li></ul><ul id="38d92e76-6b9d-809a-b430-db3cb50721cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">firewall</li></ul><p id="38d92e76-6b9d-80ab-98a0-c6bac23ef6cf" class="" dir="auto">Cuando Docker crea una red bridge...</p><p id="38d92e76-6b9d-80a5-8ad8-e14c78689e35" class="" dir="auto">gran parte del código utilizado vive aquí.</p><hr id="38d92e76-6b9d-80bf-b539-faa103b51e22" dir="auto"/><h2 id="38d92e76-6b9d-80d8-ab5b-c58cdb3709f1" class="" dir="auto">kernel/</h2><p id="38d92e76-6b9d-80c0-9830-dc4be8dcca56" class="" dir="auto">Acá están las partes &quot;centrales&quot;.</p><p id="38d92e76-6b9d-8007-8703-d460f6480753" class="" dir="auto">Por ejemplo</p><ul id="38d92e76-6b9d-8008-a6b7-ec3f33fbe289" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scheduler</li></ul><ul id="38d92e76-6b9d-804c-87bd-fdf9cd8a86a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">creación de procesos</li></ul><ul id="38d92e76-6b9d-80b1-ba4b-c38b2ba161a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">señales</li></ul><ul id="38d92e76-6b9d-8077-8987-cf5b91810ac9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">timers</li></ul><p id="38d92e76-6b9d-8078-8db6-f3e2355df7dc" class="" dir="auto">Es probablemente el corazón del kernel.</p><hr id="38d92e76-6b9d-8083-9c4e-c3c81b4f7e3a" dir="auto"/><h2 id="38d92e76-6b9d-8079-9e18-c15cac54e9d7" class="" dir="auto">ipc/</h2><p id="38d92e76-6b9d-8094-b807-eaf06fd2620c" class="" dir="auto">Inter Process Communication.</p><p id="38d92e76-6b9d-80d0-ac9e-d1c0667336f4" class="" dir="auto">Implementa mecanismos como</p><ul id="38d92e76-6b9d-8013-98a0-cf191ac5ab33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">semáforos</li></ul><ul id="38d92e76-6b9d-8096-8414-d439272d44cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria compartida</li></ul><ul id="38d92e76-6b9d-8044-be59-d5e0521deb16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">colas de mensajes</li></ul><hr id="38d92e76-6b9d-8095-9ada-fa9315e55d64" dir="auto"/><h2 id="38d92e76-6b9d-80ba-92a1-e07785683ba4" class="" dir="auto">security/</h2><p id="38d92e76-6b9d-80bf-b44a-d86de9c2cbe8" class="" dir="auto">Todo el framework de seguridad.</p><p id="38d92e76-6b9d-8012-8f6f-ce70fff8a3ab" class="" dir="auto">Aquí viven cosas como</p><ul id="38d92e76-6b9d-807f-8891-fdc5a10d9ae2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SELinux</li></ul><ul id="38d92e76-6b9d-80ca-825d-efba308c342a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AppArmor</li></ul><ul id="38d92e76-6b9d-80b7-92f1-ecdb14ded690" class="bulleted-list" dir="auto"><li style="list-style-type:disc">capacidades Linux</li></ul><hr id="38d92e76-6b9d-807b-b6fc-ef609ea70de6" dir="auto"/><h2 id="38d92e76-6b9d-8084-89ff-fa8839fd4c78" class="" dir="auto">include/</h2><p id="38d92e76-6b9d-805d-b962-f35c12e55b6f" class="" dir="auto">Todos los archivos <code>.h</code></p><p id="38d92e76-6b9d-8029-b0c0-e787fa79f7e1" class="" dir="auto">Definen estructuras como</p><pre id="38d92e76-6b9d-807c-84c1-ce60cd0e2229" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">task_struct
+inode
+file
+sock</code></pre><p id="38d92e76-6b9d-80f6-90a6-f148a3ed25fb" class="" dir="auto">Son usados por prácticamente todo el kernel.</p><hr id="38d92e76-6b9d-805e-a756-d6225614ec84" dir="auto"/><h1 id="38d92e76-6b9d-808b-a8f6-c8c1ed99bcb3" class="" dir="auto">Entonces...</h1><p id="38d92e76-6b9d-807d-8efc-e46e864d9f98" class="" dir="auto">Cuando decimos</p><blockquote id="38d92e76-6b9d-807c-b7f1-fa31dd45f345" class="" dir="auto">&quot;Voy a compilar el kernel&quot;</blockquote><p id="38d92e76-6b9d-8007-9820-f7ac5e575e29" class="" dir="auto">No estamos compilando un archivo.</p><p id="38d92e76-6b9d-8047-8302-c08e71f1388c" class="" dir="auto">Estamos compilando <strong>miles de archivos C</strong>.</p><hr id="38d92e76-6b9d-807f-8d0c-f90a6aa6ebb5" dir="auto"/><h1 id="38d92e76-6b9d-809d-b637-feae37b061b2" class="" dir="auto">Pregunta</h1><p id="38d92e76-6b9d-8087-920f-c5895233bca1" class="" dir="auto">Entonces surge una pregunta.</p><p id="38d92e76-6b9d-809a-9463-ce04b6e15f6e" class="" dir="auto"><strong>¿Cómo sabe el compilador cuáles de esos miles de archivos debe compilar?</strong></p><p id="38d92e76-6b9d-8092-985a-f2327024da25" class="" dir="auto">Porque tu PC no necesita</p><ul id="38d92e76-6b9d-8085-8237-f44021f39e27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers para Raspberry Pi</li></ul><ul id="38d92e76-6b9d-80d2-8c7d-f7936ab7e22d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers para PlayStation</li></ul><ul id="38d92e76-6b9d-8030-9e04-e6bbcb4393a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers para miles de placas de red</li></ul><ul id="38d92e76-6b9d-804b-b111-fd8d790d0978" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers para hardware que nunca vas a usar</li></ul><p id="38d92e76-6b9d-8077-a008-ffaad98dd578" class="" dir="auto">Compilar todo sería gigantesco.</p><p id="38d92e76-6b9d-80cc-af99-f55492facca7" class="" dir="auto">La respuesta está en algo llamado...</p><h1 id="38d92e76-6b9d-805e-ac03-caa9931fc01c" class="" dir="auto">El archivo de configuración del kernel</h1><p id="38d92e76-6b9d-805e-a4c3-fedc80ae2955" class="" dir="auto"><code>.config</code></p><p id="38d92e76-6b9d-8050-aa60-c64349910192" class="" dir="auto">Ese archivo es probablemente el más importante de toda la compilación.</p><p id="38d92e76-6b9d-80ea-98ef-ffa4d710e560" class="" dir="auto">Tiene miles de opciones como</p><pre id="38d92e76-6b9d-800e-a218-f04178b984ff" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONFIG_USB=y
+CONFIG_EXT4_FS=y
+CONFIG_BTRFS_FS=m
+CONFIG_IPV6=y
+CONFIG_NF_TABLES=y
+CONFIG_SOUND=n</code></pre><p id="38d92e76-6b9d-80e2-af9c-f49386bb325e" class="" dir="auto">Cada línea decide si una característica:</p><ul id="38d92e76-6b9d-803c-8082-c379d0d63978" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se compila dentro del kernel</li></ul><ul id="38d92e76-6b9d-80f5-9dd2-c802a1be846d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se compila como módulo</li></ul><ul id="38d92e76-6b9d-8049-9ed1-eb4053b2a13c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no se compila</li></ul><p id="38d92e76-6b9d-8070-9175-d1b1e7974aff" class="" dir="auto">Es decir, <code>.config</code> le dice a <code>make</code> <strong>qué partes del código fuente incluir en la compilación</strong>.</p><hr id="38d92e76-6b9d-8006-88ed-db14e990cf65" dir="auto"/><h1 id="38d92e76-6b9d-8085-8898-e2b5a55c8d9f" class="" dir="auto">Pregunta para vos</h1><p id="38d92e76-6b9d-80cc-beac-ec91fce92d91" class="" dir="auto">Esta es más de razonamiento que de memoria.</p><p id="38d92e76-6b9d-8087-ba48-f52be9afbbae" class="" dir="auto">Si en <code>.config</code> aparece:</p><pre id="38d92e76-6b9d-80d8-8223-e8e8aba5d631" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONFIG_EXT4_FS=n</code></pre><p id="38d92e76-6b9d-8062-9650-fe16774110a1" class="" dir="auto">y luego intentás arrancar Linux desde un disco formateado en <strong>ext4</strong>...</p><p id="38d92e76-6b9d-8067-917f-d05a21cc3feb" class="" dir="auto"><strong>¿Qué pensás que va a ocurrir y por qué?</strong></p><p id="38d92e76-6b9d-809f-83ad-c240e17933c3" class="" dir="auto">no se</p><p id="38d92e76-6b9d-80c4-b7d6-faacd6c38f45" class="" dir="auto">Perfecto, justamente por eso estamos haciendo la clase. La idea es entender el <strong>por qué</strong>, no memorizar.</p><p id="38d92e76-6b9d-805c-a127-fb3e434be38a" class="" dir="auto">Pensemos juntos.</p><hr id="38d92e76-6b9d-8042-9464-ef444c93e89b" dir="auto"/><h2 id="38d92e76-6b9d-8023-b818-ddbd507dfa26" class="" dir="auto">Cuando Linux arranca...</h2><p id="38d92e76-6b9d-80f2-bb91-ddf5909eaefa" class="" dir="auto">El kernel tiene que hacer varias cosas:</p><ol type="1" id="38d92e76-6b9d-80cf-8b79-d58ed18b6e68" class="numbered-list" start="1" dir="auto"><li>Detectar el hardware.</li></ol><ol type="1" id="38d92e76-6b9d-8024-b311-c345b546d564" class="numbered-list" start="2" dir="auto"><li>Inicializar los drivers necesarios.</li></ol><ol type="1" id="38d92e76-6b9d-809a-87f3-d3bd9c214059" class="numbered-list" start="3" dir="auto"><li>Encontrar el disco donde está instalado el sistema.</li></ol><ol type="1" id="38d92e76-6b9d-8036-a4f3-e3e1d4d24773" class="numbered-list" start="4" dir="auto"><li>Leer el sistema de archivos.</li></ol><ol type="1" id="38d92e76-6b9d-80aa-9b85-d07a8060e589" class="numbered-list" start="5" dir="auto"><li>Cargar <code>/sbin/init</code> (o <code>systemd</code>).</li></ol><p id="38d92e76-6b9d-80b8-9138-db005add0b1c" class="" dir="auto">Ahora fijate el paso 4.</p><p id="38d92e76-6b9d-802c-97cc-fc012a2b246a" class="" dir="auto">Supongamos que tu disco está formateado en <strong>ext4</strong>.</p><p id="38d92e76-6b9d-8087-a1af-d1d26a79aa40" class="" dir="auto">¿Quién sabe interpretar un sistema de archivos ext4?</p><p id="38d92e76-6b9d-8071-8e3a-c4d51fc956b7" class="" dir="auto">No el disco.</p><p id="38d92e76-6b9d-80d8-a6c6-de59599a101c" class="" dir="auto">No la BIOS.</p><p id="38d92e76-6b9d-806a-a178-f49a7ade2b7d" class="" dir="auto"><strong>El kernel</strong>, mediante el driver de ext4.</p><p id="38d92e76-6b9d-80d3-bb2c-df42caacdec0" class="" dir="auto">Ese código existe únicamente si se compiló con:</p><pre id="38d92e76-6b9d-8030-99d2-e5ce23f9524c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONFIG_EXT4_FS=y</code></pre><p id="38d92e76-6b9d-8031-b7e9-dc2108ab1e33" class="" dir="auto">o como módulo (<code>m</code>, con algunas consideraciones que veremos luego).</p><hr id="38d92e76-6b9d-8013-99c3-c21a545e5496" dir="auto"/><h2 id="38d92e76-6b9d-809f-b085-e57ea6a8033f" class="" dir="auto">¿Qué pasa si pusiste?</h2><pre id="38d92e76-6b9d-80bc-a796-d2fcd236da9c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONFIG_EXT4_FS=n</code></pre><p id="38d92e76-6b9d-801d-899f-d48bd824665d" class="" dir="auto">Significa:</p><blockquote id="38d92e76-6b9d-808b-b484-e85dd6276133" class="" dir="auto"><strong>No compiles el soporte para ext4.</strong></blockquote><p id="38d92e76-6b9d-805c-bcb3-f943dfcab955" class="" dir="auto">Entonces el kernel arranca, detecta el disco...</p><p id="38d92e76-6b9d-80ac-8808-f495c9790b80" class="" dir="auto">pero cuando intenta leerlo ocurre algo como esto:</p><pre id="38d92e76-6b9d-8074-9f8e-e7fe00641fb9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&quot;No sé cómo interpretar este sistema de archivos.&quot;</code></pre><p id="38d92e76-6b9d-809d-914c-c0ad9843d475" class="" dir="auto">Es como si Windows intentara abrir un disco con un sistema de archivos totalmente desconocido.</p><hr id="38d92e76-6b9d-8073-8e18-c0983f561bfa" dir="auto"/><h2 id="38d92e76-6b9d-8058-a567-e60b44e01e82" class="" dir="auto">El resultado</h2><p id="38d92e76-6b9d-8065-8307-d97b2dcd61f5" class="" dir="auto">El kernel <strong>no puede montar el sistema de archivos raíz (</strong><code><strong>/</strong></code><strong>)</strong>.</p><p id="38d92e76-6b9d-80a4-8f28-d9c34d6118fb" class="" dir="auto">Y como no puede montar <code>/</code>, tampoco puede encontrar:</p><pre id="38d92e76-6b9d-8074-bf29-d7b65a48558b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/sbin/init</code></pre><p id="38d92e76-6b9d-8050-980c-c8ab05612a67" class="" dir="auto">ni <code>systemd</code>.</p><p id="38d92e76-6b9d-8088-9745-ce306b8c2e4b" class="" dir="auto">El arranque se detiene con un error similar a:</p><pre id="38d92e76-6b9d-80b1-8857-ec553bf8f9aa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel panic - not syncing:
+VFS: Unable to mount root fs</code></pre><p id="38d92e76-6b9d-8085-b6de-dce3553bb630" class="" dir="auto">Ese error es muy famoso cuando alguien compila un kernel por primera vez y olvida incluir el soporte para el sistema de archivos raíz.</p><hr id="38d92e76-6b9d-802b-a47a-d2bdb0842e48" dir="auto"/><h1 id="38d92e76-6b9d-8057-beea-e7d51b1aab8d" class="" dir="auto">Esto nos lleva a una idea muy importante</h1><p id="38d92e76-6b9d-80c4-b217-d241faa72649" class="" dir="auto">El archivo <code>.config</code> <strong>define qué sabe hacer el kernel</strong>.</p><p id="38d92e76-6b9d-80b3-a623-d99ceedf0d1c" class="" dir="auto">Si deshabilitás una característica:</p><ul id="38d92e76-6b9d-805a-b8e2-ea4338ec8622" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no se compila,</li></ul><ul id="38d92e76-6b9d-800e-af65-edc49bc9cdf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el código ni siquiera forma parte del kernel,</li></ul><ul id="38d92e76-6b9d-80c6-80c6-ee362b2e17dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y por lo tanto el kernel <strong>no puede usarla</strong>.</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

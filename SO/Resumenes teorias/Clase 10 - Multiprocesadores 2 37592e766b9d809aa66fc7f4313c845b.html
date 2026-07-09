@@ -1,0 +1,842 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Clase 10 - Multiprocesadores 2</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37592e76-6b9d-809a-a66f-c7f4313c845b" class="page sans"><header><h1 class="page-title" dir="auto">Clase 10 - Multiprocesadores 2</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37592e76-6b9d-8074-936e-ef4e3be96b1f" class="" dir="auto">Esta segunda parte continúa la clase anterior, pero ahora se enfoca en <strong>cómo el Sistema Operativo planifica procesos e hilos cuando hay múltiples CPUs</strong>, y después introduce las <strong>multicomputadoras</strong> y los <strong>sistemas distribuidos</strong>.</p><hr id="37592e76-6b9d-8041-919c-fd0c3ad66552" dir="auto"/><h1 id="37592e76-6b9d-80c3-a445-df66a058ac47" class="" dir="auto">1. El nuevo problema de la planificación</h1><p id="37592e76-6b9d-8080-ae0d-e8da9554da8f" class="" dir="auto">En un sistema con una sola CPU, el planificador responde:</p><blockquote id="37592e76-6b9d-806f-8133-c0049c796c63" class="" dir="auto">¿Qué proceso o hilo ejecuto ahora?</blockquote><p id="37592e76-6b9d-8080-b6a1-f5524fb5f93f" class="" dir="auto">Pero en un multiprocesador aparece una segunda pregunta:</p><blockquote id="37592e76-6b9d-8018-be7e-d435229c36a6" class="" dir="auto">¿En cuál CPU lo ejecuto?</blockquote><p id="37592e76-6b9d-8008-8e68-c268637f0ce6" class="" dir="auto">Por ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37592e76-6b9d-8033-bbdb-dbde8d92598f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU1
+CPU2
+CPU3
+CPU4</code></pre><p id="37592e76-6b9d-8094-8d2a-f4d0c25242b7" class="" dir="auto">Si llega un hilo nuevo:</p><ul id="37592e76-6b9d-80af-9c2a-e5919e8e175c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿Lo pongo en CPU1?</li></ul><ul id="37592e76-6b9d-80df-bfc6-ee42b549d109" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿CPU3?</li></ul><ul id="37592e76-6b9d-802a-9f04-cdc9ec82fd3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">¿La menos ocupada?</li></ul><p id="37592e76-6b9d-80ab-be8d-c0e9582fe48a" class="" dir="auto">Eso es lo que estudia la planificación multiprocesador.</p><hr id="37592e76-6b9d-807d-97b0-f55f15ddd188" dir="auto"/><h1 id="37592e76-6b9d-80f1-9aa8-eba63fd95d08" class="" dir="auto">2. Hilos independientes</h1><p id="37592e76-6b9d-805a-9c91-d23dd1a29020" class="" dir="auto">Primer caso:</p><p id="37592e76-6b9d-80ea-9454-db9ea820bedc" class="" dir="auto">Los hilos no tienen relación entre sí.</p><p id="37592e76-6b9d-8035-8cbf-d96c326f8050" class="" dir="auto">Ejemplo:</p><ul id="37592e76-6b9d-80e9-9547-dbeb02447033" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Usuario A abre Chrome.</li></ul><ul id="37592e76-6b9d-8007-b973-c8f51f039bb5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Usuario B compila código.</li></ul><ul id="37592e76-6b9d-8074-b2ae-e04125b5b5df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Usuario C escucha Spotify.</li></ul><p id="37592e76-6b9d-805f-8c8e-f3c4e32df039" class="" dir="auto">Ninguno necesita comunicarse con los demás.</p><hr id="37592e76-6b9d-80d1-adf5-ee77440e2e96" dir="auto"/><h2 id="37592e76-6b9d-8046-a262-c8c20e2b3492" class="" dir="auto">Solución simple: cola global</h2><p id="37592e76-6b9d-80fc-a1cc-cbc04e9ff8c7" class="" dir="auto">Todos los hilos listos se guardan en una única cola.</p><pre id="37592e76-6b9d-80c7-9e12-ea9dfc738bef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Cola de listos
+
+H1
+H2
+H3
+H4
+H5</code></pre><p id="37592e76-6b9d-8037-b6a8-d06fa3d9f8f4" class="" dir="auto">Cuando una CPU queda libre:</p><pre id="37592e76-6b9d-8055-8312-dff445a3d3ea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU libre
+      ↓
+toma el siguiente hilo</code></pre><p id="37592e76-6b9d-80d9-bc66-da9c4865bd7c" class="" dir="auto">Ventajas:</p><ul id="37592e76-6b9d-807f-ae33-fc070ba90610" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fácil de implementar.</li></ul><ul id="37592e76-6b9d-80e7-b277-e7e851fa2511" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Balancea automáticamente la carga.</li></ul><ul id="37592e76-6b9d-8002-ae9d-c6c0efd1671f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Las CPUs se mantienen ocupadas.</li></ul><hr id="37592e76-6b9d-80af-98f6-dac89e061582" dir="auto"/><h2 id="37592e76-6b9d-80b8-b907-e8b5c47e7dd0" class="" dir="auto">Problema: cuello de botella</h2><p id="37592e76-6b9d-8077-8c99-fdbb817a533c" class="" dir="auto">Supongamos:</p><ul id="37592e76-6b9d-8022-882b-f2886d8c887c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">64 CPUs.</li></ul><ul id="37592e76-6b9d-8023-af09-dbd50309dadb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Todas quieren acceder a la misma cola.</li></ul><p id="37592e76-6b9d-809e-9e97-de9c3f315ca9" class="" dir="auto">Entonces:</p><pre id="37592e76-6b9d-805a-bb8f-e01edbd230a3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU1 ┐
+CPU2 ├── Cola Global
+CPU3 ┤
+CPU4 ┘</code></pre><p id="37592e76-6b9d-8030-9bcf-ce9a4b83a7ac" class="" dir="auto">Todas compiten por la misma estructura.</p><p id="37592e76-6b9d-802f-8c26-e9465645a6fc" class="" dir="auto">Esto genera contención.</p><hr id="37592e76-6b9d-8018-8693-fd16c5bf1093" dir="auto"/><h1 id="37592e76-6b9d-8048-8635-e103d42e0c1f" class="" dir="auto">3. Problema de la espera activa (spinlock)</h1><p id="37592e76-6b9d-8008-83c2-ce4de7d8744a" class="" dir="auto">Imaginá:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37592e76-6b9d-8020-bd73-df14764b0893" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">while(lock == 1)
+{
+}</code></pre><p id="37592e76-6b9d-80fc-bed7-d0a215b736eb" class="" dir="auto">El hilo espera consumiendo CPU.</p><p id="37592e76-6b9d-80cd-a47c-df66a158dbfa" class="" dir="auto">Ahora ocurre esto:</p><p id="37592e76-6b9d-8049-a245-e0c068f0326b" class="" dir="auto">CPU1 obtiene el lock.</p><pre id="37592e76-6b9d-806b-8037-c82f40634d24" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU1 -&gt; tiene lock
+CPU2 -&gt; espera
+CPU3 -&gt; espera
+CPU4 -&gt; espera</code></pre><p id="37592e76-6b9d-8015-bb92-d72ed470f985" class="" dir="auto">Pero CPU1 agota su quantum antes de liberar el lock.</p><p id="37592e76-6b9d-80fe-bd28-f9bcad18049a" class="" dir="auto">Resultado:</p><pre id="37592e76-6b9d-80fc-b560-ffefb01c1859" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU2 esperando
+CPU3 esperando
+CPU4 esperando</code></pre><p id="37592e76-6b9d-80fe-a915-f1b9f3c5e31e" class="" dir="auto">Todas desperdician tiempo.</p><hr id="37592e76-6b9d-802c-958a-f9d8ab9c3fcf" dir="auto"/><h2 id="37592e76-6b9d-802f-abb6-fbbff1ee97a3" class="" dir="auto">Solución propuesta</h2><p id="37592e76-6b9d-805f-afba-e697acf10636" class="" dir="auto">Agregar un flag indicando:</p><blockquote id="37592e76-6b9d-808a-8d27-e51a8bf7f366" class="" dir="auto">&quot;alguno de mis hilos tiene un spinlock activo&quot;</blockquote><p id="37592e76-6b9d-80ab-8bac-ce6ad8206492" class="" dir="auto">Mientras ese flag esté activo:</p><ul id="37592e76-6b9d-80dd-aa70-ddf8d82daf5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el proceso no se expulsa de CPU.</li></ul><p id="37592e76-6b9d-8097-899d-f2423470bd23" class="" dir="auto">Así puede terminar rápidamente y liberar el lock.</p><hr id="37592e76-6b9d-8036-a8aa-c28a9d8be127" dir="auto"/><h1 id="37592e76-6b9d-80d0-b890-f99f6186ad8e" class="" dir="auto">4. Afinidad de CPU (CPU Affinity)</h1><p id="37592e76-6b9d-803b-8866-db4483aec3c2" class="" dir="auto">Este concepto es MUY importante.</p><p id="37592e76-6b9d-8075-a4c0-ef712520acbb" class="" dir="auto">Supongamos:</p><p id="37592e76-6b9d-80a3-add3-e27c855f7b57" class="" dir="auto">El hilo H1 se ejecutó en CPU3.</p><p id="37592e76-6b9d-808a-8944-ee02064de12a" class="" dir="auto">CPU3 tiene en caché:</p><pre id="37592e76-6b9d-8046-929d-d10720608389" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">variables
+código
+datos</code></pre><p id="37592e76-6b9d-802d-a1d4-d16cd137233f" class="" dir="auto">Si luego volvemos a ejecutar H1 en CPU3:</p><ul id="37592e76-6b9d-80f5-a218-e570679a77b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">muchos datos ya están en caché.</li></ul><ul id="37592e76-6b9d-8004-b36f-c3d4c5134f87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el acceso será más rápido.</li></ul><hr id="37592e76-6b9d-8006-81ee-c117e97ce6f6" dir="auto"/><h2 id="37592e76-6b9d-803c-8150-d407b4026b39" class="" dir="auto">Idea</h2><p id="37592e76-6b9d-8012-a2c1-e098d774923b" class="" dir="auto">Intentar que un hilo vuelva a ejecutarse en la misma CPU.</p><p id="37592e76-6b9d-8030-bceb-daf4f486055c" class="" dir="auto">A eso se le llama:</p><p id="37592e76-6b9d-80de-8c3c-d7b66ec1b5f3" class="" dir="auto"><strong>Planificación por afinidad</strong>.</p><hr id="37592e76-6b9d-8084-a435-fde79c6f548e" dir="auto"/><h2 id="37592e76-6b9d-8097-a8bb-fb5ffd494fb1" class="" dir="auto">Planificador de dos niveles</h2><p id="37592e76-6b9d-80b0-8657-f5014f588450" class="" dir="auto">En vez de una cola global:</p><pre id="37592e76-6b9d-804d-a800-e5d62d5d12ef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU1 -&gt; cola propia
+CPU2 -&gt; cola propia
+CPU3 -&gt; cola propia
+CPU4 -&gt; cola propia</code></pre><p id="37592e76-6b9d-80d0-994b-d930bb55563c" class="" dir="auto">Cuando nace un hilo:</p><ul id="37592e76-6b9d-8023-8539-dccebd38f969" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se asigna a una CPU.</li></ul><p id="37592e76-6b9d-80a6-b9e7-fd705ef6f797" class="" dir="auto">Si una CPU queda ociosa:</p><ul id="37592e76-6b9d-802f-951d-e0d19a69eadd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">roba trabajo de otra.</li></ul><p id="37592e76-6b9d-80be-9378-d85d746e0a93" class="" dir="auto">Ventajas:</p><ul id="37592e76-6b9d-801b-9763-ec438384ad70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menos contención.</li></ul><ul id="37592e76-6b9d-80a8-a458-c908447c906c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor aprovechamiento de caché.</li></ul><hr id="37592e76-6b9d-80e3-b903-ef9a9033787e" dir="auto"/><h1 id="37592e76-6b9d-80a4-b667-cc583a015d31" class="" dir="auto">5. Hilos que trabajan juntos</h1><p id="37592e76-6b9d-80f1-8818-e5f444ea8ea4" class="" dir="auto">Ahora aparece un escenario más complicado.</p><p id="37592e76-6b9d-801e-818d-c2f283f4e120" class="" dir="auto">Supongamos un programa paralelo.</p><pre id="37592e76-6b9d-80b2-bdfc-e1aaf2539385" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso A
+
+A0
+A1
+A2
+A3</code></pre><p id="37592e76-6b9d-804c-b37c-d0a6f6bc0829" class="" dir="auto">Todos esos hilos cooperan.</p><p id="37592e76-6b9d-80df-a76a-fc20a70917f4" class="" dir="auto">Se envían mensajes constantemente.</p><p id="37592e76-6b9d-806b-b8cc-d6f4d3b1d1e3" class="" dir="auto">No son independientes.</p><hr id="37592e76-6b9d-8090-8ae0-f207b2c040bc" dir="auto"/><h2 id="37592e76-6b9d-8094-96d0-ff9358a273dd" class="" dir="auto">Problema</h2><p id="37592e76-6b9d-8051-aad1-dc52181eacac" class="" dir="auto">Supongamos:</p><pre id="37592e76-6b9d-80fc-9ddb-e557978c311c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Tiempo 0:
+A0 ejecuta
+
+Tiempo 100:
+A1 ejecuta</code></pre><p id="37592e76-6b9d-80bd-a77b-fd47d2273020" class="" dir="auto">A0 espera a A1.</p><p id="37592e76-6b9d-8022-8511-c7100c384429" class="" dir="auto">A1 todavía ni siquiera comenzó.</p><p id="37592e76-6b9d-805b-a912-fd42182c3885" class="" dir="auto">Resultado:</p><ul id="37592e76-6b9d-803a-a8b8-c22768d7f1e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mucho tiempo perdido.</li></ul><ul id="37592e76-6b9d-80e1-8e69-e083d3d41603" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mala utilización del paralelismo.</li></ul><hr id="37592e76-6b9d-80c4-a488-e29a5dab5452" dir="auto"/><h1 id="37592e76-6b9d-8094-a41d-fe7b46e310cb" class="" dir="auto">6. Planificación por pandillas (Gang Scheduling)</h1><p id="37592e76-6b9d-800a-97ab-efd99d27a5d9" class="" dir="auto">La solución es muy elegante.</p><p id="37592e76-6b9d-8078-96d0-c1e35c65f001" class="" dir="auto">Los hilos relacionados se ejecutan juntos.</p><pre id="37592e76-6b9d-80ea-97b7-c12ce7f4e7b3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU1 -&gt; A0
+CPU2 -&gt; A1
+CPU3 -&gt; A2
+CPU4 -&gt; A3</code></pre><p id="37592e76-6b9d-80a3-86b0-c5a97abadec8" class="" dir="auto">Todos arrancan al mismo tiempo.</p><p id="37592e76-6b9d-807e-b61a-e9b7b99b35af" class="" dir="auto">Todos terminan su quantum al mismo tiempo.</p><hr id="37592e76-6b9d-8054-9b81-eeec43d2189a" dir="auto"/><h2 id="37592e76-6b9d-8017-acd7-f1747cf69b8d" class="" dir="auto">Ventaja</h2><p id="37592e76-6b9d-8054-be08-c43142e66022" class="" dir="auto">Si A0 necesita hablar con A1:</p><pre id="37592e76-6b9d-8033-9a53-f710fddc145d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">A0 ---&gt; mensaje ---&gt; A1</code></pre><p id="37592e76-6b9d-807f-a853-ee7e2d39cbaa" class="" dir="auto">A1 ya está ejecutándose.</p><p id="37592e76-6b9d-8067-8733-cd0e01cd0c24" class="" dir="auto">No hay esperas innecesarias.</p><p id="37592e76-6b9d-80b9-aa87-c435e1bd844c" class="" dir="auto">Por eso mejora muchísimo el rendimiento de aplicaciones paralelas.</p><hr id="37592e76-6b9d-8067-aafe-d70c95fd3741" dir="auto"/><h1 id="37592e76-6b9d-8058-b465-ec124bf09815" class="" dir="auto">7. Multicomputadoras</h1><p id="37592e76-6b9d-8076-9acc-d5f4e767630e" class="" dir="auto">Ahora la clase cambia de tema.</p><p id="37592e76-6b9d-80fa-aba3-f80fa3318132" class="" dir="auto">Pasamos de:</p><pre id="37592e76-6b9d-80b6-9721-faad34ac9085" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Muchas CPUs
++
+Memoria compartida</code></pre><p id="37592e76-6b9d-80f9-94ed-d6efb7279e2d" class="" dir="auto">a:</p><pre id="37592e76-6b9d-80f3-b578-c6661311cbf1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU + RAM
+CPU + RAM
+CPU + RAM</code></pre><p id="37592e76-6b9d-80fd-b39d-f81810366c0f" class="" dir="auto">Cada CPU tiene su propia memoria.</p><hr id="37592e76-6b9d-804e-a788-cad330aadb15" dir="auto"/><p id="37592e76-6b9d-801d-92ba-d5b459ef4df6" class="" dir="auto">También se llaman:</p><p id="37592e76-6b9d-8022-8503-e5c36685b16a" class="" dir="auto"><strong>Clusters</strong>.</p><p id="37592e76-6b9d-805b-8873-d399c2e6e736" class="" dir="auto">Ejemplo:</p><pre id="37592e76-6b9d-80db-ac1f-e84e0a1f98a7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Nodo 1
+Nodo 2
+Nodo 3
+Nodo 4</code></pre><p id="37592e76-6b9d-80ce-87cd-c8a1730679a1" class="" dir="auto">conectados mediante una red rápida.</p><hr id="37592e76-6b9d-80d9-ae7d-e31e94cb10fa" dir="auto"/><h1 id="37592e76-6b9d-80b5-afb6-d957fe969dc5" class="" dir="auto">8. Redes de interconexión</h1><p id="37592e76-6b9d-80dd-969c-f5b164c2a7b8" class="" dir="auto">Los nodos deben conectarse.</p><p id="37592e76-6b9d-808e-92ec-f8589aacf7a5" class="" dir="auto">La clase muestra varias topologías.</p><p id="37592e76-6b9d-80ef-ba80-ed9982e5ae07" class="" dir="auto">Por ejemplo:</p><h3 id="37592e76-6b9d-80aa-b8fb-eee6113f9d37" class="" dir="auto">Estrella</h3><pre id="37592e76-6b9d-806e-91df-ebe665a223e1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">      Switch
+     / | | \
+   N1 N2 N3 N4</code></pre><h3 id="37592e76-6b9d-8098-bea0-db06a6828e74" class="" dir="auto">Anillo</h3><pre id="37592e76-6b9d-80a3-8ec3-f195fd1c528f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">N1 - N2
+|      |
+N4 - N3</code></pre><h3 id="37592e76-6b9d-80fd-8e2c-e702ffce645f" class="" dir="auto">Mesh</h3><pre id="37592e76-6b9d-8089-889b-e949bbaf9a4d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Todos conectados con varios vecinos</code></pre><hr id="37592e76-6b9d-80b7-958f-e3832e7b5414" dir="auto"/><h1 id="37592e76-6b9d-8085-a420-f97d60186c0b" class="" dir="auto">9. ¿Cómo viajan los datos?</h1><p id="37592e76-6b9d-800e-8978-f1bfd6207538" class="" dir="auto">Hay dos técnicas.</p><hr id="37592e76-6b9d-80d6-93d9-ed176b5dc525" dir="auto"/><h2 id="37592e76-6b9d-802c-a69b-f34322bc0c86" class="" dir="auto">Store and Forward</h2><p id="37592e76-6b9d-808e-9637-ef9d3ae39761" class="" dir="auto">Cada switch:</p><ol type="1" id="37592e76-6b9d-8019-8eb8-d55c4e4bbee5" class="numbered-list" start="1" dir="auto"><li>recibe el paquete.</li></ol><ol type="1" id="37592e76-6b9d-80c9-bc12-fdf731a0be1b" class="numbered-list" start="2" dir="auto"><li>lo guarda.</li></ol><ol type="1" id="37592e76-6b9d-80bd-b609-cea4b2c01c27" class="numbered-list" start="3" dir="auto"><li>luego lo reenvía.</li></ol><p id="37592e76-6b9d-8032-a797-d626eb0110ce" class="" dir="auto">Ejemplo:</p><pre id="37592e76-6b9d-8056-8d12-d7af82a39ee4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Nodo A
+   ↓
+Switch 1
+   ↓
+Switch 2
+   ↓
+Nodo B</code></pre><p id="37592e76-6b9d-80c4-96be-dcabcb989c43" class="" dir="auto">Cada salto agrega demora.</p><hr id="37592e76-6b9d-8000-9166-e8d384f6dee8" dir="auto"/><h2 id="37592e76-6b9d-80b9-98e0-e8221a56263d" class="" dir="auto">Conmutación de circuitos</h2><p id="37592e76-6b9d-80b2-9781-d6435c548adb" class="" dir="auto">Antes de enviar datos:</p><p id="37592e76-6b9d-80f5-9b42-dd6515cf8715" class="" dir="auto">se crea una ruta fija.</p><pre id="37592e76-6b9d-80b9-a063-d1b07adcc9cb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">A ---&gt; B</code></pre><p id="37592e76-6b9d-806d-a021-f41d31c9616a" class="" dir="auto">Luego los bits circulan directamente.</p><p id="37592e76-6b9d-80d0-a812-c83fdb5abd73" class="" dir="auto">Ventaja:</p><ul id="37592e76-6b9d-80bd-85b5-dc4cf163e099" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más rápida.</li></ul><p id="37592e76-6b9d-8061-8153-e6e9c0c09455" class="" dir="auto">Desventaja:</p><ul id="37592e76-6b9d-8047-bd6f-f5f012894099" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más compleja de configurar.</li></ul><hr id="37592e76-6b9d-804c-a64b-c53de93bb5a3" dir="auto"/><h1 id="37592e76-6b9d-80a9-950b-e93c39fb081c" class="" dir="auto">10. Problema de copiado excesivo</h1><p id="37592e76-6b9d-8029-8027-eadc6e7ffb3d" class="" dir="auto">Cuando enviamos un mensaje:</p><pre id="37592e76-6b9d-80e1-bc34-f433a898895f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">RAM
+ ↓
+NIC
+ ↓
+Red
+ ↓
+NIC
+ ↓
+RAM</code></pre><p id="37592e76-6b9d-80b1-966a-da358ce22b1f" class="" dir="auto">Los datos se copian muchas veces.</p><p id="37592e76-6b9d-80e3-8983-cff395849b71" class="" dir="auto">Cada copia consume CPU.</p><hr id="37592e76-6b9d-8082-b33b-ca3ae4079049" dir="auto"/><h1 id="37592e76-6b9d-8028-97bb-f92da1b7c890" class="" dir="auto">11. DMA</h1><p id="37592e76-6b9d-806d-acde-cda4d7c7bebc" class="" dir="auto">La solución moderna.</p><p id="37592e76-6b9d-8079-b8ac-d493093f99b6" class="" dir="auto">DMA significa:</p><p id="37592e76-6b9d-8019-bf4d-daced85cde6c" class="" dir="auto"><strong>Direct Memory Access</strong></p><p id="37592e76-6b9d-801d-9e5d-cefbf3a46e09" class="" dir="auto">La placa de red copia directamente entre:</p><pre id="37592e76-6b9d-8091-935e-f7e6aad2a5c4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">RAM ↔ NIC</code></pre><p id="37592e76-6b9d-8007-a83a-c2666e5accf7" class="" dir="auto">sin usar la CPU.</p><p id="37592e76-6b9d-80fb-acf2-fa39cc8a507d" class="" dir="auto">Ventajas:</p><ul id="37592e76-6b9d-806d-9ba8-e8b043841a71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menos interrupciones.</li></ul><ul id="37592e76-6b9d-8027-b9db-e9360d8cd676" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menos uso de CPU.</li></ul><ul id="37592e76-6b9d-8013-9fa2-c63e2cd27e69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más velocidad.</li></ul><hr id="37592e76-6b9d-800a-ba8f-c0393b10d748" dir="auto"/><h1 id="37592e76-6b9d-804c-8fcb-f8e4a5fe670c" class="" dir="auto">12. Comunicación entre procesos</h1><p id="37592e76-6b9d-80df-b132-d827f96be085" class="" dir="auto">Como no existe memoria compartida:</p><p id="37592e76-6b9d-8028-9fec-d33b44aaeb90" class="" dir="auto">los procesos se comunican mediante mensajes.</p><p id="37592e76-6b9d-80ee-8ccc-f630a3711b2b" class="" dir="auto">La API típica es:</p><pre id="37592e76-6b9d-806a-a4d5-fbcb6bf93266" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">send(destino, mensaje);
+receive(origen, mensaje);</code></pre><hr id="37592e76-6b9d-808b-afae-e7ad4dcab63e" dir="auto"/><h2 id="37592e76-6b9d-8091-af12-c7afa50923c8" class="" dir="auto">Envío bloqueante</h2><pre id="37592e76-6b9d-8096-a562-c55bb3cad833" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">send(...)</code></pre><p id="37592e76-6b9d-80c3-882e-c187a2f3a376" class="" dir="auto">El proceso espera hasta terminar el envío.</p><p id="37592e76-6b9d-8001-8a36-d69a2d2c04f5" class="" dir="auto">Ventaja:</p><ul id="37592e76-6b9d-80b1-b8c5-dcdaeeb2a26a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fácil de programar.</li></ul><p id="37592e76-6b9d-808b-8670-e3a276c947fa" class="" dir="auto">Desventaja:</p><ul id="37592e76-6b9d-8043-91e9-dac6461cf68f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU ociosa.</li></ul><hr id="37592e76-6b9d-8092-a23b-dcbdfb7e303c" dir="auto"/><h2 id="37592e76-6b9d-80ef-954a-dc17622be199" class="" dir="auto">Envío no bloqueante</h2><pre id="37592e76-6b9d-8032-ac9c-de23b1e4c2da" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">send(...)</code></pre><p id="37592e76-6b9d-802f-a41f-edf4c722c604" class="" dir="auto">Regresa inmediatamente.</p><p id="37592e76-6b9d-80fe-8c6e-c427744b97da" class="" dir="auto">El proceso sigue trabajando.</p><p id="37592e76-6b9d-80a7-a8b7-c63f9d1adbe3" class="" dir="auto">Ventaja:</p><ul id="37592e76-6b9d-802b-8bce-ef95f4fd03c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor rendimiento.</li></ul><p id="37592e76-6b9d-80b8-88d3-d27078c2aba1" class="" dir="auto">Desventaja:</p><ul id="37592e76-6b9d-80d3-8180-c5562f6a9860" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Programación más compleja.</li></ul><hr id="37592e76-6b9d-8060-8b41-d43a16b6aee5" dir="auto"/><h1 id="37592e76-6b9d-80be-87b4-fa5ee26cc90f" class="" dir="auto">13. RPC</h1><p id="37592e76-6b9d-8084-aca3-f8c82cf6c7a5" class="" dir="auto">(Remote Procedure Call)</p><p id="37592e76-6b9d-8086-8e3b-ee494517bcb3" class="" dir="auto">Concepto muy tomado en parciales.</p><p id="37592e76-6b9d-80d6-8f65-d78913120d43" class="" dir="auto">Permite llamar una función que está en otra máquina como si fuera local.</p><p id="37592e76-6b9d-8078-b5a3-ee71ae10f07e" class="" dir="auto">Ejemplo:</p><pre id="37592e76-6b9d-80fa-b0a6-f96a882cef82" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">resultado = calcular(5,7);</code></pre><p id="37592e76-6b9d-8076-a7c0-dee6f7519ca0" class="" dir="auto">Pero realmente:</p><pre id="37592e76-6b9d-80c5-8da1-d71c994ef9a1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Mi PC
+   ↓
+Red
+   ↓
+Servidor</code></pre><p id="37592e76-6b9d-80b9-9414-de3a45015a14" class="" dir="auto">El programador no ve los mensajes.</p><p id="37592e76-6b9d-806f-b871-ee71409510e1" class="" dir="auto">RPC los oculta.</p><hr id="37592e76-6b9d-8027-bb9a-e59d8de832e4" dir="auto"/><h1 id="37592e76-6b9d-8052-8e5e-eaaebdecf4b1" class="" dir="auto">14. Balanceo de carga en clusters</h1><p id="37592e76-6b9d-80c5-9b1f-daee9eaec1e4" class="" dir="auto">Pregunta fundamental:</p><blockquote id="37592e76-6b9d-8010-b63a-e84a55962197" class="" dir="auto">¿En qué nodo ejecuto cada proceso?</blockquote><p id="37592e76-6b9d-8039-a4a8-d21fa4c63670" class="" dir="auto">Objetivos:</p><ul id="37592e76-6b9d-80ac-9d2d-e9044e0362c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usar todas las CPUs.</li></ul><ul id="37592e76-6b9d-80f9-b456-d566da3fce2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usar toda la memoria.</li></ul><ul id="37592e76-6b9d-804e-b068-da01b4b7d8bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">minimizar tráfico de red.</li></ul><hr id="37592e76-6b9d-805d-bea2-c05d83acf3e3" dir="auto"/><h2 id="37592e76-6b9d-8004-bbfb-ca16ebff878d" class="" dir="auto">Modelo de grafos</h2><p id="37592e76-6b9d-80d2-86f2-f0ec83f48a59" class="" dir="auto">Cada proceso se representa como un nodo.</p><pre id="37592e76-6b9d-8089-b557-f11918596dff" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">P1 ---- P2
+ |      |
+P3 ---- P4</code></pre><p id="37592e76-6b9d-803f-9529-fe9317aa97c7" class="" dir="auto">Las conexiones indican cuánto se comunican.</p><p id="37592e76-6b9d-8081-ab61-eb93ae1de767" class="" dir="auto">La idea es colocar procesos que se hablan mucho:</p><pre id="37592e76-6b9d-80fe-afec-d552969a9ed6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">en la misma máquina</code></pre><p id="37592e76-6b9d-804a-9331-ec655ffb8abe" class="" dir="auto">para reducir tráfico de red.</p><hr id="37592e76-6b9d-80ef-9b4b-e09e442bf631" dir="auto"/><h1 id="37592e76-6b9d-808f-b5c0-f2430887b848" class="" dir="auto">15. Sistemas Distribuidos</h1><p id="37592e76-6b9d-80b0-a6ba-e0d2f9013ae4" class="" dir="auto">Último tema.</p><p id="37592e76-6b9d-80b1-b881-dc2c35825328" class="" dir="auto">Definición:</p><blockquote id="37592e76-6b9d-80b1-8ef2-f06f3ffeaf79" class="" dir="auto">Conjunto de computadoras independientes que para el usuario parecen un único sistema.</blockquote><hr id="37592e76-6b9d-8049-83e4-e9a4834dffb7" dir="auto"/><h2 id="37592e76-6b9d-80a6-b42b-cfd932ea39da" class="" dir="auto">Diferencia con multicomputadoras</h2><p id="37592e76-6b9d-8023-9c93-e7c7ab811fb7" class="" dir="auto">Multicomputadora:</p><ul id="37592e76-6b9d-8093-b2af-e0b6d5a2a09b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más homogénea.</li></ul><ul id="37592e76-6b9d-80c0-b1cc-c93303b37707" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más controlada.</li></ul><ul id="37592e76-6b9d-8006-a88d-e98d61eb4dec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">suele estar en un mismo lugar.</li></ul><p id="37592e76-6b9d-802a-af52-f4debfbbf248" class="" dir="auto">Sistema distribuido:</p><ul id="37592e76-6b9d-80d3-9b8d-ff0011472856" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puede estar repartido por el mundo.</li></ul><ul id="37592e76-6b9d-80fc-8ae7-fc4b2b1b2178" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hardware distinto.</li></ul><ul id="37592e76-6b9d-80d5-bff1-e61d00963921" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sistemas operativos distintos.</li></ul><hr id="37592e76-6b9d-803a-a9a0-da2ddca124cf" dir="auto"/><h1 id="37592e76-6b9d-8010-ba85-ed3d1a31ae8d" class="" dir="auto">16. Middleware</h1><p id="37592e76-6b9d-80b0-930f-dcfa7ab7cbf0" class="" dir="auto">Concepto más importante de la última parte.</p><p id="37592e76-6b9d-8019-a7de-f762c8d3a85a" class="" dir="auto">El middleware es una capa de software que oculta las diferencias entre máquinas.</p><pre id="37592e76-6b9d-80b9-bcc1-cca26fc9e31a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Aplicaciones
+      ↑
+ Middleware
+      ↑
+Windows Linux MacOS</code></pre><p id="37592e76-6b9d-804e-9cf1-d74676f851ac" class="" dir="auto">El programador usa una interfaz común.</p><p id="37592e76-6b9d-8013-b25c-ed9f4ab7583a" class="" dir="auto">El middleware se encarga del resto.</p><hr id="37592e76-6b9d-8099-bb43-f7f4f4e84fff" dir="auto"/><h1 id="37592e76-6b9d-804d-8650-c7458eaae1c4" class="" dir="auto">Resumen para examen</h1><p id="37592e76-6b9d-8075-954d-cf620bca3c16" class="" dir="auto">La segunda parte gira alrededor de 6 conceptos clave:</p><ol type="1" id="37592e76-6b9d-808c-89ac-e7acfc7d3f4f" class="numbered-list" start="1" dir="auto"><li><strong>Planificación multiprocesador</strong> = decidir qué hilo ejecutar y en qué CPU.</li></ol><ol type="1" id="37592e76-6b9d-8098-83e4-fc7e5b59562f" class="numbered-list" start="2" dir="auto"><li><strong>Afinidad de CPU</strong> = intentar ejecutar un hilo en la misma CPU para aprovechar la caché.</li></ol><ol type="1" id="37592e76-6b9d-8057-9ab6-eab198c5f5ba" class="numbered-list" start="3" dir="auto"><li><strong>Planificación por pandillas (Gang Scheduling)</strong> = ejecutar juntos los hilos que cooperan.</li></ol><ol type="1" id="37592e76-6b9d-8021-81d7-dd1f61bbd3e5" class="numbered-list" start="4" dir="auto"><li><strong>Multicomputadoras (Clusters)</strong> = varias computadoras con memoria propia comunicándose por mensajes.</li></ol><ol type="1" id="37592e76-6b9d-80ba-a3fd-f8bc6d27610d" class="numbered-list" start="5" dir="auto"><li><strong>RPC</strong> = llamar procedimientos remotos como si fueran locales.</li></ol><ol type="1" id="37592e76-6b9d-80fa-a9fa-e569cc88446f" class="numbered-list" start="6" dir="auto"><li><strong>Middleware</strong> = capa que permite que sistemas distribuidos heterogéneos funcionen como uno solo.</li></ol><p id="37f92e76-6b9d-8089-8b33-d51515c4293e" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

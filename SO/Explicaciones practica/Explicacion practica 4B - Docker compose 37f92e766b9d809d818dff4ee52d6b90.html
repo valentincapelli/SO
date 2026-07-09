@@ -1,0 +1,859 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 4B - Docker compose</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37f92e76-6b9d-809d-818d-ff4ee52d6b90" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 4B - Docker compose</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37f92e76-6b9d-807a-9301-cc9f577b0ed6" class="" dir="auto">Esta clase es bastante más sencilla que las anteriores porque no introduce mecanismos nuevos del kernel. Lo que hace es mostrar cómo usar <strong>Docker Compose</strong> para administrar aplicaciones compuestas por múltiples contenedores.</p><p id="37f92e76-6b9d-8058-93dd-de9b801cea23" class="" dir="auto">La idea central es:</p><blockquote id="37f92e76-6b9d-80f4-a459-d673cc714102" class="" dir="auto">Docker sirve para ejecutar un contenedor.<p id="37f92e76-6b9d-80c2-a719-ef07df8ed8e3" class="" dir="auto">Docker Compose sirve para definir y administrar varios contenedores relacionados como una única aplicación.</p></blockquote><hr id="37f92e76-6b9d-803e-bbca-e2ad7fe92831" dir="auto"/><h1 id="37f92e76-6b9d-8050-b534-e99d98b48e20" class="" dir="auto">1. Repaso de Docker</h1><p id="37f92e76-6b9d-806b-ad9b-eb9234b437bb" class="" dir="auto">Antes de hablar de Compose, la clase repasa algunos conceptos de Docker.</p><hr id="37f92e76-6b9d-80a0-be50-d76f1559ab8a" dir="auto"/><h2 id="37f92e76-6b9d-8084-9b0b-fea11aee67cb" class="" dir="auto">Imagen (Image)</h2><p id="37f92e76-6b9d-805b-8e10-cf143cd37353" class="" dir="auto">Una imagen es:</p><blockquote id="37f92e76-6b9d-8044-b3d8-c34edbcceffd" class="" dir="auto">Una plantilla de solo lectura que contiene todo lo necesario para ejecutar una aplicación.</blockquote><p id="37f92e76-6b9d-80b6-8d9c-f237aef82233" class="" dir="auto">Ejemplos:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-809f-ab14-d56521866641" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">mysql:5.7
+nginx:latest
+ubuntu:24.04</code></pre><hr id="37f92e76-6b9d-807b-bb02-c41bd265d7a4" dir="auto"/><h2 id="37f92e76-6b9d-80de-8bb3-ec4b3ad42ca6" class="" dir="auto">Contenedor (Container)</h2><p id="37f92e76-6b9d-801a-ba04-c2b797f701d7" class="" dir="auto">Un contenedor es:</p><blockquote id="37f92e76-6b9d-80ee-b01f-ea422f059da5" class="" dir="auto">Una instancia en ejecución de una imagen.</blockquote><p id="37f92e76-6b9d-80b2-8570-cc8cdd981395" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80ca-97f2-e54c9d91872f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Imagen: mysql:5.7
+      ↓
+Container: database</code></pre><p id="37f92e76-6b9d-8075-b07d-ffc97fdf21cc" class="" dir="auto">Podés tener varios contenedores creados a partir de la misma imagen.</p><hr id="37f92e76-6b9d-800d-a0c2-dcfaf5120100" dir="auto"/><h2 id="37f92e76-6b9d-8089-85ce-d495b915de80" class="" dir="auto">Capas (Layers)</h2><p id="37f92e76-6b9d-804d-b4f0-fa1430a4e7fa" class="" dir="auto">Las imágenes Docker están formadas por capas.</p><pre id="37f92e76-6b9d-80fd-9604-da121ab91a98" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Ubuntu Base
+     ↓
+Python
+     ↓
+Dependencias
+     ↓
+Mi aplicación</code></pre><p id="37f92e76-6b9d-80da-8773-f69a90822e43" class="" dir="auto">Esto permite reutilizar partes comunes y ahorrar espacio.</p><hr id="37f92e76-6b9d-80a6-b8db-d7a82a9e6020" dir="auto"/><h2 id="37f92e76-6b9d-8037-9734-c9247b2e2e6a" class="" dir="auto">Capas RO y RW</h2><h3 id="37f92e76-6b9d-80b1-827b-c3a8202ce8a0" class="" dir="auto">RO (Read Only)</h3><p id="37f92e76-6b9d-80b9-a957-d29495ff8cb4" class="" dir="auto">Son las capas de la imagen.</p><p id="37f92e76-6b9d-8080-941f-f3502c8000aa" class="" dir="auto">No cambian.</p><pre id="37f92e76-6b9d-808e-bcd9-c0a4fa2d7c41" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Ubuntu
+Python
+Nginx</code></pre><hr id="37f92e76-6b9d-8050-b219-c538a3ee115e" dir="auto"/><h3 id="37f92e76-6b9d-80a2-806f-f19e9aaf14f6" class="" dir="auto">RW (Read Write)</h3><p id="37f92e76-6b9d-806a-a276-d4fa97e3987d" class="" dir="auto">Cuando creás un contenedor Docker agrega una capa escribible.</p><pre id="37f92e76-6b9d-80b6-b0e7-dd84f91a0e01" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Imagen (RO)
+      +
+Contenedor (RW)</code></pre><p id="37f92e76-6b9d-8016-a683-e67f35fa54ed" class="" dir="auto">Todos los cambios se guardan allí.</p><hr id="37f92e76-6b9d-8098-b0d2-dee7d1111a30" dir="auto"/><h2 id="37f92e76-6b9d-807e-a539-f36ea3136b0c" class="" dir="auto">Bind Mounts</h2><p id="37f92e76-6b9d-8082-8429-cb7b0a7e24cd" class="" dir="auto">Montan un directorio del host dentro del contenedor.</p><p id="37f92e76-6b9d-80dc-85d0-e4fa15af00bb" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-8091-96a4-f8f7bcde3ff1" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">-v /home/valentin/app:/app</code></pre><hr id="37f92e76-6b9d-8064-b678-ec3f9c5330ad" dir="auto"/><h2 id="37f92e76-6b9d-802e-a044-c1e11be98e5c" class="" dir="auto">Volumes</h2><p id="37f92e76-6b9d-806c-9d4c-cf61535286ad" class="" dir="auto">Son directorios administrados por Docker.</p><p id="37f92e76-6b9d-805e-b0e3-f1094ae507a9" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-8092-88a5-d83a652fe8ee" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker volume create datos</code></pre><p id="37f92e76-6b9d-80a3-918a-c03a41b20751" class="" dir="auto">Se usan para persistencia.</p><hr id="37f92e76-6b9d-8025-adcb-d75fe47d1b23" dir="auto"/><h1 id="37f92e76-6b9d-8004-9f7b-f838aaab37cb" class="" dir="auto">2. El problema que resuelve Docker Compose</h1><p id="37f92e76-6b9d-80ab-9f8b-c96d31fbe5a0" class="" dir="auto">Supongamos una aplicación sencilla:</p><pre id="37f92e76-6b9d-808e-b215-ce1643fb6c98" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Frontend
+   ↓
+Backend
+   ↓
+MySQL</code></pre><p id="37f92e76-6b9d-8099-95a4-daf8be814c9c" class="" dir="auto">Ya no alcanza con un contenedor.</p><p id="37f92e76-6b9d-80e7-976a-d833519d832c" class="" dir="auto">Necesitamos varios.</p><hr id="37f92e76-6b9d-801a-910f-c7adce134575" dir="auto"/><h2 id="37f92e76-6b9d-807c-9070-cc6e6e62230a" class="" dir="auto">Sin Compose</h2><p id="37f92e76-6b9d-80f5-8b33-c71c6489f1d2" class="" dir="auto">Tendríamos que ejecutar:</p><pre id="37f92e76-6b9d-800b-a534-c7537a3d685a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker run ...
+docker run ...
+docker run ...</code></pre><p id="37f92e76-6b9d-80ee-ace9-fbd97eb4bcdb" class="" dir="auto">Y configurar manualmente:</p><ul id="37f92e76-6b9d-8003-b4b8-c42319475f91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes</li></ul><ul id="37f92e76-6b9d-8058-b736-c33e8c339a60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puertos</li></ul><ul id="37f92e76-6b9d-800e-8794-e8bcb3be7385" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volúmenes</li></ul><ul id="37f92e76-6b9d-8090-bd6d-c17f61a6c39b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables de entorno</li></ul><hr id="37f92e76-6b9d-8031-bcf2-f4ac5fb1e30a" dir="auto"/><p id="37f92e76-6b9d-80a9-80ee-de57bae4e3e6" class="" dir="auto">A medida que la aplicación crece:</p><pre id="37f92e76-6b9d-8087-ab63-e82b045f4c92" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Frontend
+Backend
+MySQL
+Redis
+RabbitMQ
+Nginx</code></pre><p id="37f92e76-6b9d-8021-934f-ed98dd7a8192" class="" dir="auto">esto se vuelve inmanejable.</p><hr id="37f92e76-6b9d-80ec-86c5-cf296ad1fddf" dir="auto"/><h1 id="37f92e76-6b9d-8029-bcb6-d01cc19a846e" class="" dir="auto">3. ¿Qué es Docker Compose?</h1><p id="37f92e76-6b9d-8017-b870-fb8e4c71031a" class="" dir="auto">Definición de la clase:</p><blockquote id="37f92e76-6b9d-803a-bba8-dd34b3aaf836" class="" dir="auto">Docker Compose es una herramienta que facilita el despliegue de aplicaciones compuestas por múltiples contenedores.</blockquote><hr id="37f92e76-6b9d-8013-99d5-f891a8856764" dir="auto"/><p id="37f92e76-6b9d-8025-8aa9-f262b4853c52" class="" dir="auto">Visualmente:</p><pre id="37f92e76-6b9d-809f-bd67-fdb2c46680de" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose.yml
+        ↓
+Docker Compose
+        ↓
+Container A
+Container B
+Container C</code></pre><hr id="37f92e76-6b9d-80c4-9a76-d0f275fc9ad0" dir="auto"/><h1 id="37f92e76-6b9d-8003-b76a-f80cd3bd67c2" class="" dir="auto">4. Compose = Herramienta + Archivo</h1><p id="37f92e76-6b9d-801a-ab86-caf947000833" class="" dir="auto">La clase aclara algo importante:</p><p id="37f92e76-6b9d-80eb-9cf3-daa20e0e3e73" class="" dir="auto">Cuando decimos &quot;Docker Compose&quot; estamos hablando de dos cosas.</p><hr id="37f92e76-6b9d-80c1-8075-fce6b51820c4" dir="auto"/><h2 id="37f92e76-6b9d-800d-b275-c07dcdbb3b84" class="" dir="auto">La herramienta</h2><p id="37f92e76-6b9d-8003-ad49-e1ca56d858d9" class="" dir="auto">El comando:</p><pre id="37f92e76-6b9d-80d4-8cd9-d45c901e9ec7" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose</code></pre><hr id="37f92e76-6b9d-805d-9e96-f78835b02728" dir="auto"/><h2 id="37f92e76-6b9d-80cf-9ec1-de3e6ac48998" class="" dir="auto">El archivo</h2><p id="37f92e76-6b9d-8023-ac39-f8d5f9278f0c" class="" dir="auto">Normalmente:</p><pre id="37f92e76-6b9d-80da-97f3-fcb6723b2f2b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose.yml</code></pre><p id="37f92e76-6b9d-80a3-8d0e-de22f7abc19b" class="" dir="auto">o</p><pre id="37f92e76-6b9d-80b7-b91b-f32ea4386137" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">compose.yml</code></pre><p id="37f92e76-6b9d-800d-8c36-eec864fdfc0e" class="" dir="auto">Allí se define toda la aplicación.</p><hr id="37f92e76-6b9d-801c-8fc6-ec4eb69f506e" dir="auto"/><h1 id="37f92e76-6b9d-8054-88e1-e621e75aa473" class="" dir="auto">5. El Compose File</h1><p id="37f92e76-6b9d-802f-8dc9-d4b64cfed0f8" class="" dir="auto">Es un archivo YAML.</p><p id="37f92e76-6b9d-80fa-9572-cd90fdbe11fc" class="" dir="auto">Ejemplo mínimo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js" integrity="sha512-6O/PZimM3TD1NN3yrazePA4AbZrPcwt1QCGJrVY7WoHDJROZFc9TlBvIKMe+QfqgcslW4lQeBzNJEJvIMC8WhA==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-8033-a779-f8570eb426a5" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    image: nginx</code></pre><hr id="37f92e76-6b9d-808d-9524-fc49ed6bf499" dir="auto"/><p id="37f92e76-6b9d-8091-852a-d1a9f8b84c90" class="" dir="auto">YAML se basa en indentación.</p><p id="37f92e76-6b9d-80dc-884a-d8facd159f3d" class="" dir="auto">Por eso:</p><pre id="37f92e76-6b9d-807a-b139-c0e78eb4f722" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  web:</code></pre><p id="37f92e76-6b9d-807e-a794-def6e38a06a2" class="" dir="auto">es válido.</p><p id="37f92e76-6b9d-80fa-b5ab-f9c0e129736f" class="" dir="auto">Mientras que:</p><pre id="37f92e76-6b9d-801d-a6a7-df9bc9cf777b" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+web:</code></pre><p id="37f92e76-6b9d-80c4-9ab3-ce9517424119" class="" dir="auto">está mal.</p><hr id="37f92e76-6b9d-8093-8659-f08bfd6d54a1" dir="auto"/><h1 id="37f92e76-6b9d-8096-afa2-ea04c2f4e6e1" class="" dir="auto">6. Concepto de Service</h1><p id="37f92e76-6b9d-80d9-a945-da6682234cfa" class="" dir="auto">La palabra más importante de la clase.</p><p id="37f92e76-6b9d-8084-87f8-f61455df4ca7" class="" dir="auto">Cada componente se llama:</p><pre id="37f92e76-6b9d-8048-a5fc-ed84277a47f0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Service</code></pre><hr id="37f92e76-6b9d-80bd-b9ad-eaaf6bade473" dir="auto"/><p id="37f92e76-6b9d-8007-95f9-cac11784c9a5" class="" dir="auto">Un service define:</p><ul id="37f92e76-6b9d-80fe-882b-f9ce9bd8c62d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">imagen</li></ul><ul id="37f92e76-6b9d-80ba-8ab9-e9bd0844fbc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuración</li></ul><ul id="37f92e76-6b9d-802c-8382-d7a204676bf6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puertos</li></ul><ul id="37f92e76-6b9d-8039-b74a-e3236dcb3c91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volúmenes</li></ul><ul id="37f92e76-6b9d-80c7-bf8c-ca6061f9b5ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables de entorno</li></ul><hr id="37f92e76-6b9d-80cd-8ba7-eb7cbff863f2" dir="auto"/><p id="37f92e76-6b9d-8074-88a3-febad8de993d" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-802e-b089-ec0fb3217237" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  database:
+    image: mysql:5.7</code></pre><hr id="37f92e76-6b9d-809b-a24f-eab65372d00d" dir="auto"/><p id="37f92e76-6b9d-80cf-95ec-e9e95f19a332" class="" dir="auto">El service representa el rol lógico.</p><p id="37f92e76-6b9d-805a-835e-c40f8c895ce2" class="" dir="auto">No necesariamente un único contenedor.</p><hr id="37f92e76-6b9d-8012-aa36-e3b32e4be362" dir="auto"/><h1 id="37f92e76-6b9d-8069-a0e7-c641b1555cc1" class="" dir="auto">7. Estructura general</h1><p id="37f92e76-6b9d-80f5-a428-e571193c2710" class="" dir="auto">La mayoría de los compose tienen esta forma:</p><pre id="37f92e76-6b9d-8090-855c-d1c909dbd1b4" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">version: &quot;3.9&quot;
+
+services:
+  web:
+    ...
+
+  db:
+    ...
+
+volumes:
+  ...
+
+networks:
+  ...</code></pre><hr id="37f92e76-6b9d-80a3-8b7e-cf46c689d2ff" dir="auto"/><h1 id="37f92e76-6b9d-8018-a521-f23cf7b70bd9" class="" dir="auto">8. Versiones del formato</h1><p id="37f92e76-6b9d-80c7-a9e5-d2e220d3800e" class="" dir="auto">La clase menciona tres generaciones.</p><hr id="37f92e76-6b9d-80fa-89fa-c5d020a6831f" dir="auto"/><h2 id="37f92e76-6b9d-80be-99dd-c4d8e3e9c3c6" class="" dir="auto">V1</h2><p id="37f92e76-6b9d-8026-bb10-ca6e8d9a1e88" class="" dir="auto">Obsoleta.</p><hr id="37f92e76-6b9d-8009-aa33-c16c876e82cd" dir="auto"/><h2 id="37f92e76-6b9d-8041-89d7-f1d1eab5812e" class="" dir="auto">V2</h2><p id="37f92e76-6b9d-80f0-b8ba-ce661397fc8d" class="" dir="auto">Todavía utilizada.</p><hr id="37f92e76-6b9d-8074-9080-fc6b8bbef185" dir="auto"/><h2 id="37f92e76-6b9d-809b-84e4-e0c2c012d644" class="" dir="auto">V3</h2><p id="37f92e76-6b9d-8092-9262-f0cbde6bc006" class="" dir="auto">La recomendada.</p><p id="37f92e76-6b9d-8078-aac5-c21dff3d89ce" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80d6-bc56-ea52c671e5f8" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">version: &quot;3.9&quot;</code></pre><hr id="37f92e76-6b9d-80dd-b7ca-f596575e0eed" dir="auto"/><h1 id="37f92e76-6b9d-8095-8015-edd8bbd7e623" class="" dir="auto">9. Cómo encuentra Docker Compose el archivo</h1><p id="37f92e76-6b9d-80af-8144-f0974c95f809" class="" dir="auto">Cuando ejecutás:</p><pre id="37f92e76-6b9d-80d0-9f93-ca72bea76e03" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up</code></pre><p id="37f92e76-6b9d-808c-a046-e6ba849941ce" class="" dir="auto">Compose busca automáticamente:</p><pre id="37f92e76-6b9d-8051-ae43-f4aeb91558d9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose.yml</code></pre><p id="37f92e76-6b9d-803c-99e0-fe6373ef95cc" class="" dir="auto">o</p><pre id="37f92e76-6b9d-80ad-b88d-e7314139a676" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">compose.yml</code></pre><p id="37f92e76-6b9d-8012-945c-c22cb711919a" class="" dir="auto">en el directorio actual.</p><hr id="37f92e76-6b9d-8052-a62b-caf39f2dd9b2" dir="auto"/><p id="37f92e76-6b9d-8065-b22d-c0f94caf51d4" class="" dir="auto">También puede indicarse manualmente:</p><pre id="37f92e76-6b9d-8029-b266-e7423ff33918" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose -f miarchivo.yml up</code></pre><hr id="37f92e76-6b9d-80d3-9072-cc52d04cb8be" dir="auto"/><h1 id="37f92e76-6b9d-802d-93ad-c73b32bf8c10" class="" dir="auto">10. Comandos importantes</h1><p id="37f92e76-6b9d-808e-a930-ecd2debe4849" class="" dir="auto">Pregunta típica de práctica.</p><hr id="37f92e76-6b9d-80f6-b295-e9fe87e3d969" dir="auto"/><h2 id="37f92e76-6b9d-8091-85f2-ce3e8eebaca7" class="" dir="auto">Ver versión</h2><pre id="37f92e76-6b9d-80cf-9dd8-ee416a12a2a0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose -v</code></pre><hr id="37f92e76-6b9d-80b7-9665-ffdc2a39690d" dir="auto"/><h2 id="37f92e76-6b9d-8008-b032-e301f2f4a0f7" class="" dir="auto">Crear contenedores</h2><pre id="37f92e76-6b9d-8070-9f51-eb0382240ff4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose create</code></pre><p id="37f92e76-6b9d-80eb-8527-f37d1db7b384" class="" dir="auto">Crea pero no inicia.</p><hr id="37f92e76-6b9d-8086-9e86-c09706d1de0e" dir="auto"/><h2 id="37f92e76-6b9d-80df-9b07-c3f03c12d896" class="" dir="auto">Levantar aplicación</h2><pre id="37f92e76-6b9d-805c-bef9-f6099ce29bd8" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up</code></pre><p id="37f92e76-6b9d-803f-93f8-e55bf9169a47" class="" dir="auto">Crea e inicia.</p><hr id="37f92e76-6b9d-80b0-b88d-c38657e48238" dir="auto"/><h2 id="37f92e76-6b9d-80a7-ab32-e034bc79c3d7" class="" dir="auto">Levantar en background</h2><pre id="37f92e76-6b9d-80c6-b50d-f5ae7c675c08" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up -d</code></pre><p id="37f92e76-6b9d-8054-8ddf-c64dbe1c0f39" class="" dir="auto">La más usada.</p><hr id="37f92e76-6b9d-8037-8b31-c61356d4a065" dir="auto"/><h2 id="37f92e76-6b9d-80a2-a713-e128abb25f3a" class="" dir="auto">Ver contenedores</h2><pre id="37f92e76-6b9d-809b-8891-d1cf0d812863" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose ps</code></pre><hr id="37f92e76-6b9d-80e1-93d0-fef73115811e" dir="auto"/><h2 id="37f92e76-6b9d-802a-a635-ccb6f5e49ba3" class="" dir="auto">Ver logs</h2><pre id="37f92e76-6b9d-80a8-863e-db93d6cd38b9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose logs</code></pre><hr id="37f92e76-6b9d-806c-8eb3-c53d2a2ed943" dir="auto"/><h2 id="37f92e76-6b9d-801b-8513-cff8556b03e9" class="" dir="auto">Bajar aplicación</h2><pre id="37f92e76-6b9d-8062-8a85-c536729d5d61" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose down</code></pre><p id="37f92e76-6b9d-802b-8814-c59f95772a21" class="" dir="auto">Detiene y elimina recursos asociados.</p><hr id="37f92e76-6b9d-802a-b71d-e951d2c5dd49" dir="auto"/><h2 id="37f92e76-6b9d-8050-bfe8-d3b850cac34e" class="" dir="auto">Eliminar contenedores</h2><pre id="37f92e76-6b9d-8033-9be2-ff13d81e0b08" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose rm</code></pre><hr id="37f92e76-6b9d-80eb-8bf2-e853524ba3d7" dir="auto"/><h1 id="37f92e76-6b9d-807f-846a-ec5ede652ee5" class="" dir="auto">11. Ventajas de Docker Compose</h1><p id="37f92e76-6b9d-80e4-946b-cf67f4bc8048" class="" dir="auto">La clase enumera varias.</p><hr id="37f92e76-6b9d-8027-9c5f-f537c6ee6355" dir="auto"/><h2 id="37f92e76-6b9d-80a8-b9ad-c3a5106d9e3a" class="" dir="auto">Simplicidad</h2><p id="37f92e76-6b9d-806f-b468-c7d5ea473049" class="" dir="auto">Toda la configuración en un solo archivo.</p><hr id="37f92e76-6b9d-80f7-9bb3-ce52566fb11e" dir="auto"/><h2 id="37f92e76-6b9d-80f1-9a2d-d0f47f9cdab4" class="" dir="auto">Replicabilidad</h2><p id="37f92e76-6b9d-805f-9c98-fe4c14611c51" class="" dir="auto">Si otra persona tiene el mismo archivo:</p><pre id="37f92e76-6b9d-8030-90cb-c5420b5afaa9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up</code></pre><p id="37f92e76-6b9d-80cd-9868-c20c9ac487b0" class="" dir="auto">y obtiene exactamente el mismo entorno.</p><hr id="37f92e76-6b9d-80e7-b559-f4716b4a7ccb" dir="auto"/><h2 id="37f92e76-6b9d-8024-bbf6-e8c8fd1b6e28" class="" dir="auto">Compartibilidad</h2><p id="37f92e76-6b9d-8019-b70b-e2e917942d12" class="" dir="auto">Solo compartís:</p><pre id="37f92e76-6b9d-8006-9876-e59990b729bf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose.yml</code></pre><hr id="37f92e76-6b9d-8031-a01d-e5e031277bc5" dir="auto"/><h2 id="37f92e76-6b9d-8062-92ad-c8037c8429e6" class="" dir="auto">Versionado</h2><p id="37f92e76-6b9d-8016-b84f-ffb2cc1f1f66" class="" dir="auto">Podés guardarlo en Git.</p><pre id="37f92e76-6b9d-80fa-b873-f47b9405298d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">git add docker-compose.yml</code></pre><hr id="37f92e76-6b9d-80de-bf14-e9694f1555a1" dir="auto"/><h1 id="37f92e76-6b9d-8071-9df4-f5fcdc3449da" class="" dir="auto">12. Ejemplo MySQL sin Compose</h1><p id="37f92e76-6b9d-8021-91a9-c1e13744356e" class="" dir="auto">La clase muestra este caso.</p><hr id="37f92e76-6b9d-8068-8dd2-cc27a2a05276" dir="auto"/><p id="37f92e76-6b9d-8041-b768-dfe4f5a8777d" class="" dir="auto">Primero:</p><pre id="37f92e76-6b9d-80cb-b31a-f7f03ccab05f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker volume create data</code></pre><p id="37f92e76-6b9d-80f1-9148-ca7c37c3eb8a" class="" dir="auto">Luego:</p><pre id="37f92e76-6b9d-8049-ab13-d7383368967d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker run ...</code></pre><p id="37f92e76-6b9d-805c-b178-deaa8c19a91c" class="" dir="auto">con muchísimos parámetros:</p><ul id="37f92e76-6b9d-8001-8374-e2c1c2ff5489" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puerto</li></ul><ul id="37f92e76-6b9d-800e-bb41-d8db2650c772" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volumen</li></ul><ul id="37f92e76-6b9d-8073-8cdf-da2f994671a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuario</li></ul><ul id="37f92e76-6b9d-8084-86cc-d6bca5b343e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">password</li></ul><ul id="37f92e76-6b9d-8079-8ec3-c6acbb304dcc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">restart policy</li></ul><hr id="37f92e76-6b9d-80fd-bce2-f53b0f183549" dir="auto"/><p id="37f92e76-6b9d-80e0-b295-e59d4af4d470" class="" dir="auto">El comando termina siendo enorme.</p><hr id="37f92e76-6b9d-8087-b6c6-febe88983076" dir="auto"/><h1 id="37f92e76-6b9d-80db-ace3-c69459bc6b4c" class="" dir="auto">13. El mismo ejemplo con Compose</h1><pre id="37f92e76-6b9d-8086-9237-f4a029160100" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">version: &quot;3.9&quot;
+
+services:
+  database:
+    image: mysql:5.7
+
+    volumes:
+      - data:/var/lib/mysql
+
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: database
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+
+    ports:
+      - &quot;3306:3306&quot;
+
+volumes:
+  data: {}</code></pre><hr id="37f92e76-6b9d-80ed-ae0a-ca972f9f384c" dir="auto"/><p id="37f92e76-6b9d-80c6-a8d2-cac36e737f0c" class="" dir="auto">Y para levantar todo:</p><pre id="37f92e76-6b9d-8085-bb96-eeb091145ed1" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up</code></pre><hr id="37f92e76-6b9d-8087-8d2f-d78bd4d4efab" dir="auto"/><h1 id="37f92e76-6b9d-80bc-90f8-c365ce7e2b0b" class="" dir="auto">14. Analizando el archivo</h1><h2 id="37f92e76-6b9d-8015-b0c8-e53fa30d4281" class="" dir="auto">image</h2><pre id="37f92e76-6b9d-801c-b465-fe7dfd0c7c03" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">image: mysql:5.7</code></pre><p id="37f92e76-6b9d-80bc-98ce-d16056ee1b22" class="" dir="auto">Indica qué imagen usar.</p><hr id="37f92e76-6b9d-803e-98a6-d99677282db2" dir="auto"/><h2 id="37f92e76-6b9d-80b5-8e81-edb3e19dfa45" class="" dir="auto">ports</h2><pre id="37f92e76-6b9d-800a-84f7-e0b4ca923d6f" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">ports:
+  - &quot;3306:3306&quot;</code></pre><p id="37f92e76-6b9d-80ef-abf4-c4877d9b99aa" class="" dir="auto">Mapea:</p><pre id="37f92e76-6b9d-807f-a3a2-fea69259ea6f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Host 3306
+     ↓
+Container 3306</code></pre><hr id="37f92e76-6b9d-8039-b0e7-f31418369132" dir="auto"/><h2 id="37f92e76-6b9d-8079-a126-f6d02b1d3325" class="" dir="auto">environment</h2><pre id="37f92e76-6b9d-80e4-8dac-f14b40b99299" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">environment:
+  MYSQL_USER: user</code></pre><p id="37f92e76-6b9d-8019-8343-dd0dea80522a" class="" dir="auto">Variables de entorno.</p><hr id="37f92e76-6b9d-80a9-a4a6-dcb83556994a" dir="auto"/><h2 id="37f92e76-6b9d-80ec-b37e-f8ba23f5b62a" class="" dir="auto">restart</h2><pre id="37f92e76-6b9d-80d3-be45-c5d6ea9ffa03" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">restart: always</code></pre><p id="37f92e76-6b9d-806b-873d-e9028a9e1e59" class="" dir="auto">Si el contenedor cae:</p><pre id="37f92e76-6b9d-80d7-a547-d2e85db681e3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Docker lo reinicia</code></pre><hr id="37f92e76-6b9d-8011-909d-d1fc3e9759f4" dir="auto"/><h2 id="37f92e76-6b9d-8089-bdb0-c6bb6e68e511" class="" dir="auto">volumes</h2><pre id="37f92e76-6b9d-802a-af48-fcafc63f922e" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">volumes:
+  - data:/var/lib/mysql</code></pre><p id="37f92e76-6b9d-80f6-aa68-c9763c202561" class="" dir="auto">Persistencia de datos.</p><hr id="37f92e76-6b9d-80d5-9068-d669fc4b0c1b" dir="auto"/><h1 id="37f92e76-6b9d-809e-82d1-d234dc5ab763" class="" dir="auto">15. ¿Por qué Compose es mejor?</h1><p id="37f92e76-6b9d-8056-96fd-f992f90e65c0" class="" dir="auto">Imaginá que tenés:</p><pre id="37f92e76-6b9d-80b4-814f-e2166aabdc1d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">MySQL
+Backend
+Frontend
+Redis
+RabbitMQ</code></pre><p id="37f92e76-6b9d-803b-9381-e8fa17548b36" class="" dir="auto">Sin Compose:</p><pre id="37f92e76-6b9d-803e-9831-ef176c30a548" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker run ...
+docker run ...
+docker run ...
+docker run ...
+docker run ...</code></pre><hr id="37f92e76-6b9d-80d7-ad7e-c1fca834a15a" dir="auto"/><p id="37f92e76-6b9d-8000-a1a2-f8d14967ebd8" class="" dir="auto">Con Compose:</p><pre id="37f92e76-6b9d-8043-80cd-db1e661d79ea" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up</code></pre><p id="37f92e76-6b9d-80ca-9b28-ce9853c5785f" class="" dir="auto">Y listo.</p><hr id="37f92e76-6b9d-80e5-95a0-ca4f41b8ed19" dir="auto"/><h1 id="37f92e76-6b9d-807d-b320-c663280ed185" class="" dir="auto">Lo más importante para el parcial</h1><h3 id="37f92e76-6b9d-80ff-b38f-ca1d833d2a00" class="" dir="auto">Conceptos</h3><ul id="37f92e76-6b9d-8039-b50a-fd8e77127819" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es Docker Compose.</li></ul><ul id="37f92e76-6b9d-8080-abd4-f55c1e8e71b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Diferencia entre Docker y Docker Compose.</li></ul><ul id="37f92e76-6b9d-803a-ae81-ec7f1cc6f79c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es un Compose File.</li></ul><ul id="37f92e76-6b9d-8058-997a-ce5666fdf8f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es un Service.</li></ul><ul id="37f92e76-6b9d-8061-9a55-c051bb5a6102" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es YAML.</li></ul><ul id="37f92e76-6b9d-80b5-a42a-fe5352414851" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es un Volume.</li></ul><ul id="37f92e76-6b9d-80f5-9932-cce3133546e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué son variables de entorno.</li></ul><ul id="37f92e76-6b9d-8044-95a4-d450a5fa2a0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es un bind mount.</li></ul><hr id="37f92e76-6b9d-8089-87c2-d26b9e2def01" dir="auto"/><h3 id="37f92e76-6b9d-80cd-bc52-e273e4da26a0" class="" dir="auto">Comandos</h3><pre id="37f92e76-6b9d-8091-b4a9-f35be6f7d45f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up
+docker compose up -d
+docker compose down
+docker compose ps
+docker compose logs
+docker compose rm
+docker compose create</code></pre><hr id="37f92e76-6b9d-8096-ac81-daa5d15e53bf" dir="auto"/><h3 id="37f92e76-6b9d-80c6-b6fa-e849ad07af1a" class="" dir="auto">Pregunta típica de examen</h3><blockquote id="37f92e76-6b9d-803d-a53e-fd78ee23b059" class="" dir="auto">¿Qué ventajas aporta Docker Compose frente a ejecutar múltiples <code>docker run</code>?</blockquote><p id="37f92e76-6b9d-8023-b809-d6eb83188ecb" class="" dir="auto">Respuesta:</p><ul id="37f92e76-6b9d-80e4-9a20-f8a1ae453e27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Centraliza toda la configuración en un archivo YAML.</li></ul><ul id="37f92e76-6b9d-806d-8189-da938e20fa98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Facilita la replicación de entornos.</li></ul><ul id="37f92e76-6b9d-8072-b128-d4065e8635c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simplifica el despliegue de aplicaciones multicontenedor.</li></ul><ul id="37f92e76-6b9d-8060-be20-f29883b49de7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite versionar la configuración.</li></ul><ul id="37f92e76-6b9d-804a-969c-ccf9c1f21291" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hace más sencillo compartir y mantener la infraestructura.</li></ul><p id="37f92e76-6b9d-8085-8404-dfcbe8d8c9df" class="" dir="auto">
+</p><p id="37f92e76-6b9d-8060-aad2-d133b6925fcc" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

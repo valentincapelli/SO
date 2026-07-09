@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37e92e76-6b9d-80bb-a44a-ec1839e601d9" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37e92e76-6b9d-80be-9e03-ecbaf163fa6f" class="" dir="auto">Esta clase es mucho más práctica que la anterior. Ya no habla de seguridad, sino de <strong>cómo se construye un kernel Linux desde el código fuente</strong>.</p><p id="37e92e76-6b9d-8072-b41f-d45ac3f62e45" class="" dir="auto">En el TP probablemente te hagan compilar un kernel modificado, así que más que memorizar comandos, tenés que entender <strong>qué está pasando en cada etapa</strong>.</p><hr id="37e92e76-6b9d-802f-8bd6-e2f7568c0903" dir="auto"/><h1 id="37e92e76-6b9d-8087-a6e5-c91a171f3a9d" class="" dir="auto">1. ¿Por qué compilar un kernel?</h1><p id="37e92e76-6b9d-80d6-8ccc-e16410773c16" class="" dir="auto">Normalmente usamos el kernel que instala la distribución:</p><ul id="37e92e76-6b9d-800b-a973-f78c639d9c02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Debian</li></ul><ul id="37e92e76-6b9d-80cc-8540-eb0af3df20c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ubuntu</li></ul><ul id="37e92e76-6b9d-801f-b7c1-ec04d5849c81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fedora</li></ul><ul id="37e92e76-6b9d-806a-b2c5-e50ca9347272" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Arch</li></ul><p id="37e92e76-6b9d-8095-a2a5-ed3fe20c1479" class="" dir="auto">Pero Linux es software libre, así que podemos:</p><ul id="37e92e76-6b9d-8069-812a-eca921ca1e90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">descargar el código fuente</li></ul><ul id="37e92e76-6b9d-80e5-8c8f-d00a127e25ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">modificarlo</li></ul><ul id="37e92e76-6b9d-807a-b252-ee9ab4143dde" class="bulleted-list" dir="auto"><li style="list-style-type:disc">agregar funcionalidades</li></ul><ul id="37e92e76-6b9d-80f3-9ba7-c501608dbc8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">recompilarlo</li></ul><p id="37e92e76-6b9d-8065-8928-fdd915169d3e" class="" dir="auto">Eso es justamente lo que van a hacer en las prácticas.</p><hr id="37e92e76-6b9d-809e-9b24-d0a279993daf" dir="auto"/><h1 id="37e92e76-6b9d-80fe-9c1f-e3e08e8ef5d7" class="" dir="auto">2. ¿Qué es el kernel Linux?</h1><p id="37e92e76-6b9d-8045-99d1-e3f51b6ad018" class="" dir="auto">El kernel es el núcleo del sistema operativo.</p><p id="37e92e76-6b9d-80ab-9b95-c9b17dc4ef12" class="" dir="auto">Es el software que controla:</p><ul id="37e92e76-6b9d-804d-b69b-fecb6c5ede30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37e92e76-6b9d-80e9-80bd-e24fbfc50917" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="37e92e76-6b9d-8009-83da-ed79b673b522" class="bulleted-list" dir="auto"><li style="list-style-type:disc">discos</li></ul><ul id="37e92e76-6b9d-8039-a961-e19d7c358b3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dispositivos</li></ul><ul id="37e92e76-6b9d-80cc-b9b2-fe36f35d7d9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos</li></ul><ul id="37e92e76-6b9d-80b7-a74d-f80f09d5c6db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sistema de archivos</li></ul><p id="37e92e76-6b9d-8081-8ea9-e415d64c566d" class="" dir="auto">Las aplicaciones nunca hablan directamente con el hardware.</p><p id="37e92e76-6b9d-80c6-93dd-f89caa88b64b" class="" dir="auto">Siempre pasan por el kernel.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37e92e76-6b9d-80a8-90af-ce6e1307f6c8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Aplicación
+    ↓
+Kernel
+    ↓
+Hardware</code></pre><p id="37e92e76-6b9d-8093-b81c-cc2538d14aa8" class="" dir="auto">Linux está escrito principalmente en:</p><ul id="37e92e76-6b9d-8070-bca0-e1971e322f90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">C</li></ul><ul id="37e92e76-6b9d-80b6-ae19-f6196e50b323" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Assembler</li></ul><ul id="37e92e76-6b9d-8030-b21a-e991aa267855" class="bulleted-list" dir="auto"><li style="list-style-type:disc">algo de Rust (experimental)</li></ul><hr id="37e92e76-6b9d-809c-ad50-d135b5679d93" dir="auto"/><h1 id="37e92e76-6b9d-808a-b728-f75d56fa5d72" class="" dir="auto">3. Herramientas necesarias</h1><p id="37e92e76-6b9d-80a8-a77c-eba68ba57972" class="" dir="auto">Para construir el kernel necesitamos varias herramientas.</p><h2 id="37e92e76-6b9d-80c1-a795-fb04efad7976" class="" dir="auto">GCC</h2><p id="37e92e76-6b9d-80bf-a188-fcc0042b4321" class="" dir="auto">Compilador de C.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37e92e76-6b9d-8048-92de-d8691a74925e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">gcc programa.c</code></pre><p id="37e92e76-6b9d-8036-85f1-ff9676445396" class="" dir="auto">Transforma código C en código máquina.</p><hr id="37e92e76-6b9d-8003-8569-d04590bd8307" dir="auto"/><h2 id="37e92e76-6b9d-80f5-bb71-c969f3a3dabf" class="" dir="auto">AS</h2><p id="37e92e76-6b9d-80b7-b5f6-d7013d502a15" class="" dir="auto">Assembler.</p><pre id="37e92e76-6b9d-8076-8ccd-c38ee0b6fb34" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">as archivo.S</code></pre><p id="37e92e76-6b9d-803c-86aa-e69131e28a11" class="" dir="auto">Transforma assembler en código máquina.</p><hr id="37e92e76-6b9d-808b-bcbe-e75835037b6f" dir="auto"/><h2 id="37e92e76-6b9d-806b-a33c-e3136c73b973" class="" dir="auto">LD</h2><p id="37e92e76-6b9d-80b2-8f12-e1855fb292c8" class="" dir="auto">Linker.</p><p id="37e92e76-6b9d-8069-bb5c-c3792da90b04" class="" dir="auto">Une varios archivos objeto.</p><pre id="37e92e76-6b9d-80a9-96db-d72c67ff027b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ld archivo1.o archivo2.o</code></pre><hr id="37e92e76-6b9d-808f-94c8-c06db5ac0728" dir="auto"/><h2 id="37e92e76-6b9d-8009-b57b-ca7bad59d255" class="" dir="auto">Make</h2><p id="37e92e76-6b9d-806c-94a7-e7f72b0e024c" class="" dir="auto">La herramienta más importante.</p><p id="37e92e76-6b9d-8043-9b39-cebde32527de" class="" dir="auto">Automatiza todo el proceso de compilación.</p><hr id="37e92e76-6b9d-8051-ba13-d1fbff3018a8" dir="auto"/><h1 id="37e92e76-6b9d-806e-a089-e98cef449c3e" class="" dir="auto">4. ¿Qué significa compilar?</h1><p id="37e92e76-6b9d-80c7-b812-d344ab93f4cc" class="" dir="auto">Supongamos:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37e92e76-6b9d-8098-856c-d9dc87ecb35a" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int main() {
+   return 0;
+}</code></pre><p id="37e92e76-6b9d-8042-9a96-eeaf637c29b7" class="" dir="auto">No puede ejecutarse directamente.</p><p id="37e92e76-6b9d-80b8-b1b3-c2e0cbec957a" class="" dir="auto">Hay varias etapas.</p><hr id="37e92e76-6b9d-80ec-a723-c27e961fb863" dir="auto"/><h2 id="37e92e76-6b9d-80e2-9aab-e9f77533a24c" class="" dir="auto">Etapa 1: Compilación</h2><pre id="37e92e76-6b9d-8037-aca9-e9859bb6adf0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">gcc -c hola.c</code></pre><p id="37e92e76-6b9d-80b3-8505-d9f7fe0be4db" class="" dir="auto">Genera:</p><pre id="37e92e76-6b9d-806b-b7c8-c7d94310fc3e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hola.o</code></pre><p id="37e92e76-6b9d-80d1-bd3a-d7d184554741" class="" dir="auto">Archivo objeto.</p><hr id="37e92e76-6b9d-80c5-9035-c3de49984137" dir="auto"/><h2 id="37e92e76-6b9d-8017-8201-fcc9b00cb88b" class="" dir="auto">Etapa 2: Linkeo</h2><pre id="37e92e76-6b9d-8081-9344-f72a47e00a12" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">gcc hola.o -o hola</code></pre><p id="37e92e76-6b9d-8074-a033-c7894a9ef6bf" class="" dir="auto">Genera:</p><pre id="37e92e76-6b9d-8062-aa8e-d9bdca68dfdf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hola</code></pre><p id="37e92e76-6b9d-8064-850f-f26f2b12d0c8" class="" dir="auto">Ejecutable final.</p><hr id="37e92e76-6b9d-8094-8d96-ed13bece3248" dir="auto"/><h1 id="37e92e76-6b9d-80e2-be74-d67cfbfcdd59" class="" dir="auto">5. ¿Por qué existe Make?</h1><p id="37e92e76-6b9d-8098-b7ba-d4786074edbc" class="" dir="auto">Imaginemos un proyecto:</p><pre id="37e92e76-6b9d-8087-b05b-e697ec3993fb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">main.c
+cpu.c
+memoria.c
+disco.c
+red.c</code></pre><p id="37e92e76-6b9d-8063-820c-efc7d02f90ca" class="" dir="auto">Compilar todo manualmente sería horrible.</p><p id="37e92e76-6b9d-80e2-a606-eeaf9350391d" class="" dir="auto">Por eso existe:</p><pre id="37e92e76-6b9d-80e7-b66c-eb4e57d72050" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="37e92e76-6b9d-805b-986a-eab7409a3dce" class="" dir="auto">Make lee un archivo llamado:</p><pre id="37e92e76-6b9d-8057-b946-fd432d271429" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Makefile</code></pre><p id="37e92e76-6b9d-8047-ac45-dabff02d5eaf" class="" dir="auto">y sabe:</p><ul id="37e92e76-6b9d-80a0-96f4-c84f087bd286" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué compilar</li></ul><ul id="37e92e76-6b9d-80e5-bcb2-c9a81f8620e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cuándo recompilar</li></ul><ul id="37e92e76-6b9d-805b-b47a-f7b0e93ff66e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué depende de qué</li></ul><hr id="37e92e76-6b9d-8079-8b59-c2c8bbdf119a" dir="auto"/><h1 id="37e92e76-6b9d-8083-ad64-fced905a351c" class="" dir="auto">6. Cómo funciona un Makefile</h1><p id="37e92e76-6b9d-8020-94d2-f4a7c15e1384" class="" dir="auto">Ejemplo simple:</p><pre id="37e92e76-6b9d-8025-a078-f36efb091789" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">programa: main.c
+    gcc main.c -o programa</code></pre><hr id="37e92e76-6b9d-808a-b7f6-cd906a2e72e8" dir="auto"/><h3 id="37e92e76-6b9d-8063-b330-e9e2fdfb48c1" class="" dir="auto">Traducción</h3><p id="37e92e76-6b9d-8097-8389-d0abeb8979fc" class="" dir="auto">&quot;Para generar programa necesito main.c&quot;</p><p id="37e92e76-6b9d-8026-856a-e4c43bab0472" class="" dir="auto">Si main.c cambia:</p><pre id="37e92e76-6b9d-8024-9c34-de11449ab5bd" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="37e92e76-6b9d-809c-99bb-d8c59673905b" class="" dir="auto">recompila.</p><p id="37e92e76-6b9d-801a-8ef2-ceda4109ebc7" class="" dir="auto">Si no cambia:</p><pre id="37e92e76-6b9d-80ee-9bda-da1977ca4580" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="37e92e76-6b9d-802d-ae66-d6236ca622bb" class="" dir="auto">no hace nada.</p><hr id="37e92e76-6b9d-80a9-97d2-fded1916255b" dir="auto"/><p id="37e92e76-6b9d-8018-afb8-e108863fea42" class="" dir="auto">Eso ahorra muchísimo tiempo en proyectos grandes como Linux.</p><hr id="37e92e76-6b9d-80cb-93e9-dcbe17f83285" dir="auto"/><h1 id="37e92e76-6b9d-8013-8450-f631f15f8542" class="" dir="auto">7. Targets importantes</h1><p id="37e92e76-6b9d-80a1-ba18-cf5666125b8e" class="" dir="auto">La clase menciona varios.</p><h2 id="37e92e76-6b9d-8059-8eb1-fa5870e6cf01" class="" dir="auto">all</h2><p id="37e92e76-6b9d-80e3-8aec-ec13bb177a44" class="" dir="auto">Construye todo.</p><pre id="37e92e76-6b9d-801a-98a0-c1e8a2c76c89" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="37e92e76-6b9d-8015-897b-eb0d89d77cae" class="" dir="auto">o</p><pre id="37e92e76-6b9d-8014-a1c8-e7e27c6607c2" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make all</code></pre><hr id="37e92e76-6b9d-805f-b429-cb0367c60041" dir="auto"/><h2 id="37e92e76-6b9d-8012-906c-fe65fb93935c" class="" dir="auto">clean</h2><p id="37e92e76-6b9d-80f8-839b-c556c909b29f" class="" dir="auto">Borra archivos generados.</p><pre id="37e92e76-6b9d-80dd-9ccb-e3a681e13fc0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make clean</code></pre><hr id="37e92e76-6b9d-8000-bffe-fa4184a6037a" dir="auto"/><h2 id="37e92e76-6b9d-804d-a59b-f15f62e0bb23" class="" dir="auto">help</h2><p id="37e92e76-6b9d-8028-ad5b-cabee839f964" class="" dir="auto">Muestra ayuda.</p><pre id="37e92e76-6b9d-808a-9810-fa75f26125b5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make help</code></pre><hr id="37e92e76-6b9d-80c0-9734-ca84c43a119b" dir="auto"/><h1 id="37e92e76-6b9d-8003-90b4-fd92c94c9ecf" class="" dir="auto">8. El proceso completo de compilación del kernel</h1><p id="37e92e76-6b9d-80b5-aafa-e2cd10a1073a" class="" dir="auto">Este es el corazón de la clase.</p><p id="37e92e76-6b9d-80ad-bff2-fe1d2592f119" class="" dir="auto">Memorizá esta secuencia:</p><pre id="37e92e76-6b9d-801b-96ef-f3225098706a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1 Descargar código
+2 Configurar
+3 Compilar
+4 Instalar kernel
+5 Instalar módulos
+6 Crear initramfs
+7 Actualizar GRUB
+8 Reiniciar</code></pre><hr id="37e92e76-6b9d-80be-a827-f09c97d47e82" dir="auto"/><h1 id="37e92e76-6b9d-8098-83d3-dbbacbb0876d" class="" dir="auto">9. Obtener el código fuente</h1><p id="37e92e76-6b9d-80ea-94d5-f0d52d828c82" class="" dir="auto">Se descarga desde:</p><p id="37e92e76-6b9d-8067-a57d-db307dce206a" class="" dir="auto"><a href="https://www.kernel.org/?utm_source=chatgpt.com">kernel.org</a></p><p id="37e92e76-6b9d-809f-b10b-ec69961a707b" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-80c7-b488-e4e9148d14cb" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">wget https://kernel.org/pub/linux/kernel/v6.x/linux-6.13.tar.xz</code></pre><hr id="37e92e76-6b9d-80a4-865c-e177cfe92269" dir="auto"/><h1 id="37e92e76-6b9d-803b-904b-c4ee90a246f9" class="" dir="auto">10. Verificación criptográfica</h1><p id="37e92e76-6b9d-8080-a277-caffec78f532" class="" dir="auto">Tema importante de seguridad.</p><p id="37e92e76-6b9d-8073-9735-d1e4c5131b94" class="" dir="auto">Cuando descargás un kernel:</p><p id="37e92e76-6b9d-8054-8178-ff9d31a16743" class="" dir="auto">¿Cómo sabés que nadie lo modificó?</p><p id="37e92e76-6b9d-805e-b035-ffeb65091aff" class="" dir="auto">Usando:</p><pre id="37e92e76-6b9d-803b-8a24-ec91cb4ea761" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">gpg</code></pre><p id="37e92e76-6b9d-8095-81f0-f3d9da64d53d" class="" dir="auto">Se verifica la firma digital.</p><p id="37e92e76-6b9d-8059-8e18-f8fdb6bb1bd2" class="" dir="auto">Si coincide:</p><pre id="37e92e76-6b9d-80f5-87e8-c4b6a6c48b0c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Firma correcta</code></pre><p id="37e92e76-6b9d-80ac-bcd7-c8c1fcd66b65" class="" dir="auto">sabés que el archivo es auténtico.</p><hr id="37e92e76-6b9d-809a-a8d2-f513cc6ae1fa" dir="auto"/><h1 id="37e92e76-6b9d-80ce-80e6-f7ec96b75725" class="" dir="auto">11. Árbol de código fuente</h1><p id="37e92e76-6b9d-801a-a5e9-c2001bb83eaa" class="" dir="auto">Cuando descomprimís el kernel aparece una estructura enorme.</p><pre id="37e92e76-6b9d-80a4-90b8-eeafb74f4b1e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">linux/
+ ├─ arch/
+ ├─ drivers/
+ ├─ fs/
+ ├─ kernel/
+ ├─ mm/
+ └─ net/</code></pre><p id="37e92e76-6b9d-8029-abcb-c61f658b701c" class="" dir="auto">Cada directorio corresponde a una parte del SO.</p><hr id="37e92e76-6b9d-80be-831f-f5fa282c581e" dir="auto"/><h1 id="37e92e76-6b9d-80b2-8f63-cb452137f779" class="" dir="auto">12. Configuración del kernel</h1><p id="37e92e76-6b9d-800c-a4da-c9148f112ced" class="" dir="auto">Antes de compilar hay que decidir:</p><blockquote id="37e92e76-6b9d-80e0-b987-ea3a09f5ed8a" class="" dir="auto">¿Qué funcionalidades quiero incluir?</blockquote><p id="37e92e76-6b9d-808a-a7be-d14e3390bff2" class="" dir="auto">Eso se guarda en:</p><pre id="37e92e76-6b9d-80a0-aae9-c6c562f094ba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">.config</code></pre><hr id="37e92e76-6b9d-80a9-bf02-cb77c24313d3" dir="auto"/><h1 id="37e92e76-6b9d-80ed-b1a2-c4f46ffae8b4" class="" dir="auto">13. make menuconfig</h1><p id="37e92e76-6b9d-80a3-b191-cfc296cbff44" class="" dir="auto">Es la herramienta más utilizada.</p><pre id="37e92e76-6b9d-8059-9209-f461e8016682" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make menuconfig</code></pre><p id="37e92e76-6b9d-802f-aa80-dda81cb1f2f8" class="" dir="auto">Abre una interfaz en terminal.</p><p id="37e92e76-6b9d-8074-934e-e6c20ba91584" class="" dir="auto">Permite:</p><ul id="37e92e76-6b9d-8044-8eff-c8a806d49b0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">activar drivers</li></ul><ul id="37e92e76-6b9d-809a-91e1-e85932a32366" class="bulleted-list" dir="auto"><li style="list-style-type:disc">desactivar drivers</li></ul><ul id="37e92e76-6b9d-801b-b2a9-e5b3e707ff52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">agregar sistemas de archivos</li></ul><ul id="37e92e76-6b9d-8073-af04-e9858264acb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configurar opciones</li></ul><hr id="37e92e76-6b9d-803c-9341-d4f4e223720c" dir="auto"/><h1 id="37e92e76-6b9d-80e9-901e-f40a2734651e" class="" dir="auto">14. ¿Qué guarda .config?</h1><p id="37e92e76-6b9d-8043-830f-d0e76aa5bc6d" class="" dir="auto">Miles de opciones.</p><p id="37e92e76-6b9d-8006-bf21-d79ed91db293" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-807f-baa9-c2b852d5c6c5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONFIG_BTRFS_FS=y</code></pre><p id="37e92e76-6b9d-80d1-9737-d26ddf467839" class="" dir="auto">Significa:</p><pre id="37e92e76-6b9d-80c1-a151-d4869854d067" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Compilar soporte BTRFS</code></pre><hr id="37e92e76-6b9d-80a7-b820-e5711cb99391" dir="auto"/><p id="37e92e76-6b9d-8051-ab7a-ea3ca92062f3" class="" dir="auto">Otro ejemplo:</p><pre id="37e92e76-6b9d-80c5-92cd-c35b3f1058ef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONFIG_USB=y</code></pre><p id="37e92e76-6b9d-800c-a245-ca04c1478633" class="" dir="auto">Significa:</p><pre id="37e92e76-6b9d-8062-8bc7-e95318eebc7c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Compilar soporte USB</code></pre><hr id="37e92e76-6b9d-80e6-b9f0-e26c52c2a1bd" dir="auto"/><h1 id="37e92e76-6b9d-80c9-b90e-da338c4d0c15" class="" dir="auto">15. Módulos del kernel</h1><p id="37e92e76-6b9d-8092-907f-da68f22f8a6c" class="" dir="auto">Pregunta típica de examen.</p><h2 id="37e92e76-6b9d-807e-b466-f83a3d7395db" class="" dir="auto">¿Qué es un módulo?</h2><p id="37e92e76-6b9d-8007-8347-fdaec1d1705b" class="" dir="auto">Un fragmento de código que puede cargarse dinámicamente.</p><pre id="37e92e76-6b9d-8014-b5f0-c10cf7ce8302" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel
+   +
+Módulo</code></pre><hr id="37e92e76-6b9d-8021-87b5-e6885f691512" dir="auto"/><p id="37e92e76-6b9d-802c-ab62-c05dd36ff4b8" class="" dir="auto">Ejemplos:</p><ul id="37e92e76-6b9d-804f-bf9f-e8f2617abbb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver WiFi</li></ul><ul id="37e92e76-6b9d-8006-86a4-ccb366f93f89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver USB</li></ul><ul id="37e92e76-6b9d-80ab-b83e-ecbf991ab1c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver de video</li></ul><hr id="37e92e76-6b9d-806a-ac32-d95fb6f09626" dir="auto"/><h1 id="37e92e76-6b9d-80c8-9806-cdddf6b4623a" class="" dir="auto">Ventaja</h1><p id="37e92e76-6b9d-8023-b812-e722259f8f8e" class="" dir="auto">No hace falta reiniciar.</p><p id="37e92e76-6b9d-8088-b2e2-deccf83e01d5" class="" dir="auto">Podemos cargarlo:</p><pre id="37e92e76-6b9d-807c-b6d0-fef511fccd9e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">modprobe</code></pre><p id="37e92e76-6b9d-802c-bd06-d5716c913300" class="" dir="auto">o descargarlo:</p><pre id="37e92e76-6b9d-80d4-bd4d-f2779917a886" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">rmmod</code></pre><hr id="37e92e76-6b9d-80ed-8246-e4ea44f850dc" dir="auto"/><h1 id="37e92e76-6b9d-8030-a320-eca8c9bae4b6" class="" dir="auto">¿Dónde están?</h1><pre id="37e92e76-6b9d-800f-9c1b-f210cfabeb3d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">/lib/modules</code></pre><hr id="37e92e76-6b9d-8036-9fa2-d1e25d8c00e9" dir="auto"/><h1 id="37e92e76-6b9d-807a-958e-d57ebd5b4e37" class="" dir="auto">Ver módulos cargados</h1><pre id="37e92e76-6b9d-80ef-a2e9-ca13665329c4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">lsmod</code></pre><hr id="37e92e76-6b9d-80e9-ba7f-de937478891e" dir="auto"/><h1 id="37e92e76-6b9d-8098-8031-ff73f9a9b7f1" class="" dir="auto">16. Built-in vs Módulo</h1><p id="37e92e76-6b9d-8019-8a26-e38611cae738" class="" dir="auto">Muy preguntable.</p><h2 id="37e92e76-6b9d-8031-ac4f-fdd25a6e10ef" class="" dir="auto">Built-in</h2><p id="37e92e76-6b9d-8067-86d7-e3e30edd286c" class="" dir="auto">El código queda dentro del kernel.</p><pre id="37e92e76-6b9d-80b2-87d6-c5c38766246b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel gigante</code></pre><p id="37e92e76-6b9d-8003-b4cb-ec5f52ccc460" class="" dir="auto">Ventajas:</p><ul id="37e92e76-6b9d-80f6-b6c3-c3e770632366" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más rápido</li></ul><ul id="37e92e76-6b9d-80bf-844f-ed0d433abc03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disponible desde el arranque</li></ul><p id="37e92e76-6b9d-805b-b6a1-cdaa19715a41" class="" dir="auto">Desventajas:</p><ul id="37e92e76-6b9d-80e1-b03a-cf9ebfc1a6c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ocupa más memoria</li></ul><hr id="37e92e76-6b9d-80c9-b84c-d57b764ad626" dir="auto"/><h2 id="37e92e76-6b9d-8096-aa85-e02a0b9e8dcc" class="" dir="auto">Módulo</h2><p id="37e92e76-6b9d-8055-ba8e-ccb3631ec9f1" class="" dir="auto">Se carga cuando hace falta.</p><p id="37e92e76-6b9d-80d6-bba8-dfc462940143" class="" dir="auto">Ventajas:</p><ul id="37e92e76-6b9d-80c2-b7d6-dddb31128696" class="bulleted-list" dir="auto"><li style="list-style-type:disc">kernel más chico</li></ul><ul id="37e92e76-6b9d-80c7-8366-cf7b98b6b406" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menos memoria</li></ul><p id="37e92e76-6b9d-80eb-adec-c67351a47f6e" class="" dir="auto">Desventajas:</p><ul id="37e92e76-6b9d-80dd-bb0b-f7f547b29bb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hay que cargarlo</li></ul><hr id="37e92e76-6b9d-8076-a880-fb3e2e54febc" dir="auto"/><h1 id="37e92e76-6b9d-80b3-94a0-efd272242a2b" class="" dir="auto">17. Parches (patches)</h1><p id="37e92e76-6b9d-8011-8dec-eb518816cdba" class="" dir="auto">Supongamos que tenés:</p><pre id="37e92e76-6b9d-80e8-90f8-e9f8030f2e62" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Linux 6.13.0</code></pre><p id="37e92e76-6b9d-809f-af59-fde84e3b3af9" class="" dir="auto">y sale:</p><pre id="37e92e76-6b9d-80d0-a762-cb63d391c842" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Linux 6.13.7</code></pre><p id="37e92e76-6b9d-80fa-8a56-cfb514f545b3" class="" dir="auto">Podés:</p><ul id="37e92e76-6b9d-807e-8f4b-fad3c2df1f35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">descargar todo de nuevo</li></ul><p id="37e92e76-6b9d-8026-9386-e78779dbebc5" class="" dir="auto">o</p><ul id="37e92e76-6b9d-8095-8902-d64f5907d1c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">descargar sólo las diferencias</li></ul><p id="37e92e76-6b9d-8031-9d9a-cc80559bf48b" class="" dir="auto">Eso es un patch.</p><hr id="37e92e76-6b9d-80a5-9a3d-e40a8f1a0b29" dir="auto"/><p id="37e92e76-6b9d-80e7-935b-c0ef9c75affa" class="" dir="auto">Se aplica con:</p><pre id="37e92e76-6b9d-8085-b26f-f0cbf6b100d2" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">patch</code></pre><p id="37e92e76-6b9d-8053-b2cc-e3cb8687e0b5" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-80d1-8493-ef84cc60cc86" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">xzcat patch.xz | patch -p1</code></pre><hr id="37e92e76-6b9d-8046-8ece-d35a46770a93" dir="auto"/><h1 id="37e92e76-6b9d-802c-9012-dfe79c4cc8e9" class="" dir="auto">18. Qué pide el TP</h1><p id="37e92e76-6b9d-8036-a2c9-d98bd3ccac3b" class="" dir="auto">La diapositiva lo dice explícitamente.</p><p id="37e92e76-6b9d-8079-8f93-c9b7327cf710" class="" dir="auto">Hay que habilitar:</p><h3 id="37e92e76-6b9d-804a-8f9a-e95120cd4e40" class="" dir="auto">BTRFS</h3><p id="37e92e76-6b9d-802d-be86-c343ff11b574" class="" dir="auto">Sistema de archivos moderno.</p><pre id="37e92e76-6b9d-80f2-868b-e98ac0db7235" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">File Systems
+ └── BTRFS</code></pre><hr id="37e92e76-6b9d-803a-a568-dfb8400df003" dir="auto"/><h3 id="37e92e76-6b9d-807e-8277-d1f479514d9e" class="" dir="auto">Loopback Device</h3><pre id="37e92e76-6b9d-80a7-a692-f18c9ea1ac4d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Device Drivers
+ └── Block Devices
+      └── Loopback</code></pre><hr id="37e92e76-6b9d-806d-8710-f0f904094b88" dir="auto"/><h1 id="37e92e76-6b9d-8069-9b3a-cf33f51c7bf0" class="" dir="auto">19. Compilación del kernel</h1><p id="37e92e76-6b9d-80d9-bcc6-f768f2dfad61" class="" dir="auto">Cuando todo está configurado:</p><pre id="37e92e76-6b9d-80cf-ad94-c63c79fbb522" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="37e92e76-6b9d-80e7-9369-cea7d30c503b" class="" dir="auto">Esto:</p><ul id="37e92e76-6b9d-8065-ad70-e894907c83eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">lee .config</li></ul><ul id="37e92e76-6b9d-8054-b803-fa87ea399d1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compila miles de archivos</li></ul><ul id="37e92e76-6b9d-80d7-9da5-c73197284eb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">genera la imagen del kernel</li></ul><p id="37e92e76-6b9d-80c0-b421-c83b64376840" class="" dir="auto">Puede tardar bastante.</p><hr id="37e92e76-6b9d-8040-8244-c2bfc3ccb0f3" dir="auto"/><p id="37e92e76-6b9d-8007-9a2a-cf3be54a3ea1" class="" dir="auto">Para aprovechar varios núcleos:</p><pre id="37e92e76-6b9d-806e-9238-fe9eafbc9c97" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make -j8</code></pre><p id="37e92e76-6b9d-8074-bf50-e3e3c1077fa1" class="" dir="auto">o</p><pre id="37e92e76-6b9d-807f-9384-ce77595c687e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make -j$(nproc)</code></pre><hr id="37e92e76-6b9d-80d2-be2b-de10bb42bd4d" dir="auto"/><h1 id="37e92e76-6b9d-801a-95d0-ce0d3b122d84" class="" dir="auto">20. Compilar módulos</h1><pre id="37e92e76-6b9d-807d-9610-eab6b4d541b6" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make modules</code></pre><p id="37e92e76-6b9d-80e5-b531-f8d72ba23331" class="" dir="auto">Compila todos los módulos seleccionados.</p><hr id="37e92e76-6b9d-800b-95eb-d09487cc9b92" dir="auto"/><h1 id="37e92e76-6b9d-80da-b026-e1eb7a6d43bf" class="" dir="auto">21. Instalar el kernel</h1><p id="37e92e76-6b9d-804a-aa9c-f36e16726375" class="" dir="auto">Una vez compilado:</p><pre id="37e92e76-6b9d-80ba-86ab-f593661e1761" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sudo make install</code></pre><p id="37e92e76-6b9d-808f-b18d-e84a9129df63" class="" dir="auto">Copia archivos a:</p><pre id="37e92e76-6b9d-80aa-b590-e62095b18434" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/boot</code></pre><hr id="37e92e76-6b9d-808b-abe5-fcf3a4824f5f" dir="auto"/><p id="37e92e76-6b9d-8034-9a2b-fe1fb657334d" class="" dir="auto">Los archivos más importantes son:</p><pre id="37e92e76-6b9d-800a-afeb-f48a070055b0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">vmlinuz
+System.map
+config</code></pre><hr id="37e92e76-6b9d-8050-9611-d88b94653f27" dir="auto"/><h2 id="37e92e76-6b9d-8022-80b3-d9f942930e03" class="" dir="auto">¿Qué es vmlinuz?</h2><p id="37e92e76-6b9d-809b-82df-c4f8a63c5efa" class="" dir="auto">Es la imagen comprimida del kernel.</p><p id="37e92e76-6b9d-801f-bd5c-c770f3729aee" class="" dir="auto">Es el archivo que GRUB cargará.</p><hr id="37e92e76-6b9d-804e-8410-d763bdfccb8c" dir="auto"/><h1 id="37e92e76-6b9d-80d1-9fea-c20cbc741b7e" class="" dir="auto">22. Instalar módulos</h1><pre id="37e92e76-6b9d-80e9-8d19-fd7cda18b02e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sudo make modules_install</code></pre><p id="37e92e76-6b9d-80df-9b3f-ff07af97f05e" class="" dir="auto">Los copia a:</p><pre id="37e92e76-6b9d-8029-be1c-c11aaf55a13f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/lib/modules/version</code></pre><hr id="37e92e76-6b9d-8032-b3aa-de61b51547a2" dir="auto"/><h1 id="37e92e76-6b9d-8020-bd88-ebe94641a64f" class="" dir="auto">23. Initramfs</h1><p id="37e92e76-6b9d-8011-bc3d-f111a9b01a30" class="" dir="auto">Tema importante para entender el arranque.</p><h2 id="37e92e76-6b9d-80c1-88d6-eb74d65528a0" class="" dir="auto">Problema</h2><p id="37e92e76-6b9d-80f1-bc36-c8b17012c51c" class="" dir="auto">Cuando el kernel arranca todavía no sabe:</p><ul id="37e92e76-6b9d-80a1-9665-f6ab76807b65" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dónde está el disco raíz</li></ul><ul id="37e92e76-6b9d-800f-aed2-e8bb0a07a2c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué drivers necesita</li></ul><hr id="37e92e76-6b9d-80aa-8569-f365dd3d5801" dir="auto"/><p id="37e92e76-6b9d-8067-85e0-f125de209b59" class="" dir="auto">Entonces carga primero:</p><pre id="37e92e76-6b9d-8010-90ee-ea2dd8e94503" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">initramfs</code></pre><p id="37e92e76-6b9d-80b0-91f3-cc4ea5334f90" class="" dir="auto">Un mini sistema de archivos temporal.</p><p id="37e92e76-6b9d-8071-ac9c-cdbfeff0d286" class="" dir="auto">Contiene:</p><ul id="37e92e76-6b9d-8080-b816-c226b6bb0ef1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers</li></ul><ul id="37e92e76-6b9d-8053-a534-f86ef9f4d72b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scripts</li></ul><ul id="37e92e76-6b9d-8035-b030-e81dd0f9b297" class="bulleted-list" dir="auto"><li style="list-style-type:disc">módulos esenciales</li></ul><hr id="37e92e76-6b9d-800a-967c-ed5822c26e81" dir="auto"/><p id="37e92e76-6b9d-8039-b08d-c1d725cbd70f" class="" dir="auto">Se genera con:</p><pre id="37e92e76-6b9d-8053-a8fd-e1f7413e3a7b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">mkinitramfs</code></pre><hr id="37e92e76-6b9d-80b2-963f-eecb140540ef" dir="auto"/><h1 id="37e92e76-6b9d-8069-84aa-c5ed0ea51269" class="" dir="auto">24. GRUB</h1><p id="37e92e76-6b9d-80d2-bd95-c2d79ed399bc" class="" dir="auto">GRUB es el bootloader.</p><p id="37e92e76-6b9d-805b-ba96-df2e484aaf2b" class="" dir="auto">Secuencia completa:</p><pre id="37e92e76-6b9d-8043-879e-deb969ae8b2b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">BIOS/UEFI
+     ↓
+GRUB
+     ↓
+Kernel
+     ↓
+Initramfs
+     ↓
+Sistema Linux</code></pre><hr id="37e92e76-6b9d-8023-b16b-f76dd1361715" dir="auto"/><p id="37e92e76-6b9d-80fc-bbd5-c68603264876" class="" dir="auto">Después de instalar un kernel nuevo:</p><pre id="37e92e76-6b9d-80aa-b755-e3a47287b47b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">update-grub2</code></pre><p id="37e92e76-6b9d-80bb-8000-cf82aac64463" class="" dir="auto">GRUB detecta la nueva versión.</p><hr id="37e92e76-6b9d-8093-9acc-f4e2daf1bf3d" dir="auto"/><h1 id="37e92e76-6b9d-80ad-85d0-e814fc4a8ef7" class="" dir="auto">25. Verificaciones finales</h1><p id="37e92e76-6b9d-8048-adb6-c59e13c1b93e" class="" dir="auto">Antes de reiniciar:</p><p id="37e92e76-6b9d-80d7-a1be-c3b423706bdd" class="" dir="auto">Verificar kernel:</p><pre id="37e92e76-6b9d-8027-8309-fd83a9701662" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ls /boot</code></pre><hr id="37e92e76-6b9d-804d-ac3f-d1abb69667ab" dir="auto"/><p id="37e92e76-6b9d-80ef-b1a3-d29e3bbce00d" class="" dir="auto">Verificar módulos:</p><pre id="37e92e76-6b9d-8061-8d47-d74253aeef1f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ls /lib/modules</code></pre><hr id="37e92e76-6b9d-801e-807a-cae2395c2d4a" dir="auto"/><p id="37e92e76-6b9d-80cb-9bd9-fa2230ab35fa" class="" dir="auto">Verificar GRUB:</p><pre id="37e92e76-6b9d-80a7-902e-f23c634dc403" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cat /boot/grub/grub.cfg</code></pre><hr id="37e92e76-6b9d-8097-b208-c347b98ab493" dir="auto"/><h1 id="37e92e76-6b9d-8078-9e46-dfb5a1e4cdc3" class="" dir="auto">Resumen para examen</h1><p id="37e92e76-6b9d-808a-9829-fc619e8e98ad" class="" dir="auto">Si tu profesor te pregunta &quot;explique el proceso de compilación del kernel Linux&quot;, la respuesta ideal sería:</p><pre id="37e92e76-6b9d-8096-9f61-f03ef9adf3f1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1. Descargar código fuente.
+2. Verificar firmas.
+3. Descomprimir código.
+4. Configurar mediante .config (menuconfig).
+5. Seleccionar soporte built-in o módulos.
+6. Compilar con make.
+7. Compilar e instalar módulos.
+8. Instalar el kernel en /boot.
+9. Crear initramfs.
+10. Actualizar GRUB.
+11. Reiniciar y probar.</code></pre><p id="37e92e76-6b9d-8008-b756-c5946ceb7c8f" class="" dir="auto">Y los conceptos más importantes de esta clase son:</p><ul id="37e92e76-6b9d-80f8-9e3b-cec8404c123c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GCC, assembler y linker.</li></ul><ul id="37e92e76-6b9d-80cc-96e7-e5fdf37e09d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Make y Makefile.</li></ul><ul id="37e92e76-6b9d-8071-83d0-fd6219950498" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Archivo .config.</li></ul><ul id="37e92e76-6b9d-8050-a70f-f21c2d9c9a54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Módulos del kernel.</li></ul><ul id="37e92e76-6b9d-8080-8227-dfe33c64986f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Built-in vs módulo.</li></ul><ul id="37e92e76-6b9d-80a5-b609-d47a78168e6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Patch.</li></ul><ul id="37e92e76-6b9d-800d-b9f0-f628492db670" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Initramfs.</li></ul><ul id="37e92e76-6b9d-80e2-a163-f0a8f4bd1d1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GRUB.</li></ul><ul id="37e92e76-6b9d-80ea-b1c0-fd9b9f3acc50" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pasos de compilación del kernel Linux.</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

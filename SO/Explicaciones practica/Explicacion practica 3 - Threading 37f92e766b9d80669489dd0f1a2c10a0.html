@@ -1,0 +1,826 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 3 - Threading</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37f92e76-6b9d-8066-9489-dd0f1a2c10a0" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 3 - Threading</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37f92e76-6b9d-8044-b8ca-c00cef9591c2" class="" dir="auto">Esta clase es clave porque introduce uno de los temas más importantes de Sistemas Operativos:</p><blockquote id="37f92e76-6b9d-8004-8824-d30b75b2a231" class="" dir="auto"><strong>Concurrencia y paralelismo mediante procesos e hilos (threads).</strong></blockquote><p id="37f92e76-6b9d-806b-8e84-d2ce3b7538b3" class="" dir="auto">La idea central es entender:</p><ul id="37f92e76-6b9d-80be-bed6-e00ea3f4192c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué diferencia hay entre un <strong>proceso</strong> y un <strong>thread</strong>.</li></ul><ul id="37f92e76-6b9d-8086-976f-c85ed1eb391d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué son los <strong>Kernel Level Threads (KLT)</strong>.</li></ul><ul id="37f92e76-6b9d-801f-9a22-f7061205624d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué son los <strong>User Level Threads (ULT)</strong>.</li></ul><ul id="37f92e76-6b9d-8023-9b3f-c8373422b83a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cuándo existe paralelismo real y cuándo no.</li></ul><hr id="37f92e76-6b9d-8030-b812-c4107beaf5f9" dir="auto"/><h1 id="37f92e76-6b9d-80e0-b8ff-cc1dbdb42525" class="" dir="auto">1. Procesos: repasando conceptos</h1><p id="37f92e76-6b9d-80cc-acfe-cd7ed7ab3451" class="" dir="auto">La clase comienza repasando procesos porque los threads nacen justamente para solucionar algunas limitaciones de los procesos.</p><hr id="37f92e76-6b9d-80a0-96ea-e79dbd70dbe7" dir="auto"/><h2 id="37f92e76-6b9d-8061-b33d-e8c7a3494f3d" class="" dir="auto">¿Qué es un proceso?</h2><p id="37f92e76-6b9d-802e-b145-ed63b6387acc" class="" dir="auto">Un proceso es:</p><blockquote id="37f92e76-6b9d-8085-ae33-c535a2d74df6" class="" dir="auto">Un programa en ejecución administrado por el Sistema Operativo.</blockquote><p id="37f92e76-6b9d-8065-9688-f718220155e7" class="" dir="auto">Ejemplos:</p><ul id="37f92e76-6b9d-80fe-b849-d2d95aa71d2a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chrome</li></ul><ul id="37f92e76-6b9d-80e1-99fe-f576d1858893" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Firefox</li></ul><ul id="37f92e76-6b9d-80ec-8710-ddc35ec34547" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VSCode</li></ul><ul id="37f92e76-6b9d-809c-896a-c946274aca34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tu programa en C</li></ul><p id="37f92e76-6b9d-80c0-a89c-e9e45299703f" class="" dir="auto">Cada proceso tiene:</p><ul id="37f92e76-6b9d-8063-9db4-f95e81ce4a0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID (Process ID)</li></ul><ul id="37f92e76-6b9d-8053-9597-f0a538ab02a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">espacio de memoria propio</li></ul><ul id="37f92e76-6b9d-80ef-9cda-dc30867e8761" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos abiertos</li></ul><ul id="37f92e76-6b9d-80c0-8259-d17d2f3bf68e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contexto de ejecución</li></ul><hr id="37f92e76-6b9d-806a-86d3-d63c939ea7b4" dir="auto"/><h1 id="37f92e76-6b9d-8081-b06e-edb249cec8cf" class="" dir="auto">2. Paralelismo en procesos</h1><p id="37f92e76-6b9d-8021-ab57-d797b0b142ca" class="" dir="auto">La diapositiva menciona que los procesos pueden ejecutarse simultáneamente si existen varios procesadores o núcleos.</p><p id="37f92e76-6b9d-8018-aca6-c7d77139b9d0" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37f92e76-6b9d-80dc-8413-edfd822d8bd0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU Core 1      CPU Core 2
+
+Proceso A       Proceso B</code></pre><p id="37f92e76-6b9d-80ef-aece-ef8db8e45f48" class="" dir="auto">Los dos avanzan al mismo tiempo.</p><hr id="37f92e76-6b9d-808a-85a9-c425dc163e54" dir="auto"/><h1 id="37f92e76-6b9d-802c-a3f2-c8fc26af4bce" class="" dir="auto">3. ¿Los procesos comparten memoria?</h1><p id="37f92e76-6b9d-80ce-93f7-f0c8cc1a17cf" class="" dir="auto">Por defecto:</p><pre id="37f92e76-6b9d-80c4-bfb1-df4cc3fb4536" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">NO</code></pre><p id="37f92e76-6b9d-8028-a4c3-c69244daeff0" class="" dir="auto">Cada proceso tiene su propio espacio de direcciones.</p><hr id="37f92e76-6b9d-801e-9a51-fc975786158c" dir="auto"/><p id="37f92e76-6b9d-806c-af3e-f258001f77c5" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-80e0-a495-ff22e4655bf4" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int contador = 10;</code></pre><p id="37f92e76-6b9d-8034-a461-d77ea1c69d78" class="" dir="auto">Proceso A:</p><pre id="37f92e76-6b9d-80dc-a8bb-f8ca15b5abc3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">contador = 10</code></pre><p id="37f92e76-6b9d-8053-9a7b-c38c348cedea" class="" dir="auto">Proceso B:</p><pre id="37f92e76-6b9d-809b-b93b-dfef9ed2952b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">contador = 10</code></pre><p id="37f92e76-6b9d-8085-b724-fd235d7f842d" class="" dir="auto">Son copias independientes.</p><hr id="37f92e76-6b9d-807f-a629-c8f650e21567" dir="auto"/><h1 id="37f92e76-6b9d-8056-aabb-e2fb3e7d4c6e" class="" dir="auto">4. fork() y Copy-On-Write (COW)</h1><p id="37f92e76-6b9d-805c-94b0-cef583481d12" class="" dir="auto">Cuando hacemos:</p><pre id="37f92e76-6b9d-8064-aed8-efb2539b1934" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">fork();</code></pre><p id="37f92e76-6b9d-80bf-8014-e99e24963170" class="" dir="auto">el kernel crea un nuevo proceso.</p><hr id="37f92e76-6b9d-802b-8566-cd8f0c03aa5d" dir="auto"/><h2 id="37f92e76-6b9d-8063-9190-c67b1f212edc" class="" dir="auto">¿Copia toda la memoria?</h2><p id="37f92e76-6b9d-80ea-a6ab-e319da99acd0" class="" dir="auto">No.</p><p id="37f92e76-6b9d-80b7-9902-d6699f7945ff" class="" dir="auto">Linux usa:</p><pre id="37f92e76-6b9d-806b-9569-d2cde1976385" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Copy-On-Write</code></pre><p id="37f92e76-6b9d-80a2-9327-cdd482166316" class="" dir="auto">(COW)</p><hr id="37f92e76-6b9d-8064-8414-c16663e8816b" dir="auto"/><h3 id="37f92e76-6b9d-80e3-8a66-c882c37f869a" class="" dir="auto">Idea</h3><p id="37f92e76-6b9d-8041-a369-fad17cd3d330" class="" dir="auto">Inicialmente:</p><pre id="37f92e76-6b9d-80dd-b43f-f57beefc19ec" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Padre
+  ↓
+Página de memoria
+
+Hijo
+  ↑</code></pre><p id="37f92e76-6b9d-8083-a23e-e2c42265f6d0" class="" dir="auto">Ambos apuntan a la misma página.</p><hr id="37f92e76-6b9d-80f4-b733-cdbee0653e1a" dir="auto"/><p id="37f92e76-6b9d-80f1-862a-de43ba0d7db5" class="" dir="auto">Si uno intenta escribir:</p><pre id="37f92e76-6b9d-80ee-9b62-ea9808862a63" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel
+   ↓
+Duplica la página</code></pre><p id="37f92e76-6b9d-8086-8580-f97b81f5e783" class="" dir="auto">Recién ahí aparecen dos copias distintas.</p><hr id="37f92e76-6b9d-80d4-80c3-e8219e5b6de7" dir="auto"/><h1 id="37f92e76-6b9d-802b-9a0c-f6e88136b8bb" class="" dir="auto">5. Comunicación entre procesos (IPC)</h1><p id="37f92e76-6b9d-809e-a47a-f7a8b7139e32" class="" dir="auto">Como los procesos no comparten memoria normalmente, necesitan mecanismos de comunicación.</p><hr id="37f92e76-6b9d-804e-bec5-e7ac97683183" dir="auto"/><h2 id="37f92e76-6b9d-80b0-8f68-dc64a5627eeb" class="" dir="auto">Pipes</h2><pre id="37f92e76-6b9d-8030-9158-ee8992f8ee99" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso A
+     ↓
+   Pipe
+     ↓
+Proceso B</code></pre><hr id="37f92e76-6b9d-8068-81bd-e5a6e6759ffe" dir="auto"/><h2 id="37f92e76-6b9d-8077-b1ec-ccbbdb43bd15" class="" dir="auto">Sockets</h2><p id="37f92e76-6b9d-80f6-b674-c2776139d4a8" class="" dir="auto">Pueden comunicar:</p><ul id="37f92e76-6b9d-80ec-b269-e9758ede680e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos locales</li></ul><ul id="37f92e76-6b9d-8055-bcde-d3eacd9c649a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos remotos</li></ul><p id="37f92e76-6b9d-8039-8839-e1be66be1066" class="" dir="auto">TCP o UDP.</p><hr id="37f92e76-6b9d-80eb-a10c-ce2a5c0a31f2" dir="auto"/><h2 id="37f92e76-6b9d-8029-a67f-d94ca5c92e08" class="" dir="auto">Memoria compartida</h2><pre id="37f92e76-6b9d-8079-b41d-d1fc9a9845e2" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">shm_open()
+mmap()</code></pre><p id="37f92e76-6b9d-8061-aabc-f1977651d8f4" class="" dir="auto">Permite compartir regiones de memoria.</p><hr id="37f92e76-6b9d-80e1-8ab0-e81cbd5ca2a0" dir="auto"/><h2 id="37f92e76-6b9d-801b-8a12-dfa306b10ca8" class="" dir="auto">Archivos</h2><p id="37f92e76-6b9d-8096-b489-e88e25e761c7" class="" dir="auto">Dos procesos escriben y leen un mismo archivo.</p><hr id="37f92e76-6b9d-8083-9b94-dd4388d803c7" dir="auto"/><h1 id="37f92e76-6b9d-8033-b11e-c04b2ea97a0f" class="" dir="auto">6. Sincronización de procesos</h1><p id="37f92e76-6b9d-800c-a337-c2e70d2ed33a" class="" dir="auto">Si dos procesos acceden al mismo recurso:</p><pre id="37f92e76-6b9d-80ed-95c9-c55292c0ae34" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Problema:
+Condición de carrera</code></pre><p id="37f92e76-6b9d-809b-9d21-c89c603cea44" class="" dir="auto">La clase menciona varios mecanismos.</p><hr id="37f92e76-6b9d-8014-9bf5-ff24b7862b40" dir="auto"/><h2 id="37f92e76-6b9d-802f-a4fb-fd576762fa03" class="" dir="auto">Semáforos</h2><p id="37f92e76-6b9d-8017-a262-e61e2889623b" class="" dir="auto">Controlan acceso a recursos compartidos.</p><pre id="37f92e76-6b9d-80af-8ccd-f34c5d48ea27" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">sem_wait()
+sem_post()</code></pre><hr id="37f92e76-6b9d-800a-bb2a-e8dfc92f5317" dir="auto"/><h2 id="37f92e76-6b9d-8085-976b-cdbdf50b5e57" class="" dir="auto">Mutex</h2><p id="37f92e76-6b9d-80e9-88d7-d95202eed8ee" class="" dir="auto">Exclusión mutua.</p><pre id="37f92e76-6b9d-8030-9e03-e29a9007847e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Solo uno entra a la vez</code></pre><hr id="37f92e76-6b9d-808b-99a8-dfd7e93cb37f" dir="auto"/><h1 id="37f92e76-6b9d-80d7-9410-e27bcb289565" class="" dir="auto">7. fork()</h1><p id="37f92e76-6b9d-8054-97a0-d56b15d97898" class="" dir="auto">Repasemos bien porque aparece en el parcial.</p><hr id="37f92e76-6b9d-8091-bda2-c27a35495ed3" dir="auto"/><pre id="37f92e76-6b9d-80bf-9599-f2a4c24d6ca1" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">pid_t pid = fork();</code></pre><p id="37f92e76-6b9d-80d6-af3b-deb98a63ecee" class="" dir="auto">Retorna:</p><h3 id="37f92e76-6b9d-8070-8383-f752785fafdf" class="" dir="auto">En el hijo</h3><pre id="37f92e76-6b9d-80fa-b6ac-fab67ce7a6ae" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0</code></pre><h3 id="37f92e76-6b9d-80b6-ab0b-cc63b09e5a0c" class="" dir="auto">En el padre</h3><pre id="37f92e76-6b9d-80c8-95b1-c5eec257c76c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PID del hijo</code></pre><hr id="37f92e76-6b9d-809d-aa40-f0b361873420" dir="auto"/><p id="37f92e76-6b9d-80cc-a674-e411ecdb4708" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-805d-a1ad-f84dfd2e5d5b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso Padre
+       |
+      fork()
+       |
+ ┌─────┴─────┐
+ │           │
+Padre      Hijo</code></pre><hr id="37f92e76-6b9d-809d-9d3b-ec7e82e5b986" dir="auto"/><h1 id="37f92e76-6b9d-8060-9c9d-d92a2c68a3a8" class="" dir="auto">8. exec()</h1><p id="37f92e76-6b9d-803f-b138-f2afa8b7123b" class="" dir="auto">Otra syscall fundamental.</p><hr id="37f92e76-6b9d-8015-9e78-e4ba86b4d3d3" dir="auto"/><pre id="37f92e76-6b9d-80cd-a89c-eee12969e852" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">execl(&quot;/bin/ls&quot;, &quot;ls&quot;, NULL);</code></pre><hr id="37f92e76-6b9d-80db-8a59-e21b848c5407" dir="auto"/><h2 id="37f92e76-6b9d-8084-adfe-ca505aed3f9b" class="" dir="auto">¿Qué hace?</h2><p id="37f92e76-6b9d-801a-8572-cfb987bd3244" class="" dir="auto">Reemplaza completamente el programa actual.</p><p id="37f92e76-6b9d-8023-8435-ed389064b245" class="" dir="auto">Antes:</p><pre id="37f92e76-6b9d-8093-b6ce-fa7779e008e1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso
+   ↓
+miPrograma</code></pre><p id="37f92e76-6b9d-80c2-942b-d7ee4f832199" class="" dir="auto">Después:</p><pre id="37f92e76-6b9d-8060-9bb1-efe31af43456" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso
+   ↓
+ls</code></pre><p id="37f92e76-6b9d-80d6-b8ed-fd3501a6ad92" class="" dir="auto">Mismo PID.</p><p id="37f92e76-6b9d-8003-8f8b-c758bbc4bbbd" class="" dir="auto">Programa distinto.</p><hr id="37f92e76-6b9d-800c-9ab4-fbf477eb6dbe" dir="auto"/><h1 id="37f92e76-6b9d-80af-a3b2-da72a430b606" class="" dir="auto">9. waitpid()</h1><p id="37f92e76-6b9d-803d-a17d-d0ad528ed965" class="" dir="auto">Permite esperar a un hijo.</p><pre id="37f92e76-6b9d-802d-853d-c421ea9843cb" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">waitpid(pid,NULL,0);</code></pre><hr id="37f92e76-6b9d-80d2-8927-c9d89ccd8b9c" dir="auto"/><h1 id="37f92e76-6b9d-8094-a721-d2ea4762a26e" class="" dir="auto">10. Procesos Zombie</h1><p id="37f92e76-6b9d-8075-88d5-c4b474ed6339" class="" dir="auto">Pregunta MUY típica de examen.</p><hr id="37f92e76-6b9d-8071-a88a-c22c51ac9e33" dir="auto"/><h2 id="37f92e76-6b9d-80d6-be55-e8632a20cf80" class="" dir="auto">¿Qué es un zombie?</h2><p id="37f92e76-6b9d-8097-93e1-cc42d1c1acbb" class="" dir="auto">Un proceso hijo que terminó pero cuyo padre todavía no ejecutó wait().</p><hr id="37f92e76-6b9d-8090-9101-e675bf9a36dc" dir="auto"/><p id="37f92e76-6b9d-80cf-9f7e-e93acd0c075f" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80ae-aff7-e703144e48aa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Padre
+   ↓
+fork()
+   ↓
+Hijo termina
+   ↓
+Padre NO hace wait()</code></pre><p id="37f92e76-6b9d-8072-aa73-ce0035e89aef" class="" dir="auto">Resultado:</p><pre id="37f92e76-6b9d-80f1-b504-dcddc0d37cc8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Zombie</code></pre><hr id="37f92e76-6b9d-8022-bf6f-ff9bea825d6b" dir="auto"/><p id="37f92e76-6b9d-80cf-bddd-ecf0828791cb" class="" dir="auto">El kernel conserva:</p><ul id="37f92e76-6b9d-8060-83a1-cc8e59acc5cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID</li></ul><ul id="37f92e76-6b9d-807e-9aa7-f4519b9ddf03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">código de retorno</li></ul><ul id="37f92e76-6b9d-80c1-aa70-c654597e32bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">información básica</li></ul><p id="37f92e76-6b9d-80b5-ac60-da85d43ce819" class="" dir="auto">hasta que el padre haga wait().</p><hr id="37f92e76-6b9d-80f0-8a61-d7272bbe5232" dir="auto"/><h1 id="37f92e76-6b9d-80d4-abe4-c00bc89c510e" class="" dir="auto">11. Llegan los Threads</h1><p id="37f92e76-6b9d-8079-9c04-fc4a678d7172" class="" dir="auto">Ahora sí empieza el tema principal.</p><p id="37f92e76-6b9d-808f-b505-ef48e3a2c871" class="" dir="auto">La pregunta es:</p><blockquote id="37f92e76-6b9d-80c4-a392-c34de9d83320" class="" dir="auto">¿Por qué crear procesos si quiero ejecutar tareas relacionadas?</blockquote><p id="37f92e76-6b9d-80b9-bdf7-fc4c0a2b4417" class="" dir="auto">Los procesos son pesados.</p><p id="37f92e76-6b9d-8079-a803-c371dd498151" class="" dir="auto">Entonces aparecen los:</p><pre id="37f92e76-6b9d-8067-a97a-c847a204ac60" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Threads</code></pre><hr id="37f92e76-6b9d-80af-ad71-d22c63b71f19" dir="auto"/><h1 id="37f92e76-6b9d-80c2-91bf-e301e8fc4887" class="" dir="auto">12. Kernel Level Threads (KLT)</h1><p id="37f92e76-6b9d-80b8-acfe-ef04e578c195" class="" dir="auto">Linux utiliza actualmente:</p><pre id="37f92e76-6b9d-80c7-9388-dd4a4bc0225e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">NPTL
+Native POSIX Threads Library</code></pre><hr id="37f92e76-6b9d-8026-b170-c99e07d5ca05" dir="auto"/><h2 id="37f92e76-6b9d-80bc-a47b-d779187348b0" class="" dir="auto">Concepto</h2><p id="37f92e76-6b9d-80bd-91e6-f6cff6816952" class="" dir="auto">Un thread es una unidad de ejecución dentro de un proceso.</p><hr id="37f92e76-6b9d-808d-a19d-fcb293af0cca" dir="auto"/><h2 id="37f92e76-6b9d-80f5-85db-f95270882607" class="" dir="auto">Comparten</h2><p id="37f92e76-6b9d-8054-b28c-deb897bf758a" class="" dir="auto">Todos los threads del proceso comparten:</p><pre id="37f92e76-6b9d-8028-8072-c8fdaa12cc93" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Código
+Variables globales
+Heap</code></pre><hr id="37f92e76-6b9d-80ae-a910-e298e768189d" dir="auto"/><h2 id="37f92e76-6b9d-802c-b3e7-e7d4f597f662" class="" dir="auto">Cada thread tiene</h2><pre id="37f92e76-6b9d-806c-8bc9-fd9a34fd822e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Stack propio
+Registros propios
+Program Counter propio</code></pre><hr id="37f92e76-6b9d-8010-b0ad-ee6295b20ee8" dir="auto"/><h1 id="37f92e76-6b9d-8022-82b3-f7d4f246b9bf" class="" dir="auto">Visualmente</h1><pre id="37f92e76-6b9d-8010-8aa3-e76bb4101c06" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso
+
+ ├─ Thread 1
+ ├─ Thread 2
+ └─ Thread 3
+
+Comparten:
+    Código
+    Datos
+    Heap
+
+Cada uno:
+    Stack propio</code></pre><hr id="37f92e76-6b9d-8043-a17a-fb088ec5e625" dir="auto"/><h1 id="37f92e76-6b9d-809b-9188-d0a4bf85f617" class="" dir="auto">13. ¿Por qué son más livianos?</h1><p id="37f92e76-6b9d-8065-a2df-d7d52eda3306" class="" dir="auto">Crear un proceso implica:</p><ul id="37f92e76-6b9d-80ea-bccd-dc84f1905812" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nuevo espacio de memoria</li></ul><ul id="37f92e76-6b9d-80c3-8f35-e2eb37590f10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tablas de páginas</li></ul><ul id="37f92e76-6b9d-80f5-bb1d-f49f3659a18b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">recursos nuevos</li></ul><p id="37f92e76-6b9d-806a-9626-c8ae6318bd3e" class="" dir="auto">Crear un thread implica:</p><pre id="37f92e76-6b9d-80b4-82f7-fe2319d110a1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Misma memoria
+Nuevo stack</code></pre><p id="37f92e76-6b9d-808b-8e71-d810970ea113" class="" dir="auto">Mucho más barato.</p><hr id="37f92e76-6b9d-80c8-a81f-e75896a2fc3d" dir="auto"/><h1 id="37f92e76-6b9d-809b-855d-e3edf43fa425" class="" dir="auto">14. Crear un thread</h1><pre id="37f92e76-6b9d-809e-915a-d15d42202106" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">pthread_create(...)</code></pre><hr id="37f92e76-6b9d-8086-89c2-e4bef4b1479f" dir="auto"/><p id="37f92e76-6b9d-8019-a726-fb37d55000bb" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80f9-94e5-d6b4b36538d7" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">pthread_create(&amp;thread,NULL,task,NULL);</code></pre><p id="37f92e76-6b9d-803e-85f9-e9d8b04a4627" class="" dir="auto">El SO crea un nuevo hilo.</p><p id="37f92e76-6b9d-80c0-8ee9-ec681560a296" class="" dir="auto">Ese hilo ejecuta:</p><pre id="37f92e76-6b9d-80a6-9385-f1f65605e1d5" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">task()</code></pre><hr id="37f92e76-6b9d-8008-9784-ef0147574117" dir="auto"/><h1 id="37f92e76-6b9d-8020-a20f-d4cb579d1aff" class="" dir="auto">15. Esperar un thread</h1><pre id="37f92e76-6b9d-8011-a9cd-d4b5d03d2e2d" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">pthread_join(thread,NULL);</code></pre><hr id="37f92e76-6b9d-807d-901c-c631db3f098e" dir="auto"/><p id="37f92e76-6b9d-8004-80cc-fce1a362ec98" class="" dir="auto">Es equivalente conceptual a:</p><pre id="37f92e76-6b9d-80e4-8547-f2adc842beaa" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">waitpid()</code></pre><p id="37f92e76-6b9d-8048-a6f1-f49e0eded6d5" class="" dir="auto">para procesos.</p><hr id="37f92e76-6b9d-802b-8718-cc2fa65cdc53" dir="auto"/><h1 id="37f92e76-6b9d-802c-93e7-d40819ab2c53" class="" dir="auto">16. Thread Zombie</h1><p id="37f92e76-6b9d-8085-8e54-d147dfed6fbf" class="" dir="auto">Exactamente igual que con procesos.</p><p id="37f92e76-6b9d-80a1-a87e-ffc69dd2b028" class="" dir="auto">Si un thread termina y nadie hace:</p><pre id="37f92e76-6b9d-80ef-b899-ee9bd5a5a8f0" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">pthread_join()</code></pre><p id="37f92e76-6b9d-8066-917d-e43298bcde15" class="" dir="auto">queda zombie.</p><hr id="37f92e76-6b9d-8044-8e91-fae5f87b44fb" dir="auto"/><h1 id="37f92e76-6b9d-804f-a0b8-f2c5a8a048b9" class="" dir="auto">17. Comunicación entre threads</h1><p id="37f92e76-6b9d-805c-bfb3-da91125dc893" class="" dir="auto">Extremadamente simple.</p><p id="37f92e76-6b9d-80b0-81cc-d1173c14d126" class="" dir="auto">Como comparten memoria:</p><pre id="37f92e76-6b9d-800e-90ff-e512e0bbf025" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int contador;</code></pre><p id="37f92e76-6b9d-80c7-9c31-f02ce36fcb85" class="" dir="auto">Todos pueden verla.</p><hr id="37f92e76-6b9d-804b-ab93-e5176761be78" dir="auto"/><p id="37f92e76-6b9d-8037-8231-cf0640a8a993" class="" dir="auto">No hace falta:</p><ul id="37f92e76-6b9d-80d7-89e1-e43f2f07d85f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pipes</li></ul><ul id="37f92e76-6b9d-8058-8778-c4f29eefd9bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sockets</li></ul><ul id="37f92e76-6b9d-805c-b78e-e7c816f579f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">shared memory</li></ul><hr id="37f92e76-6b9d-80e1-a727-dce88f42a47e" dir="auto"/><h1 id="37f92e76-6b9d-80eb-84bf-f57d0c276ce1" class="" dir="auto">18. Problema: Race Conditions</h1><p id="37f92e76-6b9d-801e-8904-d4e6b5e9bfcd" class="" dir="auto">Justamente porque comparten memoria.</p><p id="37f92e76-6b9d-8011-ac17-ce75e2319467" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-8042-9e33-e97a30bb531f" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">contador++;</code></pre><p id="37f92e76-6b9d-8021-b870-e02c3e695b6b" class="" dir="auto">Thread A y Thread B ejecutan esto simultáneamente.</p><p id="37f92e76-6b9d-80ad-8239-d71fc24943b2" class="" dir="auto">Resultado:</p><pre id="37f92e76-6b9d-80f8-b77c-fa2788b4305a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Valor incorrecto</code></pre><hr id="37f92e76-6b9d-80b8-af38-cc888e8390f4" dir="auto"/><p id="37f92e76-6b9d-8038-976c-fd143f94dfbd" class="" dir="auto">Por eso aparecen:</p><ul id="37f92e76-6b9d-80d8-b82f-dd4a9b333a68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mutex</li></ul><ul id="37f92e76-6b9d-80ac-a9eb-d3ad83819c90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Semáforos</li></ul><ul id="37f92e76-6b9d-80e2-9643-dadb37dd2f6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Condicionales</li></ul><ul id="37f92e76-6b9d-80a5-afc1-fa29b544ceba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Barreras</li></ul><hr id="37f92e76-6b9d-8042-b631-c3170821f601" dir="auto"/><h1 id="37f92e76-6b9d-8088-a755-d3d2f7504181" class="" dir="auto">19. User Level Threads (ULT)</h1><p id="37f92e76-6b9d-8041-a406-fc1edb157848" class="" dir="auto">Ahora aparece la otra gran categoría.</p><hr id="37f92e76-6b9d-8063-868b-eef4be99d51a" dir="auto"/><h2 id="37f92e76-6b9d-80f5-83fa-e48bbd5164ba" class="" dir="auto">Idea</h2><p id="37f92e76-6b9d-8000-b48d-d6b470a875ca" class="" dir="auto">No interviene el kernel.</p><p id="37f92e76-6b9d-800a-ae55-fc5dc45dd807" class="" dir="auto">Los threads son administrados por una biblioteca en espacio de usuario.</p><hr id="37f92e76-6b9d-80e5-a7e7-eaac4ae7d748" dir="auto"/><p id="37f92e76-6b9d-8017-939d-d1d16f67479d" class="" dir="auto">Ejemplos:</p><ul id="37f92e76-6b9d-8021-96ae-efe546a41937" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GNU Pth</li></ul><ul id="37f92e76-6b9d-8085-b997-f7b4b71bd414" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Greenlets</li></ul><ul id="37f92e76-6b9d-8080-ad1a-d4c8b82a481a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Coroutines</li></ul><ul id="37f92e76-6b9d-809e-8222-f40308d55518" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Asyncio</li></ul><hr id="37f92e76-6b9d-80f3-8124-f5d5fa93de4a" dir="auto"/><h1 id="37f92e76-6b9d-808a-be86-e643867ac4ca" class="" dir="auto">20. Diferencia fundamental</h1><h2 id="37f92e76-6b9d-8078-8e55-c73915bf5e31" class="" dir="auto">KLT</h2><pre id="37f92e76-6b9d-801e-8dc1-d1cf7ed6c922" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel conoce cada thread</code></pre><hr id="37f92e76-6b9d-808c-9db2-c12a65ac76d7" dir="auto"/><h2 id="37f92e76-6b9d-807e-b35b-ce6a57768673" class="" dir="auto">ULT</h2><pre id="37f92e76-6b9d-80ed-b687-cd8e0d60db3c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel NO conoce los threads</code></pre><p id="37f92e76-6b9d-80d3-9b42-d1b0cb294c82" class="" dir="auto">Ve solamente:</p><pre id="37f92e76-6b9d-80d0-8758-d49eabf28a44" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1 proceso</code></pre><hr id="37f92e76-6b9d-800e-8d60-c38b661e5a95" dir="auto"/><h1 id="37f92e76-6b9d-80fb-870e-c534b8f06cbd" class="" dir="auto">21. Problema de los ULT</h1><p id="37f92e76-6b9d-8053-8c9e-d3d65cae940c" class="" dir="auto">No existe paralelismo real.</p><p id="37f92e76-6b9d-8097-a971-d4da1eea2519" class="" dir="auto">Porque para el SO:</p><pre id="37f92e76-6b9d-80a8-9151-e7f422264587" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Hay un único proceso</code></pre><hr id="37f92e76-6b9d-802f-8a6d-c967632cce94" dir="auto"/><p id="37f92e76-6b9d-80aa-ae7c-fab8dddcf037" class="" dir="auto">Entonces:</p><pre id="37f92e76-6b9d-80bd-89f7-c6dba614513c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU 1
+   ↓
+Proceso</code></pre><p id="37f92e76-6b9d-8052-af92-e57d97b7ce8d" class="" dir="auto">Y dentro:</p><pre id="37f92e76-6b9d-80ed-bea5-e3e7dd45ba26" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ULT1
+ULT2
+ULT3</code></pre><p id="37f92e76-6b9d-80dd-84a8-c11cc11c83c0" class="" dir="auto">Se alternan cooperativamente.</p><hr id="37f92e76-6b9d-8065-8a9d-e9ac5050f8c2" dir="auto"/><h1 id="37f92e76-6b9d-8042-80e5-d4ce1ad7c669" class="" dir="auto">22. Llamadas bloqueantes</h1><p id="37f92e76-6b9d-8093-b3ba-d0541120bbd5" class="" dir="auto">Otra desventaja enorme.</p><p id="37f92e76-6b9d-8083-af8a-c6bb6b47d3ee" class="" dir="auto">Supongamos:</p><pre id="37f92e76-6b9d-800a-b32f-ed216d1b480d" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">read(fd,...)</code></pre><p id="37f92e76-6b9d-8040-a395-ce4f6865ea92" class="" dir="auto">Si bloquea:</p><pre id="37f92e76-6b9d-80a3-b1db-c25fbde2c285" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ULT1 bloqueado</code></pre><p id="37f92e76-6b9d-80ef-8b61-cbe1937b14d6" class="" dir="auto">Como el proceso entero queda esperando:</p><pre id="37f92e76-6b9d-8069-92b9-e9e6d7bb1f17" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ULT2 bloqueado
+ULT3 bloqueado</code></pre><p id="37f92e76-6b9d-801a-aea0-f9678d009407" class="" dir="auto">Todos se frenan.</p><hr id="37f92e76-6b9d-8094-8d49-f31c7cdefb6e" dir="auto"/><h1 id="37f92e76-6b9d-80ed-8577-e65f97b66aa5" class="" dir="auto">23. Ventajas de los ULT</h1><p id="37f92e76-6b9d-8028-b153-e4d24da71f59" class="" dir="auto">Muy importantes.</p><pre id="37f92e76-6b9d-8018-a0b7-d5ad822ae760" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Creación muy rápida
+Cambio de contexto muy rápido
+No dependen del SO</code></pre><hr id="37f92e76-6b9d-80be-a8d6-e91ad3ed7e9d" dir="auto"/><h1 id="37f92e76-6b9d-8086-9b54-d05ea8624bb8" class="" dir="auto">24. Comparación KLT vs ULT</h1><table id="37f92e76-6b9d-800b-9fdf-df21b6ae8bde" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37f92e76-6b9d-805c-aad7-d04f51b059dd" dir="ltr"><th id="M:hE" class="simple-table-header-color simple-table-header">Característica</th><th id="`agn" class="simple-table-header-color simple-table-header">KLT</th><th id="TQM&gt;" class="simple-table-header-color simple-table-header">ULT</th></tr></thead><tbody><tr id="37f92e76-6b9d-8085-afdc-cde884a9501c" dir="ltr"><td id="M:hE" class="">Gestionados por</td><td id="`agn" class="">Kernel</td><td id="TQM&gt;" class="">Biblioteca</td></tr><tr id="37f92e76-6b9d-802e-aefd-e51a98f397f4" dir="ltr"><td id="M:hE" class="">Paralelismo real</td><td id="`agn" class="">Sí</td><td id="TQM&gt;" class="">No</td></tr><tr id="37f92e76-6b9d-801b-882e-e71d690d3ac9" dir="ltr"><td id="M:hE" class="">Multiprocesador</td><td id="`agn" class="">Sí</td><td id="TQM&gt;" class="">No</td></tr><tr id="37f92e76-6b9d-8047-afbd-ed9cfe34cd5b" dir="ltr"><td id="M:hE" class="">Cambio contexto</td><td id="`agn" class="">Más caro</td><td id="TQM&gt;" class="">Más barato</td></tr><tr id="37f92e76-6b9d-80a3-a0af-db5bf2682b28" dir="ltr"><td id="M:hE" class="">Syscall bloqueante</td><td id="`agn" class="">Bloquea un hilo</td><td id="TQM&gt;" class="">Bloquea todos</td></tr><tr id="37f92e76-6b9d-80ec-9b7e-c267090c7ae6" dir="ltr"><td id="M:hE" class="">Conoce el SO</td><td id="`agn" class="">Sí</td><td id="TQM&gt;" class="">No</td></tr></tbody></table><hr id="37f92e76-6b9d-803c-9d3a-c8ed3fb583f4" dir="auto"/><h1 id="37f92e76-6b9d-80ac-8f74-e2e69cd814ea" class="" dir="auto">25. Python y el GIL</h1><p id="37f92e76-6b9d-806c-ba0f-c95588403f88" class="" dir="auto">La clase dedica varias diapositivas a esto.</p><hr id="37f92e76-6b9d-8076-8e5e-fc91ba2227c8" dir="auto"/><h2 id="37f92e76-6b9d-80bb-8de8-f00086da1c9e" class="" dir="auto">¿Qué es el GIL?</h2><p id="37f92e76-6b9d-8059-9697-fb6265f17b10" class="" dir="auto">Global Interpreter Lock.</p><p id="37f92e76-6b9d-8041-a0c1-fcd6c420529e" class="" dir="auto">En CPython:</p><pre id="37f92e76-6b9d-80b6-b5ac-c2c82731afdc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Sólo un thread ejecuta bytecode Python a la vez.</code></pre><hr id="37f92e76-6b9d-80c7-9648-fbaf960000a4" dir="auto"/><h2 id="37f92e76-6b9d-8026-9463-ccb465003618" class="" dir="auto">Consecuencia</h2><p id="37f92e76-6b9d-8060-ab6c-d5a4d0d3121e" class="" dir="auto">Aunque crees varios threads:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-801f-a2f3-d0704fc4bae5" class="code code-wrap" data-notion-code-syntax="python"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">threading.Thread(...)</code></pre><p id="37f92e76-6b9d-80d4-9481-c0a201510a7a" class="" dir="auto">No obtendrás paralelismo real para tareas de CPU.</p><hr id="37f92e76-6b9d-8032-ac98-e3e4a6465162" dir="auto"/><h1 id="37f92e76-6b9d-803e-9542-f29e9754e99f" class="" dir="auto">Ejemplo</h1><p id="37f92e76-6b9d-8049-a61f-d62073fbe99b" class="" dir="auto">Si tenés:</p><pre id="37f92e76-6b9d-8024-a71a-f9dff8d21464" class="code code-wrap" data-notion-code-syntax="python"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">sumar_millones()</code></pre><p id="37f92e76-6b9d-80bd-b155-f4b7cf5c794f" class="" dir="auto">en 4 threads.</p><p id="37f92e76-6b9d-8096-a862-ef1466921860" class="" dir="auto">Con GIL:</p><pre id="37f92e76-6b9d-80e9-a982-fa3207baa87c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1 thread ejecuta
+los demás esperan</code></pre><hr id="37f92e76-6b9d-8071-84c9-ff29790cb675" dir="auto"/><h1 id="37f92e76-6b9d-80c8-9cfa-d64934f587f8" class="" dir="auto">26. ¿Cuándo sirven los threads en Python?</h1><p id="37f92e76-6b9d-80aa-85f2-f69577698877" class="" dir="auto">Cuando el programa es:</p><pre id="37f92e76-6b9d-80c4-b5ab-dc8c4aa8f02a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">IO-Bound</code></pre><p id="37f92e76-6b9d-8006-a17d-fcc7d29aabda" class="" dir="auto">Es decir:</p><ul id="37f92e76-6b9d-807e-8802-d12d67a8a5b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">red</li></ul><ul id="37f92e76-6b9d-80d9-921f-f6516d839719" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disco</li></ul><ul id="37f92e76-6b9d-80fe-af34-e29dd0e5a14e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">APIs</li></ul><ul id="37f92e76-6b9d-8089-a4e2-f7903d574099" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sockets</li></ul><hr id="37f92e76-6b9d-8022-91da-d62c31459a09" dir="auto"/><h1 id="37f92e76-6b9d-80f1-9cca-da80cde5a1f0" class="" dir="auto">27. ¿Cómo lograr paralelismo real en Python?</h1><p id="37f92e76-6b9d-807d-ba7f-d28b9e773073" class="" dir="auto">La clase responde:</p><pre id="37f92e76-6b9d-801d-a415-fafe6fae643a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Procesos</code></pre><hr id="37f92e76-6b9d-80aa-9ca2-f2ba1409f117" dir="auto"/><p id="37f92e76-6b9d-8001-a268-da0b8938f178" class="" dir="auto">Usando:</p><pre id="37f92e76-6b9d-801c-9feb-c2762b88dac5" class="code code-wrap" data-notion-code-syntax="python"><code class="language-python" style="white-space:pre-wrap;word-break:break-all">multiprocessing</code></pre><p id="37f92e76-6b9d-8053-95a3-e6adc52458da" class="" dir="auto">Cada proceso tiene:</p><pre id="37f92e76-6b9d-8042-917e-d6796d25c668" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Su propio intérprete
+Su propio GIL</code></pre><hr id="37f92e76-6b9d-8023-bbf4-c82e7259d644" dir="auto"/><h1 id="37f92e76-6b9d-80a0-b506-dd6669108122" class="" dir="auto">Lo más importante para el parcial</h1><p id="37f92e76-6b9d-8028-8fab-fa717a2c42ce" class="" dir="auto">Si te toman teoría, casi seguro preguntan:</p><h3 id="37f92e76-6b9d-802d-90df-f71bf7fb25f5" class="" dir="auto">Procesos</h3><ul id="37f92e76-6b9d-8056-83f0-ff3c9d826ed7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">fork()</li></ul><ul id="37f92e76-6b9d-801e-b254-cb2328cb1d59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">exec()</li></ul><ul id="37f92e76-6b9d-801f-94e0-ccc3b99e386b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">wait()</li></ul><ul id="37f92e76-6b9d-80f0-b1e7-f76400ed5f91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Copy-On-Write</li></ul><ul id="37f92e76-6b9d-8019-b019-ff0f323c95bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPC</li></ul><ul id="37f92e76-6b9d-80a9-ac5f-e9f072c4a63d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Zombies</li></ul><h3 id="37f92e76-6b9d-80e0-ba6d-e74274af850d" class="" dir="auto">Threads</h3><ul id="37f92e76-6b9d-80c3-801f-ff74c7ec86dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es un thread.</li></ul><ul id="37f92e76-6b9d-8025-adf3-d44ab2b7604c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Diferencia proceso vs thread.</li></ul><ul id="37f92e76-6b9d-8010-9525-e981742cd756" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KLT (Kernel Level Thread).</li></ul><ul id="37f92e76-6b9d-80e0-85a9-ccc2163b6c28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ULT (User Level Thread).</li></ul><ul id="37f92e76-6b9d-80ec-9d81-d0a3bb5a1199" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pthread_create().</li></ul><ul id="37f92e76-6b9d-807a-ab86-fe96fffe5a74" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pthread_join().</li></ul><ul id="37f92e76-6b9d-8031-98b9-df05a690f069" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Comunicación y sincronización.</li></ul><h3 id="37f92e76-6b9d-80bc-8a16-f9673410509d" class="" dir="auto">Comparación</h3><p id="37f92e76-6b9d-80b5-8379-f8200dcc19ce" class="" dir="auto"><strong>Proceso vs Thread</strong></p><table id="37f92e76-6b9d-8053-a92f-e510502bdba5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37f92e76-6b9d-80ef-a6c9-d8736adc8ade" dir="ltr"><th id="QSri" class="simple-table-header-color simple-table-header">Proceso</th><th id="~~tM" class="simple-table-header-color simple-table-header">Thread</th></tr></thead><tbody><tr id="37f92e76-6b9d-8099-9814-d466fb51b5ee" dir="ltr"><td id="QSri" class="">Memoria propia</td><td id="~~tM" class="">Memoria compartida</td></tr><tr id="37f92e76-6b9d-80b9-8be4-cad5b66ea282" dir="ltr"><td id="QSri" class="">Más pesado</td><td id="~~tM" class="">Más liviano</td></tr><tr id="37f92e76-6b9d-80dc-8441-facd9c7ec785" dir="ltr"><td id="QSri" class="">IPC para comunicarse</td><td id="~~tM" class="">Variables compartidas</td></tr><tr id="37f92e76-6b9d-8073-86c0-f78bd5ced5b4" dir="ltr"><td id="QSri" class="">Más aislamiento</td><td id="~~tM" class="">Más riesgo de race conditions</td></tr></tbody></table><p id="37f92e76-6b9d-8031-8048-cadca150c618" class="" dir="auto"><strong>KLT vs ULT</strong></p><table id="37f92e76-6b9d-8079-b267-eaf4d247f96a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37f92e76-6b9d-80a2-892e-f0150433f051" dir="ltr"><th id="Ydzh" class="simple-table-header-color simple-table-header">KLT</th><th id="WZHC" class="simple-table-header-color simple-table-header">ULT</th></tr></thead><tbody><tr id="37f92e76-6b9d-80ab-9c30-e41f3b952e5a" dir="ltr"><td id="Ydzh" class="">Gestionado por el kernel</td><td id="WZHC" class="">Gestionado por biblioteca</td></tr><tr id="37f92e76-6b9d-806a-8ed7-ec3390a713d5" dir="ltr"><td id="Ydzh" class="">Paralelismo real</td><td id="WZHC" class="">No</td></tr><tr id="37f92e76-6b9d-8058-b3e4-ecf2c1e5390c" dir="ltr"><td id="Ydzh" class="">Más costoso</td><td id="WZHC" class="">Más barato</td></tr><tr id="37f92e76-6b9d-80a6-8927-eafb57803648" dir="ltr"><td id="Ydzh" class="">Syscall bloquea un hilo</td><td id="WZHC" class="">Bloquea todos</td></tr></tbody></table><p id="37f92e76-6b9d-8027-b597-c85fa2e0ec42" class="" dir="auto">Y la pregunta favorita de muchos profesores:</p><blockquote id="37f92e76-6b9d-80d2-b534-d19df0a74545" class="" dir="auto">¿Por qué un programa Python con varios threads puede no aprovechar varios núcleos?</blockquote><p id="37f92e76-6b9d-8091-87b2-f128b7483878" class="" dir="auto">Respuesta:</p><blockquote id="37f92e76-6b9d-8053-be21-df3e1b509b09" class="" dir="auto">Porque CPython utiliza el <strong>GIL (Global Interpreter Lock)</strong>, que permite que sólo un thread ejecute bytecode Python a la vez, limitando el paralelismo real para tareas CPU-bound.</blockquote></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

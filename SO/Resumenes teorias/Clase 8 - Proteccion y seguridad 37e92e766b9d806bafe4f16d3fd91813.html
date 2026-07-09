@@ -1,0 +1,787 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Clase 8 - Proteccion y seguridad</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37e92e76-6b9d-806b-afe4-f16d3fd91813" class="page sans"><header><h1 class="page-title" dir="auto">Clase 8 - Proteccion y seguridad</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37e92e76-6b9d-80d9-8352-c8d62ff9186e" class="" dir="auto">Perfecto. Esta clase es <strong>fundamental</strong> porque introduce toda la base teórica de cómo un Sistema Operativo controla quién puede hacer qué dentro de una computadora.</p><p id="37e92e76-6b9d-806a-910e-dbfc0587d866" class="" dir="auto">Voy a explicártela como si estuviéramos en una clase de la facultad y yo fuera tu profesor.</p><hr id="37e92e76-6b9d-80ed-96c0-f933115ca20e" dir="auto"/><h1 id="37e92e76-6b9d-8049-a6cd-ee2db70615ff" class="" dir="auto">1. Introducción: ¿Por qué necesitamos seguridad?</h1><p id="37e92e76-6b9d-80ac-a11f-ece521cc8136" class="" dir="auto">Imaginemos una computadora compartida por muchas personas.</p><p id="37e92e76-6b9d-80ed-a275-cdf54bb2bc6d" class="" dir="auto">Tenemos recursos valiosos:</p><ul id="37e92e76-6b9d-8017-bb0f-cdcf41865b7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Archivos</li></ul><ul id="37e92e76-6b9d-80fa-8438-c58da40428b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memoria</li></ul><ul id="37e92e76-6b9d-8083-929d-eef2debf960c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37e92e76-6b9d-8007-8906-c7800f86ee60" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Impresoras</li></ul><ul id="37e92e76-6b9d-8092-91fa-e7fca8b7c247" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bases de datos</li></ul><p id="37e92e76-6b9d-808f-8dbc-c9cc40574046" class="" dir="auto">Si cualquiera pudiera acceder a cualquier cosa:</p><ul id="37e92e76-6b9d-802f-92d5-ec156802ed3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">podrían borrar archivos</li></ul><ul id="37e92e76-6b9d-8011-ae2a-d402ced460d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">modificar información</li></ul><ul id="37e92e76-6b9d-806b-bd44-d17b2faec16d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">robar datos</li></ul><ul id="37e92e76-6b9d-80f0-8435-c58c630ca265" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bloquear recursos</li></ul><p id="37e92e76-6b9d-80a0-b82f-fc56614072bb" class="" dir="auto">Por eso el Sistema Operativo debe proteger esos recursos.</p><hr id="37e92e76-6b9d-8098-a3c5-d4bec3f2195b" dir="auto"/><h1 id="37e92e76-6b9d-8034-a560-f0f9319e557b" class="" dir="auto">2. Protección ≠ Seguridad</h1><p id="37e92e76-6b9d-8086-94fb-c15a167f4cf5" class="" dir="auto">Este es uno de los conceptos más preguntados en exámenes.</p><h2 id="37e92e76-6b9d-8057-8f1e-ee5ce011949b" class="" dir="auto">Protección</h2><p id="37e92e76-6b9d-8044-88ff-cc695c2bea9b" class="" dir="auto">La protección son los <strong>mecanismos concretos</strong> que implementa el SO.</p><p id="37e92e76-6b9d-801d-be89-fef0f194a763" class="" dir="auto">Ejemplos:</p><ul id="37e92e76-6b9d-808b-bf6b-e6cc300d904a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permisos rwx en Linux</li></ul><ul id="37e92e76-6b9d-8071-a8b5-c7cb2bc9eac1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuarios y grupos</li></ul><ul id="37e92e76-6b9d-8009-9024-dde3abf82c2a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ACLs</li></ul><ul id="37e92e76-6b9d-80d8-b293-cea42b3ca440" class="bulleted-list" dir="auto"><li style="list-style-type:disc">control de acceso</li></ul><p id="37e92e76-6b9d-8002-b5de-e81903d0865e" class="" dir="auto">La pregunta que responde es:</p><blockquote id="37e92e76-6b9d-800f-8249-e16f25e12d74" class="" dir="auto">¿Cómo impido que alguien acceda?</blockquote><hr id="37e92e76-6b9d-8092-9b9b-e8a3ed08ef66" dir="auto"/><h2 id="37e92e76-6b9d-80b1-ae99-de04b2b55096" class="" dir="auto">Seguridad</h2><p id="37e92e76-6b9d-809b-993d-fe3271330312" class="" dir="auto">La seguridad es un concepto más amplio.</p><p id="37e92e76-6b9d-807d-83a7-d586955acf83" class="" dir="auto">Mide qué tan confiable es el sistema para preservar:</p><ul id="37e92e76-6b9d-80d6-aeb6-c4b3f1444e36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">confidencialidad</li></ul><ul id="37e92e76-6b9d-8004-a383-e36ead8b0ae1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">integridad</li></ul><ul id="37e92e76-6b9d-8050-8402-c6ff134cfa5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disponibilidad</li></ul><p id="37e92e76-6b9d-80da-9f91-e1301335f97f" class="" dir="auto">La pregunta que responde es:</p><blockquote id="37e92e76-6b9d-80e0-aa9b-ea792c3a5f92" class="" dir="auto">¿Qué tan seguro es el sistema en general?</blockquote><p id="37e92e76-6b9d-80d0-ac7b-d00bda7dd6b5" class="" dir="auto">La protección es una herramienta para lograr seguridad.</p><hr id="37e92e76-6b9d-80aa-a74e-c9eeaf8c920e" dir="auto"/><h1 id="37e92e76-6b9d-80ae-b902-e1b414b71657" class="" dir="auto">3. Los tres pilares de la seguridad</h1><p id="37e92e76-6b9d-80e2-b4db-ec4e6675ce9b" class="" dir="auto">Toda la seguridad informática gira alrededor de:</p><h2 id="37e92e76-6b9d-8099-b09f-f78260d61c37" class="" dir="auto">Confidencialidad</h2><p id="37e92e76-6b9d-80d5-a5e2-d50f3da61bbd" class="" dir="auto">Que sólo accedan quienes deben acceder.</p><p id="37e92e76-6b9d-8067-ba5e-f3fcf6722a11" class="" dir="auto">Ejemplo:</p><ul id="37e92e76-6b9d-80d8-8efc-f0e3e0e91895" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tu contraseña no debe ser visible para otros usuarios.</li></ul><hr id="37e92e76-6b9d-8011-b234-cdc3e69702bd" dir="auto"/><h2 id="37e92e76-6b9d-8039-b3c3-e729b3504131" class="" dir="auto">Integridad</h2><p id="37e92e76-6b9d-80d8-a77f-e9b084731841" class="" dir="auto">Que los datos no sean modificados indebidamente.</p><p id="37e92e76-6b9d-801b-b65d-f5529e84ec79" class="" dir="auto">Ejemplo:</p><ul id="37e92e76-6b9d-808f-b5ec-df31fc718392" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Nadie debería cambiar las notas de los alumnos.</li></ul><hr id="37e92e76-6b9d-8013-bd6b-ec43b593d491" dir="auto"/><h2 id="37e92e76-6b9d-80c2-8f51-d12ccad1b87a" class="" dir="auto">Disponibilidad</h2><p id="37e92e76-6b9d-8025-a8aa-ee8de3a631d2" class="" dir="auto">Que los recursos estén accesibles cuando se necesiten.</p><p id="37e92e76-6b9d-8018-9eeb-fa1847501600" class="" dir="auto">Ejemplo:</p><ul id="37e92e76-6b9d-80d1-9dd3-d64e9411158a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El servidor debe seguir funcionando.</li></ul><hr id="37e92e76-6b9d-801e-a1f1-d5a4a18fc03d" dir="auto"/><p id="37e92e76-6b9d-806d-a2e3-f1e692575a55" class="" dir="auto">Un ataque puede afectar:</p><table id="37e92e76-6b9d-8007-9f58-db2de0f0ab17" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37e92e76-6b9d-80ca-a3df-fa5171a62664" dir="ltr"><th id="Mqhf" class="simple-table-header-color simple-table-header">Pilar</th><th id="@oWt" class="simple-table-header-color simple-table-header">Ejemplo</th></tr></thead><tbody><tr id="37e92e76-6b9d-809f-853a-ccb4f1a8b15a" dir="ltr"><td id="Mqhf" class="">Confidencialidad</td><td id="@oWt" class="">Robo de datos</td></tr><tr id="37e92e76-6b9d-8001-a66b-eabf88294c62" dir="ltr"><td id="Mqhf" class="">Integridad</td><td id="@oWt" class="">Modificación de datos</td></tr><tr id="37e92e76-6b9d-801d-bfa5-edcac9efd354" dir="ltr"><td id="Mqhf" class="">Disponibilidad</td><td id="@oWt" class="">Caída del sistema</td></tr></tbody></table><hr id="37e92e76-6b9d-807c-b7d3-df4df518de7a" dir="auto"/><h1 id="37e92e76-6b9d-8084-96b0-dc6665020143" class="" dir="auto">4. Acceso al sistema vs acceso a recursos</h1><p id="37e92e76-6b9d-8054-9b88-cc0b6ca8a7ec" class="" dir="auto">La clase separa dos problemas distintos.</p><h2 id="37e92e76-6b9d-8081-a141-fcc73a27bee6" class="" dir="auto">Problema 1: ¿Quién sos?</h2><p id="37e92e76-6b9d-8036-8186-d1c1b87b9f93" class="" dir="auto">Se resuelve con:</p><ul id="37e92e76-6b9d-80e0-b63b-cbf678505ede" class="bulleted-list" dir="auto"><li style="list-style-type:disc">autenticación</li></ul><ul id="37e92e76-6b9d-800d-ad3b-e2bf1cd208be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuarios</li></ul><ul id="37e92e76-6b9d-80e1-821e-d32131c0460b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contraseñas</li></ul><p id="37e92e76-6b9d-8093-ac26-c0ac365b4826" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37e92e76-6b9d-8068-8b68-e685aebfaa57" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">login: valentin
+password: ****</code></pre><hr id="37e92e76-6b9d-806f-a907-f14b87d4ad52" dir="auto"/><h2 id="37e92e76-6b9d-800b-b7cb-d14e7b179053" class="" dir="auto">Problema 2: ¿Qué podés hacer?</h2><p id="37e92e76-6b9d-8049-896f-f60d4f2b914f" class="" dir="auto">Se resuelve con:</p><ul id="37e92e76-6b9d-8037-8723-c269697b942a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permisos</li></ul><ul id="37e92e76-6b9d-8037-b9fd-fa23d0f812e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ACL</li></ul><ul id="37e92e76-6b9d-80a4-a365-f997622a5073" class="bulleted-list" dir="auto"><li style="list-style-type:disc">matrices de acceso</li></ul><p id="37e92e76-6b9d-80e9-ac6f-e7e297c1be22" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-8010-bceb-c16a7748684b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">-rw-------</code></pre><p id="37e92e76-6b9d-807e-ac2e-efbb53abc130" class="" dir="auto">Vos ya entraste al sistema.</p><p id="37e92e76-6b9d-80e4-b3a0-d2bf75d950bf" class="" dir="auto">Ahora el SO decide si podés leer el archivo o no.</p><hr id="37e92e76-6b9d-80e3-9fe6-d6d5281752f0" dir="auto"/><h1 id="37e92e76-6b9d-809d-9756-f2d48f755055" class="" dir="auto">5. Políticas y mecanismos</h1><p id="37e92e76-6b9d-80e1-bf42-d52e98ff1c60" class="" dir="auto">Otro concepto muy importante.</p><h2 id="37e92e76-6b9d-80fc-89f4-c34ca8ac9a64" class="" dir="auto">Política</h2><p id="37e92e76-6b9d-80b6-a5a9-f23733ae7574" class="" dir="auto">Define:</p><blockquote id="37e92e76-6b9d-8022-9f3f-dd50f25d3d5b" class="" dir="auto">Qué quiero lograr.</blockquote><p id="37e92e76-6b9d-80d2-ace2-ec8e69e23334" class="" dir="auto">Ejemplo:</p><p id="37e92e76-6b9d-80bf-b9c6-ff972cf0f3eb" class="" dir="auto">&quot;Solo RRHH puede ver los sueldos.&quot;</p><hr id="37e92e76-6b9d-80e4-99c1-d8b3225eda5c" dir="auto"/><h2 id="37e92e76-6b9d-80ff-8a4e-d4b8b758f177" class="" dir="auto">Mecanismo</h2><p id="37e92e76-6b9d-80a4-bac7-d623c7e7af0e" class="" dir="auto">Define:</p><blockquote id="37e92e76-6b9d-808f-ae6c-e1dc0bdd11d6" class="" dir="auto">Cómo lo implemento.</blockquote><p id="37e92e76-6b9d-80ed-87ee-fa65b4e7d37f" class="" dir="auto">Ejemplo:</p><ul id="37e92e76-6b9d-802e-a152-e9f7eda1d380" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuarios</li></ul><ul id="37e92e76-6b9d-80d9-9db0-e4bd48f97ce2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">grupos</li></ul><ul id="37e92e76-6b9d-80f0-857c-cb6d940eb717" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ACL</li></ul><ul id="37e92e76-6b9d-801b-9868-df34c356cf8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permisos</li></ul><hr id="37e92e76-6b9d-8096-ac09-d32feccd4210" dir="auto"/><h3 id="37e92e76-6b9d-80f8-9b0d-d0e880f50141" class="" dir="auto">Ejemplo completo</h3><p id="37e92e76-6b9d-8060-bc06-e7f7a56cd9ea" class="" dir="auto">Política:</p><blockquote id="37e92e76-6b9d-8051-a6b8-d1c3f97597d9" class="" dir="auto">Los alumnos no pueden modificar las notas.</blockquote><p id="37e92e76-6b9d-80e0-b274-cbbc93ca272a" class="" dir="auto">Mecanismo:</p><ul id="37e92e76-6b9d-8066-a67a-c6878d8adc2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivo propiedad del profesor</li></ul><ul id="37e92e76-6b9d-80d8-808f-f31e36b5f58f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permisos de solo lectura</li></ul><p id="37e92e76-6b9d-808f-8a55-cf3edafa9605" class="" dir="auto">La política es el objetivo.</p><p id="37e92e76-6b9d-8004-a760-ce93f37ab230" class="" dir="auto">El mecanismo es la implementación.</p><hr id="37e92e76-6b9d-80d4-add1-d0a759a83a19" dir="auto"/><h1 id="37e92e76-6b9d-80a0-b784-f66da6fbad2b" class="" dir="auto">6. Objetos y dominios</h1><p id="37e92e76-6b9d-80c7-9365-c1d4a3be5d40" class="" dir="auto">Aquí empieza la parte más teórica.</p><hr id="37e92e76-6b9d-803c-b2ea-f89ee8dd7e70" dir="auto"/><h2 id="37e92e76-6b9d-80d6-8b3e-d592ec72c450" class="" dir="auto">Objeto</h2><p id="37e92e76-6b9d-807f-a8b6-cdb21e932f64" class="" dir="auto">Es cualquier recurso.</p><p id="37e92e76-6b9d-808a-b430-eb981765719a" class="" dir="auto">Puede ser:</p><h3 id="37e92e76-6b9d-8041-ade0-e876224b70b7" class="" dir="auto">Hardware</h3><ul id="37e92e76-6b9d-80b0-bf2b-f2f7c7365834" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37e92e76-6b9d-80c1-b285-c3f284489815" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memoria</li></ul><ul id="37e92e76-6b9d-80b7-9926-f69c06297a81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Disco</li></ul><h3 id="37e92e76-6b9d-8010-8326-d3c4f9efb5b3" class="" dir="auto">Software</h3><ul id="37e92e76-6b9d-8013-b1dd-e4f3637d0eea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Archivo</li></ul><ul id="37e92e76-6b9d-80ba-b850-ef9a90a59a01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Programa</li></ul><ul id="37e92e76-6b9d-80e8-9c33-d0e3c32e107d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Semáforo</li></ul><hr id="37e92e76-6b9d-801d-8c6a-c46292b3e0cc" dir="auto"/><h2 id="37e92e76-6b9d-8019-bca1-cc666f22b214" class="" dir="auto">Derecho (Right)</h2><p id="37e92e76-6b9d-800d-ace6-e151a5417c85" class="" dir="auto">Es una operación permitida sobre un objeto.</p><p id="37e92e76-6b9d-8052-b188-f29990cf2cf4" class="" dir="auto">Ejemplos:</p><ul id="37e92e76-6b9d-8064-9405-cbde677df671" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Read</li></ul><ul id="37e92e76-6b9d-800f-ac24-c425246e1483" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Write</li></ul><ul id="37e92e76-6b9d-809c-800c-e175206cc9ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Execute</li></ul><ul id="37e92e76-6b9d-8009-964a-f31bf1607795" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Print</li></ul><hr id="37e92e76-6b9d-801f-a5b0-d4c22714107e" dir="auto"/><h2 id="37e92e76-6b9d-80b1-8b7e-ebc31e0b9cee" class="" dir="auto">Dominio</h2><p id="37e92e76-6b9d-80b9-bc1a-ff8ae6439ef3" class="" dir="auto">Un dominio es:</p><blockquote id="37e92e76-6b9d-801f-8de2-d98230bac1c5" class="" dir="auto">El conjunto de objetos a los que puedo acceder y los derechos que tengo sobre ellos.</blockquote><p id="37e92e76-6b9d-8002-9fdb-e36654872642" class="" dir="auto">Formalmente:</p><pre id="37e92e76-6b9d-800b-ab41-db5e19d03d4a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(objeto, derechos)</code></pre><p id="37e92e76-6b9d-803f-bfb9-d63f40c522cb" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-8018-aa17-f7d95a601c81" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(File1, Read)
+(File2, Read Write)
+(Printer, Print)</code></pre><p id="37e92e76-6b9d-8072-934d-d6df2f483648" class="" dir="auto">Ese conjunto forma un dominio.</p><hr id="37e92e76-6b9d-80bd-9e08-d83e0e8b491c" dir="auto"/><h1 id="37e92e76-6b9d-805f-96b2-cd8bcd70cfcd" class="" dir="auto">7. ¿Quién puede ser un dominio?</h1><p id="37e92e76-6b9d-802a-9df4-c1e75e606396" class="" dir="auto">La diapositiva muestra tres posibilidades.</p><h2 id="37e92e76-6b9d-80bd-95cd-ee5bfd2c7757" class="" dir="auto">Un usuario</h2><p id="37e92e76-6b9d-80f4-aaed-c981bbcba885" class="" dir="auto">Ejemplo:</p><p id="37e92e76-6b9d-80ad-9590-f39e1f3597c7" class="" dir="auto">Usuario Juan:</p><ul id="37e92e76-6b9d-80c4-8ee2-ebd7ce67811d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">leer archivo A</li></ul><ul id="37e92e76-6b9d-803c-aec0-cc2816a1a3f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">escribir archivo B</li></ul><hr id="37e92e76-6b9d-8052-8011-d43472710af0" dir="auto"/><h2 id="37e92e76-6b9d-8083-9302-d6dd114382fa" class="" dir="auto">Un proceso</h2><p id="37e92e76-6b9d-8067-b021-f8f1e1b26224" class="" dir="auto">Ejemplo:</p><p id="37e92e76-6b9d-8049-a70e-c5dda49049df" class="" dir="auto">Firefox:</p><ul id="37e92e76-6b9d-8067-aa73-ee8b63289ab3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceso a internet</li></ul><ul id="37e92e76-6b9d-8003-8134-c81f9560bfc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceso a ciertos archivos</li></ul><hr id="37e92e76-6b9d-8096-aeb3-ecb9d3d2980a" dir="auto"/><h2 id="37e92e76-6b9d-80a6-b726-e2265336ff37" class="" dir="auto">Un procedimiento</h2><p id="37e92e76-6b9d-800e-ae65-f1e7ca84c355" class="" dir="auto">Ejemplo:</p><p id="37e92e76-6b9d-8065-b438-c9cb91d52358" class="" dir="auto">Una función puede acceder solamente a determinadas variables.</p><hr id="37e92e76-6b9d-80fc-b7f7-d96f3699afdf" dir="auto"/><h1 id="37e92e76-6b9d-8015-a710-e221627f19f3" class="" dir="auto">8. Principio de mínimo privilegio (POLA)</h1><p id="37e92e76-6b9d-806f-a134-ffb74212b68b" class="" dir="auto">Uno de los conceptos más importantes de seguridad.</p><p id="37e92e76-6b9d-8054-820d-dcce3d62714c" class="" dir="auto">Se llama:</p><p id="37e92e76-6b9d-8037-a7ca-f4ce5d531dd6" class="" dir="auto"><strong>Principle Of Least Authority</strong></p><p id="37e92e76-6b9d-8017-a186-db29f3624f71" class="" dir="auto">o</p><p id="37e92e76-6b9d-802a-9655-d6b3b1a3e7b5" class="" dir="auto"><strong>Principle Of Least Privilege</strong></p><p id="37e92e76-6b9d-80a4-a293-d095d02e6248" class="" dir="auto">La idea es:</p><blockquote id="37e92e76-6b9d-80cb-923d-cef3d43f0f8b" class="" dir="auto">Un proceso debe tener únicamente los permisos necesarios para realizar su tarea.</blockquote><p id="37e92e76-6b9d-8010-883e-d9b2d17a9eae" class="" dir="auto">Nunca más.</p><hr id="37e92e76-6b9d-80eb-abb9-f63c2cae1056" dir="auto"/><h3 id="37e92e76-6b9d-8057-84d0-c72eb98b5d74" class="" dir="auto">Ejemplo</h3><p id="37e92e76-6b9d-80a8-90bf-fdfd18a1e9d4" class="" dir="auto">Un editor de texto necesita:</p><ul id="37e92e76-6b9d-8085-88a6-f451416b0fdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">leer archivos</li></ul><ul id="37e92e76-6b9d-80eb-8361-f6d668f8e4a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">escribir archivos</li></ul><p id="37e92e76-6b9d-80ed-9f66-fd408ab4c84b" class="" dir="auto">No necesita:</p><ul id="37e92e76-6b9d-8088-b90b-e0adf87fae59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">formatear discos</li></ul><ul id="37e92e76-6b9d-80b9-b97c-c1c4cb6b7a00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">apagar el sistema</li></ul><p id="37e92e76-6b9d-8005-bf7c-c60a1969fa9e" class="" dir="auto">Entonces no se le otorgan esos permisos.</p><hr id="37e92e76-6b9d-80af-87f7-c788346e2442" dir="auto"/><h1 id="37e92e76-6b9d-8062-b64d-c35455f87477" class="" dir="auto">9. Dominios estáticos y dinámicos</h1><h2 id="37e92e76-6b9d-8087-8f57-e811087c5d51" class="" dir="auto">Estáticos</h2><p id="37e92e76-6b9d-80b3-bd80-f08fe73881b5" class="" dir="auto">El proceso permanece siempre en el mismo dominio.</p><pre id="37e92e76-6b9d-8001-97b1-e6d7c865843c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso
+   ↓
+Dominio A</code></pre><p id="37e92e76-6b9d-8026-bdf9-f7ffb18c69b7" class="" dir="auto">Ventaja:</p><ul id="37e92e76-6b9d-80e4-a71e-e0f2488782b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">simple</li></ul><p id="37e92e76-6b9d-8089-a0a4-dd02baee8808" class="" dir="auto">Desventaja:</p><ul id="37e92e76-6b9d-805d-bd01-d9cbcba5adec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puede tener privilegios excesivos</li></ul><hr id="37e92e76-6b9d-803b-aec2-cc2469c1908c" dir="auto"/><h2 id="37e92e76-6b9d-808b-9312-eb95a9970eac" class="" dir="auto">Dinámicos</h2><p id="37e92e76-6b9d-803e-ab6c-fc6f99875f87" class="" dir="auto">El proceso puede cambiar de dominio.</p><pre id="37e92e76-6b9d-80b6-a0cf-f24543c49b74" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Dominio A
+    ↓
+Dominio B</code></pre><p id="37e92e76-6b9d-8097-8c77-d6d7db1c30a8" class="" dir="auto">En Linux esto ocurre con:</p><ul id="37e92e76-6b9d-8044-bace-feab5f83111e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SETUID</li></ul><ul id="37e92e76-6b9d-80e3-9f98-c7c84e9bec72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SETGID</li></ul><hr id="37e92e76-6b9d-806d-9273-e04663bfd719" dir="auto"/><h1 id="37e92e76-6b9d-805a-b25e-fc392e72dfdd" class="" dir="auto">10. SETUID y SETGID</h1><p id="37e92e76-6b9d-805f-92ce-fbc25612da26" class="" dir="auto">Seguramente aparezca en el parcial.</p><p id="37e92e76-6b9d-80d5-8c78-f05dc1477d1b" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-80be-8226-c69696e2ff73" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">-rwsr-xr-x</code></pre><p id="37e92e76-6b9d-806c-ab0a-e3dea4e2ce14" class="" dir="auto">La &quot;s&quot; indica SETUID.</p><hr id="37e92e76-6b9d-801f-ba9f-f8a4f8566156" dir="auto"/><h2 id="37e92e76-6b9d-80c9-9581-dd30aed79acd" class="" dir="auto">¿Qué hace?</h2><p id="37e92e76-6b9d-80a5-b3bc-ef3b58a10db0" class="" dir="auto">Cuando ejecutás el programa:</p><ul id="37e92e76-6b9d-8070-925a-cee355fc73ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">corre con el UID del dueño del archivo</li></ul><p id="37e92e76-6b9d-8032-954c-e5f709c00869" class="" dir="auto">no con el UID del usuario que lo ejecuta.</p><hr id="37e92e76-6b9d-80b0-bfa4-d0257a15da56" dir="auto"/><h3 id="37e92e76-6b9d-80e8-9f20-dd9e49e28f5d" class="" dir="auto">Caso passwd</h3><pre id="37e92e76-6b9d-80d3-bf06-e7f4e461c52b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">/usr/bin/passwd</code></pre><p id="37e92e76-6b9d-806f-a3e1-d4de38d43d7f" class="" dir="auto">Cuando cambiás tu contraseña:</p><ul id="37e92e76-6b9d-80e8-a576-e5c1f3359e19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">necesitás modificar <code>/etc/shadow</code></li></ul><ul id="37e92e76-6b9d-801c-8560-e55c33087510" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sólo root puede hacerlo</li></ul><p id="37e92e76-6b9d-8092-a678-e1aa8bbc3790" class="" dir="auto">Entonces:</p><pre id="37e92e76-6b9d-80ee-a148-eb18fe28a511" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Usuario normal
+     ↓
+ejecuta passwd
+     ↓
+passwd corre como root
+     ↓
+modifica shadow</code></pre><p id="37e92e76-6b9d-801a-859b-c6df8e512f89" class="" dir="auto">Por eso tiene SETUID.</p><hr id="37e92e76-6b9d-808e-9e5a-f3c9c59a5693" dir="auto"/><h1 id="37e92e76-6b9d-80e1-a3eb-dbf11440a64b" class="" dir="auto">11. Matriz de acceso</h1><p id="37e92e76-6b9d-8098-8fd3-e2a858a1643a" class="" dir="auto">Es el modelo teórico más importante de la clase.</p><hr id="37e92e76-6b9d-80da-8c24-d753f2fddd61" dir="auto"/><h2 id="37e92e76-6b9d-80e9-b4b8-e62affd3ecf6" class="" dir="auto">Idea</h2><p id="37e92e76-6b9d-8048-9402-ed5124545851" class="" dir="auto">Filas:</p><pre id="37e92e76-6b9d-80b2-9ecf-c0e2ad764bb5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Dominios</code></pre><p id="37e92e76-6b9d-804b-9dfa-d5e3c8cbb7b8" class="" dir="auto">Columnas:</p><pre id="37e92e76-6b9d-808e-a12c-e26f11d57029" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Objetos</code></pre><p id="37e92e76-6b9d-805c-a5b5-eaca4f889ba3" class="" dir="auto">Celdas:</p><pre id="37e92e76-6b9d-804c-afdc-d29b87ac426f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Derechos</code></pre><hr id="37e92e76-6b9d-80f5-ae8c-f7ba0cb3af20" dir="auto"/><h3 id="37e92e76-6b9d-806b-8b29-d5d65a8abf07" class="" dir="auto">Ejemplo</h3><table id="37e92e76-6b9d-806e-8bee-c171c4eb4fe4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37e92e76-6b9d-8028-aa98-edac3125c2bc" dir="ltr"><th id="FRmo" class="simple-table-header-color simple-table-header"></th><th id="Xg}j" class="simple-table-header-color simple-table-header">File1</th><th id="DB\h" class="simple-table-header-color simple-table-header">File2</th></tr></thead><tbody><tr id="37e92e76-6b9d-8055-83a9-f2980c7ac70c" dir="ltr"><td id="FRmo" class="">D1</td><td id="Xg}j" class="">Read</td><td id="DB\h" class="">Write</td></tr><tr id="37e92e76-6b9d-80c7-b67c-f8991b898dea" dir="ltr"><td id="FRmo" class="">D2</td><td id="Xg}j" class="">Read Write</td><td id="DB\h" class="">Read</td></tr></tbody></table><p id="37e92e76-6b9d-8043-b74d-f50a02479885" class="" dir="auto">Significa:</p><ul id="37e92e76-6b9d-80a1-a9b5-f885618a5f1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">D1 puede leer File1</li></ul><ul id="37e92e76-6b9d-8091-9aa5-f0bc0bb8d1c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">D1 puede escribir File2</li></ul><ul id="37e92e76-6b9d-8052-824c-c657ac9a7867" class="bulleted-list" dir="auto"><li style="list-style-type:disc">etc.</li></ul><hr id="37e92e76-6b9d-8006-b92c-d8a5dd58df60" dir="auto"/><h1 id="37e92e76-6b9d-80a5-b6a9-d273cf3a465e" class="" dir="auto">12. Operación Switch</h1><p id="37e92e76-6b9d-801e-9635-d302b8dad3cf" class="" dir="auto">Permite cambiar de dominio.</p><p id="37e92e76-6b9d-80f7-b720-c10b7807d7e5" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-80e9-b756-f15dfb9b9195" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">D1 ----switch----&gt; D2</code></pre><p id="37e92e76-6b9d-8045-8f29-e73f10a7710d" class="" dir="auto">Un proceso que está en D1 puede pasar a D2.</p><p id="37e92e76-6b9d-80c3-9d91-e0179f5c619a" class="" dir="auto">Es la base conceptual de mecanismos como:</p><ul id="37e92e76-6b9d-80bb-8b51-d93a900709bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">setuid</li></ul><ul id="37e92e76-6b9d-807e-9613-d899fe80c589" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sudo</li></ul><hr id="37e92e76-6b9d-80fb-84b3-cb1611e89070" dir="auto"/><h1 id="37e92e76-6b9d-80ec-8e1d-ff07b2a2b459" class="" dir="auto">13. Operación Copy</h1><p id="37e92e76-6b9d-80e7-bdd6-d9d206f0c9de" class="" dir="auto">Permite copiar permisos.</p><p id="37e92e76-6b9d-802c-8316-fc4d630c75cf" class="" dir="auto">Ejemplo:</p><pre id="37e92e76-6b9d-800e-8f23-cd53574f4ed2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">D2 posee Read*</code></pre><p id="37e92e76-6b9d-80c2-a458-e5ea16a25304" class="" dir="auto">El asterisco indica:</p><pre id="37e92e76-6b9d-80b6-a8ba-c898cc9929aa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Read + permiso de copiar Read</code></pre><p id="37e92e76-6b9d-8031-9b86-e2167fabe04d" class="" dir="auto">Entonces puede otorgar ese permiso a otro dominio.</p><hr id="37e92e76-6b9d-8017-84a5-d896c97be233" dir="auto"/><h1 id="37e92e76-6b9d-80db-8e31-eff1ba05f5c5" class="" dir="auto">14. Operación Owner</h1><p id="37e92e76-6b9d-80e0-975d-cf81efb82a31" class="" dir="auto">Owner equivale al dueño del objeto.</p><p id="37e92e76-6b9d-80c2-8634-fd9a268e5b0f" class="" dir="auto">Permite:</p><ul id="37e92e76-6b9d-8003-a55d-dd14fd69de78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">agregar permisos</li></ul><ul id="37e92e76-6b9d-8017-bc1b-e719bd0061db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">eliminar permisos</li></ul><p id="37e92e76-6b9d-804d-8932-efddfa1999b7" class="" dir="auto">sobre la columna del objeto.</p><hr id="37e92e76-6b9d-8095-a437-d4f39dcf5d26" dir="auto"/><h3 id="37e92e76-6b9d-80ed-9561-f7c5e8589558" class="" dir="auto">Ejemplo</h3><p id="37e92e76-6b9d-80aa-ad11-d777c1c10f94" class="" dir="auto">Si soy owner de File2:</p><p id="37e92e76-6b9d-80c4-8562-d2f99f5733c2" class="" dir="auto">Puedo cambiar:</p><pre id="37e92e76-6b9d-8001-9a5e-e8f2a61f3abe" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">D1 -&gt; Read</code></pre><p id="37e92e76-6b9d-8040-9480-d034d018b1e6" class="" dir="auto">por</p><pre id="37e92e76-6b9d-80b5-864d-d9a8ad21d489" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">D1 -&gt; Read Write</code></pre><hr id="37e92e76-6b9d-800a-b352-cde3acd7737c" dir="auto"/><h1 id="37e92e76-6b9d-805b-97cd-ec98083e677a" class="" dir="auto">15. Operación Control</h1><p id="37e92e76-6b9d-80e2-a569-d378e66dcef8" class="" dir="auto">Actúa sobre dominios.</p><p id="37e92e76-6b9d-80b4-bc42-e865d57d1f10" class="" dir="auto">Permite modificar permisos dentro de una fila.</p><p id="37e92e76-6b9d-80c0-ab0e-f9c13bb78ca9" class="" dir="auto">Es decir:</p><ul id="37e92e76-6b9d-807b-8103-f7eb21d0d991" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar qué puede hacer un dominio.</li></ul><hr id="37e92e76-6b9d-80b6-bbc8-c668c7dc4e5f" dir="auto"/><h1 id="37e92e76-6b9d-800d-ae53-cc28f3c61a5d" class="" dir="auto">16. Resumen de operaciones</h1><table id="37e92e76-6b9d-8001-bbad-d031e49b4467" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37e92e76-6b9d-80e0-a175-fdca657256b2" dir="ltr"><th id="Q}_U" class="simple-table-header-color simple-table-header">Operación</th><th id="~F?_" class="simple-table-header-color simple-table-header">Qué hace</th></tr></thead><tbody><tr id="37e92e76-6b9d-801b-b2de-ce6b03aca329" dir="ltr"><td id="Q}_U" class="">Switch</td><td id="~F?_" class="">Cambiar de dominio</td></tr><tr id="37e92e76-6b9d-8078-84ee-ee59792ee66a" dir="ltr"><td id="Q}_U" class="">Copy</td><td id="~F?_" class="">Copiar permisos</td></tr><tr id="37e92e76-6b9d-8065-aa78-dc4133995883" dir="ltr"><td id="Q}_U" class="">Owner</td><td id="~F?_" class="">Modificar permisos de un objeto</td></tr><tr id="37e92e76-6b9d-808d-b4ca-c5ac99d58e43" dir="ltr"><td id="Q}_U" class="">Control</td><td id="~F?_" class="">Modificar permisos de un dominio</td></tr></tbody></table><hr id="37e92e76-6b9d-8031-a353-f4518fee1ebd" dir="auto"/><h1 id="37e92e76-6b9d-800e-9187-e607714b1f02" class="" dir="auto">17. Implementaciones reales de la matriz</h1><p id="37e92e76-6b9d-8053-bb63-d1326ecb04ea" class="" dir="auto">La matriz completa sería enorme.</p><p id="37e92e76-6b9d-80f7-91fa-f9f764e068ac" class="" dir="auto">La mayoría de las celdas estarían vacías.</p><p id="37e92e76-6b9d-801a-a646-f3ce737eff38" class="" dir="auto">Por eso no se implementa literalmente.</p><hr id="37e92e76-6b9d-808f-8329-cfebc80df8bb" dir="auto"/><h1 id="37e92e76-6b9d-80d6-a37e-df51c944010c" class="" dir="auto">18. ACL (Access Control List)</h1><p id="37e92e76-6b9d-80c1-a17a-e96382d36507" class="" dir="auto">Se almacena por objeto.</p><p id="37e92e76-6b9d-808f-afe6-ff5529f9bb90" class="" dir="auto">Cada objeto guarda:</p><pre id="37e92e76-6b9d-80cd-ac29-e4c8922128d7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">quién puede acceder
++
+cómo puede acceder</code></pre><p id="37e92e76-6b9d-8059-a897-dc04adb66756" class="" dir="auto">Ejemplo:</p><p id="37e92e76-6b9d-8011-9bda-feb1bc182d8b" class="" dir="auto">Archivo F1</p><pre id="37e92e76-6b9d-8066-a0ce-de36f908e6dd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Usuario A -&gt; RW
+Usuario B -&gt; R</code></pre><p id="37e92e76-6b9d-803b-a854-e89d0efe72cd" class="" dir="auto">Esto es exactamente lo que usan:</p><ul id="37e92e76-6b9d-80b3-b7ac-cc4700dbbb47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Windows NTFS</li></ul><ul id="37e92e76-6b9d-8019-b21a-dde9caf0aef5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Linux ACL</li></ul><hr id="37e92e76-6b9d-8017-a2f5-d315f2b2c49e" dir="auto"/><h1 id="37e92e76-6b9d-801e-b017-eefbdd646ead" class="" dir="auto">19. Lista de capacidades</h1><p id="37e92e76-6b9d-800e-b60f-c3d2f0808d4b" class="" dir="auto">Se almacena por dominio.</p><p id="37e92e76-6b9d-809c-a53e-ebf5609323cd" class="" dir="auto">Cada usuario/proceso guarda:</p><pre id="37e92e76-6b9d-80f3-9424-f39e71ccab9d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">a qué objetos puede acceder
++
+qué puede hacer</code></pre><p id="37e92e76-6b9d-802c-80ff-d8f8b7a87b52" class="" dir="auto">Ejemplo:</p><p id="37e92e76-6b9d-802d-a3c4-dfd0241b8e55" class="" dir="auto">Usuario A</p><pre id="37e92e76-6b9d-8068-89a4-cc91dbab906f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">File1 -&gt; Read
+File2 -&gt; Read
+Printer -&gt; Print</code></pre><hr id="37e92e76-6b9d-8093-b0b7-e165bd11fe7e" dir="auto"/><h1 id="37e92e76-6b9d-8022-a441-c50d83b08052" class="" dir="auto">Diferencia clave ACL vs Capacidades</h1><h3 id="37e92e76-6b9d-80ca-882d-d32900a905fe" class="" dir="auto">ACL</h3><p id="37e92e76-6b9d-8055-808c-fa8fe87310f0" class="" dir="auto">Pregunto:</p><blockquote id="37e92e76-6b9d-8042-af08-e3f2146643fa" class="" dir="auto">¿Quién puede acceder a este archivo?</blockquote><p id="37e92e76-6b9d-8054-941a-e1cf0539596e" class="" dir="auto">Miro el archivo.</p><hr id="37e92e76-6b9d-809b-9db7-c7f88555091e" dir="auto"/><h3 id="37e92e76-6b9d-80b6-9240-e24d25fd695a" class="" dir="auto">Capacidades</h3><p id="37e92e76-6b9d-8079-bd78-d37219a78fd2" class="" dir="auto">Pregunto:</p><blockquote id="37e92e76-6b9d-80bc-acb7-e2eb532974f4" class="" dir="auto">¿A qué puede acceder este usuario?</blockquote><p id="37e92e76-6b9d-8092-bd1b-f7dfdcb250c7" class="" dir="auto">Miro al usuario.</p><hr id="37e92e76-6b9d-8006-b006-efe47249c976" dir="auto"/><h1 id="37e92e76-6b9d-8070-a217-d17c67d5297f" class="" dir="auto">20. Sistemas confiables</h1><p id="37e92e76-6b9d-80d5-8ad8-f675756c3670" class="" dir="auto">La seguridad también depende del código.</p><p id="37e92e76-6b9d-803f-9379-e0684145da47" class="" dir="auto">Problemas:</p><ul id="37e92e76-6b9d-8016-9690-cf77fbcfa70c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Virus</li></ul><ul id="37e92e76-6b9d-80c6-b81a-ecc3b28e088b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gusanos</li></ul><ul id="37e92e76-6b9d-80c4-9183-d3d052963da4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Troyanos</li></ul><ul id="37e92e76-6b9d-80f7-aa8e-c983e60c68e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bugs</li></ul><p id="37e92e76-6b9d-808a-b53d-eeb1c7fcf49f" class="" dir="auto">Mientras más funcionalidades tiene un sistema:</p><ul id="37e92e76-6b9d-802d-bdc2-dab36c1e268a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más complejo</li></ul><ul id="37e92e76-6b9d-8043-a669-f9032597426a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más errores</li></ul><ul id="37e92e76-6b9d-8057-801e-c9ba75653da5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más vulnerabilidades</li></ul><hr id="37e92e76-6b9d-80b9-b631-fb16a86cd58b" dir="auto"/><h1 id="37e92e76-6b9d-8046-bbd7-d0b13ba93474" class="" dir="auto">21. Buffer Overflow</h1><p id="37e92e76-6b9d-8050-b218-ecc2e984419b" class="" dir="auto">Último tema de la clase.</p><p id="37e92e76-6b9d-802e-8ee8-f428689d1e4b" class="" dir="auto">Es una vulnerabilidad clásica.</p><hr id="37e92e76-6b9d-800d-a493-f490c50d288b" dir="auto"/><p id="37e92e76-6b9d-804a-b4b1-e541839fb53c" class="" dir="auto">Supongamos:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37e92e76-6b9d-8093-87d5-ee7ef88a444b" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">char c[1024];</code></pre><p id="37e92e76-6b9d-8010-959f-ce71c8c13943" class="" dir="auto">El arreglo tiene espacio para:</p><pre id="37e92e76-6b9d-80c4-995d-cbe8a9c99c56" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0..1023</code></pre><p id="37e92e76-6b9d-80e6-924b-dd356f2bf387" class="" dir="auto">Pero hago:</p><pre id="37e92e76-6b9d-8009-a25a-ff4cd5ae552a" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">c[12000] = 0;</code></pre><p id="37e92e76-6b9d-80c6-9ee6-de990e566846" class="" dir="auto">Estoy escribiendo fuera del arreglo.</p><hr id="37e92e76-6b9d-808d-9f30-dbcc8cb7a9dc" dir="auto"/><h2 id="37e92e76-6b9d-80c3-9df1-fee2a113e2ad" class="" dir="auto">¿Qué puede pasar?</h2><h3 id="37e92e76-6b9d-8018-aa79-cd2531d6185d" class="" dir="auto">Caso leve</h3><p id="37e92e76-6b9d-8018-924a-d7fcdc87f1b7" class="" dir="auto">Se produce:</p><pre id="37e92e76-6b9d-80d9-b871-cd1a13611207" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Segmentation Fault</code></pre><hr id="37e92e76-6b9d-80bc-99b7-d3488dce6204" dir="auto"/><h3 id="37e92e76-6b9d-80f1-a3b7-f1e02de4b92f" class="" dir="auto">Caso grave</h3><p id="37e92e76-6b9d-8093-be15-ed4414a94fe8" class="" dir="auto">Sobrescribo una dirección de memoria importante.</p><p id="37e92e76-6b9d-804e-96e2-c7b884c73c27" class="" dir="auto">El atacante logra:</p><ul id="37e92e76-6b9d-80cd-a17b-e559d810ad55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">alterar el flujo de ejecución</li></ul><ul id="37e92e76-6b9d-8037-ae90-e1946847871c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ejecutar código propio</li></ul><ul id="37e92e76-6b9d-8040-995c-c31dca02509d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">obtener privilegios</li></ul><p id="37e92e76-6b9d-8036-8bd3-d4d2886fc05a" class="" dir="auto">Eso se llama:</p><p id="37e92e76-6b9d-80d6-8b72-c4493d7be9df" class="" dir="auto"><strong>Shellcode</strong></p><hr id="37e92e76-6b9d-80e5-8834-ea39d098f978" dir="auto"/><h1 id="37e92e76-6b9d-80dd-a472-d4623d92cab5" class="" dir="auto">Lo más importante para el parcial</h1><ol type="1" id="37e92e76-6b9d-80e5-8ef9-cd24f496cdf1" class="numbered-list" start="1" dir="auto"><li>Diferencia entre Protección y Seguridad.</li></ol><ol type="1" id="37e92e76-6b9d-8056-abdf-e42d6a6f3997" class="numbered-list" start="2" dir="auto"><li>Confidencialidad, Integridad y Disponibilidad.</li></ol><ol type="1" id="37e92e76-6b9d-8086-a004-fd5f1fd33516" class="numbered-list" start="3" dir="auto"><li>Política vs Mecanismo.</li></ol><ol type="1" id="37e92e76-6b9d-8045-b508-e079164496c8" class="numbered-list" start="4" dir="auto"><li>Objeto, Derecho y Dominio.</li></ol><ol type="1" id="37e92e76-6b9d-8073-8ccc-c1c32c01248e" class="numbered-list" start="5" dir="auto"><li>Principio de mínimo privilegio (POLA).</li></ol><ol type="1" id="37e92e76-6b9d-805a-bd22-e173c0e447fb" class="numbered-list" start="6" dir="auto"><li>SETUID y SETGID.</li></ol><ol type="1" id="37e92e76-6b9d-80f5-ba00-f794bd5e6bf5" class="numbered-list" start="7" dir="auto"><li>Matriz de acceso.</li></ol><ol type="1" id="37e92e76-6b9d-8072-9311-ddd815601ca2" class="numbered-list" start="8" dir="auto"><li>Switch, Copy, Owner y Control.</li></ol><ol type="1" id="37e92e76-6b9d-8059-a033-eed21610f944" class="numbered-list" start="9" dir="auto"><li>ACL vs Lista de Capacidades.</li></ol><ol type="1" id="37e92e76-6b9d-8046-857d-f66bf11c9273" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>Qué es un Buffer Overflow y por qué es peligroso.</li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

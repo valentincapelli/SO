@@ -1,0 +1,859 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 2 - Modulos y drivers</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37f92e76-6b9d-801d-878d-eae19e195c84" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 2 - Modulos y drivers</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37f92e76-6b9d-8042-ac47-c1f679b27f4e" class="" dir="auto">Esta clase continúa exactamente donde terminó la anterior. Ya viste:</p><ul id="37f92e76-6b9d-80b8-af97-c66365730cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cómo funciona el kernel.</li></ul><ul id="37f92e76-6b9d-80d5-8a84-e5317e4d5d32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué son las system calls.</li></ul><ul id="37f92e76-6b9d-802f-80c8-d46fa6e5fdef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cómo agregar una syscall.</li></ul><p id="37f92e76-6b9d-804f-9b69-e0111b7c1541" class="" dir="auto">Ahora la pregunta es:</p><blockquote id="37f92e76-6b9d-80cd-a4e0-c27563868c68" class="" dir="auto">¿Cómo agregamos funcionalidad al kernel sin recompilarlo cada vez?</blockquote><p id="37f92e76-6b9d-806b-b6fb-e77f8b7a5b61" class="" dir="auto">La respuesta son los <strong>módulos</strong> y los <strong>drivers</strong>.</p><hr id="37f92e76-6b9d-801b-881e-f0bf39688cac" dir="auto"/><h1 id="37f92e76-6b9d-8082-b30b-eadb56c839af" class="" dir="auto">1. ¿Qué es un módulo?</h1><p id="37f92e76-6b9d-809d-9dae-cdf0f1411e2b" class="" dir="auto">La definición más importante de la clase:</p><blockquote id="37f92e76-6b9d-808f-bc28-dea55f7624f6" class="" dir="auto">Un módulo es un pedazo de código que puede cargarse y descargarse dinámicamente del kernel.</blockquote><hr id="37f92e76-6b9d-8080-8c74-eb64eb8443bd" dir="auto"/><h2 id="37f92e76-6b9d-8073-9208-ec54d8d318a1" class="" dir="auto">Sin módulos</h2><p id="37f92e76-6b9d-80fe-b654-f65c49f87edd" class="" dir="auto">Imaginemos Linux sin módulos.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37f92e76-6b9d-80af-98dd-fbb97a70ec07" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel
+ ├─ Driver USB
+ ├─ Driver Mouse
+ ├─ Driver Audio
+ ├─ Driver WiFi
+ ├─ Driver Bluetooth
+ └─ Driver Cámara</code></pre><p id="37f92e76-6b9d-80a9-a54f-d073408f4118" class="" dir="auto">Todo debería estar compilado dentro del kernel.</p><p id="37f92e76-6b9d-8032-a107-dddc7c289423" class="" dir="auto">Cada cambio implicaría:</p><pre id="37f92e76-6b9d-8004-afbf-fca1fc245b27" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Modificar código
+      ↓
+Recompilar kernel
+      ↓
+Reiniciar</code></pre><p id="37f92e76-6b9d-8036-8150-db9db5790132" class="" dir="auto">Un desastre.</p><hr id="37f92e76-6b9d-809f-b71d-c66ac006dd43" dir="auto"/><h2 id="37f92e76-6b9d-80ac-842c-fdd3a102beff" class="" dir="auto">Con módulos</h2><p id="37f92e76-6b9d-80db-ac13-eb076eadeaa0" class="" dir="auto">Los componentes se cargan cuando se necesitan.</p><pre id="37f92e76-6b9d-80f9-861b-f7fc9517e94a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel
+   +
+Módulos cargados dinámicamente</code></pre><p id="37f92e76-6b9d-8014-96bd-d7d120f832d0" class="" dir="auto">Ventajas:</p><ul id="37f92e76-6b9d-8096-b593-d4c667bc7dd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No recompilar.</li></ul><ul id="37f92e76-6b9d-800e-b0ae-dff14a98dba5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No reiniciar.</li></ul><ul id="37f92e76-6b9d-8000-b0ec-d53803d6f174" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kernel más pequeño.</li></ul><ul id="37f92e76-6b9d-80e8-ad6e-dd02b51443a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más flexible.</li></ul><hr id="37f92e76-6b9d-8016-a34c-d6b6c6060628" dir="auto"/><h1 id="37f92e76-6b9d-80c3-b2b7-e5b7e014686c" class="" dir="auto">2. Comandos importantes para módulos</h1><h2 id="37f92e76-6b9d-80e3-8a8f-f60b1086a929" class="" dir="auto">lsmod</h2><p id="37f92e76-6b9d-8025-a4d6-cf8c97f08c0e" class="" dir="auto">Muestra los módulos cargados.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-8008-813f-d4dd985d100b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">lsmod</code></pre><p id="37f92e76-6b9d-803a-b713-c0f7126818f8" class="" dir="auto">Es equivalente a:</p><pre id="37f92e76-6b9d-8087-b7ff-ee5949fbcb9f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cat /proc/modules</code></pre><hr id="37f92e76-6b9d-80d6-839f-c8ef253a5fc1" dir="auto"/><h2 id="37f92e76-6b9d-80c8-9654-d3c6107b2889" class="" dir="auto">insmod</h2><p id="37f92e76-6b9d-8075-89aa-e40a1d78dc48" class="" dir="auto">Carga un módulo.</p><pre id="37f92e76-6b9d-80fb-a4dd-ccc0ea15319b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sudo insmod miModulo.ko</code></pre><p id="37f92e76-6b9d-8007-b314-c250aaf659ba" class="" dir="auto">Cuando lo ejecutás:</p><pre id="37f92e76-6b9d-80bb-84e3-dee919acdd39" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Módulo
+    ↓
+Kernel</code></pre><p id="37f92e76-6b9d-80e7-8f17-f75c4e13e3c5" class="" dir="auto">El kernel incorpora ese código.</p><hr id="37f92e76-6b9d-8075-b327-fc6141f59414" dir="auto"/><h2 id="37f92e76-6b9d-80d7-a8c3-dd87f808b3aa" class="" dir="auto">rmmod</h2><p id="37f92e76-6b9d-806e-8544-e9d8781ebb3f" class="" dir="auto">Descarga un módulo.</p><pre id="37f92e76-6b9d-80ef-a429-c73b0e7d47fd" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sudo rmmod miModulo</code></pre><p id="37f92e76-6b9d-80b1-ae2f-ea2a526aaa58" class="" dir="auto">El kernel elimina ese código de memoria.</p><hr id="37f92e76-6b9d-8021-88ac-f1f6d79843a2" dir="auto"/><h2 id="37f92e76-6b9d-80e1-9596-d492d7570b4a" class="" dir="auto">modinfo</h2><p id="37f92e76-6b9d-808a-a5c0-ea952a2ca12a" class="" dir="auto">Muestra información.</p><pre id="37f92e76-6b9d-8001-bda6-db5cd4c206f3" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">modinfo e1000</code></pre><p id="37f92e76-6b9d-80bf-a9c2-d761eba1d01c" class="" dir="auto">Por ejemplo:</p><ul id="37f92e76-6b9d-80fe-a392-c7d1d3c2a668" class="bulleted-list" dir="auto"><li style="list-style-type:disc">autor</li></ul><ul id="37f92e76-6b9d-805d-ac4a-f5cc01b43129" class="bulleted-list" dir="auto"><li style="list-style-type:disc">licencia</li></ul><ul id="37f92e76-6b9d-8024-aa30-d0fe906a2b49" class="bulleted-list" dir="auto"><li style="list-style-type:disc">descripción</li></ul><ul id="37f92e76-6b9d-8035-b4f5-fc68db58e6fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">parámetros</li></ul><hr id="37f92e76-6b9d-8093-a1c3-d3ed6c61dbac" dir="auto"/><h2 id="37f92e76-6b9d-8011-a592-e82e5aeacc17" class="" dir="auto">modprobe</h2><p id="37f92e76-6b9d-80d1-a23a-d61708021c00" class="" dir="auto">Más inteligente que insmod.</p><pre id="37f92e76-6b9d-8056-b3c5-f3cb87671b0f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">modprobe modulo</code></pre><p id="37f92e76-6b9d-80b0-8393-df611eea960c" class="" dir="auto">Además de cargar el módulo:</p><ul id="37f92e76-6b9d-8037-8437-dd3d7b660ac6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">resuelve dependencias</li></ul><ul id="37f92e76-6b9d-80a2-a4c0-cb211382307c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">carga módulos necesarios</li></ul><hr id="37f92e76-6b9d-80bd-a7dc-ff2b8162c14e" dir="auto"/><h1 id="37f92e76-6b9d-805f-b6dc-dbcb4f7bcd61" class="" dir="auto">3. Primer módulo Linux</h1><p id="37f92e76-6b9d-8044-9a10-f25b535158d2" class="" dir="auto">La clase muestra el clásico:</p><h2 id="37f92e76-6b9d-8044-a655-d9d3da462722" class="" dir="auto">Hello World del Kernel</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-804a-8357-e2d8c82c60f8" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int init_module(void){
+   printk(KERN_INFO &quot;Hello world&quot;);
+   return 0;
+}
+
+void cleanup_module(void){
+   printk(KERN_INFO &quot;Goodbye world&quot;);
+}</code></pre><hr id="37f92e76-6b9d-80c3-9bd3-c5b61e9f5706" dir="auto"/><h2 id="37f92e76-6b9d-804a-91dc-c015d60e590d" class="" dir="auto">¿Cuándo se ejecuta init_module?</h2><p id="37f92e76-6b9d-80b8-bdfc-e35b879b4259" class="" dir="auto">Cuando hacés:</p><pre id="37f92e76-6b9d-803b-a3d1-e6b7cc03f398" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">insmod modulo.ko</code></pre><pre id="37f92e76-6b9d-8002-adfa-e81245136653" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">insmod
+   ↓
+init_module()</code></pre><hr id="37f92e76-6b9d-8015-8657-fff3b78d2da1" dir="auto"/><h2 id="37f92e76-6b9d-80df-8fe6-ca899c8b19cc" class="" dir="auto">¿Cuándo se ejecuta cleanup_module?</h2><p id="37f92e76-6b9d-80cd-af80-eb5d68cb7370" class="" dir="auto">Cuando hacés:</p><pre id="37f92e76-6b9d-80ec-9583-c2acc779b9d3" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">rmmod modulo</code></pre><pre id="37f92e76-6b9d-80b2-b639-f96eeab580ae" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rmmod
+   ↓
+cleanup_module()</code></pre><hr id="37f92e76-6b9d-805b-ba7a-f46b674abee7" dir="auto"/><h1 id="37f92e76-6b9d-8097-aaf6-cc35a235d9d6" class="" dir="auto">4. printk vs printf</h1><p id="37f92e76-6b9d-807b-9d9b-f936c70a53e4" class="" dir="auto">Pregunta clásica de examen.</p><p id="37f92e76-6b9d-80b2-93f8-e9dbfefec260" class="" dir="auto">Muchos estudiantes escriben:</p><pre id="37f92e76-6b9d-80ca-9ebe-fd4e44b26aae" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printf(&quot;Hola&quot;);</code></pre><p id="37f92e76-6b9d-8065-b0e2-c622914ba80f" class="" dir="auto">Error.</p><p id="37f92e76-6b9d-805a-80b2-dac0d1b4ac9f" class="" dir="auto">Dentro del kernel NO existe libc.</p><p id="37f92e76-6b9d-80ed-ba6d-caaf5474b9a4" class="" dir="auto">Por eso usamos:</p><pre id="37f92e76-6b9d-807c-8ceb-c3e215830eee" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printk(KERN_INFO &quot;Hola&quot;);</code></pre><hr id="37f92e76-6b9d-8070-929d-d0bd492c2758" dir="auto"/><p id="37f92e76-6b9d-8015-a786-c2278402d5f2" class="" dir="auto">Para ver los mensajes:</p><pre id="37f92e76-6b9d-807c-ba8e-c4a1e2acf661" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">dmesg</code></pre><hr id="37f92e76-6b9d-80cf-88c6-f1f73fcf2793" dir="auto"/><h1 id="37f92e76-6b9d-80ea-a66c-c3355576e390" class="" dir="auto">5. Forma moderna</h1><p id="37f92e76-6b9d-8027-9168-c8b27a093034" class="" dir="auto">Actualmente se usan las macros:</p><pre id="37f92e76-6b9d-8077-9edd-e9949a474c10" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">module_init(mi_init);
+module_exit(mi_exit);</code></pre><hr id="37f92e76-6b9d-8031-93bd-cde23982d18f" dir="auto"/><p id="37f92e76-6b9d-80a8-bb17-f350168ab644" class="" dir="auto">Entonces:</p><pre id="37f92e76-6b9d-80cb-a6e4-c691a20c70e1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Carga módulo
+     ↓
+mi_init()
+
+Descarga módulo
+     ↓
+mi_exit()</code></pre><hr id="37f92e76-6b9d-803e-82a5-f814e17c6422" dir="auto"/><h1 id="37f92e76-6b9d-8089-8e2f-e1a9d8069389" class="" dir="auto">6. Compilación de módulos</h1><p id="37f92e76-6b9d-801a-9f61-ca48c742e3bf" class="" dir="auto">La clase muestra un Makefile típico.</p><pre id="37f92e76-6b9d-8006-b741-c407524c095b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">obj-m += hello-1.o</code></pre><hr id="37f92e76-6b9d-8010-93fb-cd1b77c391ff" dir="auto"/><h2 id="37f92e76-6b9d-802f-b9f7-c71f50da98c0" class="" dir="auto">¿Qué significa?</h2><p id="37f92e76-6b9d-8021-812c-f30055c1ac2b" class="" dir="auto">Le decimos al sistema de build:</p><pre id="37f92e76-6b9d-805b-89ba-dbf0c93e0faf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hello-1.c
+      ↓
+hello-1.ko</code></pre><hr id="37f92e76-6b9d-8084-95d4-ccd4b8ba709d" dir="auto"/><h2 id="37f92e76-6b9d-80b8-89ed-c6e16ff28b62" class="" dir="auto">Compilar</h2><pre id="37f92e76-6b9d-8014-afc1-e0a7df7294fc" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="37f92e76-6b9d-803b-ba95-f599fe4b59a1" class="" dir="auto">Genera:</p><pre id="37f92e76-6b9d-80ae-acc1-de3702fb21a8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hello-1.ko</code></pre><hr id="37f92e76-6b9d-80be-b1c8-e5b793b9178f" dir="auto"/><h1 id="37f92e76-6b9d-8011-b201-da5f567959a4" class="" dir="auto">7. ¿Qué es un driver?</h1><p id="37f92e76-6b9d-8063-8a49-fe71f3bf3c92" class="" dir="auto">La segunda mitad de la clase.</p><p id="37f92e76-6b9d-8072-97ac-e18fa70778ac" class="" dir="auto">Definición:</p><blockquote id="37f92e76-6b9d-805d-8667-e4a4afbd4deb" class="" dir="auto">Un driver es el código encargado de controlar un dispositivo específico.</blockquote><hr id="37f92e76-6b9d-8029-989b-d5078991cc21" dir="auto"/><p id="37f92e76-6b9d-8083-8b5b-efa17f42e2ec" class="" dir="auto">Ejemplos:</p><ul id="37f92e76-6b9d-80a2-ba99-dd1f05ae6533" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver USB</li></ul><ul id="37f92e76-6b9d-805b-b03c-e5724c95e3b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver WiFi</li></ul><ul id="37f92e76-6b9d-807b-849a-f70595d6c62c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver teclado</li></ul><ul id="37f92e76-6b9d-8032-87eb-f2bf4f1bbc58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Driver disco</li></ul><hr id="37f92e76-6b9d-80e8-b1e5-ef654185e5d0" dir="auto"/><p id="37f92e76-6b9d-805b-ba5d-f76d9ad34f97" class="" dir="auto">Sin driver:</p><pre id="37f92e76-6b9d-80ed-9870-f1903adc7b3d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Hardware
+   ↓
+Inutilizable</code></pre><p id="37f92e76-6b9d-8048-b433-fd44e2ca78df" class="" dir="auto">El SO no sabe cómo hablar con él.</p><hr id="37f92e76-6b9d-80b9-b641-e0fdd6058f30" dir="auto"/><h1 id="37f92e76-6b9d-80a6-abcc-efcd374164a1" class="" dir="auto">8. Filosofía UNIX</h1><p id="37f92e76-6b9d-80c5-8a0d-d84a58436018" class="" dir="auto">Concepto MUY importante.</p><p id="37f92e76-6b9d-8036-aa85-c9c0f60e6228" class="" dir="auto">En UNIX:</p><blockquote id="37f92e76-6b9d-80fa-a7fe-eb73be3fdf01" class="" dir="auto">Todo es un archivo.</blockquote><p id="37f92e76-6b9d-8018-9ea3-c122df4ac45a" class="" dir="auto">La clase dice:</p><blockquote id="37f92e76-6b9d-8063-a132-ce14b098c28f" class="" dir="auto">Cada dispositivo de hardware se representa mediante un archivo.</blockquote><hr id="37f92e76-6b9d-80db-80ab-e60a5f1294f0" dir="auto"/><p id="37f92e76-6b9d-8085-bb67-d2ba4aa20e60" class="" dir="auto">Ejemplos:</p><pre id="37f92e76-6b9d-807f-83b1-c256bdd89c9a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">/dev/sda
+/dev/tty
+/dev/null
+/dev/random</code></pre><hr id="37f92e76-6b9d-8097-8328-f8ccee581e1b" dir="auto"/><p id="37f92e76-6b9d-80e7-9757-e5f0742f3e66" class="" dir="auto">Aunque parezcan archivos:</p><pre id="37f92e76-6b9d-80fd-a269-e64ad6ff4fb6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">No contienen texto
+No contienen documentos</code></pre><p id="37f92e76-6b9d-8039-b061-f6d1f3c0d942" class="" dir="auto">Representan dispositivos.</p><hr id="37f92e76-6b9d-809e-883c-ef6d4dae9777" dir="auto"/><h1 id="37f92e76-6b9d-805a-8c6e-fd79e2a87008" class="" dir="auto">9. Operaciones sobre dispositivos</h1><p id="37f92e76-6b9d-8009-8d25-f08e36a491dc" class="" dir="auto">Como son archivos, usamos:</p><pre id="37f92e76-6b9d-807a-99ca-c08bbe07da7a" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">read()
+write()</code></pre><p id="37f92e76-6b9d-80ec-89c0-efdd9640f721" class="" dir="auto">e incluso:</p><pre id="37f92e76-6b9d-80af-95be-fa3abdbb5508" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">ioctl()</code></pre><p id="37f92e76-6b9d-803d-97e6-ce85560f3a3f" class="" dir="auto">para configurarlos.</p><hr id="37f92e76-6b9d-80d3-98a9-c4950c0794c7" dir="auto"/><h1 id="37f92e76-6b9d-808a-aa57-fcc27255bf54" class="" dir="auto">10. Dispositivos de bloque</h1><p id="37f92e76-6b9d-8015-b01e-feec0993547b" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-8073-a8e5-c67c7df39576" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Disco rígido
+SSD
+Pendrive</code></pre><hr id="37f92e76-6b9d-8023-84fa-c5514ec3ec01" dir="auto"/><p id="37f92e76-6b9d-8081-8a66-f48b84fdbfe0" class="" dir="auto">Características:</p><ul id="37f92e76-6b9d-807b-8641-fa71aac0f6ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">datos persistentes</li></ul><ul id="37f92e76-6b9d-8094-beec-d60f547df1e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceso por bloques</li></ul><pre id="37f92e76-6b9d-8027-ae21-ce1ca330633d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Bloque 0
+Bloque 1
+Bloque 2
+...</code></pre><hr id="37f92e76-6b9d-80ca-8285-f384c4773199" dir="auto"/><p id="37f92e76-6b9d-800d-b246-ef7cd9533f1d" class="" dir="auto">Normalmente:</p><pre id="37f92e76-6b9d-8026-81d7-f080ea83d8cf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">512 bytes
+1024 bytes
+4096 bytes</code></pre><p id="37f92e76-6b9d-8094-aaac-f6c833066e69" class="" dir="auto">por bloque.</p><hr id="37f92e76-6b9d-8091-8fc4-d844662cd0d7" dir="auto"/><h1 id="37f92e76-6b9d-8046-ad33-f6fa2231fc99" class="" dir="auto">11. Dispositivos de carácter</h1><p id="37f92e76-6b9d-806d-b93e-c5467f924daf" class="" dir="auto">Ejemplos:</p><pre id="37f92e76-6b9d-8070-b923-e51be655cd57" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Teclado
+Mouse
+Puerto serie</code></pre><hr id="37f92e76-6b9d-8083-b4d7-e3a48d75537b" dir="auto"/><p id="37f92e76-6b9d-80f8-9202-fb4dd827e39b" class="" dir="auto">Se leen como flujo de bytes.</p><pre id="37f92e76-6b9d-80d9-bb8c-c022bdc25459" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">A
+B
+C
+D</code></pre><p id="37f92e76-6b9d-8052-beb1-dfb623a2afc8" class="" dir="auto">Uno detrás del otro.</p><hr id="37f92e76-6b9d-80f2-a97c-d668abc98588" dir="auto"/><h1 id="37f92e76-6b9d-807d-aa89-f2796a363ac3" class="" dir="auto">Diferencia típica de examen</h1><table id="37f92e76-6b9d-8064-91b8-cd3efb78aa2a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37f92e76-6b9d-8035-9957-e4fe0b3ee867" dir="ltr"><th id="idF\" class="simple-table-header-color simple-table-header">Bloque</th><th id="_?_G" class="simple-table-header-color simple-table-header">Carácter</th></tr></thead><tbody><tr id="37f92e76-6b9d-80b3-ab94-f5c5109d6d29" dir="ltr"><td id="idF\" class="">Disco</td><td id="_?_G" class="">Teclado</td></tr><tr id="37f92e76-6b9d-807b-95c3-c986c544f3f2" dir="ltr"><td id="idF\" class="">Acceso aleatorio</td><td id="_?_G" class="">Flujo secuencial</td></tr><tr id="37f92e76-6b9d-8011-a7b0-fb202dc2121a" dir="ltr"><td id="idF\" class="">Datos persistentes</td><td id="_?_G" class="">Datos temporales</td></tr></tbody></table><hr id="37f92e76-6b9d-80e5-be79-c30ec5630044" dir="auto"/><h1 id="37f92e76-6b9d-80ab-9a73-dc3fed0ecc76" class="" dir="auto">12. Major y Minor Number</h1><p id="37f92e76-6b9d-80f8-ab45-dd2f393c2299" class="" dir="auto">Tema muy preguntable.</p><p id="37f92e76-6b9d-8083-934d-ef54739c1560" class="" dir="auto">El kernel identifica dispositivos mediante:</p><pre id="37f92e76-6b9d-801f-8103-c6a6973c77f9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Major Number
+Minor Number</code></pre><hr id="37f92e76-6b9d-8061-8005-e0c035adc76a" dir="auto"/><h2 id="37f92e76-6b9d-8068-a0ba-c371de529a92" class="" dir="auto">Major</h2><p id="37f92e76-6b9d-805e-9325-e7ddbe202a64" class="" dir="auto">Identifica el driver.</p><p id="37f92e76-6b9d-80bf-917f-ea81be81c34c" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80fe-8a0e-e10237dc8326" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Major = 8</code></pre><p id="37f92e76-6b9d-809e-a39f-ec7753958718" class="" dir="auto">→ Driver de discos SCSI.</p><hr id="37f92e76-6b9d-8052-8400-eb4fc39833a7" dir="auto"/><h2 id="37f92e76-6b9d-80c3-a041-d4d01a7c097a" class="" dir="auto">Minor</h2><p id="37f92e76-6b9d-80aa-b51c-c2d249d157a2" class="" dir="auto">Identifica el dispositivo concreto.</p><p id="37f92e76-6b9d-809b-b0bd-f43adb885b43" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-801e-bf15-f3285100e3a1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sda → minor 0
+sda1 → minor 1
+sda2 → minor 2</code></pre><hr id="37f92e76-6b9d-80fc-a1f7-d91934a87907" dir="auto"/><h1 id="37f92e76-6b9d-807b-9a2e-cdfa3c9d6942" class="" dir="auto">13. Ejemplo real</h1><p id="37f92e76-6b9d-800c-a546-c88923340411" class="" dir="auto">La clase muestra:</p><pre id="37f92e76-6b9d-801d-8b22-e3219a49616d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ls -l /dev/hda1</code></pre><p id="37f92e76-6b9d-80c9-ae2d-ee0273d7a67d" class="" dir="auto">Resultado:</p><pre id="37f92e76-6b9d-8088-a6a8-fa772882a710" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">brw-rw---- 3,1</code></pre><hr id="37f92e76-6b9d-8096-91d7-d23cce97bdfc" dir="auto"/><p id="37f92e76-6b9d-80fb-adfe-fe33c41b296b" class="" dir="auto">Significa:</p><pre id="37f92e76-6b9d-8083-a826-cf35704444b5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Major = 3
+Minor = 1</code></pre><hr id="37f92e76-6b9d-8016-8d1c-f6e58a731f76" dir="auto"/><h1 id="37f92e76-6b9d-803b-aa50-d994dfb372b2" class="" dir="auto">14. Crear archivos de dispositivo</h1><p id="37f92e76-6b9d-80d1-991e-c8dec6b7b09e" class="" dir="auto">Se utiliza:</p><pre id="37f92e76-6b9d-80d5-812d-d9f184870af0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">mknod</code></pre><hr id="37f92e76-6b9d-8051-a86e-c480965cc189" dir="auto"/><p id="37f92e76-6b9d-803e-974c-dfb6b766d8a2" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80e9-bd5d-d7c33cbad7cd" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">mknod /dev/miDispositivo c 250 0</code></pre><p id="37f92e76-6b9d-8008-a898-e25725076382" class="" dir="auto">Significa:</p><pre id="37f92e76-6b9d-80f4-b7ae-e4a6bf0f39ef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">c → carácter
+major → 250
+minor → 0</code></pre><hr id="37f92e76-6b9d-80b6-a423-c23393ddbe30" dir="auto"/><h1 id="37f92e76-6b9d-8094-a18a-d8284f9dc10b" class="" dir="auto">15. ¿Cómo funciona un driver?</h1><p id="37f92e76-6b9d-8029-9396-fe76111acf8a" class="" dir="auto">El kernel necesita saber:</p><ul id="37f92e76-6b9d-805a-b11f-e5956479bf2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué hacer cuando alguien lee</li></ul><ul id="37f92e76-6b9d-805b-bf6f-f9fabf3eb1f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">qué hacer cuando alguien escribe</li></ul><hr id="37f92e76-6b9d-806b-8b0c-f18593620c12" dir="auto"/><p id="37f92e76-6b9d-80b5-81e5-dc7fb5edffca" class="" dir="auto">Por ejemplo:</p><pre id="37f92e76-6b9d-8043-891b-e7f7314e9eb1" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cat /dev/miDriver</code></pre><p id="37f92e76-6b9d-8049-933c-c4630145dfea" class="" dir="auto">¿Quién responde?</p><p id="37f92e76-6b9d-801b-9e54-f72a3fc4523e" class="" dir="auto">El driver.</p><hr id="37f92e76-6b9d-8057-845d-e288a81d972e" dir="auto"/><h1 id="37f92e76-6b9d-805c-be11-f927230bd8fa" class="" dir="auto">16. file_operations</h1><p id="37f92e76-6b9d-80d1-8f48-d8533ec76e76" class="" dir="auto">Ésta es probablemente la estructura más importante de toda la clase.</p><pre id="37f92e76-6b9d-80e8-9a5b-e881a91698b5" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">struct file_operations</code></pre><hr id="37f92e76-6b9d-80c2-abab-f7523624ecfe" dir="auto"/><p id="37f92e76-6b9d-808a-ae81-f15cf5a5898b" class="" dir="auto">Sirve para decirle al kernel:</p><pre id="37f92e76-6b9d-805d-8be9-cf9d64b5e48c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Cuando lean:
+   usar esta función
+
+Cuando escriban:
+   usar esta función
+
+Cuando abran:
+   usar esta función
+
+Cuando cierren:
+   usar esta función</code></pre><hr id="37f92e76-6b9d-8083-9d68-ec5cec444d80" dir="auto"/><p id="37f92e76-6b9d-80d5-800c-d3e5f585778f" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-8008-9610-d5192cd5e089" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">struct file_operations fops = {
+    .read = my_read,
+    .write = my_write,
+    .open = my_open,
+    .release = my_release
+};</code></pre><hr id="37f92e76-6b9d-80ba-810c-c3e5a6e3b5df" dir="auto"/><h1 id="37f92e76-6b9d-80b4-9f91-c5b278b6e110" class="" dir="auto">17. Registrar un driver</h1><p id="37f92e76-6b9d-80e6-929d-f1743816eebb" class="" dir="auto">Cuando se carga el módulo:</p><pre id="37f92e76-6b9d-8050-b4a6-ede78521ed9f" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">register_chrdev(...)</code></pre><hr id="37f92e76-6b9d-8041-b251-e92ddf23ca18" dir="auto"/><p id="37f92e76-6b9d-8007-ba85-d6fb3d1f7e2d" class="" dir="auto">Cuando se descarga:</p><pre id="37f92e76-6b9d-80ca-b0c1-eb29f096d61f" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">unregister_chrdev(...)</code></pre><hr id="37f92e76-6b9d-8070-ac5f-decd5dacfc6a" dir="auto"/><p id="37f92e76-6b9d-80d9-aa0d-eaab2cc7a5c4" class="" dir="auto">Esto le dice al kernel:</p><pre id="37f92e76-6b9d-80a9-ab57-e97c678d35be" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Existe un nuevo driver</code></pre><hr id="37f92e76-6b9d-809a-be50-da88c64f9de1" dir="auto"/><h1 id="37f92e76-6b9d-809e-ac66-cf5d912efb2f" class="" dir="auto">18. Función read</h1><p id="37f92e76-6b9d-8029-a0dd-c8fa8f59dd2b" class="" dir="auto">La clase muestra:</p><pre id="37f92e76-6b9d-809a-b7db-ebbcb49ee6db" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">ssize_t myDriver_read(...)</code></pre><hr id="37f92e76-6b9d-807d-acf6-cc84a1faff82" dir="auto"/><p id="37f92e76-6b9d-80c1-9263-ecc5b8a1489d" class="" dir="auto">Se ejecuta cuando alguien hace:</p><pre id="37f92e76-6b9d-807a-9004-ca8272f12f3a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cat /dev/miDriver</code></pre><p id="37f92e76-6b9d-80b4-9adc-cadc19e0baa4" class="" dir="auto">o</p><pre id="37f92e76-6b9d-806d-9b2f-eaf634cd5405" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">read(fd,...)</code></pre><hr id="37f92e76-6b9d-806b-aff0-cd452fe1cf74" dir="auto"/><h1 id="37f92e76-6b9d-8007-824e-e884c5f92036" class="" dir="auto">19. Espacio de usuario vs espacio kernel</h1><p id="37f92e76-6b9d-8037-b7b2-e90864ec8658" class="" dir="auto">Concepto fundamental.</p><p id="37f92e76-6b9d-80e0-aaf1-c093643cef0f" class="" dir="auto">La aplicación vive en:</p><pre id="37f92e76-6b9d-8090-b982-de88a27d8f47" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">User Space</code></pre><p id="37f92e76-6b9d-80c5-8a63-f830d6f4db68" class="" dir="auto">El driver vive en:</p><pre id="37f92e76-6b9d-80a7-b35c-eda7f715366c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel Space</code></pre><hr id="37f92e76-6b9d-80eb-b210-e495d1fce937" dir="auto"/><p id="37f92e76-6b9d-802f-8267-fe14d1437a50" class="" dir="auto">No podemos acceder directamente a la memoria del usuario.</p><p id="37f92e76-6b9d-8087-8096-ca91fb6d8533" class="" dir="auto">Por eso usamos:</p><pre id="37f92e76-6b9d-80c2-8769-e35cbc89d6de" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">copy_to_user()</code></pre><hr id="37f92e76-6b9d-807e-a264-dfa85333dd27" dir="auto"/><h2 id="37f92e76-6b9d-808b-aea8-d6f1843c6c12" class="" dir="auto">Flujo</h2><pre id="37f92e76-6b9d-8055-9119-db2042c1f3f4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Driver
+(Kernel Space)
+       ↓
+copy_to_user
+       ↓
+Programa
+(User Space)</code></pre><hr id="37f92e76-6b9d-809a-ac0f-cec1c4ad93ca" dir="auto"/><h1 id="37f92e76-6b9d-800d-813f-da6c4d9177ed" class="" dir="auto">Resumen para examen</h1><p id="37f92e76-6b9d-8055-87e9-ce052986d1ae" class="" dir="auto">Si tu profesor te pregunta los conceptos clave de esta unidad, deberías saber:</p><h3 id="37f92e76-6b9d-80d9-ba32-fb058e383f45" class="" dir="auto">Módulos</h3><ul id="37f92e76-6b9d-809a-958b-f8c8eca1b474" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué son.</li></ul><ul id="37f92e76-6b9d-8030-b03e-dbdf3a8f71e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ventajas.</li></ul><ul id="37f92e76-6b9d-80c7-96f6-f0cace433078" class="bulleted-list" dir="auto"><li style="list-style-type:disc">insmod.</li></ul><ul id="37f92e76-6b9d-8063-a7eb-f84bab8d2eb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rmmod.</li></ul><ul id="37f92e76-6b9d-80ef-bbd8-f4d92dfe8e7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">modprobe.</li></ul><ul id="37f92e76-6b9d-8060-b472-f1a100362678" class="bulleted-list" dir="auto"><li style="list-style-type:disc">lsmod.</li></ul><ul id="37f92e76-6b9d-8026-a559-e1fd330040d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">printk.</li></ul><ul id="37f92e76-6b9d-8041-95bf-e569f290207f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">module_init.</li></ul><ul id="37f92e76-6b9d-80b5-b03b-d57694e7dfc1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">module_exit.</li></ul><h3 id="37f92e76-6b9d-80d3-98f0-cd25971a699e" class="" dir="auto">Drivers</h3><ul id="37f92e76-6b9d-802c-b156-cfe4e1c5f2bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es un driver.</li></ul><ul id="37f92e76-6b9d-8030-9d8e-f01d21959176" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Filosofía &quot;todo es un archivo&quot;.</li></ul><ul id="37f92e76-6b9d-80da-8942-c8e8b2225631" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Directorio <code>/dev</code>.</li></ul><ul id="37f92e76-6b9d-8089-b9c3-c9f17b8da6f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dispositivos de bloque.</li></ul><ul id="37f92e76-6b9d-80ad-ae69-fc68ba11c449" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dispositivos de carácter.</li></ul><ul id="37f92e76-6b9d-80c6-8a05-c498e505072e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Major y Minor Number.</li></ul><ul id="37f92e76-6b9d-806d-a559-d33227faf94c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mknod.</li></ul><ul id="37f92e76-6b9d-80b5-b284-dfca9a18dd3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>struct file_operations</code>.</li></ul><ul id="37f92e76-6b9d-80e6-8aba-ef5ddcf70789" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>register_chrdev</code>.</li></ul><ul id="37f92e76-6b9d-80ae-94c2-dd4ec4ef38fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>copy_to_user</code>.</li></ul><h3 id="37f92e76-6b9d-80f4-9ea3-c83dff01d2ae" class="" dir="auto">Pregunta típica de parcial</h3><blockquote id="37f92e76-6b9d-803d-aeee-d695d8a15480" class="" dir="auto">¿Qué ocurre cuando un usuario ejecuta <code>cat /dev/miDispositivo</code>?</blockquote><p id="37f92e76-6b9d-80d7-b4fc-fc33269bb7fd" class="" dir="auto">Respuesta:</p><pre id="37f92e76-6b9d-8051-9c44-fed4fc54c84d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cat
+ ↓
+read()
+ ↓
+Kernel
+ ↓
+Busca el driver asociado al major/minor
+ ↓
+Ejecuta la función read del driver
+ ↓
+Driver copia datos al espacio de usuario mediante copy_to_user()
+ ↓
+cat muestra los datos</code></pre><p id="37f92e76-6b9d-80fa-b103-dc04cfd14acb" class="" dir="auto">Esa explicación conecta prácticamente toda la segunda mitad de la clase.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

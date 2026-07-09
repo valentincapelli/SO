@@ -1,0 +1,776 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 5</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="39392e76-6b9d-80b3-9cc3-ca02c49398ea" class="page sans"><header><h1 class="page-title" dir="auto">Practica 5</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="39392e76-6b9d-8082-91c2-e875824e59ea" class="" dir="auto">A - Introducción</h2><h3 id="39392e76-6b9d-80a3-82a6-db882aa8bdb8" class="" dir="auto">1. Defina política y mecanismo.</h3><ul id="39392e76-6b9d-8020-ae66-dc94275d988d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Política:</strong> define <strong>qué</strong> está permitido o prohibido (las reglas de seguridad).</li></ul><ul id="39392e76-6b9d-80d7-8772-fc736fbf1f7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Mecanismo:</strong> define <strong>cómo</strong> se implementa y hace cumplir esa política.</li></ul><hr id="39392e76-6b9d-80b8-9479-c8ab693702a9" dir="auto"/><h3 id="39392e76-6b9d-805c-9cbb-cd4092a24d08" class="" dir="auto">2. Defina objeto, dominio y right.</h3><ul id="39392e76-6b9d-8001-a437-ea68fc0dea75" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Objeto:</strong> recurso sobre el que se desea controlar el acceso (archivo, directorio, proceso, socket, etc.).</li></ul><ul id="39392e76-6b9d-8098-b4aa-e28e80b678a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Dominio:</strong> conjunto de permisos que posee un sujeto (usuario o proceso) para acceder a los objetos.</li></ul><ul id="39392e76-6b9d-800d-8964-eff2c17749c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Right (derecho):</strong> permiso específico sobre un objeto, por ejemplo leer, escribir o ejecutar.</li></ul><hr id="39392e76-6b9d-807c-8faf-c6c9dd889ff0" dir="auto"/><h3 id="39392e76-6b9d-8016-ae5c-c66e696249c9" class="" dir="auto">3. Defina POLA (Principle of Least Authority).</h3><p id="39392e76-6b9d-800e-89e6-e55788ed0156" class="" dir="auto">El <strong>Principio del Mínimo Privilegio (POLA)</strong> establece que un usuario o proceso debe tener únicamente los permisos mínimos necesarios para realizar su tarea, reduciendo el impacto de errores o ataques.</p><hr id="39392e76-6b9d-80b3-9e21-df8cd08949fa" dir="auto"/><h3 id="39392e76-6b9d-80e9-b873-fc3718bcc0d0" class="" dir="auto">4. ¿Qué valores definen el dominio en UNIX?</h3><p id="39392e76-6b9d-80d2-a10e-fdb09d92804e" class="" dir="auto">El dominio de un proceso en UNIX está definido principalmente por:</p><ul id="39392e76-6b9d-80b8-94bd-cf68de9fa5ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>UID (User ID)</strong></li></ul><ul id="39392e76-6b9d-807a-a020-ebcf73f568af" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>GID (Group ID)</strong></li></ul><ul id="39392e76-6b9d-8081-970f-e7b35018696b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Grupos suplementarios</strong></li></ul><ul id="39392e76-6b9d-8027-a704-f4b082a0b656" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Capabilities</strong> (si las posee)</li></ul><p id="39392e76-6b9d-805e-bcba-f570cafe0ad2" class="" dir="auto">Estos valores determinan los permisos que tendrá el proceso.</p><hr id="39392e76-6b9d-8023-a17a-f9c5f81fc262" dir="auto"/><h3 id="39392e76-6b9d-802c-9a32-d229447cf64b" class="" dir="auto">5. ¿Qué es ASLR (Address Space Layout Randomization)? ¿Linux provee ASLR para los procesos de usuario? ¿Y para el kernel?</h3><p id="39392e76-6b9d-8008-aa93-c84b2229e9b2" class="" dir="auto"><strong>ASLR</strong> es una técnica de seguridad que aleatoriza las direcciones de memoria (stack, heap, librerías, etc.) para dificultar ataques que dependen de conocer direcciones específicas, como los buffer overflows.</p><ul id="39392e76-6b9d-80f9-9d9f-c48d52c200f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Procesos de usuario:</strong> Sí, Linux implementa ASLR.</li></ul><ul id="39392e76-6b9d-8081-904d-ff279aed740c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Kernel:</strong> Sí, mediante <strong>KASLR (Kernel Address Space Layout Randomization)</strong>, que aleatoriza la ubicación del propio kernel en memoria.</li></ul><hr id="39392e76-6b9d-8053-94f1-c27fa96e16f9" dir="auto"/><h3 id="39392e76-6b9d-8017-9041-cab50a647655" class="" dir="auto">6. ¿Cómo se activa/desactiva ASLR para todos los procesos de usuario en Linux?</h3><p id="39392e76-6b9d-8067-93f4-ce07f2e00374" class="" dir="auto">Se controla mediante el archivo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="39392e76-6b9d-808c-9189-de6feb356caf" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">/proc/sys/kernel/randomize_va_space</code></pre><p id="39392e76-6b9d-8022-a6cb-f47450748d71" class="" dir="auto">Valores posibles:</p><ul id="39392e76-6b9d-80fa-8dae-cd10bd2207ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>0</code> → ASLR deshabilitado.</li></ul><ul id="39392e76-6b9d-8052-abe6-fdacd3a9af1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>1</code> → ASLR parcialmente habilitado.</li></ul><ul id="39392e76-6b9d-80bd-8366-e9dfecd0f3a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>2</code> → ASLR completamente habilitado (valor por defecto en la mayoría de las distribuciones).</li></ul><p id="39392e76-6b9d-803b-9c6b-c903be0fc336" class="" dir="auto">Por ejemplo:</p><pre id="39392e76-6b9d-80d7-9cab-ed5e48250aae" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">echo 0 &gt; /proc/sys/kernel/randomize_va_space   # Deshabilitar
+echo 2 &gt; /proc/sys/kernel/randomize_va_space   # Habilitar</code></pre><p id="39392e76-6b9d-803b-9ccc-dbca709ca3a1" class="" dir="auto">O utilizando <code>sysctl</code>:</p><pre id="39392e76-6b9d-80e4-9d52-c0c8984e9980" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sysctl -w kernel.randomize_va_space=0
+sysctl -w kernel.randomize_va_space=2</code></pre><p id="39392e76-6b9d-80d9-a6d0-f14fc43a0d95" class="" dir="auto">
+</p><h2 id="39392e76-6b9d-8082-8831-faab180a2fb3" class="" dir="auto">Buffer Overflow</h2><h3 id="39392e76-6b9d-80fa-a576-ca4be005a1ab" class="" dir="auto">a. ¿Por qué el uso de <code>gets()</code> es peligroso?</h3><p id="39392e76-6b9d-8070-83d3-dde79044d82a" class="" dir="auto"><code>gets()</code> es peligrosa porque <strong>no verifica el tamaño del buffer</strong> donde escribe los datos. Si el usuario ingresa más caracteres de los que el buffer puede almacenar, se produce un <strong>buffer overflow</strong>, sobrescribiendo memoria adyacente (como variables, el frame pointer o la dirección de retorno), lo que puede provocar fallos o permitir la ejecución de código malicioso.</p><hr id="39392e76-6b9d-80b1-afcb-f80bb1f4356e" dir="auto"/><h3 id="39392e76-6b9d-8052-994d-d31ee859f8a0" class="" dir="auto">b. ¿Cómo se puede prevenir este tipo de vulnerabilidad?</h3><p id="39392e76-6b9d-8039-99d0-d7f442b2eacd" class="" dir="auto">Se puede prevenir:</p><ul id="39392e76-6b9d-80ce-a5b1-eecab36b4cb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No utilizando <code>gets()</code> (está eliminada del estándar de C).</li></ul><ul id="39392e76-6b9d-80fb-9bf4-d297239ad33c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Usando funciones seguras como <code>fgets()</code>, que permiten indicar el tamaño máximo del buffer.</li></ul><ul id="39392e76-6b9d-8063-b872-eecf57ee9584" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Validando siempre el tamaño de los datos de entrada.</li></ul><ul id="39392e76-6b9d-8006-abc6-eb4642f9501a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evitando copiar datos sin verificar los límites del buffer.</li></ul><hr id="39392e76-6b9d-806d-aa56-e3ea8f7c5b57" dir="auto"/><h3 id="39392e76-6b9d-8077-aa85-f4fd7931af6f" class="" dir="auto">c. ¿Qué medidas de seguridad ofrecen los compiladores modernos para evitar estas vulnerabilidades?</h3><p id="39392e76-6b9d-80bc-9bf9-cb9c2a496f90" class="" dir="auto">Los compiladores modernos incorporan varias protecciones, entre ellas:</p><ul id="39392e76-6b9d-8024-97b9-c1a3b3f7dcca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Stack Canaries (Stack Protector):</strong> detectan si el stack fue sobrescrito antes de retornar de una función.</li></ul><ul id="39392e76-6b9d-8033-9084-f564886eac02" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>PIE (Position Independent Executable):</strong> permite que el ejecutable pueda cargarse en direcciones aleatorias y aprovechar ASLR.</li></ul><ul id="39392e76-6b9d-80fd-a85c-d35f3fb766f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Fortify Source (</strong><code><strong>_FORTIFY_SOURCE</strong></code><strong>):</strong> reemplaza funciones inseguras por versiones que verifican los tamaños de los buffers cuando es posible.</li></ul><ul id="39392e76-6b9d-8001-9932-e669f7db17ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compatibilidad con <strong>ASLR</strong>, que dificulta la explotación al aleatorizar las direcciones de memoria.</li></ul><p id="39392e76-6b9d-806f-b0da-dac4d282d4c6" class="" dir="auto">
+</p><h3 id="39392e76-6b9d-8085-ac10-e72eb0fc5193" class="" dir="auto">a. ¿Qué efecto tiene setear el bit <strong>setuid</strong> en un programa si el propietario del archivo es <strong>root</strong>? ¿Qué efecto tiene si el usuario es, por ejemplo, <strong>nobody</strong>?</h3><ul id="39392e76-6b9d-802f-9458-d1604f037682" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si el propietario es <strong>root</strong>, el programa se ejecutará con <strong>UID efectivo de root</strong>, por lo que cualquier usuario que lo ejecute obtendrá temporalmente los privilegios de root mientras dure la ejecución.</li></ul><ul id="39392e76-6b9d-80c2-8a73-cab9c1eee814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si el propietario es <strong>nobody</strong>, el programa se ejecutará con los privilegios del usuario <strong>nobody</strong>, independientemente del usuario que lo invoque.</li></ul><hr id="39392e76-6b9d-8092-b333-e71eabb788af" dir="auto"/><h3 id="39392e76-6b9d-80d9-a43d-cb7208a7d7b2" class="" dir="auto">b. ¿Cómo ASLR ayuda a evitar este tipo de ataques en un escenario real donde el programa no imprime en pantalla el puntero de la función objetivo?</h3><p id="39392e76-6b9d-8019-ba51-d935f63a860e" class="" dir="auto">ASLR <strong>aleatoriza las direcciones de memoria</strong> del programa (código, stack, heap, librerías, etc.) en cada ejecución. De esta forma, el atacante no conoce la dirección de la función objetivo y no puede sobrescribir la dirección de retorno con un valor válido, dificultando la explotación de un buffer overflow.</p><hr id="39392e76-6b9d-8065-bb95-ddf9b96b5c2c" dir="auto"/><h3 id="39392e76-6b9d-80fb-9f8f-d1b573de1bbe" class="" dir="auto">c. ¿Cómo podría evitar este tipo de ataques en un módulo del kernel de Linux? ¿Qué mecanismo debería estar habilitado?</h3><p id="39392e76-6b9d-8059-98ea-c4b298bbc25a" class="" dir="auto">Se evita <strong>validando los límites de los buffers</strong> y utilizando funciones seguras para copiar datos, evitando sobrescribir memoria.</p><p id="39392e76-6b9d-80bb-845c-c735db61c6bf" class="" dir="auto">Además, debería estar habilitado el mecanismo <strong>Stack Protector (Stack Canaries)</strong>, que detecta la corrupción de la pila antes de que una función retorne y aborta la ejecución si detecta un desbordamiento.</p><h2 id="39392e76-6b9d-8075-84f6-ed05d4902d72" class="" dir="auto">AppArmor</h2><p id="39392e76-6b9d-80be-b083-e23f5f9c161a" class="" dir="auto">Esta pregunta depende de la salida del comando <code>aa-status</code>, por lo que <strong>la cantidad de perfiles y procesos varía según el sistema</strong>. Si ya ejecutaste el comando, la respuesta debe basarse en esa salida.</p><p id="39392e76-6b9d-8064-827a-f623ea9abec3" class="" dir="auto">En general, la respuesta es:</p><h3 id="39392e76-6b9d-80f3-94db-e95363bed08c" class="" dir="auto">a. ¿Cuántos perfiles se encuentran cargados?</h3><p id="39392e76-6b9d-8037-85ed-d92a2393badb" class="" dir="auto">La cantidad de perfiles cargados es la que indica la línea:</p><pre id="39392e76-6b9d-80ed-8e04-fab2b2a10685" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">apparmor module is loaded.
+XX profiles are loaded.</code></pre><p id="39392e76-6b9d-80ce-ab1c-c0c1a78485aa" class="" dir="auto">Por ejemplo, si aparece:</p><pre id="39392e76-6b9d-8078-98fb-edba5cb712f0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">58 profiles are loaded.</code></pre><p id="39392e76-6b9d-8001-9b1e-fe04bb900738" class="" dir="auto">La respuesta es:</p><blockquote id="39392e76-6b9d-806c-9857-d2209b819926" class="" dir="auto">Hay <strong>58 perfiles</strong> de AppArmor cargados.</blockquote><hr id="39392e76-6b9d-8044-b102-c1a2baff56eb" dir="auto"/><h3 id="39392e76-6b9d-8099-8d0c-d86f09454b93" class="" dir="auto">b. ¿Cuántos procesos y cuáles procesos de tu sistema tienen perfiles definidos?</h3><p id="39392e76-6b9d-8001-bb9e-dd88e97f0818" class="" dir="auto">Se obtiene de las líneas:</p><pre id="39392e76-6b9d-80b7-8a11-fb4a9ec68640" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">XX processes are in enforce mode.</code></pre><p id="39392e76-6b9d-80fc-9200-f3c47106b9b2" class="" dir="auto">y del listado que aparece debajo, por ejemplo:</p><pre id="39392e76-6b9d-8055-a108-de6b22fd6ad0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">/usr/sbin/cupsd
+/usr/sbin/chronyd
+/usr/bin/man
+/usr/lib/snapd/snap-confine
+...</code></pre><p id="39392e76-6b9d-8022-9d6c-c62c897ed381" class="" dir="auto">La respuesta sería:</p><blockquote id="39392e76-6b9d-80a6-96b0-f49e22c6d9d9" class="" dir="auto">Hay <strong>XX procesos</strong> protegidos por AppArmor. Entre ellos se encuentran <strong>cupsd, chronyd, man, snap-confine</strong>, entre otros.</blockquote><hr id="39392e76-6b9d-8082-b1df-fcbffd7bc1d3" dir="auto"/><h2 id="39392e76-6b9d-8076-83a6-d3108ce7b847" class="" dir="auto">Secrets en Docker Compose</h2><h3 id="39392e76-6b9d-80f9-95bb-f2224412c582" class="" dir="auto">1.a. ¿Qué ventajas tienen los Secrets sobre las variables de entorno?</h3><p id="39392e76-6b9d-80a8-af9c-f5b1d1f241da" class="" dir="auto">Los <strong>Docker Secrets</strong> son más seguros que las variables de entorno porque:</p><ul id="39392e76-6b9d-809a-895e-ce2591e3123b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No quedan visibles al ejecutar <code>env</code> o inspeccionar las variables de entorno del proceso.</li></ul><ul id="39392e76-6b9d-8098-af8f-ec57a1698bf2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Se montan como <strong>archivos</strong> dentro del contenedor (generalmente en <code>/run/secrets</code>).</li></ul><ul id="39392e76-6b9d-8062-957c-eb213ce094af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pueden tener permisos de acceso restringidos (<code>uid</code>, <code>gid</code> y <code>mode</code>).</li></ul><ul id="39392e76-6b9d-80ac-9ff6-fd668cd52dff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evitan exponer credenciales en el archivo <code>docker-compose.yml</code> o en los logs del sistema.</li></ul><ul id="39392e76-6b9d-809d-9d96-e4a027c9bb64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Facilitan la gestión de información sensible como contraseñas, tokens y claves API.</li></ul><hr id="39392e76-6b9d-806f-8603-d9efdf88009b" dir="auto"/><h3 id="39392e76-6b9d-8040-8545-f2e03e1f43fe" class="" dir="auto">1.b. ¿Cómo se comparan con los Secrets en Docker Swarm?</h3><p id="39392e76-6b9d-803e-93da-fe9e9a3d2c70" class="" dir="auto">Los <strong>Secrets de Docker Compose</strong> y los <strong>Secrets de Docker Swarm</strong> tienen el mismo objetivo (proteger información sensible), pero presentan diferencias importantes:</p><table id="39392e76-6b9d-8025-a845-d33e40bdc2fc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="39392e76-6b9d-80bb-8a43-ff4c97745c47" dir="ltr"><th id="[Z?`" class="simple-table-header-color simple-table-header">Docker Compose</th><th id="an&lt;k" class="simple-table-header-color simple-table-header">Docker Swarm</th></tr></thead><tbody><tr id="39392e76-6b9d-8084-8dc6-fb2e2d818ba8" dir="ltr"><td id="[Z?`" class="">Pensados para entornos locales o de desarrollo.</td><td id="an&lt;k" class="">Pensados para producción y clústeres.</td></tr><tr id="39392e76-6b9d-80a2-9e12-d72e2133980d" dir="ltr"><td id="[Z?`" class="">Los secrets provienen de archivos del host.</td><td id="an&lt;k" class="">Los secrets son administrados por Swarm.</td></tr><tr id="39392e76-6b9d-8025-922f-e859e3734607" dir="ltr"><td id="[Z?`" class="">No se almacenan cifrados por Docker.</td><td id="an&lt;k" class="">Se almacenan cifrados en el Raft log del clúster.</td></tr><tr id="39392e76-6b9d-806e-b72e-caaf866e4294" dir="ltr"><td id="[Z?`" class="">Se montan como archivos dentro del contenedor.</td><td id="an&lt;k" class="">También se montan como archivos, pero con mayor seguridad y administración centralizada.</td></tr></tbody></table><p id="39392e76-6b9d-809b-ab28-dacd14150ae9" class="" dir="auto">En resumen, <strong>Docker Compose ofrece una forma más segura que las variables de entorno para manejar credenciales</strong>, pero los <strong>Secrets de Docker Swarm son más completos y seguros</strong>, ya que incorporan cifrado, distribución segura y gestión centralizada para entornos de producción.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

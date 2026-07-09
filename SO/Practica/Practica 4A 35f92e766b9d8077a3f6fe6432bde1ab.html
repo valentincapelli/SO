@@ -1,0 +1,814 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 4A</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="35f92e76-6b9d-8077-a3f6-fe6432bde1ab" class="page sans"><header><h1 class="page-title" dir="auto">Practica 4A</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="35f92e76-6b9d-8082-a6ac-e45ffbe67ab0" class="" dir="auto">Parte 1: Conceptos teóricos</h3><details id="35f92e76-6b9d-8025-9a88-fcccfa53b224" open="" class="toggle" dir="auto"><summary>1. Defina virtualización. Investigue cuál fue la primera implementación que se realizó.</summary><div class="indented"><p id="35f92e76-6b9d-8020-9ec2-ede66395798f" class="" dir="auto">La <strong>virtualización</strong> es una técnica que permite ejecutar múltiples sistemas operativos o entornos aislados sobre una misma máquina física, compartiendo el hardware mediante una capa de software llamada <strong>hypervisor</strong> o virtualizador.</p><p id="35f92e76-6b9d-802e-80ac-eaf0cc2bf59e" class="" dir="auto">Cada máquina virtual cree tener acceso exclusivo al hardware, aunque en realidad los recursos físicos son compartidos y administrados por el hypervisor.</p><p id="35f92e76-6b9d-80d0-bbde-ca7c255d942c" class="" dir="auto">Según la clase, la virtualización permite: ejecutar múltiples instancias de sistemas operativos, aislar aplicaciones, evitar conflictos y mejorar el aprovechamiento del hardware.</p><p id="35f92e76-6b9d-808a-8748-ea63c9fff1d8" class="" dir="auto">Existen dos grandes tipos de virtualizadores:</p><ul id="35f92e76-6b9d-80a0-8aea-debfd641b1f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tipo 1 (bare metal):</strong> se ejecutan directamente sobre el hardware.<br/>Ejemplos: Xen, VMware ESXi, KVM.</li></ul><ul id="35f92e76-6b9d-8012-bf70-c8ac9bc327b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tipo 2:</strong> se ejecutan sobre un sistema operativo host.<br/>Ejemplos: VirtualBox y VMware Workstation.</li></ul><p id="35f92e76-6b9d-8092-9953-e09637737344" class="" dir="auto">La primera implementación importante de virtualización fue desarrollada por <strong>IBM en la década de 1960</strong> para sus mainframes.</p><p id="35f92e76-6b9d-80f3-b77d-ca8eebf201d0" class="" dir="auto">Uno de los primeros sistemas fue el <strong>CP-40</strong>, y luego el <strong>CP-67</strong>, creados en el Cambridge Scientific Center de IBM. Estos sistemas permitían ejecutar múltiples máquinas virtuales independientes sobre un mismo hardware físico.</p><p id="35f92e76-6b9d-8096-a759-e7a230d466c1" class="" dir="auto">Posteriormente IBM lanzó el sistema operativo <strong>VM/370</strong> para la línea System/370, considerado uno de los primeros sistemas de virtualización comerciales exitosos.</p><p id="35f92e76-6b9d-8062-a201-d04bbaa2b54d" class="" dir="auto">El objetivo original era:</p><ul id="35f92e76-6b9d-808b-9285-e3c33aa62989" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compartir eficientemente recursos costosos,</li></ul><ul id="35f92e76-6b9d-8064-9f44-ea3dba6bbd20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aislar usuarios,</li></ul><ul id="35f92e76-6b9d-8067-8a7e-ddb10771e117" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y ejecutar múltiples entornos simultáneamente en un mismo mainframe.</li></ul></div></details><p id="35f92e76-6b9d-8008-b4af-e7b54dc8d0d1" class="" dir="auto">
+</p><details id="35f92e76-6b9d-803f-8c2f-e6ad3f6eef67" open="" class="toggle" dir="auto"><summary>2. ¿Qué diferencia existe entre virtualización y emulación?</summary><div class="indented"><p id="35f92e76-6b9d-80c7-a273-c5d9e35496f3" class="" dir="auto">La diferencia principal entre <strong>virtualización</strong> y <strong>emulación</strong> es cómo se ejecuta el software y si la arquitectura del hardware es la misma o no.</p><h3 id="35f92e76-6b9d-808b-bd65-dfa7c2dc0978" class="" dir="auto">Virtualización</h3><p id="35f92e76-6b9d-80f8-8ed3-f1758a7397a3" class="" dir="auto">La virtualización ejecuta un sistema operativo invitado utilizando directamente la CPU real de la máquina host.</p><p id="35f92e76-6b9d-8052-bac1-dc96aee1366b" class="" dir="auto">El hypervisor administra y aísla los recursos, pero no necesita traducir instrucciones de CPU.</p><p id="35f92e76-6b9d-80ad-8fa8-f89854a2b4a8" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-8004-8bc8-febb75645eae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El SO invitado usa la <strong>misma arquitectura</strong> que el hardware físico.</li></ul><ul id="35f92e76-6b9d-80da-8564-e1074fce33fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tiene mejor rendimiento porque las instrucciones se ejecutan nativamente.</li></ul><ul id="35f92e76-6b9d-8041-bf93-e0462fbad0df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite ejecutar varios sistemas operativos simultáneamente.</li></ul><p id="35f92e76-6b9d-8040-bf02-ea13cb921698" class="" dir="auto">Ejemplo:</p><ul id="35f92e76-6b9d-80b6-be8d-d1c21f48a985" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecutar Linux y Windows x86_64 en la misma PC x86_64 usando KVM o VirtualBox.</li></ul><p id="35f92e76-6b9d-806c-8c86-de5b33f6bc20" class="" dir="auto">En la clase se menciona que los virtualizadores permiten “ejecutar otro SO para la misma arquitectura”.</p><hr id="35f92e76-6b9d-8052-b780-ff3d5b009fba" dir="auto"/><h3 id="35f92e76-6b9d-801c-9109-d8b4ef35c9c4" class="" dir="auto">Emulación</h3><p id="35f92e76-6b9d-8086-a8e9-fd6097d2fb92" class="" dir="auto">La emulación simula completamente otro hardware o arquitectura distinta.</p><p id="35f92e76-6b9d-80bd-82f4-d1266c8cff97" class="" dir="auto">El emulador traduce las instrucciones de una arquitectura a otra antes de ejecutarlas.</p><p id="35f92e76-6b9d-8094-9f60-cbb4cb6ba08d" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-8085-b5cb-eb7c4df4405c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite ejecutar software compilado para otra arquitectura.</li></ul><ul id="35f92e76-6b9d-80a8-ae94-dd910b2b450b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es más flexible, pero mucho más lento.</li></ul><ul id="35f92e76-6b9d-80e9-89f9-c11943cff6d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede emular CPU, memoria y dispositivos completos.</li></ul><p id="35f92e76-6b9d-80a5-b73c-c2c38020259d" class="" dir="auto">Ejemplo:</p><ul id="35f92e76-6b9d-80b2-8f3e-fdf0997f4919" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecutar software ARM en una PC x86 usando QEMU.</li></ul><p id="35f92e76-6b9d-80ff-9146-fd47b73f0be9" class="" dir="auto">La clase menciona que la emulación permite “ejecutar un SO desarrollado para otra arquitectura”.</p><p id="35f92e76-6b9d-801f-ab5b-f022863af20f" class="" dir="auto">También se explica que QEMU puede emular arquitecturas como ARM, SPARC, MIPS, RISC-V, etc.</p><hr id="35f92e76-6b9d-8062-b7f4-e3aac8acd083" dir="auto"/><h3 id="35f92e76-6b9d-8080-a8fe-ee7d8e34b9ae" class="" dir="auto">Resumen</h3><table id="35f92e76-6b9d-800a-aadb-c92079289824" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="35f92e76-6b9d-8025-a2d7-e4932a01680b" dir="ltr"><th id="zjhp" class="simple-table-header-color simple-table-header">Aspecto</th><th id="Mf&gt;I" class="simple-table-header-color simple-table-header">Virtualización</th><th id="n&lt;nV" class="simple-table-header-color simple-table-header">Emulación</th></tr></thead><tbody><tr id="35f92e76-6b9d-8081-9a27-e7221e633b7b" dir="ltr"><td id="zjhp" class="">Arquitectura</td><td id="Mf&gt;I" class="">Igual al host</td><td id="n&lt;nV" class="">Puede ser distinta</td></tr><tr id="35f92e76-6b9d-80f3-83d6-cf70a943af3e" dir="ltr"><td id="zjhp" class="">Ejecución</td><td id="Mf&gt;I" class="">Nativa</td><td id="n&lt;nV" class="">Traducción de instrucciones</td></tr><tr id="35f92e76-6b9d-80c0-b950-c8edb01ca7d6" dir="ltr"><td id="zjhp" class="">Rendimiento</td><td id="Mf&gt;I" class="">Alto</td><td id="n&lt;nV" class="">Más lento</td></tr><tr id="35f92e76-6b9d-800c-8602-dbe8d35bf97d" dir="ltr"><td id="zjhp" class="">Uso típico</td><td id="Mf&gt;I" class="">Ejecutar múltiples SO</td><td id="n&lt;nV" class="">Ejecutar software de otra arquitectura</td></tr><tr id="35f92e76-6b9d-805e-a20f-d4c0f62e8a73" dir="ltr"><td id="zjhp" class="">Ejemplo</td><td id="Mf&gt;I" class="">KVM, VirtualBox</td><td id="n&lt;nV" class="">QEMU emulando ARM en x86</td></tr></tbody></table></div></details><p id="35f92e76-6b9d-80d8-b25c-fc31b63c8b5c" class="" dir="auto">
+</p><details id="35f92e76-6b9d-80e3-8e5d-ea289d51eb20" open="" class="toggle" dir="auto"><summary>3.  Investigue el concepto de hypervisor y responda:<br/>(a) ¿Qué es un hypervisor?<br/>(b) ¿Qué beneficios traen los hypervisors? ¿Cómo se clasifican?</summary><div class="indented"><h3 id="35f92e76-6b9d-800d-b888-d506d455d3b0" class="" dir="auto">(a) ¿Qué es un hypervisor?</h3><p id="35f92e76-6b9d-8002-bf51-e7ad78ae6d65" class="" dir="auto">Un <strong>hypervisor</strong> (o monitor de máquinas virtuales) es una capa de software que permite crear y administrar máquinas virtuales.</p><p id="35f92e76-6b9d-803e-b9bd-dde3c444c7bb" class="" dir="auto">Se encarga de compartir y controlar los recursos físicos de la computadora (CPU, memoria, disco, red, etc.) para que múltiples sistemas operativos puedan ejecutarse al mismo tiempo de manera aislada.</p><p id="35f92e76-6b9d-802e-af23-c56fc848bb01" class="" dir="auto">Cada máquina virtual cree tener su propio hardware, pero en realidad el hypervisor administra el acceso al hardware físico.</p><hr id="35f92e76-6b9d-80d7-9d4b-d9d25c7336e8" dir="auto"/><h3 id="35f92e76-6b9d-80f7-b9ae-fc56e151809c" class="" dir="auto">(b) ¿Qué beneficios traen los hypervisors?</h3><p id="35f92e76-6b9d-80d1-a3dc-ee9687e0c6a4" class="" dir="auto">Los hypervisors permiten:</p><ul id="35f92e76-6b9d-80e4-a8b2-f9ed8b59ae57" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Aislamiento:</strong> cada máquina virtual está separada de las demás.</li></ul><ul id="35f92e76-6b9d-8014-9198-e7e351e7011f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Mejor aprovechamiento del hardware:</strong> múltiples SO comparten una misma máquina física.</li></ul><ul id="35f92e76-6b9d-807a-bcd7-d549dcd47484" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Ejecución de distintos sistemas operativos simultáneamente.</strong></li></ul><ul id="35f92e76-6b9d-80a9-acf8-ce730acd93c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Seguridad:</strong> fallos en una VM no afectan necesariamente a las otras.</li></ul><ul id="35f92e76-6b9d-804e-96de-ec6a8d26c2e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Facilidad para testing y desarrollo:</strong> se pueden crear entornos rápidamente.</li></ul><ul id="35f92e76-6b9d-8022-9ba8-e2e05f9bede6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Portabilidad:</strong> las máquinas virtuales pueden copiarse o migrarse.</li></ul><ul id="35f92e76-6b9d-8073-a262-ff809931c68b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Consolidación de servidores:</strong> menos hardware físico necesario.</li></ul><p id="35f92e76-6b9d-8077-a10b-e2dfb262469b" class="" dir="auto">En la clase también se menciona que la virtualización sirve para:</p><ul id="35f92e76-6b9d-80b7-a1d9-e599e104b83a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ejecutar múltiples instancias de SO,</li></ul><ul id="35f92e76-6b9d-8045-98b9-ddf55e4df001" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aislar aplicaciones,</li></ul><ul id="35f92e76-6b9d-80c8-866f-d22797114d64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">evitar conflictos de dependencias,</li></ul><ul id="35f92e76-6b9d-8072-ad68-e7552d65dcaa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y mejorar la utilización de recursos.</li></ul><hr id="35f92e76-6b9d-804c-9d4e-fab49a481b95" dir="auto"/><h3 id="35f92e76-6b9d-8062-8ced-f4c45b4850b6" class="" dir="auto">¿Cómo se clasifican los hypervisors?</h3><p id="35f92e76-6b9d-800c-9b58-db85378f83fa" class="" dir="auto">Según la clase, los hypervisors se clasifican en:</p><h2 id="35f92e76-6b9d-80af-96f8-e8c401b1957e" class="" dir="auto">Hypervisors Tipo 1 (Bare Metal)</h2><p id="35f92e76-6b9d-8058-adbc-f662cff37838" class="" dir="auto">Se ejecutan directamente sobre el hardware físico, sin un sistema operativo host intermedio.</p><p id="35f92e76-6b9d-80ab-b47d-fb4d4606e061" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-80e9-9cbf-e2a16ba97321" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mayor rendimiento.</li></ul><ul id="35f92e76-6b9d-80ae-aa13-f35127124d27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más utilizados en servidores y datacenters.</li></ul><ul id="35f92e76-6b9d-804a-aaca-cc2b537ec6bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Acceso directo al hardware.</li></ul><p id="35f92e76-6b9d-8057-bb9d-d6867e0156ee" class="" dir="auto">Ejemplos:</p><ul id="35f92e76-6b9d-80a5-97d8-ce07c5e18490" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Xen</li></ul><ul id="35f92e76-6b9d-802f-a7be-cabd254d247a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware ESXi</li></ul><ul id="35f92e76-6b9d-801d-a8ef-c89fe8d65d85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KVM</li></ul><hr id="35f92e76-6b9d-8067-95ff-d68c233b94eb" dir="auto"/><h2 id="35f92e76-6b9d-80ab-86fd-dfad3233a43c" class="" dir="auto">Hypervisors Tipo 2</h2><p id="35f92e76-6b9d-80dc-aff6-fa79f4c19120" class="" dir="auto">Se ejecutan sobre un sistema operativo host.</p><p id="35f92e76-6b9d-80b8-8479-c1863d5215f7" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-8015-be35-cb0ce543102e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más simples de usar.</li></ul><ul id="35f92e76-6b9d-8009-808b-d56cd439e132" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor rendimiento que los tipo 1.</li></ul><ul id="35f92e76-6b9d-804f-a1c0-f2c6e4530639" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy usados en escritorios y entornos de prueba.</li></ul><p id="35f92e76-6b9d-8034-8ca1-f42d6cba0322" class="" dir="auto">Ejemplos:</p><ul id="35f92e76-6b9d-80be-ad56-e46564dec544" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VirtualBox</li></ul><ul id="35f92e76-6b9d-8059-a47f-ed585183b57b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware Workstation</li></ul><hr id="35f92e76-6b9d-8090-a387-f81ff9c47910" dir="auto"/><h3 id="35f92e76-6b9d-8009-8739-ea66de075b01" class="" dir="auto">Resumen</h3><table id="35f92e76-6b9d-8078-b373-d6ddc6befe2d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="35f92e76-6b9d-80a4-85fe-d83cb0080272" dir="ltr"><th id="BI:\" class="simple-table-header-color simple-table-header">Tipo</th><th id=";~PI" class="simple-table-header-color simple-table-header">Dónde se ejecuta</th><th id="RF`u" class="simple-table-header-color simple-table-header">Rendimiento</th><th id="w\\]" class="simple-table-header-color simple-table-header">Ejemplos</th></tr></thead><tbody><tr id="35f92e76-6b9d-8053-bd78-df663facadac" dir="ltr"><td id="BI:\" class="">Tipo 1</td><td id=";~PI" class="">Directo sobre hardware</td><td id="RF`u" class="">Alto</td><td id="w\\]" class="">KVM, Xen, ESXi</td></tr><tr id="35f92e76-6b9d-804b-a56f-fb54c6392d9b" dir="ltr"><td id="BI:\" class="">Tipo 2</td><td id=";~PI" class="">Sobre un SO host</td><td id="RF`u" class="">Menor</td><td id="w\\]" class="">VirtualBox, VMware Workstation</td></tr></tbody></table></div></details><p id="35f92e76-6b9d-808e-9681-d482205d228b" class="" dir="auto">
+</p><details id="35f92e76-6b9d-80ed-a8ed-e0ecc72c03d1" open="" class="toggle" dir="auto"><summary>4. ¿Qué es la full virtualization? ¿Y la virtualización asistida por hardware?</summary><div class="indented"><h3 id="35f92e76-6b9d-804e-813a-c5e18992ecfb" class="" dir="auto">Full Virtualization</h3><p id="35f92e76-6b9d-80b0-a375-ed469ee01b06" class="" dir="auto">La <strong>full virtualization</strong> es una técnica en la que el hypervisor simula completamente el hardware de una computadora para que el sistema operativo invitado crea que está ejecutándose sobre una máquina física real.</p><p id="35f92e76-6b9d-80e6-80c7-e6d3afbec003" class="" dir="auto">El sistema operativo guest:</p><ul id="35f92e76-6b9d-8060-a8e3-e88cf00ed417" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no necesita ser modificado,</li></ul><ul id="35f92e76-6b9d-80a0-837b-fe9b62fc2f00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no sabe que está virtualizado,</li></ul><ul id="35f92e76-6b9d-80e6-b9ee-cbed67039561" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y utiliza dispositivos virtuales provistos por el hypervisor.</li></ul><p id="35f92e76-6b9d-80c6-9204-f22c16264d99" class="" dir="auto">El hypervisor intercepta y administra las instrucciones privilegiadas del sistema operativo invitado.</p><p id="35f92e76-6b9d-804a-85c3-fe86724a0043" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-80d8-aec1-e69928758e78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gran compatibilidad.</li></ul><ul id="35f92e76-6b9d-80e3-b349-ef78079a3933" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite ejecutar SO sin modificaciones.</li></ul><ul id="35f92e76-6b9d-8053-a60d-d6fc0c230de4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más overhead que otras técnicas.</li></ul><p id="35f92e76-6b9d-80dc-b520-c64abbae53da" class="" dir="auto">Ejemplo:</p><ul id="35f92e76-6b9d-8075-9e9b-f1cdfa14c02d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware</li></ul><ul id="35f92e76-6b9d-805d-952a-e42354cdb309" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VirtualBox</li></ul><ul id="35f92e76-6b9d-8043-9f95-cab1e5395a0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">QEMU con aceleración</li></ul><hr id="35f92e76-6b9d-80c6-bcaa-c26b3aeeb81a" dir="auto"/><h3 id="35f92e76-6b9d-80af-a3f7-ff1ffbf204e1" class="" dir="auto">Virtualización asistida por hardware</h3><p id="35f92e76-6b9d-8036-8508-de58044e276d" class="" dir="auto">La <strong>virtualización asistida por hardware</strong> utiliza extensiones especiales incorporadas en los procesadores modernos para facilitar la virtualización.</p><p id="35f92e76-6b9d-80bb-9b36-c4f9ede7e109" class="" dir="auto">Estas extensiones permiten que muchas operaciones privilegiadas se ejecuten directamente en hardware, reduciendo el trabajo del hypervisor.</p><p id="35f92e76-6b9d-8077-b87e-e6a77b6dac44" class="" dir="auto">Tecnologías conocidas:</p><ul id="35f92e76-6b9d-8039-9350-e9a9584882a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Intel VT-x</li></ul><ul id="35f92e76-6b9d-8067-a724-ea64c98e2404" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AMD-V</li></ul><p id="35f92e76-6b9d-80f6-b964-dcf02dc85ee8" class="" dir="auto">Beneficios:</p><ul id="35f92e76-6b9d-8017-acb4-f7bfd3f42810" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor rendimiento.</li></ul><ul id="35f92e76-6b9d-80b5-a685-c53fe1df0806" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor overhead.</li></ul><ul id="35f92e76-6b9d-804c-9e38-fc3898d2bd23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mayor eficiencia en cambios de contexto y manejo de memoria.</li></ul><ul id="35f92e76-6b9d-8021-acdb-cccc8df7acba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simplifica la implementación del hypervisor.</li></ul><p id="35f92e76-6b9d-803a-9475-d93951d6d443" class="" dir="auto">En la práctica, hoy la mayoría de los hypervisors modernos usan asistencia por hardware.</p><p id="35f92e76-6b9d-80f4-9c32-ceb705d0f675" class="" dir="auto">La clase menciona que QEMU puede usar aceleradores/hypervisors como KVM, Xen, hvf o whpx para virtualizar aprovechando soporte del hardware.</p><hr id="35f92e76-6b9d-8063-8e4a-cacfeb506ad4" dir="auto"/><h3 id="35f92e76-6b9d-8090-90c4-dc29496ee0bb" class="" dir="auto">Diferencia principal</h3><table id="35f92e76-6b9d-80ba-ae16-dc2f539a2ee2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="35f92e76-6b9d-800d-9b40-f7e8a2b9c391" dir="ltr"><th id="JTgP" class="simple-table-header-color simple-table-header">Full Virtualization</th><th id="||qd" class="simple-table-header-color simple-table-header">Virtualización asistida por hardware</th></tr></thead><tbody><tr id="35f92e76-6b9d-803d-b7dd-e2d75849bf9c" dir="ltr"><td id="JTgP" class="">Técnica de virtualización completa</td><td id="||qd" class="">Soporte físico del CPU para virtualizar</td></tr><tr id="35f92e76-6b9d-8036-8e6a-c0b96845f14d" dir="ltr"><td id="JTgP" class="">El hypervisor emula el hardware</td><td id="||qd" class="">El procesador ayuda al hypervisor</td></tr><tr id="35f92e76-6b9d-8030-98cd-c3b2252b7c68" dir="ltr"><td id="JTgP" class="">Más overhead</td><td id="||qd" class="">Mejor rendimiento</td></tr><tr id="35f92e76-6b9d-801b-b074-f2402a99f361" dir="ltr"><td id="JTgP" class="">Puede funcionar sin soporte especial de CPU</td><td id="||qd" class="">Requiere VT-x, AMD-V, etc.</td></tr></tbody></table><p id="35f92e76-6b9d-8053-a0ec-e329a8bf83d5" class="" dir="auto">La virtualización asistida por hardware suele utilizarse para implementar full virtualization de forma mucho más eficiente.</p><p id="35f92e76-6b9d-8005-bd71-f03341f78c72" class="" dir="auto"><br/>*overhead: tiempo de CPU, memoria, ancho de banda u otros recursos que el sistema utiliza para administrarse a sí mismo, en lugar de para ejecutar las aplicaciones del usuario</p></div></details><p id="35f92e76-6b9d-8007-81cf-e1436fde5a07" class="" dir="auto">
+</p><details id="35f92e76-6b9d-801c-a5dc-c3b0e69b2df6" open="" class="toggle" dir="auto"><summary>5. ¿Qué implica la técnica binary translation? ¿Y trap-and-emulate?</summary><div class="indented"><h3 id="35f92e76-6b9d-8070-9b0c-dca0fcd1d974" class="" dir="auto">Binary Translation</h3><p id="35f92e76-6b9d-80b2-a419-eba972f68bef" class="" dir="auto">La técnica de <strong>binary translation</strong> consiste en traducir dinámicamente instrucciones del sistema operativo invitado antes de ejecutarlas.</p><p id="35f92e76-6b9d-802e-910b-f865be84351d" class="" dir="auto">El hypervisor analiza el código máquina del guest y reemplaza instrucciones privilegiadas o problemáticas por otras seguras que puedan ejecutarse correctamente sobre el host.</p><p id="35f92e76-6b9d-801a-a0cb-c0091b2d16fe" class="" dir="auto">Se usa principalmente cuando:</p><ul id="35f92e76-6b9d-80b3-ae98-c307762fc92a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el hardware no tiene soporte de virtualización,</li></ul><ul id="35f92e76-6b9d-80f3-ac33-f12c7e3986d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">o ciertas instrucciones no pueden virtualizarse fácilmente.</li></ul><p id="35f92e76-6b9d-80ef-bf6b-d68c26557a6e" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-8011-8616-cfb1e844539f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La traducción ocurre en tiempo de ejecución.</li></ul><ul id="35f92e76-6b9d-801b-a4fe-eb01d16e8e9b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite ejecutar SO no modificados.</li></ul><ul id="35f92e76-6b9d-8024-b307-c23abf771adc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tiene overhead porque el código debe analizarse y transformarse.</li></ul><p id="35f92e76-6b9d-8082-871c-fea29f69e98d" class="" dir="auto">Ejemplo:</p><ul id="35f92e76-6b9d-80b9-aeb2-c21c33aa3617" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Versiones antiguas de VMware usaban binary translation en arquitecturas x86 antes de VT-x y AMD-V.</li></ul><hr id="35f92e76-6b9d-805d-8376-f2f6df139c96" dir="auto"/><h3 id="35f92e76-6b9d-804a-941b-fd2018a8109e" class="" dir="auto">Trap-and-Emulate</h3><p id="35f92e76-6b9d-80fa-9740-d1e525784fb4" class="" dir="auto">La técnica de <strong>trap-and-emulate</strong> funciona haciendo que las instrucciones privilegiadas del sistema operativo invitado generen una excepción (“trap”) cuando intentan ejecutarse.</p><p id="35f92e76-6b9d-80aa-92a6-cce9e1608dee" class="" dir="auto">El flujo es:</p><ol type="1" id="35f92e76-6b9d-8045-8cf7-f6edf129b3c4" class="numbered-list" start="1" dir="auto"><li>El guest ejecuta una instrucción privilegiada.</li></ol><ol type="1" id="35f92e76-6b9d-80f3-89f3-fca57c061b05" class="numbered-list" start="2" dir="auto"><li>La CPU genera un trap hacia el hypervisor.</li></ol><ol type="1" id="35f92e76-6b9d-809d-98ab-e91e7da4d84e" class="numbered-list" start="3" dir="auto"><li>El hypervisor intercepta la operación.</li></ol><ol type="1" id="35f92e76-6b9d-80c7-9e86-e21f637c9069" class="numbered-list" start="4" dir="auto"><li>El hypervisor emula el comportamiento esperado.</li></ol><ol type="1" id="35f92e76-6b9d-8053-8476-c56dc1b574de" class="numbered-list" start="5" dir="auto"><li>La ejecución continúa.</li></ol><p id="35f92e76-6b9d-8009-beb2-c08c342843e6" class="" dir="auto">Características:</p><ul id="35f92e76-6b9d-80c4-b02d-d03e67041933" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy usada en virtualización clásica.</li></ul><ul id="35f92e76-6b9d-80e7-9335-ca075349ca94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aprovecha mecanismos de protección del hardware.</li></ul><ul id="35f92e76-6b9d-80a0-91a5-d368e92a1b56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más eficiente cuando existe soporte de virtualización por hardware.</li></ul><hr id="35f92e76-6b9d-807a-be9c-c3556057457e" dir="auto"/><h3 id="35f92e76-6b9d-8098-bc79-d1ebb4d0dbf9" class="" dir="auto">Diferencia principal</h3><table id="35f92e76-6b9d-80e7-b603-ce27a700628c" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="35f92e76-6b9d-802b-ae57-eb24525694a7" dir="ltr"><th id="rT{=" class="simple-table-header-color simple-table-header">Binary Translation</th><th id="T]Z`" class="simple-table-header-color simple-table-header">Trap-and-Emulate</th></tr></thead><tbody><tr id="35f92e76-6b9d-80d5-a904-ce235e8d110d" dir="ltr"><td id="rT{=" class="">Traduce instrucciones antes de ejecutarlas</td><td id="T]Z`" class="">Intercepta instrucciones al ejecutarse</td></tr><tr id="35f92e76-6b9d-8044-87f2-eb601362c8cf" dir="ltr"><td id="rT{=" class="">Reescribe código dinámicamente</td><td id="T]Z`" class="">Usa excepciones/traps del CPU</td></tr><tr id="35f92e76-6b9d-8036-acbe-c0054b234f29" dir="ltr"><td id="rT{=" class="">Más complejo y costoso</td><td id="T]Z`" class="">Más simple conceptualmente</td></tr><tr id="35f92e76-6b9d-80a6-83cd-dbb746667fc8" dir="ltr"><td id="rT{=" class="">Útil sin soporte de hardware</td><td id="T]Z`" class="">Muy eficiente con VT-x / AMD-V</td></tr></tbody></table><hr id="35f92e76-6b9d-809f-af38-f27b8400e763" dir="auto"/><h3 id="35f92e76-6b9d-8043-a564-e2dbb485ba8c" class="" dir="auto">Relación con virtualización moderna</h3><p id="35f92e76-6b9d-80d6-a7bb-e8db9060293c" class="" dir="auto">En arquitecturas x86 antiguas, algunas instrucciones privilegiadas no generaban traps correctamente, por lo que trap-and-emulate no alcanzaba y se necesitaba binary translation.</p><p id="35f92e76-6b9d-80c1-8e96-c116e5f541c8" class="" dir="auto">Con la aparición de tecnologías como Intel VT-x y AMD-V, los hypervisors modernos pueden usar trap-and-emulate de forma mucho más eficiente gracias al soporte del hardware.</p></div></details><p id="35f92e76-6b9d-800c-80bc-e71dc2efa0af" class="" dir="auto">
+</p><details id="35f92e76-6b9d-8063-adfd-f130f690ac0a" open="" class="toggle" dir="auto"><summary>6. Investigue el concepto de paravirtualización y responda:<br/>(a) ¿Qué es la paravirtualización?<br/>(b) Mencione algún sistema que implemente paravirtualización.<br/>(c) ¿Qué beneficios trae con respecto al resto de los modos de virtualización?</summary><div class="indented"><h3 id="35f92e76-6b9d-80bb-8e1c-dd4ddf093786" class="" dir="auto">(a) ¿Qué es la paravirtualización?</h3><p id="35f92e76-6b9d-8025-a991-f98aa64ae013" class="" dir="auto">La <strong>paravirtualización</strong> es una técnica de virtualización en la que el sistema operativo invitado es modificado para saber que está ejecutándose dentro de una máquina virtual.</p><p id="35f92e76-6b9d-8069-8260-ecc4118eec96" class="" dir="auto">En lugar de ejecutar directamente ciertas instrucciones privilegiadas, el guest realiza llamadas especiales al hypervisor llamadas <strong>hypercalls</strong>.</p><p id="35f92e76-6b9d-803a-9183-f6cd004f61e2" class="" dir="auto">De esta forma:</p><ul id="35f92e76-6b9d-80ae-96a5-e13011a239a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el hypervisor no necesita emular tanto hardware,</li></ul><ul id="35f92e76-6b9d-8046-a6a7-e71d990f4359" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se reduce el overhead,</li></ul><ul id="35f92e76-6b9d-8070-8270-ca925a5b5a07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">y mejora el rendimiento.</li></ul><p id="35f92e76-6b9d-80a4-9e1b-d0563432e96d" class="" dir="auto">A diferencia de la full virtualization, el SO invitado debe estar adaptado o modificado para funcionar bajo el hypervisor.</p><hr id="35f92e76-6b9d-8044-a441-ec42626cd91f" dir="auto"/><h3 id="35f92e76-6b9d-8075-90b7-cc2c05757e39" class="" dir="auto">(b) Mencione algún sistema que implemente paravirtualización</h3><p id="35f92e76-6b9d-80ae-bfb7-c958258299e6" class="" dir="auto">Uno de los ejemplos más conocidos es:</p><ul id="35f92e76-6b9d-80c7-8003-d94bb8cc4d22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Xen</li></ul><p id="35f92e76-6b9d-8095-9571-ee75f0a7a090" class="" dir="auto">Xen originalmente utilizaba paravirtualización modificando el kernel Linux invitado para interactuar con el hypervisor mediante hypercalls.</p><p id="35f92e76-6b9d-806c-ac22-fda802940596" class="" dir="auto">Otros ejemplos:</p><ul id="35f92e76-6b9d-8001-a011-d8c2aefc5864" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware con drivers paravirtualizados</li></ul><ul id="35f92e76-6b9d-8083-b2d9-c62bc1387115" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KVM con virtio</li></ul><ul id="35f92e76-6b9d-80e1-b56f-d35bc2c6b873" class="bulleted-list" dir="auto"><li style="list-style-type:disc">User Mode Linux (UML)</li></ul><hr id="35f92e76-6b9d-8009-90da-c770c6668484" dir="auto"/><h3 id="35f92e76-6b9d-8080-a599-f63e64585181" class="" dir="auto">(c) ¿Qué beneficios trae con respecto al resto de los modos de virtualización?</h3><p id="35f92e76-6b9d-805d-8f84-ffcb5310525c" class="" dir="auto">La paravirtualización tiene varias ventajas:</p><ul id="35f92e76-6b9d-80a4-904a-ee585721a18e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Menor overhead</strong> que la emulación o full virtualization.</li></ul><ul id="35f92e76-6b9d-8055-9c99-ea59a60a7300" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Mejor rendimiento</strong>, especialmente en operaciones de I/O.</li></ul><ul id="35f92e76-6b9d-80c0-a605-ff655bd926b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menos necesidad de traducir o interceptar instrucciones privilegiadas.</li></ul><ul id="35f92e76-6b9d-80a5-9ed1-d43f740d7f59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Comunicación más eficiente entre guest y hypervisor.</li></ul><ul id="35f92e76-6b9d-8071-a5ff-dfcab33f99cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor consumo de CPU.</li></ul><hr id="35f92e76-6b9d-8042-9fb9-c541d52dba7f" dir="auto"/><h3 id="35f92e76-6b9d-8043-a0f8-ddcfa75131ff" class="" dir="auto">Desventaja principal</h3><p id="35f92e76-6b9d-8007-87ff-cde804700df1" class="" dir="auto">La principal desventaja es que:</p><ul id="35f92e76-6b9d-80a9-803c-d8837a86c631" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el sistema operativo invitado debe modificarse,</li></ul><ul id="35f92e76-6b9d-80eb-988a-c8d962c33526" class="bulleted-list" dir="auto"><li style="list-style-type:disc">por lo que no cualquier SO puede ejecutarse sin cambios.</li></ul><hr id="35f92e76-6b9d-806c-964b-cde99df72fed" dir="auto"/><h3 id="35f92e76-6b9d-8091-9c88-c1d4e9bbcb6b" class="" dir="auto">Comparación rápida</h3><table id="35f92e76-6b9d-8081-8e24-f6e6132f33ff" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="35f92e76-6b9d-8052-8bfe-d5792b1630d9" dir="ltr"><th id="{uM_" class="simple-table-header-color simple-table-header">Técnica</th><th id="Tz]@" class="simple-table-header-color simple-table-header">¿SO modificado?</th><th id="v~;y" class="simple-table-header-color simple-table-header">Rendimiento</th></tr></thead><tbody><tr id="35f92e76-6b9d-8053-87f0-efd03075ce4d" dir="ltr"><td id="{uM_" class="">Emulación</td><td id="Tz]@" class="">No</td><td id="v~;y" class="">Bajo</td></tr><tr id="35f92e76-6b9d-8085-8361-cde168ddf456" dir="ltr"><td id="{uM_" class="">Full virtualization</td><td id="Tz]@" class="">No</td><td id="v~;y" class="">Medio/alto</td></tr><tr id="35f92e76-6b9d-8095-93aa-d3dc0cb5a088" dir="ltr"><td id="{uM_" class="">Paravirtualización</td><td id="Tz]@" class="">Sí</td><td id="v~;y" class="">Alto</td></tr></tbody></table><p id="35f92e76-6b9d-80ef-807c-f9b534079b89" class="" dir="auto">Actualmente muchos sistemas modernos combinan virtualización asistida por hardware con drivers paravirtualizados para obtener mejor rendimiento.</p></div></details><p id="35f92e76-6b9d-80a7-9b36-f0ebbb7a682c" class="" dir="auto">
+</p><details id="35f92e76-6b9d-80de-b527-cc8e622ffec5" open="" class="toggle" dir="auto"><summary>7. Investigue sobre containers y responda:<br/>(a) ¿Qué son?<br/>(b) ¿Dependen del hardware subyacente?<br/>(c) ¿Qué lo diferencia por sobre el resto de las tecnologías estudiadas?<br/>(d) Investigue qué funcionalidades son necesarias para poder implementar containers.</summary><div class="indented"><h1 id="35f92e76-6b9d-80cc-8a41-cc97ef21be01" class="" dir="auto">(a) ¿Qué son?</h1><p id="35f92e76-6b9d-80d3-94a5-fa6901f60531" class="" dir="auto">Los <strong>containers</strong> son una tecnología de virtualización a nivel de sistema operativo que permite ejecutar aplicaciones de manera aislada junto con todas sus dependencias (bibliotecas, configuraciones, archivos, etc.).</p><p id="35f92e76-6b9d-8090-920e-fc1490e40b4d" class="" dir="auto">Cada container se comporta como un entorno independiente, pero comparte el mismo kernel del sistema operativo anfitrión.</p><p id="35f92e76-6b9d-8023-8589-d69c156b3391" class="" dir="auto">A diferencia de una máquina virtual, un container no necesita ejecutar un sistema operativo completo propio.</p><p id="35f92e76-6b9d-8091-968f-fc36754f2dd9" class="" dir="auto">Ejemplos conocidos:</p><ul id="35f92e76-6b9d-80ec-8896-f5d81f963dc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Docker</li></ul><ul id="35f92e76-6b9d-8014-bfef-f36347a4c6c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LXC</li></ul><ul id="35f92e76-6b9d-803a-80d6-e4a1bf2b700f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kubernetes</li></ul><hr id="35f92e76-6b9d-80fb-b266-fd0db9b21c22" dir="auto"/><h2 id="35f92e76-6b9d-8095-9499-ccdc7501e1fc" class="" dir="auto">(b) ¿Dependen del hardware subyacente?</h2><p id="35f92e76-6b9d-8049-bf72-fc8df3664903" class="" dir="auto">No directamente.</p><p id="35f92e76-6b9d-80f3-b3d7-fd1780323647" class="" dir="auto">Los containers dependen principalmente del <strong>kernel del sistema operativo anfitrión</strong>, no del hardware físico.</p><p id="35f92e76-6b9d-8031-9c02-e7de6f9cd9aa" class="" dir="auto">Por ejemplo:</p><ul id="35f92e76-6b9d-8042-9c55-fb0b171b92e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un container Linux necesita un kernel Linux.</li></ul><ul id="35f92e76-6b9d-8041-a000-e2e217a1f4a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Todos los containers comparten el mismo kernel del host.</li></ul><p id="35f92e76-6b9d-80f5-ae6e-c001f19ce23e" class="" dir="auto">El hardware queda abstraído por el sistema operativo anfitrión.</p><p id="35f92e76-6b9d-80ef-b68d-f7ea68f66d67" class="" dir="auto">Por eso los containers son más livianos que las máquinas virtuales: no virtualizan hardware completo.</p><hr id="35f92e76-6b9d-801b-96a0-c7895c699d44" dir="auto"/><h2 id="35f92e76-6b9d-80e1-a5d6-d3b5023eb333" class="" dir="auto">(c) ¿Qué los diferencia por sobre el resto de las tecnologías estudiadas?</h2><p id="35f92e76-6b9d-80e5-9368-ff4cb70a8e15" class="" dir="auto">La principal diferencia es que los containers realizan <strong>virtualización a nivel del sistema operativo</strong>, mientras que las máquinas virtuales virtualizan hardware completo.</p><h3 id="35f92e76-6b9d-8020-9dd2-e1207ef08937" class="" dir="auto">Diferencias principales</h3><table id="35f92e76-6b9d-80a4-8f37-e1880321c084" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="35f92e76-6b9d-802b-9585-cc979df2647b" dir="ltr"><th id="Jbx@" class="simple-table-header-color simple-table-header">Containers</th><th id="l|Hx" class="simple-table-header-color simple-table-header">Máquinas virtuales</th></tr></thead><tbody><tr id="35f92e76-6b9d-808d-aef8-c7f7dfc99d4c" dir="ltr"><td id="Jbx@" class="">Comparten el kernel del host</td><td id="l|Hx" class="">Cada VM tiene su propio SO</td></tr><tr id="35f92e76-6b9d-809a-9ee5-c9f9dd9f8443" dir="ltr"><td id="Jbx@" class="">Muy livianos</td><td id="l|Hx" class="">Más pesadas</td></tr><tr id="35f92e76-6b9d-8059-8478-ddbb9fd2cdf3" dir="ltr"><td id="Jbx@" class="">Arranque rápido</td><td id="l|Hx" class="">Arranque más lento</td></tr><tr id="35f92e76-6b9d-80f2-82c4-f7c93ce84275" dir="ltr"><td id="Jbx@" class="">Menor consumo de memoria</td><td id="l|Hx" class="">Mayor consumo</td></tr><tr id="35f92e76-6b9d-808a-85ef-d810835ae398" dir="ltr"><td id="Jbx@" class="">Mejor rendimiento</td><td id="l|Hx" class="">Más overhead</td></tr><tr id="35f92e76-6b9d-8032-bc85-e092d2c2cd13" dir="ltr"><td id="Jbx@" class="">Menor aislamiento</td><td id="l|Hx" class="">Mayor aislamiento</td></tr></tbody></table><h3 id="35f92e76-6b9d-8083-b736-c2e0c331be43" class="" dir="auto">Ventajas de los containers</h3><ul id="35f92e76-6b9d-800f-816a-ccfd26d9c0b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Inicio casi instantáneo.</li></ul><ul id="35f92e76-6b9d-8071-92aa-cf78122f0289" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor uso de CPU y RAM.</li></ul><ul id="35f92e76-6b9d-80d4-8c63-dd17badb0187" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Portabilidad.</li></ul><ul id="35f92e76-6b9d-8038-8161-c88dc4abcf0a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Escalabilidad sencilla.</li></ul><ul id="35f92e76-6b9d-80bd-bbe6-d9bd2899734d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ideales para microservicios y despliegues cloud.</li></ul><hr id="35f92e76-6b9d-8029-a2de-e96ed61f70b6" dir="auto"/><h2 id="35f92e76-6b9d-80c7-a73d-e13bf7d1a731" class="" dir="auto">(d) Investigue qué funcionalidades son necesarias para poder implementar containers.</h2><p id="35f92e76-6b9d-8088-85c4-c09bd7b1b920" class="" dir="auto">En Linux, los containers se implementan principalmente gracias a dos mecanismos del kernel:</p><h3 id="35f92e76-6b9d-80b9-9e5e-e0e91597c83f" class="" dir="auto">1. Namespaces</h3><p id="35f92e76-6b9d-8091-8544-d67ae3e4c3c5" class="" dir="auto">Permiten el aislamiento entre procesos.</p><p id="35f92e76-6b9d-80ec-9713-f5887092a0bb" class="" dir="auto">Cada container puede tener:</p><ul id="35f92e76-6b9d-808c-a2b2-c8a6aa2dad7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">su propio PID space,</li></ul><ul id="35f92e76-6b9d-8032-868f-fc16269c9c90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sistema de archivos,</li></ul><ul id="35f92e76-6b9d-80e5-a9ed-c60668cabb99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">interfaces de red,</li></ul><ul id="35f92e76-6b9d-80f7-86d9-c3fd4d641dbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hostname,</li></ul><ul id="35f92e76-6b9d-807c-9fc4-df439f28a669" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuarios, etc.</li></ul><p id="35f92e76-6b9d-80a3-9908-e74ad79a3c0a" class="" dir="auto">Tipos comunes:</p><ul id="35f92e76-6b9d-801e-b1bc-c513925aa54c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID namespace</li></ul><ul id="35f92e76-6b9d-803e-abca-d12af7c5aa33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Network namespace</li></ul><ul id="35f92e76-6b9d-80dd-a2ce-ea28206e6e48" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mount namespace</li></ul><ul id="35f92e76-6b9d-80f7-88b4-c9caad564238" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPC namespace</li></ul><ul id="35f92e76-6b9d-80b6-8a54-e8d630086cce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UTS namespace</li></ul><ul id="35f92e76-6b9d-809c-8375-d6c964a11f96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">User namespace</li></ul><hr id="35f92e76-6b9d-801d-a9b7-fbc2f300aeb7" dir="auto"/><h3 id="35f92e76-6b9d-8076-9580-ce5de02cc4aa" class="" dir="auto">2. Cgroups (Control Groups)</h3><p id="35f92e76-6b9d-8065-b33a-db32b56df2de" class="" dir="auto">Permiten limitar y controlar recursos.</p><p id="35f92e76-6b9d-80a1-ac55-fbb4d7aaff30" class="" dir="auto">Por ejemplo:</p><ul id="35f92e76-6b9d-80d1-aa4c-f062518610b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">uso de CPU,</li></ul><ul id="35f92e76-6b9d-8088-aed2-dd6c92c74260" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria,</li></ul><ul id="35f92e76-6b9d-80ba-8b47-eaaadcafcd40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disco,</li></ul><ul id="35f92e76-6b9d-80e2-ae34-f1337886f881" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cantidad de procesos.</li></ul><p id="35f92e76-6b9d-804b-a17c-f95c1e408975" class="" dir="auto">Gracias a esto cada container puede tener recursos aislados.</p><hr id="35f92e76-6b9d-80a5-91d1-e2da62b6ed49" dir="auto"/><h3 id="35f92e76-6b9d-801e-947b-e107a2eb70f0" class="" dir="auto">3. Sistema de archivos aislado</h3><p id="35f92e76-6b9d-8076-8cba-db1273088f40" class="" dir="auto">Generalmente usando:</p><ul id="35f92e76-6b9d-8063-9e6c-c912e363119a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">chroot,</li></ul><ul id="35f92e76-6b9d-804b-b50d-f260b59d7242" class="bulleted-list" dir="auto"><li style="list-style-type:disc">overlayfs,</li></ul><ul id="35f92e76-6b9d-80a9-9b09-e3508915eb8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">union filesystem.</li></ul><p id="35f92e76-6b9d-80e4-abe1-d163682a5984" class="" dir="auto">Esto permite que cada container vea su propio filesystem.</p><hr id="35f92e76-6b9d-8009-9d0c-e03736b17dc6" dir="auto"/><h3 id="35f92e76-6b9d-80a7-ac7b-d867f9a84916" class="" dir="auto">4. Capabilities y seguridad</h3><p id="35f92e76-6b9d-8031-98d9-ff61438eae19" class="" dir="auto">Linux divide privilegios del usuario root en capacidades más pequeñas para limitar lo que puede hacer un container.</p><p id="35f92e76-6b9d-809f-9ec1-d975e5fd2f12" class="" dir="auto">También suelen utilizarse:</p><ul id="35f92e76-6b9d-8033-adfd-cc5a49f24801" class="bulleted-list" dir="auto"><li style="list-style-type:disc">seccomp,</li></ul><ul id="35f92e76-6b9d-80b4-9bf6-eaa4ecc87671" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AppArmor,</li></ul><ul id="35f92e76-6b9d-805f-a055-d228eaea5ce9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SELinux.</li></ul><hr id="35f92e76-6b9d-8017-ace2-d8c062e07e7e" dir="auto"/><h2 id="35f92e76-6b9d-8064-8cfa-f11715320097" class="" dir="auto">Conclusión</h2><p id="35f92e76-6b9d-80bc-ab61-ef2a35611392" class="" dir="auto">Los containers ofrecen aislamiento liviano y eficiente compartiendo el kernel del host. Gracias a mecanismos del kernel Linux como namespaces y cgroups, permiten ejecutar aplicaciones de forma portable, rápida y con bajo consumo de recursos, siendo hoy una tecnología central en cloud computing y microservicios.</p></div></details><p id="35f92e76-6b9d-800d-828a-db9620e70187" class="" dir="auto">
+</p><h2 id="35f92e76-6b9d-80d8-8ceb-f19b7dab177a" class="" dir="auto">Parte 2: chroot, Control Groups y Namespaces</h2><details id="35f92e76-6b9d-8070-8431-ce3bf3704437" open="" class="toggle" dir="auto"><summary>1. ¿Qué es el comando chroot? ¿Cuál es su finalidad?</summary><div class="indented"><h2 id="35f92e76-6b9d-8096-8aa3-e1c6c6698bc5" class="" dir="auto">¿Qué es el comando <code>chroot</code>?</h2><p id="35f92e76-6b9d-80e1-b994-c268baf198bf" class="" dir="auto">El comando <code>chroot</code> (“change root”) permite cambiar el directorio raíz (<code>/</code>) visible para un proceso y sus hijos.</p><p id="35f92e76-6b9d-804d-b43d-ea3b47201bdc" class="" dir="auto">Después de ejecutar <code>chroot</code>, el proceso queda “encerrado” dentro de un directorio específico del sistema de archivos y no puede acceder fácilmente a archivos fuera de ese entorno.</p><p id="35f92e76-6b9d-8062-8cf7-db5784f20c27" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="35f92e76-6b9d-800e-b6de-c91e21a3728a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sudo chroot /nuevo_root</code></pre><p id="35f92e76-6b9d-80b4-acdb-e4957dd7d138" class="" dir="auto">A partir de ese momento, <code>/nuevo_root</code> pasa a verse como si fuera el <code>/</code> del sistema.</p><hr id="35f92e76-6b9d-8091-8245-fc2e88a524f8" dir="auto"/><h2 id="35f92e76-6b9d-80ae-9c55-f5219b438d91" class="" dir="auto">¿Cuál es su finalidad?</h2><p id="35f92e76-6b9d-80d5-848a-fc91385bc2de" class="" dir="auto">La finalidad principal es crear un entorno aislado para ejecutar procesos.</p><p id="35f92e76-6b9d-806e-8fa4-cebf7f2fa659" class="" dir="auto">Se utiliza para:</p><ul id="35f92e76-6b9d-80f1-b969-d4165966383f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Probar sistemas o aplicaciones de manera aislada.</li></ul><ul id="35f92e76-6b9d-8062-8494-fc03dba501a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Recuperar sistemas Linux dañados.</li></ul><ul id="35f92e76-6b9d-8022-a56f-eb835ad9606b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Crear entornos mínimos.</li></ul><ul id="35f92e76-6b9d-80c7-b532-e19676fe8247" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejorar seguridad restringiendo acceso al filesystem.</li></ul><ul id="35f92e76-6b9d-80de-a97e-c47b0a9a23ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Implementar tecnologías de containers y sandboxing.</li></ul><hr id="35f92e76-6b9d-802f-8058-c9a3b0a0c5f6" dir="auto"/><h2 id="35f92e76-6b9d-80da-abe8-c3909a80e3ec" class="" dir="auto">Ejemplo conceptual</h2><p id="35f92e76-6b9d-8085-806a-f6f8665e77a2" class="" dir="auto">Supongamos esta estructura:</p><pre id="35f92e76-6b9d-800f-a214-ea8038c82cfe" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/home/test/
+├── bin/
+├── lib/
+└── etc/</code></pre><p id="35f92e76-6b9d-802d-9ae5-d1242cfaae24" class="" dir="auto">Si hacemos:</p><pre id="35f92e76-6b9d-8050-b35e-df5299d4bf08" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">sudo chroot /home/test</code></pre><p id="35f92e76-6b9d-8054-b68c-e3bc102df3b0" class="" dir="auto">Entonces:</p><ul id="35f92e76-6b9d-806b-9335-f959a6e13d4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/home/test/bin</code> se verá como <code>/bin</code></li></ul><ul id="35f92e76-6b9d-80a0-a97b-f1c80270f00b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/home/test/etc</code> se verá como <code>/etc</code></li></ul><p id="35f92e76-6b9d-8075-9000-fc6e0054b25e" class="" dir="auto">El proceso ya no verá el verdadero root del sistema.</p><hr id="35f92e76-6b9d-80aa-8fca-def8220e7b0e" dir="auto"/><h2 id="35f92e76-6b9d-80f4-b66a-f372d7121fb3" class="" dir="auto">Relación con containers</h2><p id="35f92e76-6b9d-8020-b233-ea0ad9e86cee" class="" dir="auto"><code>chroot</code> fue una de las primeras técnicas de aislamiento en Unix y es un antecedente de los containers modernos.</p><p id="35f92e76-6b9d-8054-b4ad-e1f1930a0197" class="" dir="auto">Sin embargo, por sí solo:</p><ul id="35f92e76-6b9d-80be-a1b3-c7767c4da098" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no aísla procesos,</li></ul><ul id="35f92e76-6b9d-8042-a5b7-c8c30ad19ae8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no limita recursos,</li></ul><ul id="35f92e76-6b9d-8053-aef0-c6bdbef088cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no virtualiza red.</li></ul><p id="35f92e76-6b9d-807e-be6b-c12c5ab09c44" class="" dir="auto">Por eso los containers modernos agregan:</p><ul id="35f92e76-6b9d-800c-b687-fa588647a027" class="bulleted-list" dir="auto"><li style="list-style-type:disc">namespaces,</li></ul><ul id="35f92e76-6b9d-8085-b4bf-d80ca205339d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cgroups,</li></ul><ul id="35f92e76-6b9d-8072-89c4-d139a2993ec3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">capabilities,<p id="35f92e76-6b9d-808d-a625-c1071a02c230" class="" dir="auto">además de <code>chroot</code> o mecanismos similares.</p></li></ul><hr id="35f92e76-6b9d-804d-8cc8-eafeebbeba80" dir="auto"/><h2 id="35f92e76-6b9d-805c-b07f-c552cab7dd32" class="" dir="auto">Limitaciones</h2><p id="35f92e76-6b9d-80af-9035-c28b722bbe6c" class="" dir="auto"><code>chroot</code> no es una solución de seguridad completa:</p><ul id="35f92e76-6b9d-8079-a620-ed428ff7525c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos privilegiados (root) pueden escapar del entorno,</li></ul><ul id="35f92e76-6b9d-8084-8235-f8570219be5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no existe aislamiento total del kernel,</li></ul><ul id="35f92e76-6b9d-8049-9f08-d821320f8696" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no controla CPU ni memoria.</li></ul><p id="35f92e76-6b9d-8099-90b5-f5cc56c2b9bf" class="" dir="auto">Por eso hoy se usa principalmente junto con otras tecnologías de aislamiento.</p></div></details><p id="36092e76-6b9d-8095-ad62-df69cd24fa44" class="" dir="auto">
+</p><details id="36092e76-6b9d-80e2-9b4d-cca6636a3744" open="" class="toggle" dir="auto"><summary>2. Crear un subdirectorio llamado sobash dentro del directorio root. Intente ejecutar el comando chroot /root/sobash. ¿Cuál es el resultado? ¿Por qué se obtiene ese<br/>resultado?</summary><div class="indented"><p id="36092e76-6b9d-802b-8db6-df728c075765" class="" dir="auto">El comando <code>chroot /root/sobash</code> falla porque el directorio indicado no contiene una estructura mínima de sistema de archivos ni una shell ejecutable (<code>/bin/sh</code>). El comando <code>chroot</code> cambia el directorio raíz del proceso, pero no copia automáticamente los binarios ni las bibliotecas necesarias para ejecutar comandos dentro del nuevo entorno.<br/><br/></p></div></details><p id="36092e76-6b9d-806e-8574-e79a09e8de7c" class="" dir="auto">
+</p><details id="36092e76-6b9d-80ce-bb04-c5cd8c134c37" open="" class="toggle" dir="auto"><summary>4. Verifique qué bibliotecas compartidas utiliza el binario /bin/bash usando el comando ldd /bin/bash.¿En qué directorio se encuentra linux-vdso.so.1? ¿Por qué?</summary><div class="indented"><pre id="36092e76-6b9d-80aa-830b-d00bce78c367" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ldd /bin/bash
+linux-vdso.so.1 (0x00007f6af54b5000)
+libtinfo.so.6 =&gt; /lib/x86_64-linux-gnu/libtinfo.so.6 (0x00007f6af5336000)
+libc.so.6 =&gt; /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6af5155000)
+/lib64/ld-linux-x86-64.so.2 (0x00007f6af54b7000)</code></pre><p id="36092e76-6b9d-80c7-a5a3-dad32066f918" class="" dir="auto"><br/>El comando <code>ldd /bin/bash</code> muestra las bibliotecas compartidas utilizadas por el binario <code>bash</code>. La biblioteca <code>linux-vdso.so.1</code> no se encuentra en ningún directorio físico del sistema de archivos, ya que es una biblioteca virtual provista dinámicamente por el kernel. Su función es optimizar ciertas system calls frecuentes evitando cambios innecesarios entre user space y kernel space.<br/><br/></p></div></details><p id="36092e76-6b9d-80cb-ba29-eb6e0fc4325e" class="" dir="auto">
+</p><details id="36092e76-6b9d-80f7-a80b-ce8e57e7833c" open="" class="toggle" dir="auto"><summary>5. Copie en /root/sobash el programa /bin/bash y todas las librerías utilizadas por el programa bash en los directorios correspondientes. Ejecute nuevamente el comando chroot ¿Qué sucede ahora?</summary><div class="indented"><p id="36092e76-6b9d-800c-a16b-e14b197e1f7d" class="" dir="auto">Luego de copiar el binario <code>/bin/bash</code> y todas sus bibliotecas compartidas dentro de <code>/root/sobash</code>, el comando <code>chroot</code> funciona correctamente y permite abrir una shell dentro del nuevo entorno raíz. Esto ocurre porque ahora el entorno contiene los ejecutables y librerías necesarias para ejecutar <code>bash</code>. Desde ese momento, el directorio <code>/root/sobash</code> pasa a ser la nueva raíz (<code>/</code>) visible para el proceso.<br/></p></div></details><p id="36092e76-6b9d-804e-ad9e-e15e4cf0ca4f" class="" dir="auto">
+</p><details id="36092e76-6b9d-802a-a749-c8ab446f6825" open="" class="toggle" dir="auto"><summary>6. ¿Puede ejecutar los comandos cd &quot;directorio&quot; o echo? ¿Y el comando ls? ¿A qué se debe esto?</summary><div class="indented"><p id="36092e76-6b9d-8052-83ca-f90d4a95f016" class="" dir="auto">Dentro del entorno <code>chroot</code>:</p><pre id="36092e76-6b9d-800d-a2ed-d9130ad235ac" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/usr/sbin/chroot /root/sobash</code></pre><hr id="36092e76-6b9d-8034-a574-f86aa2d9e52e" dir="auto"/><h1 id="36092e76-6b9d-806e-a563-f03e12fc9a95" class="" dir="auto">✅ <code>cd</code> y <code>echo</code></h1><p id="36092e76-6b9d-8061-901d-f2ee0e3739da" class="" dir="auto">Sí, funcionan.</p><p id="36092e76-6b9d-8076-a28d-c88aace7e251" class="" dir="auto">Ejemplo:</p><pre id="36092e76-6b9d-80e4-a149-fe5f06a0c1f7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cd /
+echo hola</code></pre><hr id="36092e76-6b9d-80a4-8c33-e519ca72e472" dir="auto"/><h1 id="36092e76-6b9d-8097-96fa-ea6528793018" class="" dir="auto">🧠 ¿Por qué funcionan?</h1><p id="36092e76-6b9d-8089-bdd3-e50a0249054b" class="" dir="auto">Porque son comandos internos de <code>bash</code> (built-ins).</p><p id="36092e76-6b9d-80c3-af56-c91b16b88c79" class="" dir="auto">No necesitan un ejecutable externo en <code>/bin</code>.</p><p id="36092e76-6b9d-8078-8e47-f0cd79433709" class="" dir="auto">La propia shell los implementa internamente.</p><hr id="36092e76-6b9d-8018-b2a0-c1b88f3bc8fb" dir="auto"/><h1 id="36092e76-6b9d-8047-bfd0-dc280999f085" class="" dir="auto">❌ <code>ls</code></h1><p id="36092e76-6b9d-80ab-8fb2-c10ef699c350" class="" dir="auto">En cambio:</p><pre id="36092e76-6b9d-80c8-a958-da23843b27ae" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls</code></pre><p id="36092e76-6b9d-80a3-852e-d4f169e8fd61" class="" dir="auto">normalmente da:</p><pre id="36092e76-6b9d-8086-876a-fe550f830049" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">bash: ls: command not found</code></pre><hr id="36092e76-6b9d-8084-805d-caf6bb5d6104" dir="auto"/><h1 id="36092e76-6b9d-80c7-8ace-dd3d5935b652" class="" dir="auto">🧠 ¿Por qué NO funciona?</h1><p id="36092e76-6b9d-80b2-bcc1-fb7733fa2a46" class="" dir="auto">Porque <code>ls</code> NO es un built-in.</p><p id="36092e76-6b9d-80ff-8bf6-e015851620f5" class="" dir="auto">Es un programa externo ubicado normalmente en:</p><pre id="36092e76-6b9d-80b8-a00b-d9b92bab9a1d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/bin/ls</code></pre><p id="36092e76-6b9d-8035-a761-eaae7280dedb" class="" dir="auto">y dentro del <code>chroot</code> ese archivo no existe.</p><hr id="36092e76-6b9d-80aa-8870-ce27d91c5106" dir="auto"/><h1 id="36092e76-6b9d-805f-8a3d-cad669be3e4b" class="" dir="auto">💡 Concepto importante</h1><p id="36092e76-6b9d-8030-a056-f6205e112c70" class="" dir="auto">En <code>chroot</code>:</p><pre id="36092e76-6b9d-80cb-90d1-e67965ed784b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/root/sobash = /</code></pre><p id="36092e76-6b9d-80bf-8a77-c7b1bb40ad3a" class="" dir="auto">Entonces el sistema busca:</p><pre id="36092e76-6b9d-80fd-9dc3-cad945311b6b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/bin/ls</code></pre><p id="36092e76-6b9d-80a4-af6c-cb6f575fd171" class="" dir="auto">dentro de:</p><pre id="36092e76-6b9d-8094-a0bd-d8e575d2f929" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/root/sobash/bin/ls</code></pre><p id="36092e76-6b9d-8048-82f2-e2b6c85e0811" class="" dir="auto">y como no está copiado, el comando falla.</p><hr id="36092e76-6b9d-8021-85da-c7fa17a44a79" dir="auto"/><h1 id="36092e76-6b9d-80c7-8f88-e658b3c3871d" class="" dir="auto">🔍 Diferencia clave</h1><table id="36092e76-6b9d-80c9-8a81-df567575054a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36092e76-6b9d-8091-ae91-f08b7cd34f19" dir="ltr"><th id="dBLv" class="simple-table-header-color simple-table-header">Tipo</th><th id="]C{R" class="simple-table-header-color simple-table-header">Ejemplo</th><th id="=tU@" class="simple-table-header-color simple-table-header">Necesita archivo externo</th></tr></thead><tbody><tr id="36092e76-6b9d-807e-8615-e157821ebb55" dir="ltr"><td id="dBLv" class="">Built-in de bash</td><td id="]C{R" class=""><code>cd</code>, <code>echo</code></td><td id="=tU@" class="">❌</td></tr><tr id="36092e76-6b9d-8008-9f11-fe975837b132" dir="ltr"><td id="dBLv" class="">Ejecutable externo</td><td id="]C{R" class=""><code>ls</code>, <code>cat</code>, <code>pwd</code></td><td id="=tU@" class="">✅</td></tr></tbody></table><hr id="36092e76-6b9d-807b-b1f9-e00d550d0de0" dir="auto"/><h1 id="36092e76-6b9d-80de-b510-dfb8d30697d5" class="" dir="auto">✅ Para que <code>ls</code> funcione</h1><p id="36092e76-6b9d-80f4-8c20-c5a4e69ec354" class="" dir="auto">Habría que copiar:</p><pre id="36092e76-6b9d-80f9-921d-f240829bcea4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cp /bin/ls /root/sobash/bin/</code></pre><p id="36092e76-6b9d-80b8-8882-c9f5ade0b23f" class="" dir="auto">y también sus librerías (<code>ldd /bin/ls</code>).</p></div></details><p id="36092e76-6b9d-8096-8ed8-c3996e5b8d48" class="" dir="auto">
+</p><details id="36092e76-6b9d-80dc-a258-dfa7311ebcda" open="" class="toggle" dir="auto"><summary>7. ¿Qué muestra el comando pwd? ¿A qué se debe esto?</summary><div class="indented"><p id="36092e76-6b9d-80c4-ba4b-ce60ac678364" class="" dir="auto">El comando <code>pwd</code> muestra <code>/</code> porque <code>chroot</code> cambia el directorio raíz visible para el proceso al directorio <code>/root/sobash</code>. A partir de ese momento, dicho directorio pasa a ser interpretado como la raíz del sistema (<code>/</code>) dentro del entorno aislado.<br/><br/></p></div></details><p id="36092e76-6b9d-80ea-9e56-f259ec242e1e" class="" dir="auto">
+</p><details id="36092e76-6b9d-80ff-937b-d734c3c95ed1" open="" class="toggle" dir="auto"><summary>9. Usando el repositorio de la cátedra acceda a los materiales en practica4/02-chroot:<br/>a. Verifique que tiene instalado busybox en /bin/busybox<br/>b. Cree un chroot con busybox usando /buildbusyboxroot.sh<br/>c. Entre en el chroot<br/>d. Busque el directorio /home/so ¿Qué sucede? ¿Por qué?<br/>e. Ejecute el comando “ps aux” ¿Qué procesos ve? ¿Por qué (pista: ver el contenido de /proc)?<br/>f. Monte /proc con “mount -t proc proc /proc” y vuelva a ejecutar “ps aux” ¿Qué procesos ve? ¿Por qué?<br/>g. Acceda a /proc/1/root/home/so ¿Qué sucede?<br/>h. ¿Qué conclusiones puede sacar sobre el nivel de aislamiento provisto por chroot?</summary><div class="indented"><p id="36092e76-6b9d-8006-9f6d-c5f7e0d66b09" class="" dir="auto">El mecanismo <code>chroot</code> únicamente modifica el directorio raíz visible para un proceso, proporcionando un aislamiento parcial del sistema de archivos. Sin embargo, no aísla procesos, kernel ni otros recursos del sistema. Al montar <code>/proc</code>, es posible acceder a información del sistema real e incluso escapar del entorno mediante rutas como <code>/proc/1/root</code>. Por lo tanto, <code>chroot</code> no constituye un mecanismo de aislamiento o seguridad completo.<br/><br/></p></div></details><p id="36092e76-6b9d-807e-bb71-c87a85ac649d" class="" dir="auto">
+</p><h2 id="36092e76-6b9d-80a1-870e-df0f491e7b92" class="" dir="auto">Control Groups</h2><details id="36092e76-6b9d-80b9-8862-f3f1d1aa4da4" open="" class="toggle" dir="auto"><summary>1. ¿Dónde se encuentran montados los cgroups? ¿Qué versiones están disponibles?</summary><div class="indented"><p id="36092e76-6b9d-80e4-b3be-f4cfe479b32b" class="" dir="auto">Los cgroups se encuentran montados en:</p><pre id="36092e76-6b9d-80f2-ab9b-d7835318fcbf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/sys/fs/cgroup</code></pre><p id="36092e76-6b9d-80e5-9d1e-cb37f65b2ac3" class="" dir="auto">Esto puede verificarse con:</p><pre id="36092e76-6b9d-809c-9130-dad76c77c72b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">mount |grep cgroup</code></pre><p id="36092e76-6b9d-805e-ac35-cf4686297325" class="" dir="auto">En el sistema actualmente están disponibles:</p><ul id="36092e76-6b9d-801e-9a53-f89debc5e7bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cgroups v1</li></ul><ul id="36092e76-6b9d-803b-b741-e1b458067a7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">también existe soporte del kernel para cgroups v2, aunque el sistema fue configurado para usar v1.</li></ul><hr id="36092e76-6b9d-80f7-a5f1-d087f93acb5c" dir="auto"/><h1 id="36092e76-6b9d-8044-9515-cc2dfb8744ea" class="" dir="auto">🧠 ¿Cómo se identifica que está usando v1?</h1><p id="36092e76-6b9d-80e4-90e4-ee479659cb63" class="" dir="auto">Porque aparecen múltiples jerarquías separadas:</p><pre id="36092e76-6b9d-807d-98b7-dc762c97cc4e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/sys/fs/cgroup/pids
+/sys/fs/cgroup/devices
+/sys/fs/cgroup/blkio
+...</code></pre><p id="36092e76-6b9d-80ba-aeb0-ef2c998b4374" class="" dir="auto">Cada una corresponde a un controlador independiente típico de CGroups v1.</p></div></details><p id="36092e76-6b9d-80aa-abad-ef14ab90ba22" class="" dir="auto">
+</p><details id="36092e76-6b9d-800f-acf2-f3eee1a51f9b" open="" class="toggle" dir="auto"><summary>2. ¿Existe algún controlador disponible en cgroups v2? ¿Cómo puede determinarlo?</summary><div class="indented"><p id="36092e76-6b9d-80c6-a7c3-d2355926ae90" class="" dir="auto">Puede determinarse verificando:</p><pre id="36092e76-6b9d-8013-b04c-cb077f4571ed" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cat /proc/filesystems |grep cgroup</code></pre><p id="36092e76-6b9d-804d-ab0b-f3a6b3bd0184" class="" dir="auto">Debería aparecer algo como:</p><pre id="36092e76-6b9d-8040-b60f-d734bf71b8a0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nodev   cgroup
+nodev   cgroup2</code></pre><p id="36092e76-6b9d-80e8-97d8-e0eb86273d43" class="" dir="auto">Esto indica que el kernel soporta tanto:</p><ul id="36092e76-6b9d-8099-8206-f915e1a3b524" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>cgroup</code> → v1</li></ul><ul id="36092e76-6b9d-80e3-a0df-d9b9a012a57d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>cgroup2</code> → v2</li></ul></div></details><p id="36092e76-6b9d-80f1-83fd-c1a13211769d" class="" dir="auto">
+</p><details id="36092e76-6b9d-80d9-a7ba-ccc7f5f96e56" open="" class="toggle" dir="auto"><summary>3. Analice qué sucede si se remueve un controlador de cgroups v1 (por ej. Umount /sys/fs/cgroup/rdma).</summary><div class="indented"><p id="36092e76-6b9d-8035-854c-d502a32293f1" class="" dir="auto"><br/>Al desmontar un controlador de CGroups v1, dicho subsistema deja de estar disponible para administrar recursos. El punto de montaje desaparece de <code>/sys/fs/cgroup</code> y ya no pueden crearse ni utilizarse cgroups asociados a ese controlador. Esto es posible porque en CGroups v1 cada controlador se monta de forma independiente.<br/><br/></p></div></details><p id="36092e76-6b9d-8005-8427-d593c6fd1ad3" class="" dir="auto">
+</p><details id="36092e76-6b9d-803b-9502-fe428a877dec" open="" class="toggle" dir="auto"><summary>4. Crear dos cgroups dentro del subsistema cpu llamados cpualta y cpubaja. Controlar que se hayan creado tales directorios y ver si tienen algún contenido mkdir /sys/fs/cgroup/cpu/&quot;nombre_cgroup&quot;</summary><div class="indented"><p id="36092e76-6b9d-80a9-bf3d-e48f76b5f271" class="" dir="auto">Al crear directorios dentro de <code>/sys/fs/cgroup/cpu</code>, el kernel crea automáticamente nuevos cgroups asociados al controlador de CPU. Dentro de cada directorio aparecen archivos especiales utilizados para configurar y monitorear el uso de CPU de los procesos pertenecientes al grupo.<br/><br/></p></div></details><p id="36092e76-6b9d-80e4-8e23-f60c94ef426a" class="" dir="auto">
+</p><details id="36092e76-6b9d-801a-acf4-c1b65475c3dd" open="" class="toggle" dir="auto"><summary>5. En base a lo realizado, ¿qué versión de cgroup se está utilizando?</summary><div class="indented"><p id="36092e76-6b9d-803b-9ecd-d6262368f43a" class="" dir="auto">Se está utilizando CGroups v1, ya que los distintos controladores (<code>cpu</code>, <code>pids</code>, <code>memory</code>, etc.) se encuentran montados por separado dentro de <code>/sys/fs/cgroup/</code>. Además, los nuevos cgroups se crean dentro de directorios específicos de cada subsistema, comportamiento característico de CGroups v1.<br/><br/></p></div></details><p id="36092e76-6b9d-802a-a366-ed5aea3e0b3d" class="" dir="auto">
+</p><details id="36092e76-6b9d-80e1-a39b-e8c2be44650f" open="" class="toggle" dir="auto"><summary>6. Indicar a cada uno de los cgroups creados en el paso anterior el porcentaje máximo de<br/>CPU que cada uno puede utilizar. El valor de cpu.shares en cada cgroup es 1024. El cgroup<br/>cpualta recibirá el 70 % de CPU y cpubaja el 30 %.<br/>echo 717 &gt; /sys/fs/cgroup/cpu/cpualta/cpu.shares<br/>echo 307 &gt; /sys/fs/cgroup/cpu/cpubaja/cpu.shares</summary><div class="indented"><p id="36092e76-6b9d-8070-99c3-fcda5312cd0d" class="" dir="auto">El archivo <code>cpu.shares</code> define la prioridad relativa de uso de CPU entre cgroups. Se configuró el cgroup <code>cpualta</code> con valor 717 y <code>cpubaja</code> con valor 307, obteniendo una relación aproximada de 70 % y 30 % respectivamente sobre un total de 1024 shares. Estos valores representan una distribución relativa de CPU cuando ambos grupos compiten por el recurso.<br/><br/></p></div></details><p id="36092e76-6b9d-80ac-bf04-e52319ac08b1" class="" dir="auto">
+</p><details id="36092e76-6b9d-80a3-a44b-eea23c688584" open="" class="toggle" dir="auto"><summary>9. Observar el uso de la CPU por cada uno de los procesos generados (con el comando top en otra terminal). ¿Qué porcentaje de CPU obtiene cada uno aproximadamente?</summary><div class="indented"><p id="36092e76-6b9d-801f-9922-de4b899ee8d5" class="" dir="auto">Antes de asociar los procesos a los cgroups, ambos procesos obtienen aproximadamente el 50 % de CPU cada uno. Esto sucede porque los dos compiten por el mismo core y poseen la misma prioridad, por lo que el scheduler distribuye el tiempo de CPU de manera equitativa.</p></div></details><p id="36092e76-6b9d-804f-a234-d6aa57b9332b" class="" dir="auto">
+</p><details id="36092e76-6b9d-8038-b991-f87c56317977" open="" class="toggle" dir="auto"><summary>11. Desde otra terminal observar cómo se comporta el uso de la CPU. ¿Qué porcentaje de CPU recibe cada uno de los procesos?</summary><div class="indented"><p id="36092e76-6b9d-800c-91f3-edcdfff89042" class="" dir="auto">Luego de asociar cada proceso a un cgroup distinto y configurar <code>cpu.shares</code>, el proceso perteneciente a <code>cpualta</code> recibe aproximadamente el 70 % de CPU, mientras que el proceso en <code>cpubaja</code> recibe aproximadamente el 30 %. Esto ocurre porque el scheduler distribuye el tiempo de CPU proporcionalmente a los shares configurados en cada cgroup.<br/><br/></p></div></details><p id="36092e76-6b9d-8088-8d31-feb3021bda75" class="" dir="auto">
+</p><details id="36092e76-6b9d-804b-bb5d-fc2df5b455cc" open="" class="toggle" dir="auto"><summary>12. En termalta, eliminar el job creado (con el comando jobs ven los trabajos, con kill %1 lo eliminan. No se olviden del %.). ¿Qué sucede con el uso de la CPU?</summary><div class="indented"><p id="36092e76-6b9d-80c2-8b1b-e9e0f9e1ccc7" class="" dir="auto">Al eliminar el proceso del cgroup <code>cpualta</code>, el proceso restante pasa a utilizar prácticamente el 100 % de la CPU. Esto sucede porque <code>cpu.shares</code> establece una distribución relativa del tiempo de CPU únicamente cuando varios procesos compiten por el recurso. Si solo queda un proceso ejecutándose, puede utilizar toda la CPU disponible.</p></div></details><p id="36092e76-6b9d-80e5-8a8e-c1199258491f" class="" dir="auto">
+</p><details id="36092e76-6b9d-8038-8f96-d327f16cdad8" open="" class="toggle" dir="auto"><summary>15. Ejecutar nuevamente el comando taskset -c 0 md5sum /dev/urandom &amp; en cada una de las terminales. ¿Qué sucede con el uso de la CPU? ¿Por qué?</summary><div class="indented"><p id="36092e76-6b9d-801c-90f0-ee003a398616" class="" dir="auto">Los nuevos procesos <code>md5sum</code> vuelven a utilizar aproximadamente 70 % y 30 % de CPU respectivamente. Esto sucede porque los shells de ambas terminales fueron agregados previamente a distintos cgroups, y los procesos hijos heredan automáticamente el cgroup del proceso padre.<br/><br/></p></div></details><p id="36092e76-6b9d-80fc-bc0c-c37200552997" class="" dir="auto">
+</p><details id="36092e76-6b9d-8014-aeae-db87b37129da" open="" class="toggle" dir="auto"><summary>16. Si en termbaja ejecuta el comando: taskset -c 0md5sum /dev/urandom &amp; (deben quedar 3 comandos md5 ejecutando a la vez, 2 en el termbaja). ¿Qué sucede con el uso de la CPU? ¿Por qué?</summary><div class="indented"><p id="36092e76-6b9d-8082-b61c-f2f6832de419" class="" dir="auto">El cgroup <code>cpualta</code> continúa recibiendo aproximadamente el 70 % de CPU y <code>cpubaja</code> el 30 %, ya que los <code>cpu.shares</code> se aplican al grupo completo. Como ahora existen dos procesos dentro de <code>cpubaja</code>, ambos deben compartir el 30 % asignado al cgroup, obteniendo aproximadamente un 15 % de CPU cada uno.<br/><br/></p></div></details><p id="36092e76-6b9d-806e-ba8b-f7e097ad77a8" class="" dir="auto">
+</p><h2 id="36092e76-6b9d-8033-ad0f-e78f6e3cab15" class="" dir="auto">Namespaces</h2><details id="36092e76-6b9d-8088-a89f-d5541b0e64a5" open="" class="toggle" dir="auto"><summary>1. Explique el concepto de namespaces.</summary><div class="indented"><p id="36092e76-6b9d-805d-89d2-c1b2c2f2b6fb" class="" dir="auto">Los Linux namespaces son un mecanismo del kernel Linux que permite aislar recursos del sistema entre distintos grupos de procesos.</p><p id="36092e76-6b9d-8014-a194-d870dc1053d3" class="" dir="auto">Gracias a los namespaces, un proceso puede tener una “vista” distinta del sistema respecto de otros procesos.</p><p id="36092e76-6b9d-8015-8d0a-f649a1082af8" class="" dir="auto">Por ejemplo, un proceso puede:</p><ul id="36092e76-6b9d-80cb-a8ed-ddef3a74cf45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ver solo ciertos procesos</li></ul><ul id="36092e76-6b9d-8067-bc41-f3c79e9705ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tener su propio hostname</li></ul><ul id="36092e76-6b9d-802c-91bb-e33a717d74e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usar interfaces de red distintas</li></ul><ul id="36092e76-6b9d-802b-9178-df59239f7894" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tener un sistema de archivos diferente</li></ul><ul id="36092e76-6b9d-807a-a1d5-cac8a2df4911" class="bulleted-list" dir="auto"><li style="list-style-type:disc">poseer usuarios independientes</li></ul><hr id="36092e76-6b9d-8093-a249-c650c9a8453b" dir="auto"/><h1 id="36092e76-6b9d-8025-a29c-cd7af17b3fc6" class="" dir="auto">🧠 Objetivo principal</h1><p id="36092e76-6b9d-80d7-8124-c53ba63caab1" class="" dir="auto">Los namespaces proporcionan aislamiento.</p><p id="36092e76-6b9d-8013-a800-e3bb3c0f60ab" class="" dir="auto">Son una de las tecnologías fundamentales utilizadas por:</p><ul id="36092e76-6b9d-80b7-98e2-c56ce9fc1442" class="bulleted-list" dir="auto"><li style="list-style-type:disc">containers</li></ul><ul id="36092e76-6b9d-80d5-a2c1-f6dac470e646" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Docker</li></ul><ul id="36092e76-6b9d-806e-909b-d13878bfac4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LXC</li></ul><ul id="36092e76-6b9d-80e2-86d4-c5419b64541a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kubernetes</li></ul><hr id="36092e76-6b9d-80f6-9abf-e9fc72f1a65b" dir="auto"/><h1 id="36092e76-6b9d-8066-9c81-f9d5c79406cf" class="" dir="auto">💡 Ejemplo conceptual</h1><p id="36092e76-6b9d-80ef-9f85-ffb5c8621156" class="" dir="auto">Un proceso dentro de un container puede creer que:</p><ul id="36092e76-6b9d-803b-a840-c3aebaab7a24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">es el único proceso del sistema</li></ul><ul id="36092e76-6b9d-8075-ab7a-d6c043a62927" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiene PID 1</li></ul><ul id="36092e76-6b9d-8027-a613-d1c745995300" class="bulleted-list" dir="auto"><li style="list-style-type:disc">posee su propio filesystem</li></ul><ul id="36092e76-6b9d-806e-a0f2-d73fdc904fc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiene su propia red</li></ul><p id="36092e76-6b9d-80b6-bef0-d5dadfac93ec" class="" dir="auto">aunque en realidad comparte el mismo kernel con el host.</p><p id="36092e76-6b9d-8028-a263-da50308d165f" class="" dir="auto">
+</p></div></details><p id="36092e76-6b9d-80b5-9297-da74b01fac41" class="" dir="auto">
+</p><details id="36092e76-6b9d-80ee-bd67-f37be481cd5e" open="" class="toggle" dir="auto"><summary>2. ¿Cuáles son los posibles namespaces disponibles?</summary><div class="indented"><p id="36092e76-6b9d-80c1-927b-f3d1a7f96e23" class="" dir="auto">Linux posee varios tipos de namespaces:</p><table id="36092e76-6b9d-806e-bb5e-d1aba04507fa" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36092e76-6b9d-8040-bf46-e917ed412a9a" dir="ltr"><th id="JptH" class="simple-table-header-color simple-table-header">Namespace</th><th id="qEXk" class="simple-table-header-color simple-table-header">Función</th></tr></thead><tbody><tr id="36092e76-6b9d-804b-ac65-cc6156567d0b" dir="ltr"><td id="JptH" class=""><code>pid</code></td><td id="qEXk" class="">Aísla los IDs de procesos</td></tr><tr id="36092e76-6b9d-8063-867c-dfd120999300" dir="ltr"><td id="JptH" class=""><code>mnt</code> (mount)</td><td id="qEXk" class="">Aísla puntos de montaje y filesystem</td></tr><tr id="36092e76-6b9d-802f-8d26-d7ae5d60df36" dir="ltr"><td id="JptH" class=""><code>net</code></td><td id="qEXk" class="">Aísla interfaces y configuración de red</td></tr><tr id="36092e76-6b9d-806e-9c53-f5df04aa32d3" dir="ltr"><td id="JptH" class=""><code>uts</code></td><td id="qEXk" class="">Aísla hostname y domainname</td></tr><tr id="36092e76-6b9d-806c-82fb-c983854f0653" dir="ltr"><td id="JptH" class=""><code>ipc</code></td><td id="qEXk" class="">Aísla mecanismos IPC (memoria compartida, semáforos, colas)</td></tr><tr id="36092e76-6b9d-80ac-a83c-c42a148302b0" dir="ltr"><td id="JptH" class=""><code>user</code></td><td id="qEXk" class="">Aísla usuarios y grupos</td></tr><tr id="36092e76-6b9d-800a-b615-c1e071be86ea" dir="ltr"><td id="JptH" class=""><code>cgroup</code></td><td id="qEXk" class="">Aísla la vista de cgroups</td></tr><tr id="36092e76-6b9d-809a-b2c4-e16d3f9cd77b" dir="ltr"><td id="JptH" class=""><code>time</code></td><td id="qEXk" class="">Aísla relojes del sistema</td></tr></tbody></table></div></details><p id="36092e76-6b9d-8054-b9d7-d6ebe8ce17da" class="" dir="auto">
+</p><details id="36092e76-6b9d-805e-917b-df8e1fa8ba8b" open="" class="toggle" dir="auto"><summary>3. ¿Cuáles son los namespaces de tipo Net, IPC y UTS una vez que inicie el sistema (los que se iniciaron la ejecutar la VM de la cátedra)?</summary><div class="indented"><p id="36092e76-6b9d-8093-a539-fefdae4673c9" class="" dir="auto">Para ver los namespaces del sistema (por ejemplo del proceso <code>init</code> o PID 1), puede utilizarse:</p><pre id="36092e76-6b9d-8086-bb9e-da62d1e2290a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">lsns</code></pre><p id="36092e76-6b9d-80a0-b85f-f79cd4b6ebb7" class="" dir="auto">o específicamente:</p><pre id="36092e76-6b9d-8069-be61-e90e6aad6224" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">lsns-t net
+lsns-t ipc
+lsns-t uts</code></pre><p id="36092e76-6b9d-80fc-b2fd-e945e0a50a76" class="" dir="auto">También puede observarse directamente sobre el proceso 1:</p><pre id="36092e76-6b9d-8097-a995-dc61a395dc08" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls-l /proc/1/ns</code></pre><hr id="36092e76-6b9d-80eb-984f-db2c31198422" dir="auto"/><h1 id="36092e76-6b9d-80b4-a324-ddbad232df81" class="" dir="auto">🧠 ¿Qué representan?</h1><ul id="36092e76-6b9d-80ff-8e9a-c79d6cb859e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>net</code> → namespace de red</li></ul><ul id="36092e76-6b9d-8002-8615-fd010a817f70" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>ipc</code> → namespace de IPC</li></ul><ul id="36092e76-6b9d-8077-96c0-f12ef7c57b06" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>uts</code> → hostname/domainname</li></ul><hr id="36092e76-6b9d-800a-b164-f12c90e70328" dir="auto"/><h1 id="36092e76-6b9d-8097-9c73-dcc9cd1c4c23" class="" dir="auto">💡 En una VM recién iniciada</h1><p id="36092e76-6b9d-805f-b919-d253f0e225e1" class="" dir="auto">Normalmente existe:</p><ul id="36092e76-6b9d-80f0-be6b-e56b2dfbf77c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un único namespace principal de red</li></ul><ul id="36092e76-6b9d-8051-9d06-f8473b70a644" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un único namespace IPC</li></ul><ul id="36092e76-6b9d-8060-b613-f1f15bed1e89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un único namespace UTS</li></ul><p id="36092e76-6b9d-80ad-9694-c44db80e8c21" class="" dir="auto">compartido por la mayoría de los procesos del sistema.</p></div></details><p id="36092e76-6b9d-8031-9a57-d3add6a6417b" class="" dir="auto">
+</p><details id="36092e76-6b9d-8087-96e8-cab9be6292ac" open="" class="toggle" dir="auto"><summary>4. ¿Cuáles son los namespaces del proceso cron? Compare los namespaces net, ipc y uts con los del punto anterior, ¿son iguales o diferentes?</summary><div class="indented"><p id="36092e76-6b9d-80ad-b2dc-f4f197fa6ea9" class="" dir="auto">Para observar los namespaces del proceso <code>cron</code>:</p><p id="36092e76-6b9d-80be-943d-db03042df2a7" class="" dir="auto">Primero obtener el PID:</p><pre id="36092e76-6b9d-8052-a1df-c4e2fe427b7e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">pidof cron</code></pre><p id="36092e76-6b9d-80af-ac5e-fe373dd75822" class="" dir="auto">Luego:</p><pre id="36092e76-6b9d-80d7-b3a5-c59b30776e0b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls-l /proc/PID/ns</code></pre><p id="36092e76-6b9d-8003-890f-d2a50dd73caf" class="" dir="auto">(reemplazando <code>PID</code> por el valor obtenido).</p><hr id="36092e76-6b9d-801c-8313-e186a6923eb7" dir="auto"/><h1 id="36092e76-6b9d-800b-af04-fbc890c03696" class="" dir="auto">✅ Comparación</h1><p id="36092e76-6b9d-8076-8eab-e0c991cfc6cc" class="" dir="auto">Los namespaces <code>net</code>, <code>ipc</code> y <code>uts</code> de <code>cron</code> son normalmente iguales a los del proceso 1.</p><p id="36092e76-6b9d-80a2-b2d9-d75f542dae80" class="" dir="auto">Esto ocurre porque:</p><ul id="36092e76-6b9d-801f-a4d4-da1183167853" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>cron</code> fue iniciado por el sistema base</li></ul><ul id="36092e76-6b9d-804a-9aeb-c99807de0b2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no está ejecutándose dentro de un container</li></ul><ul id="36092e76-6b9d-8022-89e1-fb95618f315d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no posee aislamiento especial</li></ul><hr id="36092e76-6b9d-8076-9271-fc9738b4e4c5" dir="auto"/><h1 id="36092e76-6b9d-8033-bade-d3ae3a7a1e8b" class="" dir="auto">🧠 ¿Cómo se sabe si son iguales?</h1><p id="36092e76-6b9d-8089-b972-e76e4070d9fd" class="" dir="auto">Porque los enlaces simbólicos muestran el mismo identificador.</p><p id="36092e76-6b9d-8065-8ec6-e2b12e351b63" class="" dir="auto">Por ejemplo:</p><pre id="36092e76-6b9d-80e4-b9fc-c040cc489439" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">net:[4026531840]
+ipc:[4026531839]
+uts:[4026531838]</code></pre><p id="36092e76-6b9d-80fc-938d-eb6185b95f74" class="" dir="auto">Si los números coinciden entre ambos procesos, entonces comparten el mismo namespace.</p><hr id="36092e76-6b9d-80c3-873e-e5f5676c6d8c" dir="auto"/><h1 id="36092e76-6b9d-8051-81a7-e5a2367fc027" class="" dir="auto">💡 Conceptualmente</h1><p id="36092e76-6b9d-808f-9b10-cff961af2793" class="" dir="auto">Dos procesos que comparten el mismo namespace “ven” los mismos recursos asociados a ese namespace.</p><p id="36092e76-6b9d-809c-87ea-f413270f5f56" class="" dir="auto">Por ejemplo:</p><ul id="36092e76-6b9d-80b9-9fdd-d92adbc067a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">misma red</li></ul><ul id="36092e76-6b9d-806f-8dc4-febabd070207" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mismo hostname</li></ul><ul id="36092e76-6b9d-808d-ad7a-dfaa21e92c16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mismos mecanismos IPC</li></ul></div></details><p id="36092e76-6b9d-8053-830b-e307d14986f9" class="" dir="auto">
+</p><details id="36092e76-6b9d-80ca-ae9f-c88d38d13651" open="" class="toggle" dir="auto"><summary>5. Usando el comando unshare crear un nuevo namespace de tipo UTS.<br/>a. unshare --uts sh (son dos (- -) guiones juntos antes de uts)<br/>b. ¿Cuál es el nombre del host en el nuevo namespace? (comando hostname)<br/>c. Ejecutar el comando lsns. ¿Qué puede ver con respecto a los namespace?.<br/>d. Modificar el nombre del host en el nuevo hostname.<br/>e. Abrir otra sesión, ¿cuál es el nombre del host anfitrión?<br/>f. Salir del namespace (exit). ¿Qué sucedió con el nombre del host anfitrión?</summary><div class="indented"><p id="36092e76-6b9d-80e7-88de-d328e82c5ccb" class="" dir="auto">El comando <code>unshare --uts sh</code> crea un nuevo namespace UTS aislado del sistema principal. Inicialmente el hostname es el mismo que el del anfitrión, pero puede modificarse dentro del namespace sin afectar al sistema externo. Al ejecutar <code>lsns</code> se observa un nuevo namespace UTS con un identificador distinto. Al salir del namespace, el hostname original del sistema anfitrión permanece sin cambios.</p></div></details><p id="36092e76-6b9d-806b-ac2c-c13ad4692db8" class="" dir="auto">
+</p><details id="36092e76-6b9d-8021-ace4-c7276870ca2c" open="" class="toggle" dir="auto"><summary>6. Usando el comando unshare crear un nuevo namespace de tipo Net.<br/>a. unshare –pid sh<br/>b. ¿Cuál es el PID del proceso sh en el namespace? ¿Y en el host anfitrión?<br/>c. Ayuda: los PIDs son iguales. Esto se debe a que en el nuevo namespace se sigue viendo el comando ps sigue viendo el /proc del host anfitrión. Para evitar esto (y lograr un comportamiento como los contenedores), ejecutar:<br/>unshare --pid --fork --mount-proc<br/>d. En el nuevo namespace ejecutar ps -ef. ¿Qué sucede ahora?<br/>e. Salir del namespace</summary><div class="indented"><p id="36092e76-6b9d-80b5-91a2-fcbbfa53fdab" class="" dir="auto">El comando <code>unshare --pid sh</code> crea un nuevo namespace PID, pero inicialmente los procesos siguen viendo el <code>/proc</code> del sistema anfitrión, por lo que los PIDs observados son los mismos que en el host. Utilizando <code>unshare --pid --fork --mount-proc sh</code> se crea además un <code>/proc</code> aislado, permitiendo que el proceso shell aparezca como PID 1 y que solo se visualicen los procesos pertenecientes al nuevo namespace. Esto reproduce el comportamiento utilizado por los containers.<br/><br/></p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

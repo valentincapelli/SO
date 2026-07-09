@@ -1,0 +1,882 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 5</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37c92e76-6b9d-8040-b182-fa45543dd04e" class="page sans"><header><h1 class="page-title" dir="auto">Practica 5</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h3 id="37c92e76-6b9d-80ff-82f4-d889dfbce8f6" class="" dir="auto">A - Introducción</h3><ol type="1" id="37c92e76-6b9d-8090-b36d-f87c91c1387b" class="numbered-list" start="1" dir="auto"><li>Defina política y mecanismo.</li></ol><ol type="1" id="37c92e76-6b9d-8091-8ce4-ef41efc245cd" class="numbered-list" start="2" dir="auto"><li>Defina objeto, dominio y right.</li></ol><ol type="1" id="37c92e76-6b9d-80ac-81f6-f11b1168323b" class="numbered-list" start="3" dir="auto"><li>Defina POLA (Principle of least authority).</li></ol><ol type="1" id="37c92e76-6b9d-808f-aa20-d54903ca605e" class="numbered-list" start="4" dir="auto"><li>¿Qué valores definen el dominio en UNIX?</li></ol><ol type="1" id="37c92e76-6b9d-8063-958d-ecbb83cad1b0" class="numbered-list" start="5" dir="auto"><li>¿Qué es ASLR (Address Space Layout Randomization)? ¿Linux provee ASLR para los<br/>procesos de usuario? ¿Y para el kernel?</li></ol><ol type="1" id="37c92e76-6b9d-805a-b22f-d9e1846e47b8" class="numbered-list" start="6" dir="auto"><li>¿Cómo se activa/desactiva ASRL para todos los procesos de usuario en Linux?</li></ol><details id="37c92e76-6b9d-8088-97d0-c9fb3a2125b3" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h3 id="37c92e76-6b9d-8072-9fe9-febc82b27c85" class="" dir="auto">1)</h3><p id="37c92e76-6b9d-80d2-8e87-e7f95f24f1dc" class="" dir="auto"><strong>Política:</strong> conjunto de reglas que define qué accesos están permitidos o prohibidos.</p><p id="37c92e76-6b9d-80f6-a052-d61120f01c4e" class="" dir="auto"><strong>Mecanismo:</strong> herramienta o técnica utilizada para implementar y hacer cumplir una política de seguridad.</p><h3 id="37c92e76-6b9d-807c-af2a-f6335bad12af" class="" dir="auto">2)</h3><p id="37c92e76-6b9d-809f-9b9b-e8556f9075a5" class="" dir="auto"><strong>Objeto:</strong> recurso protegido del sistema (archivo, directorio, proceso, socket, etc.).</p><p id="6d7b4b7d-16af-4bf2-aefd-676532cdba7a" class="" dir="auto">Objetos: de HW (CPU, Memoria, etc.) o de SW (archivos,<br/>programas, semáforos)</p><p id="37c92e76-6b9d-8006-a7de-c05c966f86be" class="" dir="auto"><strong>Dominio:</strong> </p><p id="a7f0a170-1f80-49aa-b4a6-9e1f6d80e671" class="" dir="auto">Un dominio es un conjunto de pares (objeto, derecho).<br/>Cada par especifica un objeto y un subconjunto de<br/>operaciones que se pueden realizar con él.</p><p id="37c92e76-6b9d-8057-a1dd-d73ef62e7680" class="" dir="auto"><strong>Right:</strong> tipo de acceso permitido sobre un objeto (lectura, escritura, ejecución, etc.).</p><h3 id="37c92e76-6b9d-8063-b5d1-d23bf39576c0" class="" dir="auto">3)</h3><p id="37c92e76-6b9d-807d-9d80-ff9674d1da06" class="" dir="auto"><strong>POLA (Principle of Least Authority):</strong> principio que establece que cada usuario o proceso debe poseer únicamente los privilegios mínimos necesarios para realizar su tarea.</p><h3 id="37c92e76-6b9d-80ad-8b87-c0d536c2b9c9" class="" dir="auto">4)</h3><p id="37c92e76-6b9d-8089-ab15-fa2c95f35b5f" class="" dir="auto">En UNIX el dominio está definido principalmente por el <strong>UID (User ID)</strong> y el <strong>GID (Group ID)</strong> del proceso, que determinan los permisos de acceso a los recursos.</p><h3 id="37c92e76-6b9d-80a1-9bcd-daeb96217f69" class="" dir="auto">5)</h3><p id="37c92e76-6b9d-80bf-8a82-e617e78c88d6" class="" dir="auto"><strong>ASLR (Address Space Layout Randomization)</strong> es una técnica de seguridad que aleatoriza las direcciones de memoria utilizadas por un proceso para dificultar ataques de explotación de memoria. Linux provee ASLR para procesos de usuario y también para el kernel mediante <strong>KASLR (Kernel ASLR)</strong>.</p><h3 id="37c92e76-6b9d-8045-87b4-f180b8852e55" class="" dir="auto">6)</h3><p id="37c92e76-6b9d-806a-a6e1-def3b6a1a535" class="" dir="auto">ASLR se configura mediante el parámetro:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37c92e76-6b9d-80a5-af90-c7924b8af862" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/proc/sys/kernel/randomize_va_space</code></pre><p id="37c92e76-6b9d-80fa-bc7a-d485e4302424" class="" dir="auto">Valores:</p><pre id="37c92e76-6b9d-8091-8061-e8c3f1ccdaba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0 = deshabilitado
+1 = parcial
+2 = completo</code></pre><p id="37c92e76-6b9d-8077-a034-e9558be81161" class="" dir="auto">Puede activarse con:</p><pre id="37c92e76-6b9d-8038-86d2-eff8ead972f5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo sysctl-w kernel.randomize_va_space=2</code></pre><p id="37c92e76-6b9d-8026-bfc9-cc3ff8d9f9bd" class="" dir="auto">y desactivarse con:</p><pre id="37c92e76-6b9d-8020-9917-e1d742dde62c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo sysctl-w kernel.randomize_va_space=0</code></pre><p id="37c92e76-6b9d-8074-b99a-cd7d99dda339" class="" dir="auto">
+</p></div></details><p id="37c92e76-6b9d-8041-82bd-e48809d49a15" class="" dir="auto">
+</p><h3 id="37c92e76-6b9d-8071-a0db-e4cd1e057d0b" class="" dir="auto">B - Ejercicio introductorio: Buffer Overflow simple</h3><p id="37c92e76-6b9d-80cd-a7b0-dfd0364cf0c7" class="" dir="auto">El propósito de este ejercicio es que las y los estudiantes tengan una introducción simple a un stack buffer overflow a fin de poder abordar el siguiente ejercicio. Las y los estudiantes aprenderán a identificar la vulnerabilidad, analizar la disposición de la memoria y construir una entrada que aproveche la vulnerabilidad para obtener acceso no autorizado a una función privilegiada.<br/>Nota: Puede ser de ayuda ver el código assembler generado al compilar (00-stack-overflow.s) o utilizar gdb para depurar el programa pero no es obligatorio.</p><ol type="1" id="37c92e76-6b9d-80c8-b0d4-e79bc0bff366" class="numbered-list" start="1" dir="auto"><li>Compilar usando el makefile provisto el ejemplo 00-stack-overflow.c provisto en el<br/>repositorio de la cátedra.</li></ol><ol type="1" id="37c92e76-6b9d-80a3-95b8-f3a4c0e70da8" class="numbered-list" start="2" dir="auto"><li>Ejecutar el programa y observar las direcciones de las variables access y<br/>password, así como la distancia entre ellas.</li></ol><ol type="1" id="37c92e76-6b9d-8010-b45e-e56e417f1fd1" class="numbered-list" start="3" dir="auto"><li>Probar el programa con una password cualquiera y con “big secret” para verificar<br/>que funciona correctamente.</li></ol><ol type="1" id="37c92e76-6b9d-80ff-90d8-c6188d2e8f31" class="numbered-list" start="4" dir="auto"><li>Volver a ejecutar pero ingresar una password lo suficientemente larga para<br/>sobreescribir access. Usar distance como referencia para establecer la longitud de<br/>la password.</li></ol><ol type="1" id="37c92e76-6b9d-80fd-a810-d8236e659f40" class="numbered-list" start="5" dir="auto"><li>Después de realizar la explotación, reflexiona sobre las siguientes preguntas:<br/>a. ¿Por qué el uso de gets() es peligroso?<br/>b. ¿Cómo se puede prevenir este tipo de vulnerabilidad?<br/>c. ¿Qué medidas de seguridad ofrecen los compiladores modernos para evitar<br/>estas vulnerabilidades?</li></ol><details id="37c92e76-6b9d-80be-a7fb-dcad53908566" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><details id="37c92e76-6b9d-80e7-852e-e2c24bf01937" open="" class="toggle" dir="auto"><summary>Paso a paso</summary><div class="indented"><h1 id="37c92e76-6b9d-80e1-a452-d08e60bc6499" class="" dir="auto">1. Identificar la vulnerabilidad</h1><p id="37c92e76-6b9d-807d-a1de-d6e9b55e669d" class="" dir="auto">La vulnerabilidad está acá:</p><pre id="37c92e76-6b9d-805d-9ca7-f629cceec846" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">gets(password);</code></pre><p id="37c92e76-6b9d-8048-a324-cfb32f35bca6" class="" dir="auto"><code>gets()</code> lee caracteres hasta encontrar un ENTER, <strong>sin verificar el tamaño del buffer</strong>.</p><p id="37c92e76-6b9d-800d-857f-ee287d5e55c6" class="" dir="auto">Pero <code>password</code> tiene tamaño:</p><pre id="37c92e76-6b9d-80f1-bdc3-de850e1bc10d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">charpassword[16];</code></pre><p id="37c92e76-6b9d-80b1-bc3b-d27506a33dd0" class="" dir="auto">Por lo tanto, si ingresás más de 16 caracteres, empezás a escribir fuera del arreglo.</p><hr id="37c92e76-6b9d-80e9-9afb-db79c39a5a4f" dir="auto"/><h1 id="37c92e76-6b9d-8013-9b73-c4b0a686b797" class="" dir="auto">2. Entender el layout de memoria</h1><p id="37c92e76-6b9d-8014-950a-dc305fb5fe70" class="" dir="auto">Las variables locales son:</p><pre id="37c92e76-6b9d-809a-bc3c-f959c4a3bb13" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">int8_taccess=0;
+charpassword[16];</code></pre><p id="37c92e76-6b9d-801f-bf80-e7fb5809902e" class="" dir="auto">Y el programa te muestra:</p><pre id="37c92e76-6b9d-80f9-a5df-f0adc766ffbc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">distance: 31</code></pre><p id="37c92e76-6b9d-80f1-a641-e2fe862b8e7c" class="" dir="auto">Eso significa que desde el comienzo de <code>password</code> hasta <code>access</code> hay 31 bytes.</p><p id="37c92e76-6b9d-8072-9cc8-ef0b1e4e6b1c" class="" dir="auto">Visualmente:</p><pre id="37c92e76-6b9d-80e9-8123-cc87a46fe804" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">password
+|
+v
+
++------------------+
+| password[16]     |
++------------------+
+| padding          |
+| padding          |
+| padding          |
++------------------+
+| access           |
++------------------+</code></pre><p id="37c92e76-6b9d-80f3-8568-c697b6d29dbc" class="" dir="auto">Los 15 bytes extra son padding/alineación que agregó el compilador.</p><hr id="37c92e76-6b9d-80f1-9c9a-c133eeb735f6" dir="auto"/><h1 id="37c92e76-6b9d-8042-9dea-ff7ccc632f03" class="" dir="auto">3. ¿Cómo funciona normalmente?</h1><p id="37c92e76-6b9d-80c5-b1a6-dded8a71d2a2" class="" dir="auto">Si escribís:</p><pre id="37c92e76-6b9d-80d2-9d2c-c5503fe020a8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">big secret</code></pre><p id="37c92e76-6b9d-808f-a660-c2734a961778" class="" dir="auto">ocurre:</p><pre id="37c92e76-6b9d-8063-bebb-e89adbd165f9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">if(strcmp(password,&quot;big secret&quot;)==0)
+{
+access=1;
+}</code></pre><p id="37c92e76-6b9d-8022-9376-c7cfd2cd056d" class="" dir="auto">Entonces:</p><pre id="37c92e76-6b9d-8079-a7f5-cb18728b7d4f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">returnaccess;</code></pre><p id="37c92e76-6b9d-8097-b631-c3c026a021f2" class="" dir="auto">devuelve 1.</p><p id="37c92e76-6b9d-80fb-a7df-d3fabe1ca440" class="" dir="auto">Y en <code>main()</code>:</p><pre id="37c92e76-6b9d-8034-a2d3-fc30a05a9f1a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">if(login())
+{
+privileged_fn();
+}</code></pre><p id="37c92e76-6b9d-807f-895f-cc2719f91c0f" class="" dir="auto">se ejecuta:</p><pre id="37c92e76-6b9d-8080-9e71-da6fd24ae8ab" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">privileged_fn();</code></pre><p id="37c92e76-6b9d-80ee-87f5-da31808f042b" class="" dir="auto">que imprime:</p><pre id="37c92e76-6b9d-809e-993f-fc2f7932a59e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Now you know the secret</code></pre><hr id="37c92e76-6b9d-80db-84c2-f0adb6dd9702" dir="auto"/><h1 id="37c92e76-6b9d-8029-a26b-cb3d2fccab5b" class="" dir="auto">4. ¿Qué queremos hacer?</h1><p id="37c92e76-6b9d-8029-a755-d98d7603e874" class="" dir="auto">Queremos que:</p><pre id="37c92e76-6b9d-80fa-ad46-cef998fb9db4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">access!=0</code></pre><p id="37c92e76-6b9d-805d-8f66-c5115bf294b8" class="" dir="auto">aunque la contraseña sea incorrecta.</p><p id="37c92e76-6b9d-8071-a841-e46506a59432" class="" dir="auto">Como <code>access</code> está 31 bytes después de <code>password</code>, podemos sobrescribirlo.</p><hr id="37c92e76-6b9d-806a-ade2-d7cc91b6f764" dir="auto"/><h1 id="37c92e76-6b9d-8051-bd50-f2617c7e6e1f" class="" dir="auto">5. Construir el payload</h1><p id="37c92e76-6b9d-8090-90d8-e8749473b196" class="" dir="auto">La distancia es:</p><pre id="37c92e76-6b9d-8034-994a-f5e222f3be06" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">31 bytes</code></pre><p id="37c92e76-6b9d-803a-865b-fcae28f79f80" class="" dir="auto">Entonces necesitamos:</p><pre id="37c92e76-6b9d-809f-8246-d9ff5575a0c7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">31 caracteres basura
++
+1 carácter extra</code></pre><p id="37c92e76-6b9d-8013-a11e-fd6b48f84e26" class="" dir="auto">Ejemplo:</p><pre id="37c92e76-6b9d-80a1-8b00-f59856938c04" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB</code></pre><p id="37c92e76-6b9d-8065-b50e-dbeead4c6919" class="" dir="auto">Contemos:</p><pre id="37c92e76-6b9d-80f2-b63b-c8bec4d45ae9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code></pre><p id="37c92e76-6b9d-803b-bb1e-fb79f6db72ec" class="" dir="auto">=</p><pre id="37c92e76-6b9d-804f-83ca-f68da2cfef49" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">31 A</code></pre><p id="37c92e76-6b9d-8071-b73f-f3ab1bebacc0" class="" dir="auto">y luego:</p><pre id="37c92e76-6b9d-8021-8b1c-d5cc8d4b8dea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">B</code></pre><p id="37c92e76-6b9d-8036-b863-ccf0b1975ac2" class="" dir="auto">sería el byte que pisa <code>access</code>.</p><hr id="37c92e76-6b9d-80f6-af48-d93f40e63ac3" dir="auto"/><h1 id="37c92e76-6b9d-8097-af92-e682073b9ae6" class="" dir="auto">6. ¿Por qué funciona?</h1><p id="37c92e76-6b9d-8088-9918-f668c014411a" class="" dir="auto">Inicialmente:</p><pre id="37c92e76-6b9d-8070-8f59-dddf191f3b27" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">access=0;</code></pre><p id="37c92e76-6b9d-8027-9942-fd9039c7e6a1" class="" dir="auto">en memoria:</p><pre id="37c92e76-6b9d-804f-b14a-cd8f58492c8a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">00</code></pre><p id="37c92e76-6b9d-801d-be1e-e8ef3ba395a4" class="" dir="auto">Después del overflow:</p><pre id="37c92e76-6b9d-805f-9e7b-d4512f535993" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">42</code></pre><p id="37c92e76-6b9d-8049-bec7-e17102c0e3ff" class="" dir="auto">porque:</p><pre id="37c92e76-6b9d-80fd-952e-cc6502cbc71a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&#x27;B&#x27; = 0x42</code></pre><p id="37c92e76-6b9d-80db-bb94-c34b4bb21817" class="" dir="auto">Ahora:</p><pre id="37c92e76-6b9d-80e1-80a3-e6ee25b3a6aa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">access!=0</code></pre><p id="37c92e76-6b9d-808b-aee6-c3eb221cf286" class="" dir="auto">por lo tanto:</p><pre id="37c92e76-6b9d-8025-b2b3-ed772fd86e9d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">returnaccess;</code></pre><p id="37c92e76-6b9d-8014-93d8-d2da0162316d" class="" dir="auto">devuelve un valor distinto de cero.</p><p id="37c92e76-6b9d-80ad-a450-e5d5ec0c54f9" class="" dir="auto">Y en C:</p><pre id="37c92e76-6b9d-80bd-b970-ef74cd57f404" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">if(valor_distinto_de_cero)</code></pre><p id="37c92e76-6b9d-8009-b56e-ff33c3b04441" class="" dir="auto">es verdadero.</p><hr id="37c92e76-6b9d-801f-9f39-df3124bb53ba" dir="auto"/><h1 id="37c92e76-6b9d-8075-9273-c506b31ab1b5" class="" dir="auto">7. Probalo</h1><p id="37c92e76-6b9d-8039-a9c8-ee96026f3077" class="" dir="auto">Primero:</p><pre id="37c92e76-6b9d-80fd-9273-d1ad3b341946" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">./00-stack-overflow</code></pre><p id="37c92e76-6b9d-8039-a61d-c9c15a6dfab2" class="" dir="auto">Ingresá:</p><pre id="37c92e76-6b9d-807f-ba6f-e0c4d6271c73" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB</code></pre><p id="37c92e76-6b9d-806a-8766-dca64af95a2b" class="" dir="auto">(31 A + B)</p><p id="37c92e76-6b9d-8044-a505-e5637eceba6f" class="" dir="auto">Si no funciona, probá:</p><pre id="37c92e76-6b9d-809c-998e-e895886eaeec" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB</code></pre><p id="37c92e76-6b9d-8001-b79f-c08a79af8711" class="" dir="auto">(32 A + B)</p><p id="37c92e76-6b9d-80ce-a177-fa3b5bed01ad" class="" dir="auto">porque a veces hay diferencias según la compilación.</p><hr id="37c92e76-6b9d-8081-bc97-e22fe160438f" dir="auto"/><h1 id="37c92e76-6b9d-8008-b5fe-f795dccf7eba" class="" dir="auto">8. ¿Por qué te apareció Segmentation Fault?</h1><p id="37c92e76-6b9d-80d6-803a-c07325bc96e8" class="" dir="auto">Porque escribiste muchísimo más:</p><pre id="37c92e76-6b9d-80e2-a0bc-ce03da58427c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1234567891011121131415161718192021222324252627</code></pre><p id="37c92e76-6b9d-80bb-9161-e4cf96935cf2" class="" dir="auto">Eso no sólo sobrescribió <code>access</code>.</p><p id="37c92e76-6b9d-8047-a474-df691a370d7e" class="" dir="auto">También sobrescribió:</p><pre id="37c92e76-6b9d-803c-b31b-c407a5a6c24b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">saved rbp
+return address</code></pre><p id="37c92e76-6b9d-80fe-bb39-cd13502d3639" class="" dir="auto">Cuando la función hizo:</p><pre id="37c92e76-6b9d-800c-88e8-cd355d79425d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ret</code></pre><p id="37c92e76-6b9d-8031-9195-e8d405b872a0" class="" dir="auto">intentó volver a una dirección inválida y el kernel abortó el proceso.</p></div></details><details id="37c92e76-6b9d-8023-b0bd-cc094b18b29a" open="" class="toggle" dir="auto"><summary>Respuestas teoricas</summary><div class="indented"><h1 id="37c92e76-6b9d-8062-9c60-dff82bfeff46" class="" dir="auto">9. Respuestas teóricas</h1><h3 id="37c92e76-6b9d-804b-b89b-c7a04f444b02" class="" dir="auto">a) ¿Por qué gets() es peligroso?</h3><p id="37c92e76-6b9d-8082-866a-f4727d60b54c" class="" dir="auto">Porque no verifica el tamaño del buffer destino y puede escribir fuera de sus límites, produciendo buffer overflows y corrupción de memoria.</p><hr id="37c92e76-6b9d-8048-b7f0-e22ba2a921b8" dir="auto"/><h3 id="37c92e76-6b9d-80a1-8426-fcb4d04ef099" class="" dir="auto">b) ¿Cómo prevenir este tipo de vulnerabilidad?</h3><ul id="37c92e76-6b9d-80ef-96f0-f798d1ff28a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No usar <code>gets()</code>.</li></ul><ul id="37c92e76-6b9d-8066-b5d5-dc743695ba23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Utilizar funciones seguras como:</li></ul><pre id="37c92e76-6b9d-800c-b3f7-de72fe47e5c7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">fgets()</code></pre><ul id="37c92e76-6b9d-8054-b4bd-dc54800bb0c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Validar tamaños antes de copiar datos.</li></ul><ul id="37c92e76-6b9d-804e-a602-ed826a55afd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Realizar controles de límites (bounds checking).</li></ul><hr id="37c92e76-6b9d-801f-b72a-ef702309c3d9" dir="auto"/><h3 id="37c92e76-6b9d-8090-9093-c0c1ed81373a" class="" dir="auto">c) ¿Qué medidas ofrecen los compiladores modernos?</h3><p id="37c92e76-6b9d-80f4-87c1-cb196ba16f0a" class="" dir="auto">Las más importantes:</p><ul id="37c92e76-6b9d-80df-bc6d-d27708780cba" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Stack Canaries</strong> (<code>fstack-protector</code>)</li></ul><ul id="37c92e76-6b9d-8074-9735-dae711828de5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>ASLR</strong> (en conjunto con el sistema operativo)</li></ul><ul id="37c92e76-6b9d-80f5-89ba-cf602a868cac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>NX / DEP</strong> (memoria no ejecutable)</li></ul><ul id="37c92e76-6b9d-801f-bc49-dc969f3cf1ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>PIE</strong> (Position Independent Executable)</li></ul><ul id="37c92e76-6b9d-80bc-a738-e74674fa5bc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Advertencias de compilación sobre funciones inseguras (<code>gets</code>, <code>strcpy</code>, etc.)</li></ul></div></details></div></details><p id="37c92e76-6b9d-80ee-8345-e35f0a232553" class="" dir="auto">
+</p><h3 id="37c92e76-6b9d-80b8-9247-f206a40b48d7" class="" dir="auto">Ejercicio C - Buffer Overflow reemplazando direccion de retorno</h3><details id="37c92e76-6b9d-8069-97e1-d05a4abca4aa" open="" class="toggle" dir="auto"><summary>Punto 4</summary><div class="indented"><h2 id="37c92e76-6b9d-80f4-888a-d8423da3c986" class="" dir="auto">1. ¿Cuánto espacio reserva para variables locales?</h2><p id="37c92e76-6b9d-8029-9a18-ec8b53a9fb29" class="" dir="auto">La instrucción clave es:</p><pre id="37c92e76-6b9d-8050-a12d-c520a2949c09" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">subq $16, %rsp</code></pre><p id="37c92e76-6b9d-80f9-a804-dd3f71622817" class="" dir="auto">Significa:</p><pre id="37c92e76-6b9d-80d5-bc71-de0492425993" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">reservar 16 bytes en el stack</code></pre><p id="37c92e76-6b9d-8090-ac5b-c98a19679352" class="" dir="auto">Y luego vemos:</p><pre id="37c92e76-6b9d-808c-b52c-e591e1a6cd52" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">leaq -16(%rbp), %rax
+call gets</code></pre><p id="37c92e76-6b9d-8070-9006-edaa6d7b9559" class="" dir="auto">Por lo tanto <code>password</code> comienza en:</p><pre id="37c92e76-6b9d-80ca-b7e1-e4e27b9b54f2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rbp - 16</code></pre><p id="37c92e76-6b9d-80ad-a4b5-d402c2f5fb38" class="" dir="auto">y ocupa exactamente:</p><pre id="37c92e76-6b9d-806e-9040-ced1a0e3848e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">16 bytes</code></pre><hr id="37c92e76-6b9d-807e-985a-e85efdc5e3ab" dir="auto"/><h2 id="37c92e76-6b9d-804f-ba74-d0ea35634388" class="" dir="auto">2. Layout del stack</h2><p id="37c92e76-6b9d-80bd-8384-ff8381faa5b6" class="" dir="auto">Cuando entra a <code>login()</code> ocurre:</p><pre id="37c92e76-6b9d-80bb-b84e-f4030ec2e898" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">pushq %rbp
+movq %rsp,%rbp
+subq $16,%rsp</code></pre><p id="37c92e76-6b9d-80c8-afc1-d06f1cc8c530" class="" dir="auto">Visualmente:</p><pre id="37c92e76-6b9d-80ee-a495-ce8065dac169" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Direcciones altas
+
++------------------+
+| Return Address   | &lt;- rbp + 8
++------------------+
+| Saved RBP        | &lt;- rbp
++------------------+
+| password[16]     | &lt;- rbp -16
++------------------+
+
+Direcciones bajas</code></pre><hr id="37c92e76-6b9d-80d6-a685-fc477af4e24c" dir="auto"/><h2 id="37c92e76-6b9d-80d4-a60c-ff335b5e239a" class="" dir="auto">3. Distancia hasta Saved RBP</h2><p id="37c92e76-6b9d-8024-855a-f52a41e8e84f" class="" dir="auto"><code>password</code> comienza en:</p><pre id="37c92e76-6b9d-80e0-b5bd-c4aac7b36e87" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rbp -16</code></pre><p id="37c92e76-6b9d-80fb-a2f6-d803fdd8d03a" class="" dir="auto">y <code>saved rbp</code> está en:</p><pre id="37c92e76-6b9d-8069-8787-c8514d04d604" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rbp</code></pre><p id="37c92e76-6b9d-8009-b172-f9e25cc9f17b" class="" dir="auto">Entonces:</p><pre id="37c92e76-6b9d-80b7-9265-cd4aa2c94bc3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">16 bytes</code></pre><p id="37c92e76-6b9d-80e8-b1fb-e6f8629e2199" class="" dir="auto">de separación.</p><hr id="37c92e76-6b9d-80f0-9105-e365d20b967d" dir="auto"/><h2 id="37c92e76-6b9d-8018-8449-cb8c8e3afbeb" class="" dir="auto">4. Distancia hasta Return Address</h2><p id="37c92e76-6b9d-803a-8f95-f53229df2274" class="" dir="auto">La dirección de retorno está:</p><pre id="37c92e76-6b9d-80cb-9d52-e1d9dbcf3479" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rbp + 8</code></pre><p id="37c92e76-6b9d-80ca-8049-ccac7dcf978c" class="" dir="auto">Entonces:</p><pre id="37c92e76-6b9d-8091-903f-fd96cf9f7d4e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(rb + 8) - (rbp -16)
+=
+24 bytes</code></pre><p id="37c92e76-6b9d-8035-bbf1-e0789c1e9d4e" class="" dir="auto">Por lo tanto:</p><pre id="37c92e76-6b9d-80dd-8578-d77bdcfe4b08" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">24 bytes desde el comienzo de password</code></pre><p id="37c92e76-6b9d-80c9-9f05-c27fbfe0e8e9" class="" dir="auto">te llevan justo a la dirección de retorno.</p><hr id="37c92e76-6b9d-8005-bbec-da0e73e4de8a" dir="auto"/><h2 id="37c92e76-6b9d-805e-8f28-e19c79d3b881" class="" dir="auto">5. Respuesta para el informe</h2><p id="37c92e76-6b9d-8075-974f-df2856f26f3c" class="" dir="auto">Como en tu versión no existe la variable <code>debug</code>, el análisis queda:</p><table id="37c92e76-6b9d-8033-a043-ee54b82cb16f" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37c92e76-6b9d-8073-bfbb-ecb38e463c0b" dir="ltr"><th id="Feet" class="simple-table-header-color simple-table-header">Elemento</th><th id="C[WN" class="simple-table-header-color simple-table-header">Offset desde password</th></tr></thead><tbody><tr id="37c92e76-6b9d-80e9-b909-e88be654a16a" dir="ltr"><td id="Feet" class="">Fin de password</td><td id="C[WN" class="">16 bytes</td></tr><tr id="37c92e76-6b9d-807f-bef9-e0dbd2f7170e" dir="ltr"><td id="Feet" class="">Saved RBP</td><td id="C[WN" class="">16 bytes</td></tr><tr id="37c92e76-6b9d-8055-97ab-d2459dae28ed" dir="ltr"><td id="Feet" class="">Return Address</td><td id="C[WN" class="">24 bytes</td></tr></tbody></table><hr id="37c92e76-6b9d-8047-a603-c0729ff9e636" dir="auto"/><h2 id="37c92e76-6b9d-8011-8752-daefa08edec0" class="" dir="auto">6. ¿Por qué no hay padding?</h2><p id="37c92e76-6b9d-8083-bda2-f79700409d53" class="" dir="auto">Porque el compilador reservó exactamente:</p><pre id="37c92e76-6b9d-8011-baec-f8980164bfa6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">subq $16,%rsp</code></pre><p id="37c92e76-6b9d-8040-9933-dfaf4b7d3831" class="" dir="auto">que coincide exactamente con:</p><pre id="37c92e76-6b9d-80bd-80df-f29d048ab0c7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">charpassword[16];</code></pre><p id="37c92e76-6b9d-8059-a7a1-c5d500d76209" class="" dir="auto">No aparecen otras variables locales ni bytes extra de alineación entre <code>password</code> y <code>saved rbp</code>.</p><hr id="37c92e76-6b9d-8053-a659-e603e8ac6a7c" dir="auto"/><h2 id="37c92e76-6b9d-805d-86ae-dc5d529d0d4f" class="" dir="auto">7. Lo que probablemente espera la cátedra</h2><p id="37c92e76-6b9d-8064-b521-f30853d0188b" class="" dir="auto">Si te preguntan:</p><blockquote id="37c92e76-6b9d-80b4-94bf-cbc01aa73da5" class="" dir="auto">&quot;¿Cuántos bytes de relleno se necesitan para alcanzar la dirección de retorno?&quot;</blockquote><p id="37c92e76-6b9d-80a2-a589-fb5f68b464b8" class="" dir="auto">La respuesta teórica es:</p><pre id="37c92e76-6b9d-80a7-a803-c33e2cf77eca" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">16 bytes para llenar password
++
+8 bytes para sobrescribir saved rbp
+=
+24 bytes</code></pre><p id="37c92e76-6b9d-803c-bf8b-ca6dd3a972cf" class="" dir="auto">A partir de ese offset comienza la dirección de retorno.</p></div></details><details id="37c92e76-6b9d-8040-8c40-f1ff03643a1e" open="" class="toggle" dir="auto"><summary>Punto 5</summary><div class="indented"><p id="37c92e76-6b9d-80fd-8ccc-dee9eb3e8dbc" class="" dir="auto">La clave de ese punto no es el acto de &quot;pisar debug&quot; en sí mismo, sino entender la relación entre:</p><ol type="1" id="37c92e76-6b9d-8027-9ccc-d97056b28ae1" class="numbered-list" start="1" dir="auto"><li><strong>Buffer overflow</strong></li></ol><ol type="1" id="37c92e76-6b9d-80c8-9ab3-f77c575c4f37" class="numbered-list" start="2" dir="auto"><li><strong>Direcciones de memoria</strong></li></ol><ol type="1" id="37c92e76-6b9d-80e7-b5cd-d27a9e4df049" class="numbered-list" start="3" dir="auto"><li><strong>ASLR</strong></li></ol><p id="37c92e76-6b9d-8057-9710-d656603783c5" class="" dir="auto">Lo que probablemente el docente quería que observaran es:</p><h3 id="37c92e76-6b9d-80ad-8d6a-f8b653ebcbef" class="" dir="auto">Sin ASLR</h3><p id="37c92e76-6b9d-8018-b989-c60242c2af3c" class="" dir="auto">Supongamos que ejecutás varias veces:</p><pre id="37c92e76-6b9d-808d-a652-f9f54e4a2007" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">privileged_fn: 0x4011b6</code></pre><p id="37c92e76-6b9d-808d-b77c-f73b2f4fa97b" class="" dir="auto">Siempre obtenés:</p><pre id="37c92e76-6b9d-80ec-9931-ef818d58261b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0x4011b6</code></pre><p id="37c92e76-6b9d-803d-ab0c-dbaee266850a" class="" dir="auto">Entonces un atacante podría decir:</p><blockquote id="37c92e76-6b9d-80c7-8383-c42ae82d50a8" class="" dir="auto">&quot;Ya sé a qué dirección quiero saltar.&quot;</blockquote><hr id="37c92e76-6b9d-80b2-82e6-e0acd6e55454" dir="auto"/><h3 id="37c92e76-6b9d-806a-85af-ff06f12d36a1" class="" dir="auto">Con ASLR + PIE</h3><p id="37c92e76-6b9d-80f1-b21f-eb864aca8988" class="" dir="auto">Ejecutás:</p><pre id="37c92e76-6b9d-802a-8529-d2b5a8b7b8d2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Ejecución 1:
+privileged_fn: 0x5555555541b6
+
+Ejecución 2:
+privileged_fn: 0x5555555741b6
+
+Ejecución 3:
+privileged_fn: 0x5555555341b6</code></pre><p id="37c92e76-6b9d-80e9-90da-eef4b0a570f2" class="" dir="auto">La dirección cambia.</p><p id="37c92e76-6b9d-80f2-a476-fcfb7c969de3" class="" dir="auto">Entonces aunque el atacante logre sobrescribir la dirección de retorno, no sabe cuál escribir.</p><hr id="37c92e76-6b9d-8013-b205-fe04f909ca73" dir="auto"/><h2 id="37c92e76-6b9d-808d-ad09-e6a27db806fe" class="" dir="auto">¿Por qué hablan de &quot;pisar debug&quot;?</h2><p id="37c92e76-6b9d-8075-9087-d8677a6c008c" class="" dir="auto">En muchas versiones de este práctico existe una variable:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37c92e76-6b9d-8010-825d-c5cbb124de42" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">char debug;
+char password[16];</code></pre><p id="37c92e76-6b9d-8019-9950-d656a5da4d94" class="" dir="auto">y el estudiante hace overflow gradualmente:</p><pre id="37c92e76-6b9d-8002-92c9-dc83687607b2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">password
+↓
+debug
+↓
+saved rbp
+↓
+return address</code></pre><p id="37c92e76-6b9d-802f-972f-c1075584738f" class="" dir="auto">La idea es:</p><ol type="1" id="37c92e76-6b9d-80ee-a042-eda424b2feb3" class="numbered-list" start="1" dir="auto"><li>Primero verificar que puedo corromper una variable vecina (<code>debug</code>).</li></ol><ol type="1" id="37c92e76-6b9d-802a-b43b-f3233a2ec380" class="numbered-list" start="2" dir="auto"><li>Luego entender que si sigo escribiendo alcanzo estructuras más importantes.</li></ol><ol type="1" id="37c92e76-6b9d-80e1-a8c1-e77fc55e0da6" class="numbered-list" start="3" dir="auto"><li>Finalmente comprender que podría alcanzar la dirección de retorno.</li></ol><p id="37c92e76-6b9d-80c6-a93f-e6bfbbc4edfb" class="" dir="auto">Es una progresión pedagógica.</p><hr id="37c92e76-6b9d-80a5-8b38-fc2fa8e764c4" dir="auto"/><h2 id="37c92e76-6b9d-808f-9355-e3567515b5e6" class="" dir="auto">¿Qué pasa en tu versión?</h2><p id="37c92e76-6b9d-8086-89ac-c1ef1431c6c6" class="" dir="auto">Tu código es:</p><pre id="37c92e76-6b9d-804d-ad07-d25a6afe7689" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">char password[16];</code></pre><p id="37c92e76-6b9d-80d5-bb40-e96b1e1734b1" class="" dir="auto">No existe:</p><pre id="37c92e76-6b9d-806e-bc6d-f3c06571c803" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">char debug;</code></pre><p id="37c92e76-6b9d-8017-95f7-f788f4302daa" class="" dir="auto">y además el binario no tiene PIE.</p><p id="37c92e76-6b9d-80ec-a597-f34383b23b44" class="" dir="auto">Por eso:</p><pre id="37c92e76-6b9d-80a6-8d7f-f55c938159e3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">privileged_fn: 0x4011b6</code></pre><p id="37c92e76-6b9d-8010-a55a-d694acbe8d58" class="" dir="auto">permanece fijo.</p><hr id="37c92e76-6b9d-808e-9fa2-c5834cc7fdcb" dir="auto"/><h2 id="37c92e76-6b9d-8072-9e34-f6425990c873" class="" dir="auto">Entonces, ¿qué deberían aprender?</h2><p id="37c92e76-6b9d-8095-ba8e-d3d00d682011" class="" dir="auto">La enseñanza conceptual del punto es:</p><blockquote id="37c92e76-6b9d-8029-9234-cccfdd0c7479" class="" dir="auto">Un buffer overflow puede modificar datos ubicados más arriba en el stack. Si alcanza la dirección de retorno, el flujo de ejecución puede desviarse. ASLR intenta dificultar este tipo de ataques haciendo impredecibles las direcciones de memoria.</blockquote><p id="37c92e76-6b9d-8098-8b57-ea5cd833a142" class="" dir="auto">Esa es la idea central que seguramente quiere evaluar el docente, aunque el código que te dieron parezca no coincidir exactamente con la redacción del enunciado.</p></div></details><details id="37c92e76-6b9d-8088-bbbd-e7639ed89474" open="" class="toggle" dir="auto"><summary>Punto 7 y 8</summary><div class="indented"><ul id="37c92e76-6b9d-809a-a210-f6e3e9d81f2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El script genera una secuencia de bytes (payload).</li></ul><ul id="37c92e76-6b9d-80e5-92b1-c7e831d34e65" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un <em>pipe</em> (<code>|</code>) conecta la salida estándar de un proceso con la entrada estándar de otro.</li></ul><ul id="37c92e76-6b9d-80b2-b7fa-f6250d9fe474" class="bulleted-list" dir="auto"><li style="list-style-type:disc">La idea pedagógica es automatizar el envío de una entrada especialmente construida a un programa vulnerable.</li></ul><ul id="37c92e76-6b9d-800a-a282-e5207d56a1c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El objetivo conceptual es observar cómo una entrada que excede el tamaño esperado puede alterar datos en el stack y afectar el flujo de ejecución.</li></ul><p id="37c92e76-6b9d-8099-b700-d37e719d6fb3" class="" dir="auto">Por ejemplo, de forma general, un pipe en Linux funciona así:</p><pre id="37c92e76-6b9d-8078-bcd2-f091c25043d9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">programa_que_genera_datos | programa_que_los_recibe</code></pre><p id="37c92e76-6b9d-804c-b900-dc7a46e91033" class="" dir="auto">Ejemplos inocuos:</p><pre id="37c92e76-6b9d-8091-ba01-dc36157807be" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">echo&quot;hola&quot; |cat</code></pre><p id="37c92e76-6b9d-803e-bbb7-e6545487b9b5" class="" dir="auto">o</p><pre id="37c92e76-6b9d-808c-8873-eb53c3c9b14d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls |wc-l</code></pre><p id="37c92e76-6b9d-802f-b88e-e96ad48e0650" class="" dir="auto">En el contexto del práctico, el docente quiere que relacionen:</p><ol type="1" id="37c92e76-6b9d-80c7-abcd-eaa5a4ea26b0" class="numbered-list" start="1" dir="auto"><li>Generación automática de datos.</li></ol><ol type="1" id="37c92e76-6b9d-80e6-81a6-f0e9f7a81429" class="numbered-list" start="2" dir="auto"><li>Entrada estándar (<code>stdin</code>).</li></ol><ol type="1" id="37c92e76-6b9d-80d7-ad72-c552e7ef02f2" class="numbered-list" start="3" dir="auto"><li>Desbordamiento de búfer.</li></ol><ol type="1" id="37c92e76-6b9d-808f-bc2c-cdc295e86313" class="numbered-list" start="4" dir="auto"><li>Flujo de ejecución y dirección de retorno.</li></ol><ol type="1" id="37c92e76-6b9d-8034-80a0-fa61b2b11a83" class="numbered-list" start="5" dir="auto"><li>Mitigaciones como ASLR, PIE y stack canaries.</li></ol></div></details><details id="37c92e76-6b9d-8045-ba3e-fbb371045c40" open="" class="toggle" dir="auto"><summary>Punto 9</summary><div class="indented"><ul id="37c92e76-6b9d-8019-ac9f-c9d3407f6151" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Expect</strong> es una herramienta para automatizar la interacción con programas interactivos.</li></ul><ul id="37c92e76-6b9d-80fc-a71f-e4cb31398150" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite:<ul id="37c92e76-6b9d-807f-a26d-dd0935b6c73d" class="bulleted-list" dir="auto"><li style="list-style-type:circle">lanzar un proceso (<code>spawn</code>)</li></ul><ul id="37c92e76-6b9d-80b1-88e1-f855f54421cc" class="bulleted-list" dir="auto"><li style="list-style-type:circle">esperar una salida determinada (<code>expect</code>)</li></ul><ul id="37c92e76-6b9d-80e5-8865-cab828a11d49" class="bulleted-list" dir="auto"><li style="list-style-type:circle">enviar texto automáticamente (<code>send</code>)</li></ul><ul id="37c92e76-6b9d-8052-aeba-c2e09d03b5f5" class="bulleted-list" dir="auto"><li style="list-style-type:circle">continuar interactuando con el programa (<code>interact</code>)</li></ul></li></ul><p id="37c92e76-6b9d-806e-8430-fd5f92dba475" class="" dir="auto">Un flujo típico de Expect (en un contexto inocuo) es:</p><pre id="37c92e76-6b9d-8088-9488-e456f129ac6e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">spawn programa
+expect &quot;Ingrese nombre:&quot;
+send &quot;Valentin\r&quot;
+interact</code></pre><p id="37c92e76-6b9d-80e5-b48b-d75e881f261c" class="" dir="auto">Lo que el práctico intenta mostrar es que, además de usar un <em>pipe</em>, también es posible automatizar una sesión interactiva completa con una herramienta como Expect.</p></div></details><details id="37c92e76-6b9d-8099-af38-cb02d86c5dc7" open="" class="toggle" dir="auto"><summary>Punto 10</summary><div class="indented"><p id="37c92e76-6b9d-8035-9eb5-d2e58a6c503b" class="" dir="auto">Se verificó la identidad del proceso utilizando herramientas estándar del sistema. La presencia de UID efectivo 0 indica que el proceso se está ejecutando con privilegios de root. Esto demuestra el efecto del bit setuid y permite observar la diferencia entre el usuario que ejecuta el programa y los privilegios efectivos con los que éste corre.</p></div></details><details id="37c92e76-6b9d-80fb-9526-c7a4cdad5fbc" open="" class="toggle" dir="auto"><summary>Punto 11</summary><div class="indented"><p id="37c92e76-6b9d-801d-86c9-d87021ccad91" class="" dir="auto"><strong>a)</strong> El bit setuid hace que un programa se ejecute con el UID efectivo de su propietario. Si el propietario es root, el programa obtiene privilegios de administrador; si es nobody, se ejecuta con los privilegios limitados de dicho usuario.</p><p id="37c92e76-6b9d-8060-af51-d3dbd649ad1c" class="" dir="auto"><strong>b)</strong> ASLR aleatoriza las direcciones de memoria en cada ejecución. De esta manera, un atacante no puede conocer fácilmente la dirección de una función objetivo para redirigir la ejecución mediante un buffer overflow.</p><p id="37c92e76-6b9d-80c8-a551-f367542eec2b" class="" dir="auto"><strong>c)</strong> En el kernel pueden utilizarse mecanismos como Stack Canaries y KASLR. Los Stack Canaries detectan modificaciones del stack antes de usar una dirección de retorno corrupta, evitando que el ataque tenga éxito.</p></div></details><p id="37c92e76-6b9d-8047-bd8d-ff79f75445d2" class="" dir="auto">
+</p><h3 id="37c92e76-6b9d-8094-9b4c-e0a718ac8391" class="" dir="auto">Ejercicio C - System D</h3><details id="37c92e76-6b9d-80de-a7d1-d6e7828a93b5" open="" class="toggle" dir="auto"><summary>Punto 1</summary><div class="indented"><table id="37c92e76-6b9d-80d3-9542-c56143930608" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37c92e76-6b9d-809b-bd0f-f01bb43e2877" dir="ltr"><th id="kqOg" class="simple-table-header-color simple-table-header">Comando</th><th id="o}e^" class="simple-table-header-color simple-table-header">Función</th></tr></thead><tbody><tr id="37c92e76-6b9d-8095-974e-ce8fa177dfb2" dir="ltr"><td id="kqOg" class=""><code>systemctl enable</code></td><td id="o}e^" class="">Habilita inicio automático del servicio</td></tr><tr id="37c92e76-6b9d-8045-8b32-d04a3f95eee2" dir="ltr"><td id="kqOg" class=""><code>systemctl disable</code></td><td id="o}e^" class="">Deshabilita inicio automático</td></tr><tr id="37c92e76-6b9d-80ec-a16a-d97b68953d28" dir="ltr"><td id="kqOg" class=""><code>systemctl daemon-reload</code></td><td id="o}e^" class="">Recarga archivos de configuración de systemd</td></tr><tr id="37c92e76-6b9d-804c-a5ee-fd46da5b7ae8" dir="ltr"><td id="kqOg" class=""><code>systemctl start</code></td><td id="o}e^" class="">Inicia un servicio</td></tr><tr id="37c92e76-6b9d-8085-89a7-d82f7d67bcef" dir="ltr"><td id="kqOg" class=""><code>systemctl stop</code></td><td id="o}e^" class="">Detiene un servicio</td></tr><tr id="37c92e76-6b9d-8085-a241-d1c4d4313b28" dir="ltr"><td id="kqOg" class=""><code>systemctl status</code></td><td id="o}e^" class="">Muestra estado e información de una unidad</td></tr><tr id="37c92e76-6b9d-80a6-a7d6-d5af57f88468" dir="ltr"><td id="kqOg" class=""><code>systemd-cgls</code></td><td id="o}e^" class="">Muestra la jerarquía de cgroups y procesos</td></tr><tr id="37c92e76-6b9d-8036-9b60-c55b9c5a3432" dir="ltr"><td id="kqOg" class=""><code>journalctl -u servicio</code></td><td id="o}e^" class="">Muestra logs de una unidad específica</td></tr></tbody></table></div></details><details id="37c92e76-6b9d-80f1-981e-f75c1b13334f" open="" class="toggle" dir="auto"><summary>Punto 2</summary><div class="indented"><table id="37c92e76-6b9d-8048-aa8a-fb19eee502cd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37c92e76-6b9d-80fb-b863-d3f469f3b513" dir="ltr"><th id="IQ:B" class="simple-table-header-color simple-table-header">Opción</th><th id="GgQr" class="simple-table-header-color simple-table-header">Función</th></tr></thead><tbody><tr id="37c92e76-6b9d-800a-b570-e42eb9ce8433" dir="ltr"><td id="IQ:B" class=""><code>User=</code></td><td id="GgQr" class="">Usuario con el que corre el servicio</td></tr><tr id="37c92e76-6b9d-8099-be97-de240c396124" dir="ltr"><td id="IQ:B" class=""><code>Group=</code></td><td id="GgQr" class="">Grupo con el que corre el servicio</td></tr><tr id="37c92e76-6b9d-805a-ab05-e9a5ad0cfd8c" dir="ltr"><td id="IQ:B" class=""><code>ProtectHome=</code></td><td id="GgQr" class="">Restringe acceso a <code>/home</code>, <code>/root</code> y <code>/run/user</code></td></tr><tr id="37c92e76-6b9d-8050-9e1b-c5cf8b8a2f1b" dir="ltr"><td id="IQ:B" class=""><code>PrivateTmp=</code></td><td id="GgQr" class="">Proporciona un <code>/tmp</code> privado al servicio</td></tr><tr id="37c92e76-6b9d-8031-844f-f140e920de45" dir="ltr"><td id="IQ:B" class=""><code>ProtectProc=</code></td><td id="GgQr" class="">Limita la visibilidad de información en <code>/proc</code></td></tr><tr id="37c92e76-6b9d-80e0-b1b9-fb40892c4d09" dir="ltr"><td id="IQ:B" class=""><code>MemoryAccounting=</code></td><td id="GgQr" class="">Habilita monitoreo de memoria mediante cgroups</td></tr><tr id="37c92e76-6b9d-807b-889c-e978caa170fb" dir="ltr"><td id="IQ:B" class=""><code>MemoryHigh=</code></td><td id="GgQr" class="">Límite blando de memoria</td></tr><tr id="37c92e76-6b9d-8027-8f67-f37d3ff5d11f" dir="ltr"><td id="IQ:B" class=""><code>MemoryMax=</code></td><td id="GgQr" class="">Límite duro de memoria</td></tr></tbody></table></div></details><details id="37c92e76-6b9d-80ee-95d5-f304534cc12d" open="" class="toggle" dir="auto"><summary>Punto 5</summary><div class="indented"><p id="37c92e76-6b9d-8047-8c25-d9a7c7b5ce7d" class="" dir="auto">Para este punto tenés que modificar la unit de systemd del servicio.</p><h3 id="37c92e76-6b9d-805a-b363-e8ed2de3628d" class="" dir="auto">1. Editar la configuración</h3><p id="37c92e76-6b9d-80ce-8ff9-c8f53adc27a5" class="" dir="auto">Abrí:</p><pre id="37c92e76-6b9d-809a-8c27-ff85124e9c4b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo nano /etc/systemd/system/insecure_service.service</code></pre><p id="37c92e76-6b9d-802a-9d07-cf63c2f7db37" class="" dir="auto">Buscá la sección <code>[Service]</code> y agregá:</p><pre id="37c92e76-6b9d-802c-8e4a-e336706848f9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">[Service]
+User=nobody
+Group=nogroup</code></pre><p id="37c92e76-6b9d-8084-8d3c-f2cbbaa589ee" class="" dir="auto">Por ejemplo:</p><pre id="37c92e76-6b9d-809c-bbe4-ffdfd81b8af0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">[Unit]
+Description=Insecure Service
+
+[Service]
+User=nobody
+Group=nogroup
+ExecStart=/opt/sistemasoperativos/insecure_service
+
+[Install]
+WantedBy=multi-user.target</code></pre><hr id="37c92e76-6b9d-80b9-8434-c77ba638db1d" dir="auto"/><h3 id="37c92e76-6b9d-80de-9560-e20fa314d39b" class="" dir="auto">2. Recargar systemd</h3><p id="37c92e76-6b9d-804b-84d9-d6870c91ca4d" class="" dir="auto">Como indica el enunciado:</p><pre id="37c92e76-6b9d-8026-a44b-cd7d68061e8d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo systemctl daemon-reload</code></pre><hr id="37c92e76-6b9d-808f-8e4d-dafe5518809b" dir="auto"/><h3 id="37c92e76-6b9d-802f-b4ff-cefdbfe11da0" class="" dir="auto">3. Reiniciar el servicio</h3><pre id="37c92e76-6b9d-805c-95c8-e44353170fe8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo systemctlrestart insecure_service.service</code></pre><hr id="37c92e76-6b9d-806d-a0d0-f3688d7c45d9" dir="auto"/><h3 id="37c92e76-6b9d-80fa-903b-e09280f20044" class="" dir="auto">4. Verificar que arrancó correctamente</h3><pre id="37c92e76-6b9d-805f-a05b-c75f7fecbaba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo systemctl status insecure_service.service</code></pre><p id="37c92e76-6b9d-8075-9929-f8e4fb2250f0" class="" dir="auto">Si hay algún error, mirá los logs:</p><pre id="37c92e76-6b9d-8087-a2f5-c5f75a72ffcf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sudo journalctl-u insecure_service.service-n50</code></pre><hr id="37c92e76-6b9d-80d6-8428-f522c8115194" dir="auto"/><h3 id="37c92e76-6b9d-800e-808f-f63536f16d0f" class="" dir="auto">5. Verificar el usuario del proceso</h3><pre id="37c92e76-6b9d-802f-b2fe-e0220aedb506" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ps aux |grep insecure_service</code></pre><p id="37c92e76-6b9d-80af-a168-ed504e7a96e4" class="" dir="auto">Ahora deberías ver algo similar a:</p><pre id="37c92e76-6b9d-807f-b044-dc3deadca032" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nobody    12345  0.0  ...
+root      12360  0.0  ... grep insecure_service</code></pre><p id="37c92e76-6b9d-80c6-8b24-c2a4ac1e038a" class="" dir="auto">Lo importante es que la primera columna del proceso real sea:</p><pre id="37c92e76-6b9d-8094-9635-d1c917033299" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nobody</code></pre><p id="37c92e76-6b9d-800f-aab5-d9407dd40d79" class="" dir="auto">y no:</p><pre id="37c92e76-6b9d-80d2-90e6-c53723f20295" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">root</code></pre><hr id="37c92e76-6b9d-80b6-8c48-e0ff1b3c93ad" dir="auto"/><h3 id="37c92e76-6b9d-8074-8cb8-cf9508f63f85" class="" dir="auto">¿Qué aprendés con este ejercicio?</h3><p id="37c92e76-6b9d-8059-97b6-ee8635acf5df" class="" dir="auto">Que un servicio <strong>no debería ejecutarse como root si no lo necesita</strong>. Al usar:</p><pre id="37c92e76-6b9d-806a-9289-c9f03755c2db" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">User=nobody
+Group=nogroup</code></pre><p id="37c92e76-6b9d-80d3-b5f3-e37bd124e102" class="" dir="auto">aplicás el principio de <strong>POLA (Principle of Least Authority)</strong>: el servicio corre con los mínimos privilegios necesarios, reduciendo el impacto de una posible vulnerabilidad o compromiso del proceso.</p></div></details><p id="37d92e76-6b9d-804e-a6ae-c421c12632e9" class="" dir="auto">
+</p><h3 id="37d92e76-6b9d-8090-8f1b-cfaee304b7b5" class="" dir="auto">Ejercicio D - AppArmor</h3><details id="37c92e76-6b9d-8007-ba69-c48fa97e98b5" open="" class="toggle" dir="auto"><summary>Punto 11</summary><div class="indented"><p id="37c92e76-6b9d-80ad-b147-f92491cf7aae" class="" dir="auto">Se observa una diferencia entre la cantidad de perfiles cargados (32) y la cantidad de procesos protegidos actualmente (2). Esto ocurre porque AppArmor puede tener perfiles cargados que no están siendo utilizados en ese momento, ya que las aplicaciones asociadas no se encuentran en ejecución.</p></div></details><details id="37c92e76-6b9d-8091-b4a8-ecf40fa1ae60" open="" class="toggle" dir="auto"><summary>Punto 13</summary><div class="indented"><p id="37c92e76-6b9d-8015-a421-dc17509d59fb" class="" dir="auto">Se detuvo y deshabilitó el servicio mediante:</p><pre id="37c92e76-6b9d-8055-b027-d2b8c0831f4a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">systemctl stop insecure_service.service
+systemctl disable insecure_service.service</code></pre><p id="37c92e76-6b9d-80e6-869f-d9b66c6b04e0" class="" dir="auto">Luego se ejecutó manualmente <code>insecure_service</code> como usuario root. Al acceder a <code>http://localhost:8080</code> se verificó que el servicio recuperó acceso completo al filesystem, ya que las restricciones impuestas por systemd (<code>ProtectHome</code>, <code>PrivateTmp</code>, <code>ProtectProc</code>, etc.) sólo se aplican cuando el programa es ejecutado como una unidad administrada por systemd.</p></div></details><details id="37c92e76-6b9d-8083-b2dd-e5de26b522a5" open="" class="toggle" dir="auto"><summary>Punto 14,15 y 16</summary><div class="indented"><details id="37c92e76-6b9d-8087-8c8a-d9ab7fb32469" open="" class="toggle" dir="auto"><summary>Paso a paso</summary><div class="indented"><p id="37c92e76-6b9d-800d-8a75-ec2c1aaf0770" class="" dir="auto"><code>Paso 1: Generar perfil base<br/><br/>Ejecutá:<br/><br/>sudo aa-genprof /opt/sistemasoperativos/insecure_service<br/><br/>Va a quedar esperando actividad.<br/><br/>Paso 2: Ejecutar el servicio<br/><br/>En otra terminal:<br/><br/>sudo /opt/sistemasoperativos/insecure_service<br/><br/>Ahora abrí:<br/><br/>http://localhost:8080<br/><br/>y navegá un poco por la interfaz.<br/><br/>Paso 3: Volver a aa-genprof<br/><br/>Cuando hayas generado actividad:<br/><br/>S<br/><br/>(Scan)<br/><br/>AppArmor te va a mostrar eventos detectados.<br/><br/>Aceptá únicamente lo necesario.<br/><br/>Paso 4: Editar manualmente el perfil<br/><br/>El perfil se crea en:<br/><br/>/etc/apparmor.d/opt.sistemasoperativos.insecure_service<br/><br/>Abrilo:<br/><br/>sudo nano /etc/apparmor.d/opt.sistemasoperativos.insecure_service<br/>Lo que pide el ejercicio<br/>Incluir solamente estas abstracciones<br/><br/>Debe quedar:<br/><br/>include &lt;abstractions/base&gt;<br/>include &lt;abstractions/nameservice&gt;<br/><br/>Eliminá cualquier otro:<br/><br/>include &lt;abstractions/bash&gt;<br/>include &lt;abstractions/consoles&gt;<br/><br/>etc.<br/><br/>Permitir TCP IPv4 e IPv6<br/><br/>Agregar:<br/><br/>network inet stream,<br/>network inet6 stream,<br/><br/>Permitir listar &quot;/&quot; pero no subdirectorios<br/><br/>El enunciado quiere:<br/><br/>listar /<br/>listar /proc<br/>NO listar otros directorios<br/><br/>Agregá:<br/><br/>/ r,<br/>/proc/ r,<br/>/proc/** r,<br/><br/>deny /* r,<br/><br/>Si no funciona del todo, muchas veces es necesario:<br/><br/>/ r,<br/>/proc/ r,<br/>/proc/** r,<br/><br/>deny /bin/** r,<br/>deny /etc/** r,<br/>deny /home/** r,<br/>deny /usr/** r,<br/><br/>porque AppArmor evalúa rutas específicas.<br/><br/>Permitir ejecutar programas<br/><br/>El ejercicio pide exactamente:<br/><br/>/usr/bin/dash<br/>/usr/bin/ip<br/>/usr/bin/mawk<br/>/usr/bin/ps<br/><br/>con:<br/><br/>mrix<br/><br/>Entonces agregás:<br/><br/>/usr/bin/dash mrix,<br/>/usr/bin/ip mrix,<br/>/usr/bin/mawk mrix,<br/>/usr/bin/ps mrix,<br/>¿Qué significa mrix?<br/>m = memory map<br/>r = read<br/>i = inherit profile<br/>x = execute<br/><br/>Es exactamente lo que pide el enunciado.<br/><br/>Paso 5: Recargar perfil<br/>sudo apparmor_parser -r \<br/>/etc/apparmor.d/opt.sistemasoperativos.insecure_service<br/><br/>Paso 6: Pasar a modo enforce<br/>sudo aa-enforce \<br/>/etc/apparmor.d/opt.sistemasoperativos.insecure_service<br/><br/>Verificar:<br/><br/>sudo aa-status<br/>Perfil mínimo que suele aprobar el ejercicio<br/><br/>Algo parecido a:<br/><br/>#include &lt;tunables/global&gt;<br/><br/>profile opt.sistemasoperativos.insecure_service {<br/><br/>  include &lt;abstractions/base&gt;<br/>  include &lt;abstractions/nameservice&gt;<br/><br/>  network inet stream,<br/>  network inet6 stream,<br/><br/>  / r,<br/><br/>  /proc/ r,<br/>  /proc/** r,<br/><br/>  deny /* r,<br/><br/>  /usr/bin/dash mrix,<br/>  /usr/bin/ip mrix,<br/>  /usr/bin/mawk mrix,<br/>  /usr/bin/ps mrix,<br/>}</code></p></div></details><h2 id="37c92e76-6b9d-8088-a873-eabdbb385386" class="" dir="auto">¿Qué hace <code>aa-genprof</code>?</h2><p id="37c92e76-6b9d-8009-a7d3-e573b0ba6d94" class="" dir="auto"><code>aa-genprof</code> inicia un asistente interactivo para crear un perfil de AppArmor.</p><p id="37c92e76-6b9d-8099-9b1c-edaee4957c0a" class="" dir="auto">Flujo típico:</p><ol type="1" id="37c92e76-6b9d-8096-a18c-fc0939dd0fc0" class="numbered-list" start="1" dir="auto"><li>Ejecutás:</li></ol><pre id="37c92e76-6b9d-8075-af87-fbff2e7a3de4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">aa-genprof /ruta/al/programa</code></pre><ol type="1" id="37c92e76-6b9d-802e-8e0f-fcb8591c5c72" class="numbered-list" start="1" dir="auto"><li>AppArmor entra en modo aprendizaje.</li></ol><ol type="1" id="37c92e76-6b9d-8024-b2b8-c03934bd4a0d" class="numbered-list" start="2" dir="auto"><li>Ejecutás la aplicación y la usás normalmente.</li></ol><ol type="1" id="37c92e76-6b9d-80d6-9a85-d971c0efbf9c" class="numbered-list" start="3" dir="auto"><li>AppArmor registra:<ul id="37c92e76-6b9d-8031-a06d-e7d0c45c2ce7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos accedidos,</li></ul><ul id="37c92e76-6b9d-8014-9a7b-f6e99edf5aae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">conexiones de red,</li></ul><ul id="37c92e76-6b9d-806a-90bc-f84e6f1d8ce9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">programas ejecutados,</li></ul><ul id="37c92e76-6b9d-8067-91cd-fe880992141e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permisos necesarios.</li></ul></li></ol><ol type="1" id="37c92e76-6b9d-8016-9209-c68215fb9e49" class="numbered-list" start="4" dir="auto"><li>Volvés a la terminal de <code>aa-genprof</code>.</li></ol><ol type="1" id="37c92e76-6b9d-80a4-b613-fea69ae461cb" class="numbered-list" start="5" dir="auto"><li>Revisás y aceptás/rechazás permisos propuestos.</li></ol><hr id="37c92e76-6b9d-8028-8ea3-e4c1c14c183c" dir="auto"/><h2 id="37c92e76-6b9d-80d1-83be-fd194e4c313f" class="" dir="auto">¿Qué te piden permitir?</h2><h3 id="37c92e76-6b9d-80b4-bdd2-e5593ddde1bc" class="" dir="auto">i. Conexiones TCP IPv4</h3><p id="37c92e76-6b9d-802e-831a-c63af29c4ff4" class="" dir="auto">Permite que la aplicación abra sockets TCP sobre IPv4.</p><h3 id="37c92e76-6b9d-8070-bca4-d4940eedbc4c" class="" dir="auto">ii. Conexiones TCP IPv6</h3><p id="37c92e76-6b9d-8063-ad38-dbe72955d413" class="" dir="auto">Permite que la aplicación abra sockets TCP sobre IPv6.</p><p id="37c92e76-6b9d-80d8-9d1d-e39ad4bc8bff" class="" dir="auto">La idea es que el servicio web pueda escuchar conexiones o comunicarse por red.</p><hr id="37c92e76-6b9d-8004-af42-f9f720cb1ae3" dir="auto"/><h2 id="37c92e76-6b9d-807b-a2ec-fbb51d4c4575" class="" dir="auto">iii. Includes requeridos</h2><p id="37c92e76-6b9d-803d-853a-fa7ad43084ec" class="" dir="auto">Los <em>abstractions</em> son conjuntos reutilizables de reglas.</p><h3 id="37c92e76-6b9d-8087-9dba-ea12c0d7a1b6" class="" dir="auto"><code>abstractions/base</code></h3><p id="37c92e76-6b9d-803e-83e0-e355b1437079" class="" dir="auto">Incluye permisos básicos necesarios para la mayoría de programas.</p><h3 id="37c92e76-6b9d-80f2-a704-e283d68e244f" class="" dir="auto"><code>abstractions/nameservice</code></h3><p id="37c92e76-6b9d-801d-9ed6-e7862a7d14c1" class="" dir="auto">Incluye permisos relacionados con resolución de nombres:</p><ul id="37c92e76-6b9d-804c-9fe9-eed55094a133" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DNS</li></ul><ul id="37c92e76-6b9d-803b-ba2c-c13279ca6417" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/etc/hosts</code></li></ul><ul id="37c92e76-6b9d-8040-bfb3-d5351e3d35fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/etc/resolv.conf</code></li></ul><hr id="37c92e76-6b9d-801d-a35d-f7c8492fdfca" dir="auto"/><h2 id="37c92e76-6b9d-809c-bb1f-c7024eacf2e2" class="" dir="auto">iv. Listar <code>/</code> y <code>/proc</code></h2><p id="37c92e76-6b9d-801a-ad44-cd6a14e139a2" class="" dir="auto">La intención es aplicar el principio de mínimo privilegio:</p><ul id="37c92e76-6b9d-803f-a61b-e4023dff5ce7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permitir ver cierta información general,</li></ul><ul id="37c92e76-6b9d-80b2-a144-eff0f8605ec3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">impedir navegar libremente por todo el filesystem.</li></ul><hr id="37c92e76-6b9d-8021-bf21-d002df50816e" dir="auto"/><h2 id="37c92e76-6b9d-8093-8f1d-f0763645b8a1" class="" dir="auto">v. Ejecutar comandos específicos</h2><p id="37c92e76-6b9d-8071-a9bd-d5322415571b" class="" dir="auto">Te están pidiendo que el servicio pueda invocar:</p><pre id="37c92e76-6b9d-806a-8ea2-e7608c502fcc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dash
+ip
+mawk
+ps</code></pre><p id="37c92e76-6b9d-8044-8a3e-c01fd1564539" class="" dir="auto">pero manteniendo el mismo contexto de seguridad de AppArmor.</p><p id="37c92e76-6b9d-8040-8073-d4f1c5be51a3" class="" dir="auto">Conceptualmente:</p><pre id="37c92e76-6b9d-80f1-99a6-e7e5b77e5881" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso principal
+        ↓
+Ejecuta ps
+        ↓
+ps sigue restringido por el mismo perfil</code></pre><hr id="37c92e76-6b9d-80f5-ae64-c22c2e2c71d4" dir="auto"/><h1 id="37c92e76-6b9d-805e-810b-fd9e8449be5e" class="" dir="auto">Punto 15: modo enforcing</h1><p id="37c92e76-6b9d-80ec-9cbe-d8da07826057" class="" dir="auto">AppArmor tiene varios modos.</p><h3 id="37c92e76-6b9d-80cb-9e0e-ed2fb776c9bc" class="" dir="auto">Complain</h3><pre id="37c92e76-6b9d-806b-b03c-f544656de289" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Permite la acción
+↓
+Registra la violación</code></pre><p id="37c92e76-6b9d-8025-a2fe-cd902b8093bc" class="" dir="auto">Sirve para aprender y generar perfiles.</p><h3 id="37c92e76-6b9d-8057-9582-cf23c9c00adf" class="" dir="auto">Enforce</h3><pre id="37c92e76-6b9d-8098-ac12-e05b1dd6b4dc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Bloquea la acción
+↓
+Registra la violación</code></pre><p id="37c92e76-6b9d-80fe-a971-d0d80740f926" class="" dir="auto">Es el modo que realmente protege.</p><p id="37c92e76-6b9d-80ef-bc9c-d46220e13bd1" class="" dir="auto">El objetivo del ejercicio es comprobar que el perfil funciona cuando deja de estar en modo aprendizaje.</p><hr id="37c92e76-6b9d-8006-881e-c7344923f2df" dir="auto"/><h1 id="37c92e76-6b9d-80d4-b904-efb0161eabf5" class="" dir="auto">Punto 16</h1><p id="37c92e76-6b9d-805e-ba4e-fb6c055b3f62" class="" dir="auto">Herramientas útiles:</p><h3 id="37c92e76-6b9d-8083-a3e6-daf5d23d0603" class="" dir="auto"><code>aa-complain</code></h3><p id="37c92e76-6b9d-802a-aa7a-cb3a2a70545f" class="" dir="auto">Vuelve un perfil a modo aprendizaje.</p><h3 id="37c92e76-6b9d-80ab-abe0-e0faebc5c6f9" class="" dir="auto"><code>aa-logprof</code></h3><p id="37c92e76-6b9d-80c9-ab9b-cec057366b9e" class="" dir="auto">Analiza logs y ayuda a mejorar el perfil.</p><h3 id="37c92e76-6b9d-8023-bdeb-cf4d68c72d3a" class="" dir="auto"><code>apparmor_parser -r</code></h3><p id="37c92e76-6b9d-807f-b960-e82af43016a1" class="" dir="auto">Recarga un perfil modificado manualmente.</p><hr id="37c92e76-6b9d-8087-bf00-eeb4e1760f98" dir="auto"/><h2 id="37c92e76-6b9d-80ee-b780-e9963f19db5b" class="" dir="auto">¿Qué quieren que aprendas?</h2><p id="37c92e76-6b9d-80a4-92fd-e471a315d3b3" class="" dir="auto">La enseñanza principal de esta parte es:</p><ul id="37c92e76-6b9d-806c-9246-edc52cfd4f8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crear políticas MAC (Mandatory Access Control),</li></ul><ul id="37c92e76-6b9d-80d2-8f23-ea71a79093cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aplicar el principio de mínimo privilegio,</li></ul><ul id="37c92e76-6b9d-8089-ba40-f4c341cfb514" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permitir únicamente los recursos necesarios,</li></ul><ul id="37c92e76-6b9d-8081-a8c4-d5de0b1ba82f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">entender la diferencia entre:<ul id="37c92e76-6b9d-80c3-a6da-fd647ce3da6b" class="bulleted-list" dir="auto"><li style="list-style-type:circle">permisos UNIX tradicionales (UID/GID),</li></ul><ul id="37c92e76-6b9d-80f5-96e4-fbbed72c1a84" class="bulleted-list" dir="auto"><li style="list-style-type:circle">confinamiento mediante AppArmor.</li></ul></li></ul><p id="37c92e76-6b9d-8031-ad47-ddd46297bdff" class="" dir="auto">Mientras que systemd limitaba el entorno de ejecución (<code>ProtectHome</code>, <code>PrivateTmp</code>, etc.), AppArmor controla <strong>qué recursos puede utilizar el proceso independientemente de que sea root o no</strong>.</p><details id="37c92e76-6b9d-80a1-b68e-d474587348a0" open="" class="toggle" dir="auto"><summary>Punto 16</summary><div class="indented"><p id="37c92e76-6b9d-8025-8dbd-eb5fbf72c258" class="" dir="auto">Si necesita volver a generar un perfil puede usar aa-complain + aa-logprof o editar el profile a mano y aplicar con apparmor_parser -r.</p><p id="37c92e76-6b9d-8065-8e9b-cac16203d617" class="" dir="auto">Acá básicamente te explican cómo corregir errores.</p><p id="37c92e76-6b9d-8051-8b82-e9062dca0bc0" class="" dir="auto">Opción 1: modo complain</p><p id="37c92e76-6b9d-8068-a234-ffec158187c6" class="" dir="auto">Pasar temporalmente el perfil a complain:</p><p id="37c92e76-6b9d-8059-92f1-cbbc52a284e1" class="" dir="auto">sudo aa-complain /opt/sistemasoperativos/insecure_service</p><p id="37c92e76-6b9d-8076-b9a5-c499d5ce107d" class="" dir="auto">Ahora AppArmor:</p><p id="37c92e76-6b9d-80c7-8c75-f48806575216" class="" dir="auto">NO bloquea<br/>PERO registra</p><p id="37c92e76-6b9d-800b-89e9-cbbcbde6dbf2" class="" dir="auto">las acciones que faltan.</p><p id="37c92e76-6b9d-8044-a032-c4ca7bbfe968" class="" dir="auto">Opción 2: analizar logs<br/>sudo aa-logprof</p><p id="37c92e76-6b9d-8027-a5bd-d99f65f65e44" class="" dir="auto">Lee los eventos registrados y propone reglas para agregar.</p><p id="37c92e76-6b9d-80b4-b06d-dde1c829cd02" class="" dir="auto">Opción 3: editar manualmente</p><p id="37c92e76-6b9d-8061-8372-e86ec6b69988" class="" dir="auto">Modificar:</p><p id="37c92e76-6b9d-8033-880b-d98765d81541" class="" dir="auto">sudo nano \<br/>/etc/apparmor.d/opt.sistemasoperativos.insecure_service</p><p id="37c92e76-6b9d-8005-96e0-f3a970cb8ab3" class="" dir="auto">Agregar o quitar reglas.</p><p id="37c92e76-6b9d-80af-9d9b-c0bc8be2f82e" class="" dir="auto">Opción 4: recargar el perfil</p><p id="37c92e76-6b9d-8091-baa4-fccef33ab3be" class="" dir="auto">Cada vez que modificás el archivo:</p><p id="37c92e76-6b9d-80cf-889b-c6f55a73ce4f" class="" dir="auto">sudo apparmor_parser -r \<br/>/etc/apparmor.d/opt.sistemasoperativos.insecure_service</p><p id="37c92e76-6b9d-804d-92cf-ccf029eb42b6" class="" dir="auto">La opción -r significa:</p><p id="37c92e76-6b9d-8043-8b66-fce2c8eb829a" class="" dir="auto">replace</p><p id="37c92e76-6b9d-80f5-9822-e514c029e6fc" class="" dir="auto">reemplazar el perfil cargado por la nueva versión.</p><p id="37c92e76-6b9d-8020-9980-fe9cdce67ee6" class="" dir="auto">Qué suele pasar en la práctica</p><p id="37c92e76-6b9d-8044-a796-dbede22831d6" class="" dir="auto">Lo más común es que al poner el perfil en enforce el servicio deje de funcionar porque falta algún permiso.</p><p id="37c92e76-6b9d-80c8-9e07-e0a35d30f69b" class="" dir="auto">Entonces hacés:</p><p id="37c92e76-6b9d-8036-a5ca-e096064b9e52" class="" dir="auto">sudo aa-complain /opt/sistemasoperativos/insecure_service</p><p id="37c92e76-6b9d-80d6-884a-fd9b8243cd74" class="" dir="auto">Usás el servicio.</p><p id="37c92e76-6b9d-80d9-a17b-e352d3737d54" class="" dir="auto">sudo aa-logprof</p><p id="37c92e76-6b9d-8039-8d00-f23c98368d17" class="" dir="auto">Ves qué accesos intentó hacer.</p><p id="37c92e76-6b9d-8092-8b08-d7527d02177f" class="" dir="auto">Editás el perfil.</p><p id="37c92e76-6b9d-8039-b832-e9b066212697" class="" dir="auto">sudo apparmor_parser -r /etc/apparmor.d/opt.sistemasoperativos.insecure_service</p><p id="37c92e76-6b9d-8093-9049-c71f8c4694fc" class="" dir="auto">Y finalmente:</p><p id="37c92e76-6b9d-803b-b3a9-f060f846cd9b" class="" dir="auto">sudo aa-enforce /opt/sistemasoperativos/insecure_service</p><p id="37c92e76-6b9d-8002-ae6f-fa743fb292d2" class="" dir="auto">Hasta que funcione con las restricciones pedidas.</p><p id="37c92e76-6b9d-804a-a483-d3ba144c1dda" class="" dir="auto">Si te está fallando algo al ponerlo en enforce, pasame tu perfil completo (cat /etc/apparmor.d/opt.sistemasoperativos.insecure_service) y te digo exactamente qué regla falta.</p></div></details></div></details><p id="37d92e76-6b9d-806d-bd86-cdb9ec057706" class="" dir="auto">
+</p><h3 id="37c92e76-6b9d-807e-9dd4-e3b864ee60f9" class="" dir="auto">Ejercicio D - Copy Fail</h3><p id="37d92e76-6b9d-80db-86f5-d64c3c2be4b6" class="" dir="auto">1_Investigue la vulnerabilidad CopyFail (ver links en practica5/copy_fail/README.md)<br/>a. ¿Es una vulnerabilidad en espacio de usuario o del kernel?<br/>b. ¿Por qué el exploit abre un archivo con suid?<br/>c. ¿La página modificada se almacena luego en disco?<br/>2_ Ejecute en exploit copy_fail_exp.py en la máquina virtual de la cátedra y pruebe lo<br/>siguiente:<br/>a. Verifique que obtuvo root<br/>b. Abra otra terminal con el usuario “so” y ejecute el comando “su” ¿Qué<br/>sucedió? ¿Por qué?<br/>c. Reinicie la máquina virtual, abra una terminal con el usuario “so” y ejecute el<br/>comando “su” ¿Qué sucedió? ¿Por qué?<br/>3_ ¿Por qué se dice que puede permitir saltar el aislamiento de containers?<br/>4_ ¿Qué condiciones deben darse para que CopyFail permita afectar el sistema host<br/>si se ataca un container?<br/>5_ Laboratorio con docker compose (en la VM de la cátedra):<br/>a. Compile <code>superuser.c</code> con el comando <code>make</code>. Asegúrese que el binario generado tenga propietario root y suid. El contenido del programa no es importante, No necesariamente tiene que tener alguna vulnerabilidad, podría<br/>ser cualquier binario con SUID + propietario root.<br/>b. Ejecute lo servicios con <code>docker-compose up --build -d</code><br/>c. Abra un shell en el container “attacker”: <code>docker exec -it attacker /bin/bash</code><br/>i. Verifique que el comando “superuser” pide una contraseña y si la contraseña no es ingresada correctamente no da permisos de root.<br/>ii. Ejecute el exploit “copy_fail_exp_for_docker.py”<br/>iii. Verifique si obtuvo root<br/>d. Abra un shell en victim “docker exec -it victim /bin/bash”<br/>i. Ejecute “superuser”<br/>ii. ¿Qué sucedió? ¿Por qué no pide password?<br/>iii. Ejecute el siguiente oneliner:<br/>mount /dev/sda1 /mnt/ &amp;&amp; touch /mnt/home/so/me_escape_del_container<br/>e. Desde el usuario “so” de la VM ejecute “ls $HOME” ¿Qué sucedió?<br/>¿Qué nos permite que el container “victim” se ejecute con --privileged?<br/>¿Por qué si el exploit se ejecutó en un container también afecta al otro container?</p><details id="37d92e76-6b9d-8069-ab2a-c9fd1dd9af85" open="" class="toggle" dir="auto"><summary>Punto 1</summary><div class="indented"><p id="37d92e76-6b9d-80d8-bbae-c2f7d5d17412" class="" dir="auto">Este ejercicio es sobre <strong>Dirty COW / Copy-On-Write Fail (CopyFail)</strong>, una vulnerabilidad histórica del kernel Linux relacionada con el mecanismo de Copy-On-Write (COW).</p><h3 id="37d92e76-6b9d-8094-8c85-fb395646564c" class="" dir="auto">a) ¿Es una vulnerabilidad en espacio de usuario o del kernel?</h3><p id="37d92e76-6b9d-8019-8ff5-dd09ff93fe5f" class="" dir="auto">Es una vulnerabilidad del <strong>kernel</strong>.</p><p id="37d92e76-6b9d-807f-b04c-dc8752a3afde" class="" dir="auto">La falla se encuentra en la implementación del mecanismo <strong>Copy-On-Write (COW)</strong> del kernel Linux. Aunque el exploit se ejecuta desde espacio de usuario, el error que permite la escalada de privilegios está en cómo el kernel maneja ciertas condiciones de carrera al copiar páginas de memoria.</p><p id="37d92e76-6b9d-8075-9402-db01ff53e03f" class="" dir="auto"><strong>Respuesta:</strong></p><blockquote id="37d92e76-6b9d-80b6-b4b0-cd96dbf2b47d" class="" dir="auto">CopyFail es una vulnerabilidad del kernel Linux. El problema reside en la implementación del mecanismo Copy-On-Write, permitiendo que un proceso sin privilegios modifique páginas de memoria que deberían ser de sólo lectura.</blockquote><hr id="37d92e76-6b9d-80ea-b86d-ed43352e343f" dir="auto"/><h3 id="37d92e76-6b9d-80d2-b314-eb831481103b" class="" dir="auto">b) ¿Por qué el exploit abre un archivo con SUID?</h3><p id="37d92e76-6b9d-8081-9d08-d8f3b2a8fac0" class="" dir="auto">Los binarios con <strong>SUID (Set User ID)</strong> se ejecutan con los privilegios del propietario del archivo.</p><p id="37d92e76-6b9d-80c0-9892-cb6eb5010f08" class="" dir="auto">Por ejemplo, si un archivo pertenece a root y tiene el bit SUID activado:</p><pre id="37d92e76-6b9d-802e-95c7-f7b4e4075637" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">-rwsr-xr-x1 root root ...</code></pre><p id="37d92e76-6b9d-80af-b78b-fe2312058ce0" class="" dir="auto">cuando un usuario normal lo ejecuta, el programa corre con <strong>EUID=0 (root)</strong>.</p><p id="37d92e76-6b9d-805f-a901-c30896b5a1c1" class="" dir="auto">El exploit intenta modificar en memoria un archivo SUID perteneciente a root para introducir código malicioso o alterar su comportamiento. Luego, cuando ese binario es ejecutado, se obtiene una shell con privilegios de root.</p><p id="37d92e76-6b9d-806a-b5d1-d19249770004" class="" dir="auto"><strong>Respuesta:</strong></p><blockquote id="37d92e76-6b9d-80ca-be0b-da854295244d" class="" dir="auto">El exploit utiliza un archivo con SUID porque estos programas se ejecutan con los privilegios de su propietario. Si el archivo pertenece a root, una modificación exitosa permite obtener ejecución de código con privilegios de administrador.</blockquote><hr id="37d92e76-6b9d-80c9-87ba-e06de606dcd7" dir="auto"/><h3 id="37d92e76-6b9d-80aa-a22f-c1c8adb3bd7d" class="" dir="auto">c) ¿La página modificada se almacena luego en disco?</h3><p id="37d92e76-6b9d-806e-968d-ea3fd896be45" class="" dir="auto">No.</p><p id="37d92e76-6b9d-80b9-b2fa-ef4d238be56c" class="" dir="auto">La característica clave de este ataque es que la modificación ocurre sobre una <strong>página de memoria mapeada</strong> aprovechando una condición de carrera en Copy-On-Write.</p><p id="37d92e76-6b9d-80d4-801a-ebd1d45ba7af" class="" dir="auto">El contenido alterado aparece en memoria y puede ser utilizado para ejecutar código privilegiado, pero el archivo original en disco normalmente <strong>no queda modificado permanentemente</strong>.</p><p id="37d92e76-6b9d-80a6-bd9c-c5679bbecbb4" class="" dir="auto">Por eso muchos análisis describen el ataque como una corrupción temporal de páginas de memoria.</p><p id="37d92e76-6b9d-8008-8cdf-d1c67c5be14e" class="" dir="auto"><strong>Respuesta:</strong></p><blockquote id="37d92e76-6b9d-80f6-bc25-d60cddc955b1" class="" dir="auto">No. La modificación ocurre sobre páginas de memoria gestionadas por el mecanismo Copy-On-Write. El archivo original en disco permanece sin cambios permanentes, ya que la corrupción se produce en memoria aprovechando una condición de carrera del kernel.</blockquote></div></details><details id="37d92e76-6b9d-80f1-b75e-f70ce70d9cb4" open="" class="toggle" dir="auto"><summary>Punto 2</summary><div class="indented"><h3 id="37d92e76-6b9d-803a-9798-f2241fc0876a" class="" dir="auto">b)</h3><p id="37d92e76-6b9d-8022-a917-efe9bd6efef2" class="" dir="auto">Luego de ejecutar el exploit, desde otra terminal fue posible obtener privilegios elevados utilizando <code>su</code>. Esto ocurrió porque el exploit aprovechó una vulnerabilidad del kernel para alterar temporalmente el comportamiento de un componente privilegiado, permitiendo la escalada de privilegios.</p><h3 id="37d92e76-6b9d-80fd-bd19-d2fce9f76e08" class="" dir="auto">c)</h3><p id="37d92e76-6b9d-80bc-8ec1-f65491b3fe64" class="" dir="auto">Tras reiniciar la máquina virtual, <code>su</code> volvió a funcionar normalmente y ya no fue posible aprovechar la escalada obtenida anteriormente. Esto se debe a que la modificación realizada por el exploit se encontraba únicamente en memoria y no persistió en disco. El reinicio restauró el estado normal del sistema.</p></div></details><details id="37d92e76-6b9d-8019-acc3-e6e5969c2c6b" open="" class="toggle" dir="auto"><summary>Punto 3</summary><div class="indented"><p id="37d92e76-6b9d-80ca-9478-e03538f1628b" class="" dir="auto">CopyFail puede permitir saltar el aislamiento de containers porque los containers comparten el mismo kernel del sistema host. Al tratarse de una vulnerabilidad del kernel, un proceso dentro de un container podría explotar la falla y obtener privilegios sobre el kernel compartido, comprometiendo potencialmente todo el sistema.</p></div></details><details id="37d92e76-6b9d-801a-8faf-cecaf3165029" open="" class="toggle" dir="auto"><summary>Punto 4</summary><div class="indented"><p id="37d92e76-6b9d-80c8-9232-dfab5f5f4607" class="" dir="auto">Para que CopyFail permita afectar el sistema host desde un container es necesario que:</p><ol type="1" id="37d92e76-6b9d-805f-bee6-db80b84cf3bb" class="numbered-list" start="1" dir="auto"><li>El kernel compartido entre el host y el container sea vulnerable.</li></ol><ol type="1" id="37d92e76-6b9d-80c6-b0db-ea8967956b98" class="numbered-list" start="2" dir="auto"><li>El atacante pueda ejecutar código dentro del container.</li></ol><ol type="1" id="37d92e76-6b9d-802e-aa32-d7e565dbfb94" class="numbered-list" start="3" dir="auto"><li>La vulnerabilidad permita interactuar con el kernel compartido.</li></ol><ol type="1" id="37d92e76-6b9d-804b-b54b-ec6e5d86b323" class="numbered-list" start="4" dir="auto"><li>No existan mecanismos de mitigación o el sistema no se encuentre actualizado.</li></ol><p id="37d92e76-6b9d-8054-bf56-c14d31313be1" class="" dir="auto">Debido a que los containers comparten el kernel del host, una vulnerabilidad de escalada de privilegios en el kernel puede comprometer no sólo el container sino también el sistema anfitrión.</p></div></details><details id="37d92e76-6b9d-80b4-90ca-f0c8dabcafc3" open="" class="toggle" dir="auto"><summary>Punto 5</summary><div class="indented"><p id="37d92e76-6b9d-8013-805f-d83b8088034e" class="" dir="auto">Este punto busca demostrar <strong>por qué una vulnerabilidad del kernel puede romper el aislamiento de containers</strong>. Puedo ayudarte a interpretar los resultados y responder las preguntas del informe, pero no dar instrucciones operativas adicionales para ejecutar o adaptar exploits.</p><h3 id="37d92e76-6b9d-80d7-aa9d-dbb5a7f4615c" class="" dir="auto">¿Qué intenta demostrar el laboratorio?</h3><p id="37d92e76-6b9d-8069-83f2-f5a366e85350" class="" dir="auto">Tenés dos containers:</p><ul id="37d92e76-6b9d-80d2-a22a-dffefbfeac56" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>attacker</strong>: donde se ejecuta el exploit.</li></ul><ul id="37d92e76-6b9d-8008-85a4-f7432c11a721" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>victim</strong>: donde existe un binario SUID (<code>superuser</code>) propiedad de root.</li></ul><p id="37d92e76-6b9d-8084-a0da-d39c63d0d3e9" class="" dir="auto">Ambos comparten el mismo kernel del host.</p><p id="37d92e76-6b9d-8058-9203-c88fc16e164d" class="" dir="auto">La idea es observar que una vulnerabilidad del kernel puede afectar recursos compartidos más allá del container donde se inició el ataque.</p><hr id="37d92e76-6b9d-802f-b792-fd652b6e7cf9" dir="auto"/><h2 id="37d92e76-6b9d-80fe-8e4f-d9e2d28c997f" class="" dir="auto">c.i) Antes del exploit</h2><p id="37d92e76-6b9d-805d-9b99-e79d2a224857" class="" dir="auto">Cuando ejecutás <code>superuser</code> en <code>attacker</code>, debería comportarse normalmente:</p><ul id="37d92e76-6b9d-8024-ae77-e5ebee206187" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pide contraseña;</li></ul><ul id="37d92e76-6b9d-80f6-8a2e-c9482ae3c532" class="bulleted-list" dir="auto"><li style="list-style-type:disc">si la contraseña es incorrecta, no otorga privilegios.</li></ul><p id="37d92e76-6b9d-801c-ad5b-f3ccc9a9d476" class="" dir="auto">Esto sirve como línea base para comparar el comportamiento posterior.</p><hr id="37d92e76-6b9d-8063-93a4-e3a3449ac267" dir="auto"/><h2 id="37d92e76-6b9d-803b-a54d-ddc6b2b5eb05" class="" dir="auto">c.ii – c.iii) Después del exploit</h2><p id="37d92e76-6b9d-80ae-8f46-d3c6f747d4b7" class="" dir="auto">El objetivo es verificar si el ataque logró elevar privilegios.</p><p id="37d92e76-6b9d-8076-9255-fd656f0cb339" class="" dir="auto">Normalmente se comprueba observando el usuario efectivo del proceso (por ejemplo, si pasa a ser root).</p><h3 id="37d92e76-6b9d-80d4-ae31-cba9c1a51b00" class="" dir="auto">Respuesta esperada</h3><blockquote id="37d92e76-6b9d-80d5-8162-ea58d7d4aa70" class="" dir="auto">El exploit consiguió privilegios elevados aprovechando una vulnerabilidad del kernel compartido por los containers.</blockquote><hr id="37d92e76-6b9d-8042-a069-e3de23c76b5d" dir="auto"/><h2 id="37d92e76-6b9d-80b1-816d-fc314f8f7480" class="" dir="auto">d.i – d.ii) Ejecutar <code>superuser</code> en <code>victim</code></h2><p id="37d92e76-6b9d-80b1-9ad4-d601bdf4b3e2" class="" dir="auto">La observación importante es si el comportamiento del binario cambió respecto de antes.</p><h3 id="37d92e76-6b9d-8030-a84f-c99f0c9a6545" class="" dir="auto">¿Por qué podría no pedir contraseña?</h3><p id="37d92e76-6b9d-80ac-ad28-d08cf3b40425" class="" dir="auto">Porque la vulnerabilidad afecta memoria administrada por el kernel y puede alterar temporalmente el comportamiento de componentes compartidos.</p><p id="37d92e76-6b9d-805d-bccf-c0d0152ea992" class="" dir="auto">La enseñanza del ejercicio es que:</p><pre id="37d92e76-6b9d-8007-b81a-c955de7a48ce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Container attacker
+        ↓
+Kernel compartido
+        ↓
+Container victim</code></pre><p id="37d92e76-6b9d-804f-8604-cdd9586685e7" class="" dir="auto">Por lo tanto, un ataque exitoso no necesariamente queda contenido dentro del container donde comenzó.</p><h3 id="37d92e76-6b9d-8033-9dea-fbb7a54ba156" class="" dir="auto">Respuesta para entregar</h3><blockquote id="37d92e76-6b9d-80e8-b6c0-cbd9fbfbce7d" class="" dir="auto">El programa ya no se comporta como antes porque la explotación afectó recursos compartidos a través del kernel. Esto demuestra que el aislamiento de containers no es equivalente al de una máquina virtual completa.</blockquote><hr id="37d92e76-6b9d-808a-b8e7-efdfa3eca3b8" dir="auto"/><h2 id="37d92e76-6b9d-8050-b40c-c397ef73e160" class="" dir="auto">d.iii) ¿Qué busca demostrar?</h2><p id="37d92e76-6b9d-80a2-84f1-fe0e6f131b37" class="" dir="auto">Ese paso intenta mostrar que, una vez comprometido el entorno privilegiado, un atacante podría acceder a recursos del sistema host que normalmente deberían permanecer aislados.</p><p id="37d92e76-6b9d-802b-a655-ea3fbf5548bf" class="" dir="auto">La idea conceptual es:</p><pre id="37d92e76-6b9d-807d-bf85-fc3bf9e049d6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Container
+   ↓
+Kernel comprometido
+   ↓
+Acceso a recursos del host</code></pre><hr id="37d92e76-6b9d-80cc-ac95-e97ab29f6952" dir="auto"/><h2 id="37d92e76-6b9d-8025-86d6-f65fe2bf4c92" class="" dir="auto">e) Ejecutar <code>ls $HOME</code> en la VM</h2><h3 id="37d92e76-6b9d-8077-864e-fa72a89e0e14" class="" dir="auto">¿Qué debería observarse?</h3><p id="37d92e76-6b9d-8076-8f20-d21c997ce36e" class="" dir="auto">Si el ataque tuvo éxito y la operación anterior logró afectar el host, debería aparecer evidencia de una acción realizada desde el container sobre el sistema anfitrión.</p><p id="37d92e76-6b9d-80fb-8701-f8bf4d9b232d" class="" dir="auto">Por ejemplo, un archivo creado desde el entorno comprometido podría ser visible en el directorio personal del usuario de la VM.</p><h3 id="37d92e76-6b9d-80df-a86a-e02090e11bf2" class="" dir="auto">¿Por qué ocurre?</h3><p id="37d92e76-6b9d-80ca-8ace-f5e4159c99a9" class="" dir="auto">Porque el ataque consiguió trascender los límites del container y actuar sobre recursos del host.</p><hr id="37d92e76-6b9d-8073-ada6-e73ecbddb371" dir="auto"/><h2 id="37d92e76-6b9d-80b4-9513-dc3c87f85324" class="" dir="auto">Conclusión que suele buscar la cátedra</h2><blockquote id="37d92e76-6b9d-805b-a1e7-dbdadbac2d46" class="" dir="auto">Los containers aíslan procesos y recursos, pero comparten el mismo kernel. Una vulnerabilidad de escalada de privilegios en el kernel puede permitir que un atacante comprometa otros containers e incluso el sistema host. Por eso es fundamental mantener el kernel actualizado y aplicar mecanismos de defensa como AppArmor, SELinux, seccomp y containers sin privilegios.</blockquote></div></details><details id="37d92e76-6b9d-8039-8002-d50abde212cb" open="" class="toggle" dir="auto"><summary>Punto 6</summary><div class="indented"><p id="37d92e76-6b9d-804f-a30b-d48e3d43df9b" class="" dir="auto">La opción <code>--privileged</code> ejecuta el container con privilegios elevados, eliminando gran parte de las restricciones de seguridad impuestas por Docker. Esto permite acceder a dispositivos del host y realizar operaciones administrativas que normalmente estarían bloqueadas, aumentando significativamente el impacto de una posible vulnerabilidad.<br/><br/></p></div></details><details id="37d92e76-6b9d-8067-a07d-da1827e6318b" open="" class="toggle" dir="auto"><summary>Punto 7</summary><div class="indented"><p id="37d92e76-6b9d-80aa-bb9f-ce10c16a328e" class="" dir="auto">Aunque el exploit se ejecutó dentro del container &quot;attacker&quot;, la vulnerabilidad afecta al kernel Linux compartido por todos los containers y por el host. Como los containers no poseen un kernel propio, una explotación exitosa puede impactar también a otros containers y al sistema anfitrión, rompiendo el aislamiento que Docker intenta proporcionar.</p></div></details><h3 id="37d92e76-6b9d-8051-b143-f3d8ad92a789" class="" dir="auto">F - Secrets en Docker Compose (no confundir con memfd_secret)</h3><ol type="1" id="37d92e76-6b9d-806e-b4b1-ee7933eeacd2" class="numbered-list" start="1" dir="auto"><li>Investigue los secrets de docker-compose<br/>a. ¿Qué ventajas tienen sobre las env vars?<br/>b. ¿Cómo se comparan con los secrets en docker swarm?</li></ol><ol type="1" id="37d92e76-6b9d-8054-b072-c4ee141fe55a" class="numbered-list" start="2" dir="auto"><li>Verifique el archivo docker-compose.yaml en practica5/secrets</li></ol><ol type="1" id="37d92e76-6b9d-80f8-84d0-e5b6f4bc8322" class="numbered-list" start="3" dir="auto"><li>Ejecute los servicios con <code>docker-compose up --build</code> e:<br/>a. Ejecute un shell dentro de vulnerable-insecure (docker exec -it<br/>vulnerable-insecure /bin/bash)<br/>i. Ejecute el comando “env” y verifique si puede ver el los passwords y<br/>api keys<br/>ii. ¿Qué procesos pueden ver esas variables de entorno?<br/>b. Ejecute un shell dentro de vulnerable-secure (docker exec -it<br/>vulnerable-secure /bin/bash)<br/>i. Ejecute el comando “env” y verifique si puede ver el los passwords y<br/>api keys<br/>ii. Ejecute el comando mount y busque la ubicación de los secrets<br/>iii. Verifique los permisos del directorio de secrets dentro del container y<br/>responda: ¿Qué procesos pueden leer los archivos de secrets?<br/>iv. Investigue en<br/><a href="https://docs.docker.com/reference/compose-file/services/#secrets">https://docs.docker.com/reference/compose-file/services/#secrets</a><br/>como asignar permisos usando UGO para los secrets.<details id="37d92e76-6b9d-80f2-8cdd-c401991e5f0c" open="" class="toggle" dir="auto"><summary>Punto 1</summary><div class="indented"><p id="37d92e76-6b9d-8080-bb43-dc9e09ce3b47" class="" dir="auto">Los Docker Secrets permiten manejar información sensible de forma más segura que las variables de entorno. En lugar de exponerse como variables visibles para procesos y herramientas de inspección, los secretos se montan como archivos accesibles únicamente por los servicios autorizados, reduciendo el riesgo de filtración accidental.</p><p id="37d92e76-6b9d-8073-a819-f71303fd6d8c" class="" dir="auto">Los secrets de Docker Compose son principalmente una forma de montar archivos con información sensible dentro de los containers. En cambio, Docker Swarm incorpora una infraestructura completa de gestión de secretos, incluyendo almacenamiento centralizado, distribución segura y cifrado. Por ello, los secrets de Swarm ofrecen un nivel de seguridad y administración superior para entornos productivos y distribuidos.</p></div></details><details id="37d92e76-6b9d-8014-a893-ef6014a32605" open="" class="toggle" dir="auto"><summary>Punto 2 y 3</summary><div class="indented"><h1 id="37d92e76-6b9d-80e2-940b-dd393bb9e99d" class="" dir="auto">2. Verifique el archivo docker-compose.yaml</h1><p id="37d92e76-6b9d-805c-8f4d-ca78a8d12f51" class="" dir="auto">Abrí el archivo:</p><pre id="37d92e76-6b9d-808a-855a-db7c3ae6363b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cd ~/codigo-para-practicas/practica5/secrets
+cat docker-compose.yaml</code></pre><p id="37d92e76-6b9d-805f-aed0-f33c0468d6b0" class="" dir="auto">Deberías encontrar dos servicios:</p><ul id="37d92e76-6b9d-8092-89b7-cf6f14450067" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>vulnerable-insecure</code></li></ul><ul id="37d92e76-6b9d-8079-885f-dc2652db3de8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>vulnerable-secure</code></li></ul><p id="37d92e76-6b9d-80d8-b662-d4917d1f993e" class="" dir="auto">El primero probablemente use:</p><pre id="37d92e76-6b9d-8005-8f02-f043744b241d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">environment:
+  DB_PASSWORD: ...
+  API_KEY: ...</code></pre><p id="37d92e76-6b9d-80ed-add1-d465879aedcd" class="" dir="auto">y el segundo algo similar a:</p><pre id="37d92e76-6b9d-80ce-8b6f-ddb26e94f35e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">secrets:
+  - db_password
+  - api_key</code></pre><p id="37d92e76-6b9d-80d9-bf02-e34be2dd52c9" class="" dir="auto">La idea es comparar ambos enfoques.</p><hr id="37d92e76-6b9d-8034-8ae4-c953c12be17f" dir="auto"/><h1 id="37d92e76-6b9d-80e1-a35e-f48aac7c5784" class="" dir="auto">3. Levantar los servicios</h1><pre id="37d92e76-6b9d-80ba-b9b2-fddf6722edce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose up--build</code></pre><p id="37d92e76-6b9d-80ae-8b26-c28fc41b6e9f" class="" dir="auto">o en segundo plano:</p><pre id="37d92e76-6b9d-80b9-8d39-e324e5663eb8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose up--build-d</code></pre><p id="37d92e76-6b9d-80aa-bb89-e086b1f2cf0a" class="" dir="auto">Verificá:</p><pre id="37d92e76-6b9d-8015-93f5-d400ff61ac43" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps</code></pre><p id="37d92e76-6b9d-8062-b8d7-ef63fc816265" class="" dir="auto">Deberías ver ambos containers corriendo.</p><hr id="37d92e76-6b9d-802f-a04a-f2df5c8320a2" dir="auto"/><h1 id="37d92e76-6b9d-80b5-967e-dece4af04741" class="" dir="auto">3.a vulnerable-insecure</h1><p id="37d92e76-6b9d-803e-bc5a-f833541f4af2" class="" dir="auto">Entrá al container:</p><pre id="37d92e76-6b9d-8006-9cbc-deda36c0d7fd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker exec-it vulnerable-insecure /bin/bash</code></pre><hr id="37d92e76-6b9d-802e-bb10-ef9c4e7541f7" dir="auto"/><h2 id="37d92e76-6b9d-80c7-ab85-e40e9bf217ef" class="" dir="auto">i. Ejecutar env</h2><pre id="37d92e76-6b9d-807f-8f2d-e33633127574" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">env</code></pre><p id="37d92e76-6b9d-80e6-8b07-ff6b8c9c43b3" class="" dir="auto">Buscá variables parecidas a:</p><pre id="37d92e76-6b9d-80e1-aa27-e04383c04560" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DB_PASSWORD=...
+API_KEY=...</code></pre><h3 id="37d92e76-6b9d-80ac-8a05-eeae6c58d7ab" class="" dir="auto">¿Qué deberías observar?</h3><p id="37d92e76-6b9d-80ed-bf41-d259d70a8195" class="" dir="auto">Los secretos aparecen directamente en la salida.</p><p id="37d92e76-6b9d-80a5-baf8-f3dd0adb0ed4" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-8007-b6b3-f330fd735c12" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DB_PASSWORD=supersecret
+API_KEY=123456789</code></pre><hr id="37d92e76-6b9d-80ad-a2e5-fe87de356a78" dir="auto"/><h3 id="37d92e76-6b9d-8085-8a90-e897abb1a69a" class="" dir="auto">Respuesta</h3><blockquote id="37d92e76-6b9d-80f3-8747-c48af5bd21bb" class="" dir="auto">Sí. Los passwords y API keys son visibles mediante el comando <code>env</code> porque fueron configurados como variables de entorno.</blockquote><hr id="37d92e76-6b9d-8016-8637-f7b58b4b9d76" dir="auto"/><h2 id="37d92e76-6b9d-802c-a72a-d2b4dda0b7b0" class="" dir="auto">ii. ¿Qué procesos pueden ver esas variables?</h2><p id="37d92e76-6b9d-809c-aae8-fdd86c5e4945" class="" dir="auto">En Linux, las variables de entorno forman parte del proceso.</p><p id="37d92e76-6b9d-8094-850e-d5612389ef4b" class="" dir="auto">Por lo tanto:</p><ul id="37d92e76-6b9d-8094-8ab2-c51fb8836970" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el proceso principal puede verlas;</li></ul><ul id="37d92e76-6b9d-80a1-bbee-c6cbe4fb3757" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cualquier proceso hijo puede verlas;</li></ul><ul id="37d92e76-6b9d-8041-ace9-e28b00464b6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos con privilegios suficientes (por ejemplo root) también pueden inspeccionarlas.</li></ul><h3 id="37d92e76-6b9d-8003-b200-e46505f9f1cc" class="" dir="auto">Respuesta</h3><blockquote id="37d92e76-6b9d-803a-acff-f0a2627540e4" class="" dir="auto">Las variables de entorno son visibles para el proceso que las recibe, sus procesos hijos y para procesos privilegiados que puedan inspeccionar el estado de otros procesos.</blockquote><hr id="37d92e76-6b9d-8017-844a-d061ba717aaf" dir="auto"/><h1 id="37d92e76-6b9d-8050-9020-e42db6fec683" class="" dir="auto">3.b vulnerable-secure</h1><p id="37d92e76-6b9d-8058-8f31-ff7237f666b6" class="" dir="auto">Entrá:</p><pre id="37d92e76-6b9d-8004-8b98-efe614883946" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker exec-it vulnerable-secure /bin/bash</code></pre><hr id="37d92e76-6b9d-80df-84b5-d1c07adb0705" dir="auto"/><h2 id="37d92e76-6b9d-8057-b25d-ce4732e3b7f5" class="" dir="auto">i. Ejecutar env</h2><pre id="37d92e76-6b9d-80e6-a71f-c5bea757546a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">env</code></pre><h3 id="37d92e76-6b9d-80ca-a91a-d2ce5a78399c" class="" dir="auto">¿Qué debería ocurrir?</h3><p id="37d92e76-6b9d-80e4-aa92-c5d4666a713b" class="" dir="auto">Ahora NO deberían aparecer:</p><pre id="37d92e76-6b9d-804d-b152-e65462fce845" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DB_PASSWORD
+API_KEY</code></pre><p id="37d92e76-6b9d-809e-9ddb-e91353e431ac" class="" dir="auto">porque se están entregando como Docker Secrets.</p><hr id="37d92e76-6b9d-807b-a056-fcb3c3dc1536" dir="auto"/><h3 id="37d92e76-6b9d-80b2-b6e5-f1094475dd79" class="" dir="auto">Respuesta</h3><blockquote id="37d92e76-6b9d-80b1-a9e5-c60feb1b4c72" class="" dir="auto">Los secretos no aparecen en la salida de <code>env</code> porque no se almacenan como variables de entorno.</blockquote><hr id="37d92e76-6b9d-80c1-926e-c74b1ca53a1c" dir="auto"/><h2 id="37d92e76-6b9d-803c-a767-c58d207e21bf" class="" dir="auto">ii. Ejecutar mount</h2><pre id="37d92e76-6b9d-80e6-8123-dddf6df01e9c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">mount |grep secret</code></pre><p id="37d92e76-6b9d-808f-8b1e-ea7c5737a473" class="" dir="auto">o simplemente:</p><pre id="37d92e76-6b9d-8005-9e51-edf6097b6dc5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">mount</code></pre><p id="37d92e76-6b9d-809f-84dc-ef81fbce893a" class="" dir="auto">Buscá algo parecido a:</p><pre id="37d92e76-6b9d-8025-81de-c78c6c2c5987" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/run/secrets</code></pre><p id="37d92e76-6b9d-80ce-9a65-dd371a19ad2b" class="" dir="auto">o</p><pre id="37d92e76-6b9d-8083-8db9-ecbd4aca1635" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/run/secrets/db_password</code></pre><p id="37d92e76-6b9d-8094-903d-f002df559d91" class="" dir="auto">También podés listar:</p><pre id="37d92e76-6b9d-808d-bddf-d4e9bd311738" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls-l /run/secrets</code></pre><hr id="37d92e76-6b9d-8093-8ef1-f70eb5b5902b" dir="auto"/><h3 id="37d92e76-6b9d-800b-8622-da40ac28ccfd" class="" dir="auto">Respuesta</h3><blockquote id="37d92e76-6b9d-80e9-908d-c6495778ec39" class="" dir="auto">Los secrets se encuentran montados dentro del container en el directorio <code>/run/secrets</code>.</blockquote><hr id="37d92e76-6b9d-808f-aeea-fb602957cf10" dir="auto"/><h2 id="37d92e76-6b9d-803c-aafd-eaa8437031a2" class="" dir="auto">iii. Verificar permisos</h2><p id="37d92e76-6b9d-802d-98cc-e606e57f1f8e" class="" dir="auto">Ejecutá:</p><pre id="37d92e76-6b9d-80d8-bc97-e17e126440c7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls-la /run/secrets</code></pre><p id="37d92e76-6b9d-80fc-9234-efe08481ba14" class="" dir="auto">y también:</p><pre id="37d92e76-6b9d-8013-b088-f0c00b98ec59" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">stat /run/secrets/*</code></pre><p id="37d92e76-6b9d-8044-86c8-ecce19d36bfb" class="" dir="auto">Probablemente veas algo parecido a:</p><pre id="37d92e76-6b9d-8024-bbbb-f55bad87282b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">-r--r--r-- 1 root root ...</code></pre><p id="37d92e76-6b9d-80a6-b8b4-ece9296c7a93" class="" dir="auto">o</p><pre id="37d92e76-6b9d-806b-83de-ff63d652106c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">-r-------- 1 root root ...</code></pre><hr id="37d92e76-6b9d-80ab-878a-f507268ca2da" dir="auto"/><h3 id="37d92e76-6b9d-80e6-af10-d0791ea92e4f" class="" dir="auto">¿Qué procesos pueden leerlos?</h3><p id="37d92e76-6b9d-802f-af92-de95641321cc" class="" dir="auto">Depende de los permisos que te muestre.</p><h3 id="37d92e76-6b9d-80c1-abc6-fed78d5e2f7b" class="" dir="auto">Si ves:</h3><pre id="37d92e76-6b9d-803c-a38a-d43ffa76695b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">-r--r--r--</code></pre><p id="37d92e76-6b9d-8090-9f33-fc517dfb377d" class="" dir="auto">Respuesta:</p><blockquote id="37d92e76-6b9d-80f8-b309-dc682ccc0471" class="" dir="auto">Todos los procesos que tengan acceso al filesystem del container pueden leerlos.</blockquote><h3 id="37d92e76-6b9d-80da-b663-f2ce179e074c" class="" dir="auto">Si ves:</h3><pre id="37d92e76-6b9d-8097-9162-c67ac7c406d3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">-r--------</code></pre><p id="37d92e76-6b9d-8068-8173-dc5d906daf33" class="" dir="auto">Respuesta:</p><blockquote id="37d92e76-6b9d-8012-8014-cba9b8634a41" class="" dir="auto">Sólo procesos ejecutados como root pueden leerlos.</blockquote><hr id="37d92e76-6b9d-805f-8161-ecc290e17065" dir="auto"/><h1 id="37d92e76-6b9d-80a6-98f7-fd6687de7af8" class="" dir="auto">iv. Permisos UGO en secrets</h1><p id="37d92e76-6b9d-800a-90be-f6a56bdf1e21" class="" dir="auto">Docker Compose permite configurar:</p><pre id="37d92e76-6b9d-80b6-844b-e3a229575ab0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">services:
+  app:
+    secrets:
+      - source: db_password
+        target: db_password
+        uid:&quot;1000&quot;
+        gid:&quot;1000&quot;
+        mode: 0440</code></pre><p id="37d92e76-6b9d-805d-a37f-c007b3461ab3" class="" dir="auto">Parámetros:</p><table id="37d92e76-6b9d-80cb-b17c-cb588612d48a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37d92e76-6b9d-80ec-989a-ebbfd600d1c7" dir="ltr"><th id="Z&lt;si" class="simple-table-header-color simple-table-header">Campo</th><th id="QYHm" class="simple-table-header-color simple-table-header">Significado</th></tr></thead><tbody><tr id="37d92e76-6b9d-801e-99e9-c9d8e1b2a9e2" dir="ltr"><td id="Z&lt;si" class="">uid</td><td id="QYHm" class="">dueño</td></tr><tr id="37d92e76-6b9d-8097-9d1b-c3027c57e467" dir="ltr"><td id="Z&lt;si" class="">gid</td><td id="QYHm" class="">grupo</td></tr><tr id="37d92e76-6b9d-809a-948a-fd9bd89c6e8f" dir="ltr"><td id="Z&lt;si" class="">mode</td><td id="QYHm" class="">permisos UNIX</td></tr></tbody></table><p id="37d92e76-6b9d-8025-8f7a-d454b30365df" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-809c-aa2a-e7e34ecca8bb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">mode: 0400</code></pre><p id="37d92e76-6b9d-80c5-9f20-ce8984f872c5" class="" dir="auto">equivale a:</p><pre id="37d92e76-6b9d-80f1-8bf6-e2c96f64635e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">r--------</code></pre><p id="37d92e76-6b9d-80ae-b2d3-e71438575352" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-80c6-8998-d6580b9b7d5d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">mode: 0440</code></pre><p id="37d92e76-6b9d-80d7-9767-d140ca795510" class="" dir="auto">equivale a:</p><pre id="37d92e76-6b9d-80d8-ab8d-faa46589f4a8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">r--r-----</code></pre></div></details><p id="37d92e76-6b9d-8039-afb4-dfab95ec8afa" class="" dir="auto">
+</p></li></ol></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,859 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 4B</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="36592e76-6b9d-806f-b78d-fc3cadbad04b" class="page sans"><header><h1 class="page-title" dir="auto">Practica 4B</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><ol type="1" id="36592e76-6b9d-803d-826b-d172185cc1ca" class="numbered-list" start="1" dir="auto"><li>Utilizando sus palabras, describa qué es Docker y enumere al menos dos beneficios<br/>que encuentre para el concepto de contenedores.</li></ol><ol type="1" id="36592e76-6b9d-80c8-8fbb-eec904e3ac3b" class="numbered-list" start="2" dir="auto"><li>¿Qué es una imagen? ¿Y un contenedor? ¿Cuál es la principal diferencia entre<br/>ambos?</li></ol><ol type="1" id="36592e76-6b9d-80dd-9a44-ccbd0fd58d77" class="numbered-list" start="3" dir="auto"><li>¿Qué es Union Filesystem? ¿Cómo lo utiliza Docker?</li></ol><ol type="1" id="36592e76-6b9d-8011-a9ef-d44cd5f1a1c8" class="numbered-list" start="4" dir="auto"><li>¿Qué rango de direcciones IP utilizan los contenedores cuando se crean? ¿De dónde<br/>la obtiene?</li></ol><ol type="1" id="36592e76-6b9d-8051-b1db-de622f2105d8" class="numbered-list" start="5" dir="auto"><li>¿De qué manera puede lograrse que las datos sean persistentes en Docker? ¿Qué dos<br/>maneras hay de hacerlo? ¿Cuáles son las diferencias entre ellas?</li></ol><details id="36592e76-6b9d-80c5-8660-f4febeff53a6" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h1 id="36592e76-6b9d-80f2-8011-e3afe5546cb3" class="" dir="auto">1. ¿Qué es Docker? ¿Qué beneficios tienen los contenedores?</h1><p id="36592e76-6b9d-8024-bf81-cfd664699ce6" class="" dir="auto">Docker es una plataforma que permite crear, distribuir y ejecutar aplicaciones dentro de contenedores.</p><p id="36592e76-6b9d-80d9-81c3-fd88a307514b" class="" dir="auto">Un contenedor es un entorno aislado que incluye:</p><ul id="36592e76-6b9d-80a0-9749-ea6ab479170c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">la aplicación</li></ul><ul id="36592e76-6b9d-80ab-ad02-c66368b5717a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">librerías</li></ul><ul id="36592e76-6b9d-80dd-9c59-eba185a18147" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dependencias</li></ul><ul id="36592e76-6b9d-80b8-a524-faf3d361dede" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuración necesaria para ejecutarla</li></ul><p id="36592e76-6b9d-8070-81f1-db73c3033c74" class="" dir="auto">Todo esto compartiendo el mismo kernel del sistema operativo anfitrión.</p><hr id="36592e76-6b9d-808e-b702-de6f20f50652" dir="auto"/><h2 id="36592e76-6b9d-80d5-bbf7-dc1e338d2506" class="" dir="auto">✅ Beneficios de los contenedores</h2><h3 id="36592e76-6b9d-806f-a1ed-d8f513b069e1" class="" dir="auto">1. Portabilidad</h3><p id="36592e76-6b9d-80c2-982d-d96376aaae89" class="" dir="auto">Una aplicación puede ejecutarse de la misma manera en cualquier máquina que tenga Docker instalado.</p><p id="36592e76-6b9d-8083-a8e1-d90976842879" class="" dir="auto">Ejemplo:</p><ul id="36592e76-6b9d-8001-a9d1-c0b6929882cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">funciona igual en la PC del desarrollador</li></ul><ul id="36592e76-6b9d-8007-87be-e0879a62d744" class="bulleted-list" dir="auto"><li style="list-style-type:disc">en testing</li></ul><ul id="36592e76-6b9d-8077-b863-f1839c97c5ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">en producción</li></ul><hr id="36592e76-6b9d-8065-bf60-cbae15a10f36" dir="auto"/><h3 id="36592e76-6b9d-8096-af9f-feb080f20fc8" class="" dir="auto">2. Aislamiento</h3><p id="36592e76-6b9d-803d-8356-e0c3ce8a0ad0" class="" dir="auto">Cada contenedor tiene:</p><ul id="36592e76-6b9d-801b-a279-db8d74c5ff03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos aislados</li></ul><ul id="36592e76-6b9d-80a6-89a8-c2799de747a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">red aislada</li></ul><ul id="36592e76-6b9d-80a6-ade4-cc20bb94f5d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">filesystem independiente</li></ul><p id="36592e76-6b9d-80bc-a1f6-f71c691792c4" class="" dir="auto">gracias a mecanismos del kernel como:</p><ul id="36592e76-6b9d-80ea-aedb-e47cc14ed12e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">namespaces</li></ul><ul id="36592e76-6b9d-8056-8b23-de38f037e08a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cgroups</li></ul><hr id="36592e76-6b9d-807f-9db3-c57e5d765aa6" dir="auto"/><h3 id="36592e76-6b9d-80e0-b570-ddfa1fcdf408" class="" dir="auto">3. Menor consumo de recursos</h3><p id="36592e76-6b9d-809a-bfe5-fe7a00023ddc" class="" dir="auto">Los contenedores comparten el kernel del host, por lo que consumen menos memoria y espacio que una máquina virtual.</p><hr id="36592e76-6b9d-8037-a1ec-cd0ab2e9f8ee" dir="auto"/><h3 id="36592e76-6b9d-8004-9320-c4b3d88b738a" class="" dir="auto">4. Facilidad de despliegue</h3><p id="36592e76-6b9d-8009-ba86-e1555030c374" class="" dir="auto">Docker permite desplegar aplicaciones rápidamente usando imágenes ya preparadas.</p><hr id="36592e76-6b9d-80f3-8b49-dbc8ee956ff3" dir="auto"/><h1 id="36592e76-6b9d-80f7-b5f4-f2cc79077dd2" class="" dir="auto">2. ¿Qué es una imagen? ¿Y un contenedor? ¿Cuál es la diferencia?</h1><h2 id="36592e76-6b9d-802a-8731-fc0360a2eb48" class="" dir="auto">✅ Imagen</h2><p id="36592e76-6b9d-80d8-8ae3-c0e7fcc534f4" class="" dir="auto">Una imagen Docker es una plantilla inmutable que contiene:</p><ul id="36592e76-6b9d-807b-898f-cff4cd555407" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sistema base</li></ul><ul id="36592e76-6b9d-8003-bc24-fd4bec443d8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aplicación</li></ul><ul id="36592e76-6b9d-80f2-8b45-daa9d7059e5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dependencias</li></ul><ul id="36592e76-6b9d-8095-b724-e06920e731a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuración</li></ul><p id="36592e76-6b9d-8042-94f7-cbbc39b81a3c" class="" dir="auto">Las imágenes son de solo lectura (read-only).</p><p id="36592e76-6b9d-802f-a31d-f37e3c587e08" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36592e76-6b9d-8086-9357-f4a1eb2c9a58" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker pull ubuntu</code></pre><p id="36592e76-6b9d-8054-a3bd-edcc2ef6a109" class="" dir="auto">descarga una imagen de Ubuntu.</p><hr id="36592e76-6b9d-8031-9828-dc6f84e976df" dir="auto"/><h2 id="36592e76-6b9d-8003-a319-dbe5b35f7738" class="" dir="auto">✅ Contenedor</h2><p id="36592e76-6b9d-8071-9c05-e40a8fef1f3f" class="" dir="auto">Un contenedor es una instancia en ejecución de una imagen.</p><p id="36592e76-6b9d-809c-9ae2-d3e98cdc0b1c" class="" dir="auto">Cuando Docker ejecuta una imagen:</p><pre id="36592e76-6b9d-80f0-9615-c4a048c93901" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker run ubuntu</code></pre><p id="36592e76-6b9d-8089-9896-cb75de856b02" class="" dir="auto">crea un contenedor.</p><hr id="36592e76-6b9d-8060-8041-fbbe9bf73105" dir="auto"/><h2 id="36592e76-6b9d-805f-98d7-c4b3670bc536" class="" dir="auto">✅ Diferencia principal</h2><table id="36592e76-6b9d-8039-8148-daa7f6da2404" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36592e76-6b9d-8032-aa03-f74c3560b5d2" dir="ltr"><th id="[vXE" class="simple-table-header-color simple-table-header">Imagen</th><th id="mGxa" class="simple-table-header-color simple-table-header">Contenedor</th></tr></thead><tbody><tr id="36592e76-6b9d-80a9-ae58-f07ef29c8f42" dir="ltr"><td id="[vXE" class="">Plantilla estática</td><td id="mGxa" class="">Instancia en ejecución</td></tr><tr id="36592e76-6b9d-8038-83bf-cca5c768d53d" dir="ltr"><td id="[vXE" class="">Solo lectura</td><td id="mGxa" class="">Tiene capa de escritura</td></tr><tr id="36592e76-6b9d-8026-b5d7-c08a16864dd3" dir="ltr"><td id="[vXE" class="">No se ejecuta</td><td id="mGxa" class="">Ejecuta procesos</td></tr></tbody></table><hr id="36592e76-6b9d-80b8-8fe1-d5b044453eea" dir="auto"/><h1 id="36592e76-6b9d-8008-bd05-c8365241ab00" class="" dir="auto">3. ¿Qué es Union Filesystem? ¿Cómo lo utiliza Docker?</h1><p id="36592e76-6b9d-8000-b6f6-e98db78fe8bf" class="" dir="auto">Un UnionFS es un tipo de sistema de archivos que permite combinar múltiples directorios o capas en una sola vista lógica.</p><hr id="36592e76-6b9d-8055-a65c-ecc3ab730931" dir="auto"/><h2 id="36592e76-6b9d-80c8-ad2a-e4fb564d056a" class="" dir="auto">✅ ¿Cómo lo usa Docker?</h2><p id="36592e76-6b9d-809c-a51b-f00a17966476" class="" dir="auto">Docker construye las imágenes utilizando capas.</p><p id="36592e76-6b9d-8077-a43a-d4c55e8e8ed1" class="" dir="auto">Cada instrucción de un <code>Dockerfile</code> genera una nueva capa.</p><p id="36592e76-6b9d-8063-a2f7-e9dda6a96069" class="" dir="auto">Por ejemplo:</p><pre id="36592e76-6b9d-80d1-b684-e8382dd93aa9" class="code code-wrap" data-notion-code-syntax="docker"><code class="language-docker" style="white-space:pre-wrap;word-break:break-all">FROM ubuntu
+RUN apt update
+RUN apt install nginx</code></pre><p id="36592e76-6b9d-80d6-aa56-f052447aff22" class="" dir="auto">genera varias capas.</p><hr id="36592e76-6b9d-80c0-978f-cd8b27128432" dir="auto"/><h2 id="36592e76-6b9d-803b-884f-cd962e167eed" class="" dir="auto">✅ Funcionamiento</h2><p id="36592e76-6b9d-8019-97ad-eeda7948eab7" class="" dir="auto">Docker utiliza Union Filesystem para:</p><ul id="36592e76-6b9d-802d-bbc7-cc9b2b5bf37e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">reutilizar capas</li></ul><ul id="36592e76-6b9d-8051-89e3-cbf1bbaef02a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ahorrar espacio</li></ul><ul id="36592e76-6b9d-806f-90a3-fc703602470f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acelerar descargas</li></ul><ul id="36592e76-6b9d-809c-b102-f8e790bbd57f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compartir archivos entre imágenes</li></ul><hr id="36592e76-6b9d-8016-91f6-f3ab197bfb6d" dir="auto"/><h2 id="36592e76-6b9d-80e4-a595-dd4adb56394b" class="" dir="auto">✅ Capas en Docker</h2><ul id="36592e76-6b9d-803b-9533-ce88e0d64fb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">capas inferiores → solo lectura</li></ul><ul id="36592e76-6b9d-8056-b2a8-ddf53f890294" class="bulleted-list" dir="auto"><li style="list-style-type:disc">capa superior → escritura del contenedor</li></ul><p id="36592e76-6b9d-8084-8687-feb3ff95f4d2" class="" dir="auto">Cuando un contenedor modifica un archivo:</p><ul id="36592e76-6b9d-8062-ad2e-e7a4e419ba1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Docker no cambia la imagen original</li></ul><ul id="36592e76-6b9d-8061-b106-e47bf23891c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea cambios en la capa RW del contenedor</li></ul><hr id="36592e76-6b9d-8029-a74d-d881aca83f23" dir="auto"/><h1 id="36592e76-6b9d-807a-bfb3-eee3921e3676" class="" dir="auto">4. ¿Qué rango de direcciones IP utilizan los contenedores? ¿De dónde se obtiene?</h1><p id="36592e76-6b9d-8015-ba0d-d1592c461747" class="" dir="auto">Por defecto, Docker crea una red virtual llamada:</p><pre id="36592e76-6b9d-80f9-ac70-ecdeff14bdab" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">bridge</code></pre><p id="36592e76-6b9d-80d6-b6cb-fe465c6a8a00" class="" dir="auto">Los contenedores suelen recibir direcciones privadas del rango:</p><pre id="36592e76-6b9d-8049-b22a-dd8904f1ba2d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">172.17.0.0/16</code></pre><p id="36592e76-6b9d-80a9-8a0a-dd1c343e450a" class="" dir="auto">Por ejemplo:</p><pre id="36592e76-6b9d-806e-8020-f236377cb110" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">172.17.0.2
+172.17.0.3</code></pre><hr id="36592e76-6b9d-80e6-93aa-f73139ba6b17" dir="auto"/><h2 id="36592e76-6b9d-807d-a9b7-fa7a3d6206de" class="" dir="auto">✅ ¿De dónde obtiene esas IP?</h2><p id="36592e76-6b9d-80c2-b11f-d211d1d26586" class="" dir="auto">Docker crea automáticamente:</p><ul id="36592e76-6b9d-802a-b1fd-ebcc53dc6a8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una interfaz bridge virtual (<code>docker0</code>)</li></ul><ul id="36592e76-6b9d-805f-8154-d90fd9e1d378" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un servidor DHCP interno</li></ul><p id="36592e76-6b9d-80de-9812-dd13773e74c7" class="" dir="auto">que asigna IPs a los contenedores.</p><hr id="36592e76-6b9d-80f9-bd7f-dee9e0539c6a" dir="auto"/><h1 id="36592e76-6b9d-80ec-9ed7-cb448d9eb8d1" class="" dir="auto">5. ¿Cómo lograr persistencia de datos en Docker?</h1><p id="36592e76-6b9d-8085-8ffa-d28df98e8158" class="" dir="auto">Por defecto, los datos dentro de un contenedor se pierden al eliminarlo.</p><p id="36592e76-6b9d-8024-a64b-d60f7e54f53d" class="" dir="auto">Para mantener datos persistentes existen dos mecanismos principales:</p><hr id="36592e76-6b9d-8035-9b97-ddf6d33a9b32" dir="auto"/><h1 id="36592e76-6b9d-8048-a406-dff8fba1b8e2" class="" dir="auto">✅ 1. Volumes</h1><p id="36592e76-6b9d-80e9-a6f9-e34db614e089" class="" dir="auto">Docker administra el almacenamiento.</p><p id="36592e76-6b9d-804d-bbb0-dc0e68854197" class="" dir="auto">Ejemplo:</p><pre id="36592e76-6b9d-80c0-9f18-d04926b0790d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker volume create datos
+docker run -v datos:/var/lib/mysql mysql</code></pre><hr id="36592e76-6b9d-80a5-aa18-f2fcd5d25344" dir="auto"/><h2 id="36592e76-6b9d-80cd-8ca9-fbf35037bde8" class="" dir="auto">Características</h2><ul id="36592e76-6b9d-8087-a1d1-f5caa99738a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrados por Docker</li></ul><ul id="36592e76-6b9d-8070-96b0-c54585340cda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más seguros</li></ul><ul id="36592e76-6b9d-8017-ad1b-e474e03a0500" class="bulleted-list" dir="auto"><li style="list-style-type:disc">fáciles de respaldar</li></ul><ul id="36592e76-6b9d-80d6-a085-ccb57bfe9a69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">recomendados para producción</li></ul><hr id="36592e76-6b9d-80b1-a7dd-f24377ac9cdc" dir="auto"/><h1 id="36592e76-6b9d-8038-9df0-e9ac9c6f3556" class="" dir="auto">✅ 2. Bind mounts</h1><p id="36592e76-6b9d-80f5-9128-e6c2c6980a29" class="" dir="auto">Se monta un directorio real del host dentro del contenedor.</p><p id="36592e76-6b9d-803a-93be-c7b400e4d93e" class="" dir="auto">Ejemplo:</p><pre id="36592e76-6b9d-800c-ad7f-e4522e3cd071" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker run -v /home/so/data:/datos ubuntu</code></pre><hr id="36592e76-6b9d-80fa-9790-ce45d5bb4c14" dir="auto"/><h2 id="36592e76-6b9d-8024-9ba4-d29e9388c7bd" class="" dir="auto">Características</h2><ul id="36592e76-6b9d-80d2-90b1-f1363667489a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceso directo al filesystem del host</li></ul><ul id="36592e76-6b9d-80c3-b529-e62530cc09c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">útiles para desarrollo</li></ul><ul id="36592e76-6b9d-8083-ad6e-d9751500588a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permiten editar archivos desde el host</li></ul><hr id="36592e76-6b9d-803d-b02d-fd1389975355" dir="auto"/><h1 id="36592e76-6b9d-804e-bade-f728509f7061" class="" dir="auto">✅ Diferencias</h1><table id="36592e76-6b9d-80c9-92de-f975851ca566" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36592e76-6b9d-8076-8673-ef991377f10a" dir="ltr"><th id="PHU]" class="simple-table-header-color simple-table-header">Volumes</th><th id="DD~r" class="simple-table-header-color simple-table-header">Bind mounts</th></tr></thead><tbody><tr id="36592e76-6b9d-806a-8c46-e56710b44533" dir="ltr"><td id="PHU]" class="">Administrados por Docker</td><td id="DD~r" class="">Administrados por el host</td></tr><tr id="36592e76-6b9d-8044-ac05-f44b080159f4" dir="ltr"><td id="PHU]" class="">Más portables</td><td id="DD~r" class="">Dependientes de rutas locales</td></tr><tr id="36592e76-6b9d-8045-a4dc-ed0f00096182" dir="ltr"><td id="PHU]" class="">Recomendados para producción</td><td id="DD~r" class="">Muy usados en desarrollo</td></tr><tr id="36592e76-6b9d-804a-8703-d2a7f488c9ca" dir="ltr"><td id="PHU]" class="">Guardados en <code>/var/lib/docker/volumes</code></td><td id="DD~r" class="">Usan cualquier carpeta del host</td></tr></tbody></table></div></details><h2 id="36592e76-6b9d-80f0-9c6d-d5e761b3fec8" class="" dir="auto">Taller</h2><p id="36692e76-6b9d-8060-be2f-e7b91dd1a9ed" class="" dir="auto">Ejercicio 4. Usando las herramientas (comandos) provistas por Docker realice las siguientes tareas:<br/>a. Obtener una imagen de la última versión de Ubuntu disponible. ¿Cuál es el tamaño en disco de la imagen obtenida? ¿Ya puede ser considerada un contenedor? ¿Qué significa lo siguiente: Using default tag: latest?<br/>b. De la imagen obtenida en el punto anterior iniciar un contenedor que simplemente ejecute el comando ls -l.<br/>c. ¿Qué sucede si ejecuta el comando docker [container] run ubuntu /bin/bash1? ¿Puede utilizar la shell Bash del contenedor?<br/>i. Modifique el comando utilizado para que el contenedor se inicie con una terminal interactiva y ejecutarlo. ¿Ahora puede utilizar la shell Bash del contenedor? ¿Por qué?<br/>ii. ¿Cuál es el PID del proceso bash en el contenedor? ¿Y fuera de éste?<br/>iii. Ejecutar el comando lsns. ¿Qué puede decir de los namespace?<br/>iv. Dentro del contenedor cree un archivo con nombre<br/>sistemas-operativos en el directorio raíz del filesystem y luego salga del contenedor (finalice la sesión de Bash utilizando las teclas Ctrl + D o el comando exit).<br/>v. Corrobore si el archivo creado existe en el directorio raíz del sistema operativo anfitrión (host). ¿Existe? ¿Por qué?<br/>d. Vuelva a iniciar el contenedor anterior utilizando el mismo comando (con una terminal interactiva). ¿Existe el archivo creado en el contenedor? ¿Por qué?<br/>e. Obtenga el identificador del contenedor (container_id) donde se creó el archivo y utilícelo para iniciar con el comando docker start -ia container_id el contenedor en el cual se creó el archivo.<br/>i. ¿Cómo obtuvo el container_id para para este comando?<br/>ii. Chequee nuevamente si el archivo creado anteriormente existe. ¿Cuál es el resultado en este caso? ¿Puede encontrar el archivo creado?<br/>f. ¿Cuántos contenedores están actualmente en ejecución? ¿En qué estado se encuentra cada uno de los que se han ejecutado hasta el momento?<br/>g. Elimine todos los contenedores creados hasta el momento. Indique el o los comandos utilizados.</p><details id="36692e76-6b9d-802f-a472-c327ee7c5eff" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h3 id="36692e76-6b9d-80c9-bf41-e8ee38056068" class="" dir="auto">a)</h3><p id="36692e76-6b9d-80f0-ba53-e7cad64b4580" class="" dir="auto">El tamaño en disco de la imagen obtenida es de 160MB. Se descargó la imagen con <code>docker pull ubuntu</code>.<br/>Una imagen no es un contenedor; es una plantilla inmutable. Un contenedor es una instancia en ejecución creada a partir de una imagen.<code>Using default tag: latest </code>indica que Docker usa automáticamente la versión etiquetada como <code>latest</code> al no especificar un tag.</p><h3 id="36692e76-6b9d-8064-bc39-d6a498e98897" class="" dir="auto">b_</h3><p id="36692e76-6b9d-80fe-b96b-f1b98d23743f" class="" dir="auto"> docker run ubuntuls-l<br/>¿Qué hace?</p><ul id="36692e76-6b9d-80a9-b1e5-d1d1f0b850e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>docker run</code> → crea e inicia un contenedor</li></ul><ul id="36692e76-6b9d-800c-9da7-f7fafdc74080" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>ubuntu</code> → imagen usada</li></ul><ul id="36692e76-6b9d-80d9-af4d-e86a0966c667" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>ls -l</code> → comando ejecutado dentro del contenedor</li></ul><p id="36692e76-6b9d-8040-98b4-cd86f54b37fb" class="" dir="auto">El contenedor:</p><ol type="1" id="36692e76-6b9d-8064-9ddc-e52a76fbaffa" class="numbered-list" start="1" dir="auto"><li>se crea</li></ol><ol type="1" id="36692e76-6b9d-8083-8c9c-fedad3ddcdb3" class="numbered-list" start="2" dir="auto"><li>ejecuta <code>ls -l</code></li></ol><ol type="1" id="36692e76-6b9d-800c-ac9f-ebf3a3f323d2" class="numbered-list" start="3" dir="auto"><li>muestra la salida</li></ol><ol type="1" id="36692e76-6b9d-80d1-865a-f5fc066c17d6" class="numbered-list" start="4" dir="auto"><li>termina automáticamente</li></ol><h3 id="36692e76-6b9d-803d-8c41-d7811e18c35a" class="" dir="auto">c_ </h3><p id="36692e76-6b9d-801b-8754-f8a1d5ce4ef4" class="" dir="auto">Si ejecutás:</p><pre id="36692e76-6b9d-8024-9807-e954dde54c68" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run ubuntu /bin/bash</code></pre><p id="36692e76-6b9d-80f5-a911-ff37f45ae2b3" class="" dir="auto">el contenedor inicia Bash, pero Bash termina inmediatamente y el contenedor se cierra.</p><hr id="36692e76-6b9d-808f-988c-e74caef0fcba" dir="auto"/><p id="36692e76-6b9d-8064-97db-e123391ee4c3" class="" dir="auto">¿Por qué sucede?</p><p id="36692e76-6b9d-80df-ad39-edabdd6110f6" class="" dir="auto">Porque Docker ejecuta el proceso indicado (<code>/bin/bash</code>) sin una terminal interactiva.</p><p id="36692e76-6b9d-8027-8014-cc7082f8af1f" class="" dir="auto">Como no tiene:</p><ul id="36692e76-6b9d-803c-b307-c09cbe01c31f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">entrada estándar interactiva</li></ul><ul id="36692e76-6b9d-802c-b303-f889cc980718" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pseudo-TTY</li></ul><p id="36692e76-6b9d-8037-a386-d1d0b4288bb7" class="" dir="auto">Bash no puede interactuar con el usuario y finaliza.</p><hr id="36692e76-6b9d-804c-98a7-e84fae5aa15b" dir="auto"/><p id="36692e76-6b9d-8089-a9e8-f5a96bca90a4" class="" dir="auto">¿Puede utilizarse la shell Bash del contenedor?</p><p id="36692e76-6b9d-803a-bf7f-fee4b3e94d7c" class="" dir="auto">No con ese comando solamente.</p><p id="36692e76-6b9d-801d-bd08-fc170b29ee77" class="" dir="auto">Para usar Bash interactivamente hay que ejecutar:</p><pre id="36692e76-6b9d-80d3-ba76-de2a3044ccbd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run-it ubuntu /bin/bash</code></pre><hr id="36692e76-6b9d-80aa-b5d8-f31f28c2c074" dir="auto"/><p id="36692e76-6b9d-8035-a171-cb184ecc4813" class="" dir="auto">Significado de las opciones</p><ul id="36692e76-6b9d-8091-8b1c-fd42857b7fa6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>i</code> → mantiene STDIN interactivo</li></ul><ul id="36692e76-6b9d-8077-ad99-e7b1e58bac80" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>t</code> → crea una pseudo terminal (TTY)</li></ul><hr id="36692e76-6b9d-8069-a4a5-ecf9d662a162" dir="auto"/><p id="36692e76-6b9d-80a0-a7a1-e02b5f9919c1" class="" dir="auto">Resultado</p><p id="36692e76-6b9d-80fe-851f-e40f31d99674" class="" dir="auto">Entrás dentro del contenedor y aparece algo como:</p><pre id="36692e76-6b9d-80af-a996-d7bec9890c06" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">root@&lt;id-contenedor&gt;:/#</code></pre><p id="36692e76-6b9d-8002-8078-d03e5cc3763e" class="" dir="auto">Desde ahí podés ejecutar comandos normalmente dentro del contenedor.</p><h3 id="36692e76-6b9d-80d1-b31f-c3538af3ab65" class="" dir="auto">i) Ejecutar con terminal interactiva</h3><p id="36692e76-6b9d-801c-b7ec-c643db05c048" class="" dir="auto">Ejecutá:</p><pre id="36692e76-6b9d-80f3-8014-f7a7cf6104a8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run-it ubuntu /bin/bash</code></pre><p id="36692e76-6b9d-8001-9a8d-f4feaedc191a" class="" dir="auto">Sí, ahora podés usar la shell Bash del contenedor.</p><p id="36692e76-6b9d-80b6-bb6d-feb8bf9f0c1a" class="" dir="auto">¿Por qué?</p><p id="36692e76-6b9d-80f9-a6e3-f67fe2abd494" class="" dir="auto">Porque:</p><ul id="36692e76-6b9d-8091-a249-cf2c7c0fe0ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>i</code> mantiene la entrada estándar interactiva</li></ul><ul id="36692e76-6b9d-800e-b51c-e0ac69da07cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>t</code> crea una pseudo terminal (TTY)</li></ul><p id="36692e76-6b9d-803a-81be-e46cc7f585eb" class="" dir="auto">Entonces Bash puede interactuar con el usuario y no finaliza automáticamente.</p><hr id="36692e76-6b9d-803f-8bbd-e836fce52899" dir="auto"/><h3 id="36692e76-6b9d-80e0-9b86-e7b6b67abc72" class="" dir="auto">ii) PID del bash</h3><p id="36692e76-6b9d-8074-9d59-c87572306839" class="" dir="auto">Dentro del contenedor:</p><pre id="36692e76-6b9d-80d3-a318-ed54a0447263" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">echo$$</code></pre><p id="36692e76-6b9d-807e-bf51-c258f642c659" class="" dir="auto">Probablemente muestre:</p><pre id="36692e76-6b9d-8057-9c42-d80a37c8b6d2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1</code></pre><p id="36692e76-6b9d-80da-b8bd-df2a24d58643" class="" dir="auto">¿Por qué?</p><p id="36692e76-6b9d-807c-b4cb-dc515b5f9f5e" class="" dir="auto">Porque Bash es el proceso principal del contenedor.</p><hr id="36692e76-6b9d-806e-b9a5-ca04f171bd2f" dir="auto"/><p id="36692e76-6b9d-806a-b241-fb6588cceda2" class="" dir="auto">Fuera del contenedor, en el host:</p><pre id="36692e76-6b9d-804f-8e72-dff2585649ab" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps</code></pre><p id="36692e76-6b9d-8038-8d0f-dc81f4ec242c" class="" dir="auto">obtenés el ID del contenedor y luego:</p><pre id="36692e76-6b9d-80f3-8768-d4f1073a69bf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker inspect-f&#x27;{{.State.Pid}}&#x27; &lt;id_contenedor&gt;</code></pre><p id="36692e76-6b9d-80aa-9a62-f3bd0e9afd9b" class="" dir="auto">Ahí vas a ver el PID real del proceso en el host.</p><hr id="36692e76-6b9d-80dd-b094-d2f6e3fd2561" dir="auto"/><h3 id="36692e76-6b9d-8014-b26d-efba801225e5" class="" dir="auto">iii) Ejecutar <code>lsns</code></h3><p id="36692e76-6b9d-80c9-99f3-e85a4566068e" class="" dir="auto">Dentro o fuera del contenedor:</p><pre id="36692e76-6b9d-8006-bb18-e50703a21cd8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">lsns</code></pre><p id="36692e76-6b9d-80b6-9f1a-dccdab984240" class="" dir="auto">¿Qué puede observarse?</p><p id="36692e76-6b9d-8069-bd55-efec8b34827b" class="" dir="auto">Docker crea namespaces separados para el contenedor:</p><ul id="36692e76-6b9d-80bb-a38c-d92412c07456" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID</li></ul><ul id="36692e76-6b9d-80c6-a3ed-c3d4104b4b3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NET</li></ul><ul id="36692e76-6b9d-8095-bb6c-dbca6211d4da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MNT</li></ul><ul id="36692e76-6b9d-8082-8321-c014e5870d04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPC</li></ul><ul id="36692e76-6b9d-8096-bc28-c13fc73d897a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UTS</li></ul><ul id="36692e76-6b9d-80df-b08a-fca3e0062ad0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">USER</li></ul><ul id="36692e76-6b9d-802d-856a-d36b52edc90a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CGROUP</li></ul><p id="36692e76-6b9d-8020-90cf-f2156b50c168" class="" dir="auto">Por eso el contenedor tiene:</p><ul id="36692e76-6b9d-8017-bf89-fbc12cf74c8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">árbol de procesos aislado</li></ul><ul id="36692e76-6b9d-80c0-80d2-c917ce39f6dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hostname propio</li></ul><ul id="36692e76-6b9d-8007-98dd-d3a212157856" class="bulleted-list" dir="auto"><li style="list-style-type:disc">networking separado</li></ul><ul id="36692e76-6b9d-80e4-b878-d5ca707c0989" class="bulleted-list" dir="auto"><li style="list-style-type:disc">filesystem aislado</li></ul><hr id="36692e76-6b9d-80c1-a189-cacdbe6bc17b" dir="auto"/><h3 id="36692e76-6b9d-8085-b832-e7b4797e6ab2" class="" dir="auto">iv) Crear archivo dentro del contenedor</h3><p id="36692e76-6b9d-809e-922c-f56d0fe6ef7e" class="" dir="auto">Dentro del contenedor:</p><pre id="36692e76-6b9d-8002-bbe6-db7fe6f948d7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">touch /sistemas-operativos</code></pre><p id="36692e76-6b9d-80b1-b747-f2bc4da6163b" class="" dir="auto">Verificá:</p><pre id="36692e76-6b9d-80ea-b26a-e7aa1944cb66" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls /</code></pre><p id="36692e76-6b9d-80d7-acdf-c2fa419a3fbb" class="" dir="auto">Después salir:</p><pre id="36692e76-6b9d-80f3-871b-df8643460813" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">exit</code></pre><hr id="36692e76-6b9d-8082-ad8a-cc3d9291fe7f" dir="auto"/><h3 id="36692e76-6b9d-8062-9ee4-ed4e3ca8a372" class="" dir="auto">v) ¿Existe en el host?</h3><p id="36692e76-6b9d-80b5-bf72-ce4835dd3a2e" class="" dir="auto">En el host:</p><pre id="36692e76-6b9d-800b-998a-c31006b8f616" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls /</code></pre><p id="36692e76-6b9d-80c5-83cc-e85a095f63ae" class="" dir="auto">El archivo NO existe.</p><hr id="36692e76-6b9d-8030-b516-f403d9969ea5" dir="auto"/><p id="36692e76-6b9d-80af-8855-e5a4aef071a8" class="" dir="auto">¿Por qué?</p><p id="36692e76-6b9d-8011-8f2a-f1c173e78dbd" class="" dir="auto">Porque el contenedor utiliza un filesystem aislado del host mediante capas (Union Filesystem/OverlayFS).</p><p id="36692e76-6b9d-807d-b2b6-f846ea2eadac" class="" dir="auto">Los cambios realizados dentro del contenedor pertenecen únicamente al filesystem del contenedor y no modifican directamente el filesystem raíz del host.</p><h3 id="36692e76-6b9d-80fc-87a3-d511a065b47f" class="" dir="auto">d) Volver a ejecutar <code>docker run -it ubuntu /bin/bash</code></h3><p id="36692e76-6b9d-8096-b8ac-c6dcb06af7e8" class="" dir="auto">Si ejecutás nuevamente:</p><pre id="36692e76-6b9d-8003-9586-ec7f7c3113f0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run-it ubuntu /bin/bash</code></pre><p id="36692e76-6b9d-806e-b86f-e9730a1d31af" class="" dir="auto">el archivo NO va a existir.</p><hr id="36692e76-6b9d-806a-8818-c5d3bd46026d" dir="auto"/><p id="36692e76-6b9d-80ff-a3e0-f3543efcb066" class="" dir="auto">¿Por qué?</p><p id="36692e76-6b9d-80a8-b69d-f06c5b0f87ea" class="" dir="auto">Porque <code>docker run</code> crea un contenedor NUEVO cada vez.</p><p id="36692e76-6b9d-802f-8189-c8ec1bca42f1" class="" dir="auto">Aunque use la misma imagen Ubuntu:</p><ul id="36692e76-6b9d-8023-b806-c2e1762cc41b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el contenedor anterior ya terminó</li></ul><ul id="36692e76-6b9d-80e3-b1f4-d3dfbdf57e2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se crea otro filesystem aislado nuevo</li></ul><ul id="36692e76-6b9d-80d0-918c-ef03d79c1899" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los cambios del contenedor anterior no aparecen</li></ul><hr id="36692e76-6b9d-80ca-b57f-ef3c7bc24db6" dir="auto"/><h3 id="36692e76-6b9d-801d-b9ba-e91c721cafe8" class="" dir="auto">e) Reutilizar el contenedor original</h3><p id="36692e76-6b9d-80f1-bb5d-ea6b818e066e" class="" dir="auto">Obtener el <code>container_id</code></p><p id="36692e76-6b9d-8087-a2dc-c2dc24e8934f" class="" dir="auto">Ejecutá:</p><pre id="36692e76-6b9d-80d8-b2b0-fa082123b222" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps-a</code></pre><p id="36692e76-6b9d-80af-9e13-dfe5bace718e" class="" dir="auto">Eso muestra TODOS los contenedores, incluso detenidos.</p><p id="36692e76-6b9d-803c-bc19-f9b979a6c6b1" class="" dir="auto">Vas a ver algo como:</p><pre id="36692e76-6b9d-809b-8ecd-cea21e031e21" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CONTAINER ID   IMAGE    COMMAND       STATUS
+abc123def456   ubuntu   &quot;/bin/bash&quot;   Exited ...</code></pre><p id="36692e76-6b9d-80de-a02c-e66ab99315bb" class="" dir="auto">El valor de <code>CONTAINER ID</code> es el <code>container_id</code>.</p><hr id="36692e76-6b9d-8083-b04d-c8a44c06453a" dir="auto"/><p id="36692e76-6b9d-8086-b22c-d1598553d05f" class="" dir="auto">Iniciar nuevamente el mismo contenedor</p><pre id="36692e76-6b9d-8048-a667-ebd448301975" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerstart-ia &lt;container_id&gt;</code></pre><p id="36692e76-6b9d-8029-84d1-fdfcdf10f33c" class="" dir="auto">Ejemplo:</p><pre id="36692e76-6b9d-8015-8523-d484a9aaa305" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerstart-ia abc123def456</code></pre><hr id="36692e76-6b9d-80dd-b6d8-fdf91aff0385" dir="auto"/><p id="36692e76-6b9d-8072-8a73-f347c2efa730" class="" dir="auto">i) ¿Cómo obtuvo el <code>container_id</code>?</p><p id="36692e76-6b9d-8061-ad68-c35e8dbb0739" class="" dir="auto">Con:</p><pre id="36692e76-6b9d-8078-b796-f4cae24cbb18" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps-a</code></pre><hr id="36692e76-6b9d-80f5-89ac-c7e2883dd026" dir="auto"/><p id="36692e76-6b9d-8065-a104-c1467d957de7" class="" dir="auto">ii) ¿Existe ahora el archivo?</p><p id="36692e76-6b9d-80d5-8b6c-f3457be132c1" class="" dir="auto">Sí.</p><p id="36692e76-6b9d-8011-806e-c67dae322ab8" class="" dir="auto">Si hacés:</p><pre id="36692e76-6b9d-80c1-ab8d-d0ab531931bd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls /</code></pre><p id="36692e76-6b9d-8064-a9f7-dde1b8e1e45b" class="" dir="auto">vas a encontrar:</p><pre id="36692e76-6b9d-80c7-9967-f62816507979" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sistemas-operativos</code></pre><hr id="36692e76-6b9d-80cc-96e7-e5f5a0cf1b77" dir="auto"/><p id="36692e76-6b9d-80b0-960c-e33c29fcd981" class="" dir="auto">¿Por qué ahora sí existe?</p><p id="36692e76-6b9d-8027-bce4-ca2995349ef7" class="" dir="auto">Porque se volvió a iniciar el MISMO contenedor, conservando su filesystem y cambios previos.</p><hr id="36692e76-6b9d-8088-b3b6-c54520439e06" dir="auto"/><h3 id="36692e76-6b9d-8003-914b-e05552d9dca7" class="" dir="auto">f) Contenedores en ejecución y estados</h3><p id="36692e76-6b9d-80da-9ee1-c1206375bd92" class="" dir="auto">Ver contenedores ejecutándose</p><pre id="36692e76-6b9d-8096-a714-e8a466c51a57" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps</code></pre><hr id="36692e76-6b9d-8086-8212-e6c84474c3e4" dir="auto"/><p id="36692e76-6b9d-8008-9bd2-dcf58342e798" class="" dir="auto">Ver TODOS los contenedores y estados</p><pre id="36692e76-6b9d-8007-8449-ecbbde0c431d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps-a</code></pre><p id="36692e76-6b9d-8055-bb9d-c99c334d1c57" class="" dir="auto">Estados típicos:</p><ul id="36692e76-6b9d-80f8-9ff2-e169df65624c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Up</code> → ejecutándose</li></ul><ul id="36692e76-6b9d-8077-8e78-d503098b9e74" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Exited</code> → detenido</li></ul><ul id="36692e76-6b9d-8090-9774-d82382ddd383" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>Created</code> → creado pero nunca iniciado</li></ul><hr id="36692e76-6b9d-8065-87b5-e94068f45610" dir="auto"/><h3 id="36692e76-6b9d-803f-8b2a-fcb611f5eaa9" class="" dir="auto">g) Eliminar todos los contenedores</h3><p id="36692e76-6b9d-8089-85e0-e9cb4f53ff06" class="" dir="auto">Primero detener los que estén corriendo</p><pre id="36692e76-6b9d-808f-b324-cda97cc1024e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerstop $(docker ps -q)</code></pre><hr id="36692e76-6b9d-8052-9bd5-eddf3f05a08d" dir="auto"/><p id="36692e76-6b9d-80b4-990b-e14193cb058b" class="" dir="auto">Luego eliminar todos</p><pre id="36692e76-6b9d-80fa-af19-c5ebd0fdbfe1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerrm $(docker ps -aq)</code></pre><hr id="36692e76-6b9d-807c-a18f-f2feb0215ac1" dir="auto"/><p id="36692e76-6b9d-807f-91be-f3b569febda2" class="" dir="auto">Verificar</p><pre id="36692e76-6b9d-8068-90f6-fb3a39ccc850" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps-a</code></pre><p id="36692e76-6b9d-80ba-ac61-f7c39e5c172b" class="" dir="auto">No debería aparecer ningún contenedor.</p></div></details><p id="36692e76-6b9d-8034-954d-f6e2d998f8cb" class="" dir="auto">
+</p><p id="36692e76-6b9d-80e2-9a10-dcef3ade317c" class="" dir="auto">Ejercicio 3. Creación de una imagen a partir de un contenedor. Siguiendo los pasos indicados a continuación genere una imagen de Docker a partir de un contenedor:<br/>a. Inicie un contenedor a partir de la imagen de Ubuntu descargada anteriormente ejecutando una consola interactiva de Bash.<br/>b. Instale el servidor web Nginx, <a href="https://nginx.org/en/">https://nginx.org/en/</a>, en el contenedor utilizando los siguientes comandos:<br/>export DEBIAN_FRONTEND=noninteractive<br/>export TZ=America/Buenos_Aires<br/>apt update -qq<br/>apt install -y --no-install-recommends nginx<br/>c. Salga del contenedor y genere una imagen Docker a partir de éste. ¿Con qué nombre se genera si no se especifica uno?<br/>d. Cambie el nombre de la imagen creada de manera que en la columna Repository aparezca nginx-so y en la columna Tag aparezca v1<br/>e. Ejecute un contenedor a partir de la imagen nginx-so:v1 que corra el servidor web nginx atendiendo conexiones en el puerto 8080 del host, y sirviendo una página web para corroborar su correcto funcionamiento. Para esto:<br/>I. En el Sistema Operativo anfitrión (host) sobre el cual se ejecuta<br/>Docker crear un directorio que se utilizará para este taller. Éste puede ser el directorio nginx-so dentro de su directorio personal o cualquier otro directorio - para los fines de este enunciado haremos referencia a éste como /home/so/nginx-so, por lo que en los lugares donde se mencione esta ruta usted deberá reemplazarla por la ruta absoluta al directorio que haya decidido crear en este paso.<br/>II. Dentro de ese directorio, cree un archivo llamado index.html que contenga el código HTML de este gist de GitHub:<br/><a href="https://gist.github.com/ncuesta/5b959fce1c7d2ed4e5a06e84e5a7efc8">https://gist.github.com/ncuesta/5b959fce1c7d2ed4e5a06e84e5a7efc8</a>.<br/>III. Cree un contenedor a partir de la imagen nginx-so:v1 montando el directorio del host (/home/so/nginx-so) sobre el directorio /var/www/html del contenedor, mapeando el puerto 80 del contenedor al puerto 8080 del host, y ejecutando el servidor nginx en primer plano. Indique el comando utilizado.<br/>f. Verifique que el contenedor esté ejecutándose correctamente abriendo un navegador web y visitando la URL <a href="http://localhost:8080/">http://localhost:8080</a>.<br/>g. Modifique el archivo index.html agregándole un párrafo con su nombre y número de alumno. ¿Es necesario reiniciar el contenedor para ver los cambios?<br/>h. Analice: ¿por qué es necesario que el proceso nginx se ejecute en primer plano? ¿Qué ocurre si lo ejecuta sin -g &#x27;daemon off;&#x27;?</p><details id="36692e76-6b9d-809a-ada8-f43866915229" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h1 id="36692e76-6b9d-80f4-b474-d7fa0299fe2f" class="" dir="auto">g) Modificar <code>index.html</code></h1><p id="36692e76-6b9d-80ae-b7aa-c8ae22646ccb" class="" dir="auto">Editá el archivo:</p><pre id="36692e76-6b9d-806a-bd70-f4793d185bd4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nano ~/nginx-so/index.html</code></pre><p id="36692e76-6b9d-80a0-9402-c99238590e24" class="" dir="auto">Agregá algo como:</p><pre id="36692e76-6b9d-80d2-b5ea-cf77e3fed2ef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;p&gt;Valentin Capelli - Alumno XXXX&lt;/p&gt;</code></pre><p id="36692e76-6b9d-8044-b4dc-dc0e28ba66da" class="" dir="auto">Guardá el archivo y recargá la página en el navegador.</p><hr id="36692e76-6b9d-806b-adb8-f2915c4185bc" dir="auto"/><h1 id="36692e76-6b9d-8051-8188-e92e1f3d6cd6" class="" dir="auto">¿Es necesario reiniciar el contenedor?</h1><p id="36692e76-6b9d-803d-bc4e-fee3d4c28828" class="" dir="auto">No.</p><p id="36692e76-6b9d-803d-85e4-c5c4df3b74c2" class="" dir="auto">Los cambios aparecen automáticamente.</p><hr id="36692e76-6b9d-80fc-98ee-da587d08c27d" dir="auto"/><h1 id="36692e76-6b9d-80f6-b669-c5d76498f7c7" class="" dir="auto">¿Por qué?</h1><p id="36692e76-6b9d-80a3-99f7-d014605169af" class="" dir="auto">Porque el directorio del host fue montado dentro del contenedor con:</p><pre id="36692e76-6b9d-803c-90f9-ccb1df10c0ce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">-v ~/nginx-so:/var/www/html</code></pre><p id="36692e76-6b9d-8050-833f-efa55476e266" class="" dir="auto">Entonces:</p><ul id="36692e76-6b9d-803d-966e-c361561e9888" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el contenedor usa directamente los archivos del host</li></ul><ul id="36692e76-6b9d-80bc-bf52-d3b32f56897d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cualquier cambio en el host se refleja instantáneamente dentro del contenedor</li></ul><p id="36692e76-6b9d-80be-a2dc-f789c1abc1dc" class="" dir="auto">Esto es un bind mount/volume mount.</p><hr id="36692e76-6b9d-8065-a4ab-f27994950cfd" dir="auto"/><h1 id="36692e76-6b9d-802e-94f6-c822c1764e94" class="" dir="auto">h) ¿Por qué nginx debe ejecutarse en primer plano?</h1><p id="36692e76-6b9d-805c-8d4a-defe08c151d9" class="" dir="auto">Docker mantiene el contenedor vivo mientras exista un proceso principal ejecutándose.</p><p id="36692e76-6b9d-8032-8d8e-d102b95cdd0a" class="" dir="auto">En este caso, el proceso principal es nginx.</p><hr id="36692e76-6b9d-809b-9b09-fc7d32eb5e3b" dir="auto"/><h1 id="36692e76-6b9d-80aa-9f29-ffc65227e35a" class="" dir="auto">¿Qué hace?</h1><pre id="36692e76-6b9d-80b7-817a-ede0fe9c9988" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nginx-g&#x27;daemon off;&#x27;</code></pre><p id="36692e76-6b9d-807e-b316-eac91ac3f554" class="" dir="auto">La opción:</p><pre id="36692e76-6b9d-80f0-b949-ff3026ed08c9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">daemon off;</code></pre><p id="36692e76-6b9d-8007-b7fd-e764d59a89df" class="" dir="auto">evita que nginx se mande a background.</p><p id="36692e76-6b9d-80a0-baed-cd5ab8fc8ad6" class="" dir="auto">Así nginx permanece en foreground como proceso PID 1 del contenedor.</p><hr id="36692e76-6b9d-80fe-89f4-ec8fa3c505af" dir="auto"/><h1 id="36692e76-6b9d-80f1-89f9-d310c4242f10" class="" dir="auto">¿Qué ocurre sin <code>daemon off;</code>?</h1><p id="36692e76-6b9d-8076-af05-c5d17817097f" class="" dir="auto">Si ejecutás solamente:</p><pre id="36692e76-6b9d-80fe-b957-def58c5340bb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nginx</code></pre><p id="36692e76-6b9d-80b5-9151-c2aa32bdfa66" class="" dir="auto">nginx se convierte en daemon:</p><ul id="36692e76-6b9d-8027-8f99-d2239dd83934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pasa a background</li></ul><ul id="36692e76-6b9d-805b-916d-f760a98925eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el proceso principal del contenedor termina</li></ul><ul id="36692e76-6b9d-803a-989b-c6d40d76d9d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Docker considera que el contenedor finalizó</li></ul><ul id="36692e76-6b9d-8081-aacf-e2387c064cbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el contenedor se detiene automáticamente</li></ul><p id="36692e76-6b9d-8054-a5c9-e6a867a936dc" class="" dir="auto">Por eso en contenedores normalmente los servicios deben ejecutarse en foreground.</p></div></details><p id="36792e76-6b9d-80cb-b496-e94fdc343bc1" class="" dir="auto">
+</p><p id="36792e76-6b9d-80a2-9e9e-e5a5714929e3" class="" dir="auto">Ejercicio 4. Creación de una imagen Docker a partir de un archivo Dockerfile. Siguiendo los pasos indicados a continuación, genere una nueva imagen a partir de los pasos descritos en un Dockerfile.<br/>a. En el directorio del host creado en el punto anterior (/home/so/nginx-so), cree un archivo Dockerfile que realice los siguientes pasos:<br/>i. Comenzar en base a la imagen oficial de Ubuntu.<br/>ii. Exponer el puerto 80 del contenedor.<br/>iii. Instalar el servidor web nginx.<br/>iv. Copiar el archivo index.html del mismo directorio del host al directorio /var/www/html de la imagen.<br/>v. Indicar el comando que se utilizará cuando se inicie un contenedor a partir de esta imagen para ejecutar el servidor nginx en primer plano: nginx -g &#x27;daemon off;&#x27;. Use la forma exec<br/>4 para definir el comando, de manera que todas las señales que reciba el contenedor sean enviadas directamente al proceso de nginx.<br/>Ayuda: las instrucciones necesarias para definir los pasos en el<br/>Dockerfile son FROM, EXPOSE, RUN, COPY y CMD.<br/>b. Utilizando el Dockerfile que generó en el punto anterior construya una nueva imagen Docker guardándola localmente con el nombre nginx-so:v2.<br/>c. Ejecute un contenedor a partir de la nueva imagen creada con las opciones adecuadas para que pueda acceder desde su navegador web a la página a través del puerto 8090 del host. Verifique que puede visualizar correctamente la<br/>página accediendo a <a href="http://localhost:8090/">http://localhost:8090</a>.<br/>d. Modifique el archivo index.html del host agregando un párrafo con la fecha actual y recargue la página en su navegador web. ¿Se ven reflejados los cambios que hizo en el archivo? ¿Por qué?<br/>e. Termine el contenedor iniciado antes y cree uno nuevo utilizando el mismo comando. Recargue la página en su navegador web. ¿Se ven ahora reflejados los cambios realizados en el archivo HTML? ¿Por qué?<br/>f. Vuelva a construir una imagen Docker a partir del Dockerfile creado anteriormente, pero esta vez dándole el nombre nginx-so:v3. Cree un contenedor a partir de ésta y acceda a la página en su navegador web. ¿Se ven reflejados los cambios realizados en el archivo HTML? ¿Por qué?</p><details id="36792e76-6b9d-80d6-b9ef-dc3e2d273b6c" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h1 id="36792e76-6b9d-80ab-9889-ee10275d8282" class="" dir="auto">a) Crear el Dockerfile</h1><p id="36792e76-6b9d-8089-bff8-eb95e604738c" class="" dir="auto">Entrá al directorio:</p><pre id="36792e76-6b9d-8008-adc0-e5d89faffbc0" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cd ~/nginx-so</code></pre><p id="36792e76-6b9d-80c8-b13d-d18a66667835" class="" dir="auto">Creá el archivo:</p><pre id="36792e76-6b9d-80df-aa46-cb146e7a65a4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">nano Dockerfile</code></pre><p id="36792e76-6b9d-8089-b10e-fa385723d030" class="" dir="auto">Pegá esto:</p><pre id="36792e76-6b9d-807c-9d79-da9147527054" class="code code-wrap" data-notion-code-syntax="docker"><code class="language-docker" style="white-space:pre-wrap;word-break:break-all">FROM ubuntu:latest
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=America/Buenos_Aires
+
+EXPOSE 80
+
+RUN apt update -qq &amp;&amp; \
+    apt install -y --no-install-recommends nginx
+
+COPY index.html /var/www/html/index.html
+
+CMD [&quot;nginx&quot;, &quot;-g&quot;, &quot;daemon off;&quot;]</code></pre><p id="36792e76-6b9d-80e1-ad74-f669ab8643c7" class="" dir="auto">Guardar:</p><ul id="36792e76-6b9d-8045-b1f9-dd4f9872d7dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ctrl+O</li></ul><ul id="36792e76-6b9d-8037-aaa9-db5e9283f300" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter</li></ul><ul id="36792e76-6b9d-80b9-987d-e05a21c57c0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ctrl+X</li></ul><hr id="36792e76-6b9d-80e2-8548-f47e5ac6e081" dir="auto"/><h1 id="36792e76-6b9d-8074-9877-f4f7f8c2eaa7" class="" dir="auto">✅ Explicación de cada instrucción</h1><ul id="36792e76-6b9d-804c-b707-fd0728716f53" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>FROM</code> → imagen base</li></ul><ul id="36792e76-6b9d-80f4-a878-f892bd8677cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>EXPOSE 80</code> → documenta el puerto usado</li></ul><ul id="36792e76-6b9d-809f-a032-dd7c3be5ba34" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>RUN</code> → ejecuta comandos al construir la imagen</li></ul><ul id="36792e76-6b9d-8024-b856-e2d78502145b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>COPY</code> → copia archivos del host a la imagen</li></ul><ul id="36792e76-6b9d-8048-aa5c-c6ed6aa6ecef" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>CMD</code> → comando por defecto al iniciar el contenedor</li></ul><hr id="36792e76-6b9d-80d7-9b44-cf1936aa5ea6" dir="auto"/><h1 id="36792e76-6b9d-803f-b4fe-d0b87fb5111e" class="" dir="auto">✅ ¿Por qué usar forma exec en CMD?</h1><pre id="36792e76-6b9d-8056-a7c0-d03258a1208e" class="code code-wrap" data-notion-code-syntax="docker"><code class="language-docker" style="white-space:pre-wrap;word-break:break-all">CMD [&quot;nginx&quot;, &quot;-g&quot;, &quot;daemon off;&quot;]</code></pre><p id="36792e76-6b9d-803c-a640-fab453fd523f" class="" dir="auto">Porque Docker envía correctamente las señales (SIGTERM, SIGINT) directamente al proceso nginx.</p><p id="36792e76-6b9d-8020-9e8c-cdf6e6b74b55" class="" dir="auto">Es la forma recomendada para contenedores.</p><hr id="36792e76-6b9d-80db-8a48-d746ff01d254" dir="auto"/><h1 id="36792e76-6b9d-8036-80f8-da6bfb993ca3" class="" dir="auto">b) Construir la imagen <code>nginx-so:v2</code></h1><p id="36792e76-6b9d-80a3-9f9d-ca12590cc766" class="" dir="auto">Desde el directorio donde está el Dockerfile:</p><pre id="36792e76-6b9d-8048-af2a-f1e84a3c86ee" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker build -t nginx-so:v2 .</code></pre><p id="36792e76-6b9d-80f3-a58d-d6493bffdb63" class="" dir="auto">Importante el punto final <code>.</code></p><hr id="36792e76-6b9d-806b-bc7c-f253cfee56ac" dir="auto"/><h1 id="36792e76-6b9d-80a3-8b32-c2b671e4c886" class="" dir="auto">✅ Verificar</h1><pre id="36792e76-6b9d-8022-b64e-f4c08e095348" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker images</code></pre><p id="36792e76-6b9d-802d-8fc3-e6b84cbb59ef" class="" dir="auto">Debería aparecer:</p><pre id="36792e76-6b9d-80ab-9054-f21bc301b997" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">REPOSITORY   TAG
+nginx-so     v2</code></pre><h1 id="36792e76-6b9d-803c-aa10-eb2dee691e83" class="" dir="auto">c) Ejecutar un contenedor desde <code>nginx-so:v2</code></h1><p id="36792e76-6b9d-8013-aecf-f8055c78d355" class="" dir="auto">Ejecutá:</p><pre id="36792e76-6b9d-80aa-8d37-ee780b62d3f9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run-d-p8090:80 nginx-so:v2</code></pre><hr id="36792e76-6b9d-8024-ab94-d5ca3a602d85" dir="auto"/><h1 id="36792e76-6b9d-809f-9a83-fc7e9613decd" class="" dir="auto">✅ ¿Qué hace?</h1><ul id="36792e76-6b9d-80ec-9fbf-e95669da95ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>d</code> → ejecuta el contenedor en background</li></ul><ul id="36792e76-6b9d-8006-ba03-c45aff02522b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>p 8090:80</code> → puerto 8090 del host → puerto 80 del contenedor</li></ul><ul id="36792e76-6b9d-804b-8321-cc2cd9f19bbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>nginx-so:v2</code> → imagen creada desde el Dockerfile</li></ul><hr id="36792e76-6b9d-80e0-a9d0-db01c95deb4b" dir="auto"/><h1 id="36792e76-6b9d-80f1-9466-f521cb565f3b" class="" dir="auto">Verificar</h1><p id="36792e76-6b9d-809b-b3cc-e7a07796d655" class="" dir="auto">Abrí en el navegador:</p><pre id="36792e76-6b9d-80a9-8b67-eb8a05e4fb18" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">http://localhost:8090</code></pre><p id="36792e76-6b9d-809e-aa64-dfe08e249546" class="" dir="auto">Debería mostrarse la página HTML correctamente.</p><hr id="36792e76-6b9d-806c-8b3c-e055a2dffb06" dir="auto"/><h1 id="36792e76-6b9d-8051-bdde-d83f4f6e3d27" class="" dir="auto">d) Modificar <code>index.html</code> del host</h1><p id="36792e76-6b9d-800f-8393-f50106498413" class="" dir="auto">Editá el archivo:</p><pre id="36792e76-6b9d-801a-a1b4-f380b7cf365b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nano ~/nginx-so/index.html</code></pre><p id="36792e76-6b9d-80ee-ada1-c95c99714538" class="" dir="auto">Agregá algo como:</p><pre id="36792e76-6b9d-804b-a679-c8f575d6ae36" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">&lt;p&gt;Fecha actual: 20/05/2026&lt;/p&gt;</code></pre><p id="36792e76-6b9d-8024-8796-f1098dc62386" class="" dir="auto">Guardá y recargá la página.</p><hr id="36792e76-6b9d-8073-ac15-f07298cb71ab" dir="auto"/><h1 id="36792e76-6b9d-8011-b0f7-cb5304356f98" class="" dir="auto">¿Se ven reflejados los cambios?</h1><p id="36792e76-6b9d-807e-9e03-f4a3c774d609" class="" dir="auto">No.</p><hr id="36792e76-6b9d-8077-a8db-e3c160f27c54" dir="auto"/><h1 id="36792e76-6b9d-80e7-9e7a-ec09ab99c482" class="" dir="auto">¿Por qué?</h1><p id="36792e76-6b9d-80d8-9a63-c7887dc10a3d" class="" dir="auto">Porque en este caso el archivo <code>index.html</code> fue copiado dentro de la imagen usando:</p><pre id="36792e76-6b9d-802d-88f9-d1e3ab62e5fd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">COPY index.html /var/www/html/index.html</code></pre><p id="36792e76-6b9d-803c-b50a-e44ebeb4cbdd" class="" dir="auto">El contenedor NO está usando un volumen montado (<code>-v</code>).</p><p id="36792e76-6b9d-80ec-897c-c24e32f62289" class="" dir="auto">Entonces:</p><ul id="36792e76-6b9d-80da-ab63-c2327c4541b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el archivo dentro del contenedor quedó “congelado” al momento de construir la imagen</li></ul><ul id="36792e76-6b9d-8090-9fdd-f2e5cfffad4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">modificar el archivo del host no modifica el contenido dentro del contenedor</li></ul><hr id="36792e76-6b9d-80af-9e13-cd82b9bb3815" dir="auto"/><h1 id="36792e76-6b9d-80bb-9584-f3662a92ecc8" class="" dir="auto">e) Reiniciar creando un nuevo contenedor</h1><p id="36792e76-6b9d-8021-b206-d07318fb26b5" class="" dir="auto">Primero detener el contenedor:</p><pre id="36792e76-6b9d-8087-ba75-e327e8ed7a47" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerps</code></pre><pre id="36792e76-6b9d-80ca-93cf-c9ab0ff27fbd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">dockerstop &lt;container_id&gt;</code></pre><p id="36792e76-6b9d-80d2-8dcc-ff5c1a268752" class="" dir="auto">Luego crear otro:</p><pre id="36792e76-6b9d-80b5-ab86-d6874c92ae24" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run-d-p8090:80 nginx-so:v2</code></pre><hr id="36792e76-6b9d-803a-9e40-dceae7da5cbb" dir="auto"/><h1 id="36792e76-6b9d-80ba-86ad-f8d9889cb65e" class="" dir="auto">¿Ahora se ven los cambios?</h1><p id="36792e76-6b9d-800a-91ed-e362836cc7b4" class="" dir="auto">Tampoco.</p><hr id="36792e76-6b9d-8088-9e1b-f7053f40c24f" dir="auto"/><h1 id="36792e76-6b9d-8094-8276-e8548fcd10f4" class="" dir="auto">¿Por qué?</h1><p id="36792e76-6b9d-8029-93d1-c1d4594895d8" class="" dir="auto">Porque el cambio fue realizado en el host, pero la imagen <code>nginx-so:v2</code> sigue conteniendo la versión vieja del archivo HTML.</p><p id="36792e76-6b9d-80bc-9ad4-cea6c6ce0941" class="" dir="auto">Todos los contenedores creados desde esa imagen usarán el archivo copiado durante el <code>docker build</code>.</p><hr id="36792e76-6b9d-8085-a3d0-fdcc4da28faa" dir="auto"/><h1 id="36792e76-6b9d-8033-8f4d-d3bd07e747b0" class="" dir="auto">f) Reconstruir la imagen como <code>nginx-so:v3</code></h1><p id="36792e76-6b9d-809f-8eee-cf9d178f4644" class="" dir="auto">Desde <code>~/nginx-so</code>:</p><pre id="36792e76-6b9d-807a-a44f-cc9a01782750" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker build-t nginx-so:v3 .</code></pre><hr id="36792e76-6b9d-8087-9d55-fb0ca14f6e84" dir="auto"/><h1 id="36792e76-6b9d-802d-9810-e0fdc703be0b" class="" dir="auto">Ejecutar contenedor</h1><pre id="36792e76-6b9d-80e5-8db8-c6692f9d043e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker run-d-p8090:80 nginx-so:v3</code></pre><hr id="36792e76-6b9d-80c1-b3b2-d23394cee23a" dir="auto"/><h1 id="36792e76-6b9d-8079-bf22-cc3c8533f61b" class="" dir="auto">¿Ahora se ven los cambios?</h1><p id="36792e76-6b9d-8083-9f64-e18b4703c463" class="" dir="auto">Sí.</p><hr id="36792e76-6b9d-80f6-92f7-d5808514d97a" dir="auto"/><h1 id="36792e76-6b9d-80f8-b8d5-f48fbcea389f" class="" dir="auto">¿Por qué?</h1><p id="36792e76-6b9d-8051-a0f6-e731e1079aa9" class="" dir="auto">Porque al reconstruir la imagen:</p><pre id="36792e76-6b9d-800c-b740-dd5468599dcc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">COPY index.html /var/www/html/index.html</code></pre><p id="36792e76-6b9d-8083-9808-ca2787e3effe" class="" dir="auto">Docker volvió a copiar el archivo actualizado del host dentro de la nueva imagen.</p><p id="36792e76-6b9d-805d-b2a8-ee4550c94f76" class="" dir="auto">Entonces los nuevos contenedores creados desde <code>nginx-so:v3</code> ya contienen la versión modificada del HTML.</p></div></details><p id="36792e76-6b9d-80df-afb2-dbcc71a126f0" class="" dir="auto">
+</p><h2 id="36792e76-6b9d-80df-b093-d1f04955bd3f" class="" dir="auto">Docker Compose</h2><ol type="1" id="36792e76-6b9d-8075-85da-d0d28a39f99c" class="numbered-list" start="1" dir="auto"><li>Utilizando sus palabras describa, ¿qué es docker compose?</li></ol><details id="36792e76-6b9d-80b2-a541-e9ccaf71dd5c" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="36792e76-6b9d-80d8-af8c-eceec5cfc53b" class="" dir="auto">Docker Compose es una herramienta que permite definir, configurar y ejecutar aplicaciones Docker compuestas por múltiples contenedores de manera sencilla.</p><p id="36792e76-6b9d-803d-aff0-c913b10c0d97" class="" dir="auto">En lugar de iniciar cada contenedor manualmente con varios comandos <code>docker run</code>, Compose permite describir toda la aplicación en un único archivo y levantarla completa con un solo comando.</p><p id="36792e76-6b9d-80f1-909a-eb29d7e9f476" class="" dir="auto">Por ejemplo, una aplicación puede necesitar:</p><ul id="36792e76-6b9d-8086-98cd-c54f5be7b3f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un contenedor web (Nginx)</li></ul><ul id="36792e76-6b9d-803e-a479-f3616958dec2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una base de datos (MySQL/PostgreSQL)</li></ul><ul id="36792e76-6b9d-808b-9643-cc7ef2e6b3c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un backend (Node.js, Java, etc.)</li></ul><p id="36792e76-6b9d-8071-8053-fd32b1ddbaf6" class="" dir="auto">Docker Compose coordina todos esos servicios automáticamente.</p><h2 id="36792e76-6b9d-8061-b9e4-ef8bf9c4327e" class="" dir="auto">Beneficios</h2><ul id="36792e76-6b9d-802a-82f5-f00103bb7c14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simplifica la administración de múltiples contenedores.</li></ul><ul id="36792e76-6b9d-8091-be99-ccd437840530" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite reproducir ambientes fácilmente.</li></ul><ul id="36792e76-6b9d-8007-916f-f4a211ca5d3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Facilita redes, volúmenes y variables de entorno.</li></ul><ul id="36792e76-6b9d-8080-ba2a-cfc22dce4f90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hace más simple el desarrollo y testing.</li></ul></div></details><p id="36792e76-6b9d-8085-b7e2-cd429ecbc476" class="" dir="auto">
+</p><ol type="1" id="36792e76-6b9d-8067-a693-ddc14be012bf" class="numbered-list" start="2" dir="auto"><li>¿Qué es el archivo compose y cual es su función? ¿Cuál es el “lenguaje” del archivo?</li></ol><details id="36792e76-6b9d-8007-a12e-d287fce77726" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="36792e76-6b9d-8024-80b6-e216d600ed5a" class="" dir="auto">El archivo compose es el archivo de configuración donde se describe la aplicación Docker.</p><p id="36792e76-6b9d-80c8-b8d1-e4aaa0392a7c" class="" dir="auto">Generalmente se llama:</p><pre id="36792e76-6b9d-8061-b4d8-d65a4fe2a081" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker-compose.yml</code></pre><p id="36792e76-6b9d-8061-8a5f-f9a22a93730c" class="" dir="auto">o actualmente:</p><pre id="36792e76-6b9d-8073-ae35-e7cc47ffa210" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">compose.yaml</code></pre><p id="36792e76-6b9d-807e-a31f-fe7b4b74c70c" class="" dir="auto">Función</p><p id="36792e76-6b9d-80c6-a66f-f4962a6f8078" class="" dir="auto">Define:</p><ul id="36792e76-6b9d-8038-83fd-e6b8c8a69323" class="bulleted-list" dir="auto"><li style="list-style-type:disc">servicios/contenedores</li></ul><ul id="36792e76-6b9d-8066-a911-daa0b3a8f146" class="bulleted-list" dir="auto"><li style="list-style-type:disc">imágenes</li></ul><ul id="36792e76-6b9d-805e-a82f-ea6a89683bcd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puertos</li></ul><ul id="36792e76-6b9d-8077-8b3f-d26362dd818c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volúmenes</li></ul><ul id="36792e76-6b9d-80bf-bcc3-f238ba321893" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes</li></ul><ul id="36792e76-6b9d-8031-87e4-e6362baaebbb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables de entorno</li></ul><ul id="36792e76-6b9d-80b1-8e91-c97858d2c450" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dependencias entre servicios</li></ul><p id="36792e76-6b9d-8079-8b6c-efa4cdf50d4a" class="" dir="auto">Luego Docker Compose utiliza este archivo para crear y administrar automáticamente todos los contenedores.</p><hr id="36792e76-6b9d-802f-9410-cd9947962b27" dir="auto"/><p id="36792e76-6b9d-80b7-81ab-cc1c5d94baac" class="" dir="auto">Lenguaje utilizado</p><p id="36792e76-6b9d-8095-818c-c2aa10316772" class="" dir="auto">El archivo está escrito en YAML (YAML Ain’t Markup Language).</p><p id="36792e76-6b9d-8041-ab76-ec5c9354cdf1" class="" dir="auto">YAML es un lenguaje de serialización de datos basado en indentación.</p><p id="36792e76-6b9d-8063-bf38-c919482c6566" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-80e8-8781-c120c8d48617" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    image: nginx
+    ports:
+      -&quot;8080:80&quot;</code></pre></div></details><p id="36792e76-6b9d-803a-b539-fbc344ed27ea" class="" dir="auto">
+</p><ol type="1" id="36792e76-6b9d-8085-8894-ef58f6ffd0f4" class="numbered-list" start="3" dir="auto"><li>¿Cuáles son las versiones existentes del archivo docker-compose.yaml existentes y qué características aporta cada una? ¿Son compatibles entre sí?¿Por qué?</li></ol><details id="36792e76-6b9d-80b7-bf43-d5b4ecc540e9" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="36792e76-6b9d-80f9-b0d2-fda688dd27aa" class="" dir="auto">Existen varias versiones del formato Compose.</p><p id="36792e76-6b9d-808f-ad46-d8c7d56888e6" class="" dir="auto">Las principales son:</p><ul id="36792e76-6b9d-80ae-b270-eb6eaa93eeb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Version 1</li></ul><ul id="36792e76-6b9d-8029-9e24-d3391c090327" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Version 2</li></ul><ul id="36792e76-6b9d-8064-b7e5-d54d73b1e3a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Version 3</li></ul><ul id="36792e76-6b9d-80d3-a18f-d35a3917e65d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compose Specification (actual)</li></ul><hr id="36792e76-6b9d-80d3-a61e-ff22b6c707e6" dir="auto"/><h1 id="36792e76-6b9d-8061-b648-cd11800975e9" class="" dir="auto">Version 1</h1><p id="36792e76-6b9d-8098-9410-cb8f004b52d6" class="" dir="auto">La primera versión.</p><p id="36792e76-6b9d-8030-b3c0-dace835f29dd" class="" dir="auto">Características:</p><ul id="36792e76-6b9d-8086-8aae-e9adb05aebe5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sintaxis básica</li></ul><ul id="36792e76-6b9d-80ad-b028-ef3958024ad1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sin soporte avanzado de redes o volúmenes</li></ul><ul id="36792e76-6b9d-804e-98e1-e6e0d4c7ef8f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">muy limitada</li></ul><p id="36792e76-6b9d-807d-9db9-fc18bb2b8580" class="" dir="auto">No requería indicar <code>version:</code>.</p><hr id="36792e76-6b9d-8003-bf49-c10fe21ded50" dir="auto"/><h1 id="36792e76-6b9d-8018-8aca-e38b0d8ecba6" class="" dir="auto">Version 2</h1><p id="36792e76-6b9d-80ed-ab79-e6bc4736c17b" class="" dir="auto">Agregó:</p><ul id="36792e76-6b9d-804e-9e21-e5665f844a00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes personalizadas</li></ul><ul id="36792e76-6b9d-8050-bdbf-d3c4d8d4753e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volúmenes mejorados</li></ul><ul id="36792e76-6b9d-8052-a630-ff7935e1e298" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dependencias entre servicios</li></ul><ul id="36792e76-6b9d-8070-ab67-e02c39202063" class="bulleted-list" dir="auto"><li style="list-style-type:disc">límites de recursos</li></ul><p id="36792e76-6b9d-80be-a343-c1cf445377fd" class="" dir="auto">Muy usada con Docker Engine tradicional.</p><p id="36792e76-6b9d-809f-b1dd-d849b65f26ad" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-805a-86e8-d50c216e31b4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">version:&#x27;2&#x27;</code></pre><hr id="36792e76-6b9d-8051-870f-ea00e4612181" dir="auto"/><h1 id="36792e76-6b9d-800c-9ff0-f62a4d14e315" class="" dir="auto">Version 3</h1><p id="36792e76-6b9d-8093-bfa8-fc8eac9395c3" class="" dir="auto">Pensada principalmente para Docker Swarm.</p><p id="36792e76-6b9d-806c-8035-fa140d79885f" class="" dir="auto">Agregó:</p><ul id="36792e76-6b9d-80dd-8fdd-fa7ac4b53be9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">deploy distribuido</li></ul><ul id="36792e76-6b9d-80ef-ace2-ff524f9e959e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">replicas</li></ul><ul id="36792e76-6b9d-80ec-a7d4-ce0dce1190b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">stacks</li></ul><ul id="36792e76-6b9d-80de-959d-e43fa0819c95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">orquestación</li></ul><p id="36792e76-6b9d-80de-a341-ca0e28b7209b" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-8081-837c-e800f98ec5db" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">version:&#x27;3&#x27;</code></pre><hr id="36792e76-6b9d-80de-8472-fbc2e0eae42a" dir="auto"/><h1 id="36792e76-6b9d-800f-8bd2-f4931cba8105" class="" dir="auto">Compose Specification (actual)</h1><p id="36792e76-6b9d-8096-b5a1-c6c6c0c6005b" class="" dir="auto">Actualmente Docker Compose usa una especificación unificada.</p><p id="36792e76-6b9d-80bb-8f59-d3314b0d10dc" class="" dir="auto">Ya no es obligatorio usar:</p><pre id="36792e76-6b9d-800a-9780-d63845be6bf6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">version:</code></pre><p id="36792e76-6b9d-807e-984e-d839acc2ff86" class="" dir="auto">El sistema detecta automáticamente las características soportadas.</p><hr id="36792e76-6b9d-8034-a651-cb49f1e08a08" dir="auto"/><h1 id="36792e76-6b9d-8090-bc26-d7b4414ad121" class="" dir="auto">¿Son compatibles entre sí?</h1><p id="36792e76-6b9d-8083-a3b8-c30ab5616fda" class="" dir="auto">Parcialmente.</p><p id="36792e76-6b9d-8055-816c-c37ad2769504" class="" dir="auto">Muchas instrucciones son compatibles, pero algunas opciones:</p><ul id="36792e76-6b9d-8059-a947-e9364ce79593" class="bulleted-list" dir="auto"><li style="list-style-type:disc">existen sólo en ciertas versiones</li></ul><ul id="36792e76-6b9d-801e-b631-d8d96f9b70fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cambian comportamiento</li></ul><ul id="36792e76-6b9d-80b5-9b59-f96f796ecee3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">fueron agregadas o eliminadas</li></ul><p id="36792e76-6b9d-80c1-aa1d-c87887e6ceae" class="" dir="auto">Por ejemplo:</p><ul id="36792e76-6b9d-8081-a886-d8fce6bb70fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">opciones de <code>deploy</code> funcionan en Swarm</li></ul><ul id="36792e76-6b9d-8025-8cc1-ea9086451dd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">algunas configuraciones de recursos cambian entre v2 y v3</li></ul><hr id="36792e76-6b9d-80a4-9580-cf8447f0959b" dir="auto"/><h1 id="36792e76-6b9d-80fd-819a-f7780ea852c2" class="" dir="auto">¿Por qué ocurre esto?</h1><p id="36792e76-6b9d-80cd-a5ec-d18eea55a5e8" class="" dir="auto">Porque Docker Compose evolucionó:</p><ul id="36792e76-6b9d-8076-85d0-e465e8633bbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">primero orientado a contenedores locales</li></ul><ul id="36792e76-6b9d-80bd-97d3-f4c88fef4140" class="bulleted-list" dir="auto"><li style="list-style-type:disc">luego a orquestación distribuida (Swarm)</li></ul><ul id="36792e76-6b9d-8075-9b7b-ff0d8bdcf2f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">finalmente hacia una especificación unificada más flexible</li></ul><p id="36792e76-6b9d-80df-ba3b-f83be4064432" class="" dir="auto">Por eso algunas características dependen de la versión del formato y del motor Docker utilizado.</p></div></details><p id="36792e76-6b9d-8013-a40a-fe99594d6eba" class="" dir="auto">
+</p><ol type="1" id="36792e76-6b9d-80e7-bcc0-ed856f7a0030" class="numbered-list" start="4" dir="auto"><li>Investigue y describa la estructura de un archivo compose.<br/>Desarrolle al menos sobre los siguientes bloques indicando para qué se usan:<br/>a. services<br/>b. build<br/>c. image<br/>d. volumes<br/>e. restart<br/>f. depends_on<br/>g. environment<br/>h. ports<br/>i. expose<br/>j. networks</li></ol><details id="36792e76-6b9d-8021-bb93-fbc83c76608e" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="36792e76-6b9d-80d9-8c63-cca092f23d70" class="" dir="auto">Un archivo Compose (<code>docker-compose.yml</code> o <code>compose.yaml</code>) define cómo se construirá y ejecutará una aplicación compuesta por uno o más contenedores Docker.</p><p id="36792e76-6b9d-80c8-8946-dbbbc5f26c5c" class="" dir="auto">Está escrito en YAML y se organiza en bloques o secciones con distintas configuraciones.</p><p id="36792e76-6b9d-804f-aff5-f2c659770bdc" class="" dir="auto">Ejemplo básico:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js" integrity="sha512-6O/PZimM3TD1NN3yrazePA4AbZrPcwt1QCGJrVY7WoHDJROZFc9TlBvIKMe+QfqgcslW4lQeBzNJEJvIMC8WhA==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="36792e76-6b9d-8093-9069-edf3bbf27af2" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    image: nginx
+    ports:
+      - &quot;8080:80&quot;</code></pre><hr id="36792e76-6b9d-809a-bb90-cc4d2c59823d" dir="auto"/><h1 id="36792e76-6b9d-80a7-b107-ef9269bc7620" class="" dir="auto">a. <code>services</code></h1><p id="36792e76-6b9d-8002-af89-e1e55ab6bf0d" class="" dir="auto">Es el bloque principal del archivo Compose.</p><p id="36792e76-6b9d-80a7-bbdb-d3a1d690a9a1" class="" dir="auto">Define los contenedores o servicios que formarán parte de la aplicación.</p><p id="36792e76-6b9d-8041-b018-f5fbffe85123" class="" dir="auto">Cada servicio puede tener:</p><ul id="36792e76-6b9d-80d9-ac96-de64a4fd6551" class="bulleted-list" dir="auto"><li style="list-style-type:disc">imagen</li></ul><ul id="36792e76-6b9d-80d1-bd2a-d8d8c04cb040" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puertos</li></ul><ul id="36792e76-6b9d-80db-945c-ee29ba739314" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volúmenes</li></ul><ul id="36792e76-6b9d-8060-aaaa-dae59163fa6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables de entorno</li></ul><ul id="36792e76-6b9d-80a9-9a64-d2f94b2d95ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes</li></ul><ul id="36792e76-6b9d-80e7-ba1d-f6280120401e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dependencias</li></ul><p id="36792e76-6b9d-80d9-950a-c431fae4cac5" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-8015-a94f-e9d996bdaed6" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    image: nginx
+
+  db:
+    image: mysql</code></pre><p id="36792e76-6b9d-8005-a679-eba2e826aee2" class="" dir="auto">Aquí se crean dos servicios:</p><ul id="36792e76-6b9d-8005-8e6f-cdb77451ce42" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>web</code></li></ul><ul id="36792e76-6b9d-8090-98ac-c9ca219cdf85" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>db</code></li></ul><hr id="36792e76-6b9d-80de-9aed-cfdcbed5a29a" dir="auto"/><h1 id="36792e76-6b9d-80e1-aa79-c47520fde834" class="" dir="auto">b. <code>build</code></h1><p id="36792e76-6b9d-807e-85a9-c865004837d2" class="" dir="auto">Indica cómo construir una imagen Docker a partir de un Dockerfile.</p><p id="36792e76-6b9d-8034-b6a6-f3a070ba9da4" class="" dir="auto">En vez de descargar una imagen existente, Docker Compose la construye localmente.</p><p id="36792e76-6b9d-8040-b0e1-d1aa26aca8a3" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-8006-aaf5-c30e26f37e44" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    build: .</code></pre><p id="36792e76-6b9d-808f-b715-f694280f2058" class="" dir="auto">El punto <code>.</code> indica el directorio actual donde está el Dockerfile.</p><p id="36792e76-6b9d-8073-94f6-d0ca8b833945" class="" dir="auto">También puede indicarse otra ruta:</p><pre id="36792e76-6b9d-80e6-8f47-da5e968bcc88" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">build: ./backend</code></pre><hr id="36792e76-6b9d-80ef-92f6-f119a6c21e68" dir="auto"/><h1 id="36792e76-6b9d-80e1-b15e-d225d5b96434" class="" dir="auto">c. <code>image</code></h1><p id="36792e76-6b9d-806e-97de-f2328a4d87ec" class="" dir="auto">Especifica la imagen Docker que utilizará el servicio.</p><p id="36792e76-6b9d-805d-839f-d5cc8737ba7c" class="" dir="auto">Puede ser:</p><ul id="36792e76-6b9d-800c-a395-f7b4f776fa37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una imagen descargada de Docker Hub</li></ul><ul id="36792e76-6b9d-80fa-820a-e6d3c902346c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una imagen local</li></ul><p id="36792e76-6b9d-8094-9fc5-d0fcfdd1256a" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-8070-b37f-efeae2f6669d" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">image: nginx:latest</code></pre><p id="36792e76-6b9d-80bf-9b50-edbfa5d8fc93" class="" dir="auto">o:</p><pre id="36792e76-6b9d-8024-8e89-fe5ec6a235d4" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">image: nginx-so:v3</code></pre><hr id="36792e76-6b9d-80d5-b4d9-c5230c8b3961" dir="auto"/><h1 id="36792e76-6b9d-8025-ab02-ef9776eb265b" class="" dir="auto">d. <code>volumes</code></h1><p id="36792e76-6b9d-809c-9e9d-cd8ae1f824d5" class="" dir="auto">Permite persistir datos o compartir archivos entre host y contenedor.</p><p id="36792e76-6b9d-8000-afae-f3d7c62cb197" class="" dir="auto">Se usa para:</p><ul id="36792e76-6b9d-80c1-9345-dc89fc8a01d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">persistencia</li></ul><ul id="36792e76-6b9d-804c-ab51-e29d154eafe2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">desarrollo</li></ul><ul id="36792e76-6b9d-8029-a910-d77ec8fd64cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos</li></ul><ul id="36792e76-6b9d-80f1-ad71-f86cfd9705a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compartir configuraciones</li></ul><p id="36792e76-6b9d-80f2-ac71-cb5d464daff6" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-80fe-acb8-f162b493aa61" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">volumes:
+  - ./html:/var/www/html</code></pre><p id="36792e76-6b9d-8006-903b-caf7475122ea" class="" dir="auto">Aquí un directorio del host se monta dentro del contenedor.</p><hr id="36792e76-6b9d-80a9-946b-fb7a4dd3ec9a" dir="auto"/><h1 id="36792e76-6b9d-804a-b484-fc96f944f5db" class="" dir="auto">e. <code>restart</code></h1><p id="36792e76-6b9d-8033-9aa8-eac1f37daf46" class="" dir="auto">Define la política de reinicio de un contenedor.</p><p id="36792e76-6b9d-80bf-9e6c-d931a171351d" class="" dir="auto">Opciones comunes:</p><ul id="36792e76-6b9d-8012-8764-c466fe056090" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>no</code></li></ul><ul id="36792e76-6b9d-80e1-a550-e3982c4f50b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>always</code></li></ul><ul id="36792e76-6b9d-8075-8796-f6e11da32afa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>on-failure</code></li></ul><ul id="36792e76-6b9d-809c-954d-dd07f22447d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>unless-stopped</code></li></ul><p id="36792e76-6b9d-80c4-8665-e075d59d1ced" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-802c-b6d0-f5da47dbf2e7" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">restart: always</code></pre><p id="36792e76-6b9d-809f-82cc-ec0b82c1b9f7" class="" dir="auto">Hace que el contenedor se reinicie automáticamente.</p><hr id="36792e76-6b9d-803c-8d99-d96d01a8cf75" dir="auto"/><h1 id="36792e76-6b9d-80d5-8c3d-c016edc47f4c" class="" dir="auto">f. <code>depends_on</code></h1><p id="36792e76-6b9d-8086-8b37-d7140af8f622" class="" dir="auto">Indica dependencias entre servicios.</p><p id="36792e76-6b9d-80f4-8fa6-d2179992367c" class="" dir="auto">Permite iniciar servicios en cierto orden.</p><p id="36792e76-6b9d-80b3-a0ae-cd1149cbc110" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-807b-aa73-f2f4b53f5978" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">depends_on:
+  - db</code></pre><p id="36792e76-6b9d-80ca-8e0e-ed2d79df2d97" class="" dir="auto">Aquí el servicio web depende del servicio de base de datos.</p><p id="36792e76-6b9d-801f-b701-f55b0cdd931c" class="" dir="auto">Importante: garantiza orden de inicio, pero no que el servicio esté listo para aceptar conexiones.</p><hr id="36792e76-6b9d-8014-bee4-df416dbb37a5" dir="auto"/><h1 id="36792e76-6b9d-803e-8e21-dbfba1ac4cd1" class="" dir="auto">g. <code>environment</code></h1><p id="36792e76-6b9d-80ad-a618-cd65f459fa22" class="" dir="auto">Define variables de entorno dentro del contenedor.</p><p id="36792e76-6b9d-8038-8e4d-c7a5c353afae" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-808d-b6eb-f6e14ecf98eb" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">environment:
+  MYSQL_ROOT_PASSWORD: clave123
+  TZ: America/Buenos_Aires</code></pre><p id="36792e76-6b9d-80fa-89f2-f5e330e3eec4" class="" dir="auto">Estas variables pueden ser usadas por la aplicación dentro del contenedor.</p><hr id="36792e76-6b9d-8093-9902-eba8156c3419" dir="auto"/><h1 id="36792e76-6b9d-801a-b80a-d48702a5227b" class="" dir="auto">h. <code>ports</code></h1><p id="36792e76-6b9d-8063-84e4-e65d6db58989" class="" dir="auto">Mapea puertos entre host y contenedor.</p><p id="36792e76-6b9d-80e8-82c5-ddd2f44e660f" class="" dir="auto">Formato:</p><pre id="36792e76-6b9d-80bb-a0a5-fd3e66dede39" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HOST:CONTENEDOR</code></pre><p id="36792e76-6b9d-8095-abe1-e71f50960177" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-80e6-9589-d4695d87cff6" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">ports:
+  - &quot;8080:80&quot;</code></pre><p id="36792e76-6b9d-8011-9195-d648ce38a114" class="" dir="auto">El puerto 8080 del host redirige al 80 del contenedor.</p><hr id="36792e76-6b9d-80c3-95ce-f1895a9b2911" dir="auto"/><h1 id="36792e76-6b9d-80b5-b495-f8e17b6eed16" class="" dir="auto">i. <code>expose</code></h1><p id="36792e76-6b9d-80c3-8748-c53cfb2f6fff" class="" dir="auto">Expone puertos solamente para comunicación interna entre contenedores.</p><p id="36792e76-6b9d-8086-b535-ce3682ebd04b" class="" dir="auto">No publica puertos hacia el host.</p><p id="36792e76-6b9d-80d4-963a-d48e76ca2bbc" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-8057-af3a-de62d36f693b" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">expose:
+  - &quot;3306&quot;</code></pre><p id="36792e76-6b9d-8078-aa18-c4ec2102ea42" class="" dir="auto">El puerto queda accesible para otros servicios de Docker Compose, pero no desde el exterior.</p><hr id="36792e76-6b9d-80a0-b0a0-ccdf52672eba" dir="auto"/><h1 id="36792e76-6b9d-809c-bfb0-f1ad75c3d58f" class="" dir="auto">j. <code>networks</code></h1><p id="36792e76-6b9d-807d-ab42-daf1464a1b4f" class="" dir="auto">Permite definir redes personalizadas para comunicación entre contenedores.</p><p id="36792e76-6b9d-8030-b852-d800e21ed4e4" class="" dir="auto">Ejemplo:</p><pre id="36792e76-6b9d-8061-aff2-f7cb07e376d5" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">networks:
+  backend:</code></pre><p id="36792e76-6b9d-8094-938e-f80d10b583ce" class="" dir="auto">y asociar servicios:</p><pre id="36792e76-6b9d-808e-858b-c46f795e4116" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    networks:
+      - backend
+
+  db:
+    networks:
+      - backend</code></pre><p id="36792e76-6b9d-8051-a334-ffa6ba8ab2fe" class="" dir="auto">Esto permite que los contenedores se comuniquen entre sí usando nombres de servicio como hostname.</p></div></details><p id="36892e76-6b9d-808a-902a-c11f1b99d26f" class="" dir="auto">
+</p><ol type="1" id="36892e76-6b9d-805e-8ea5-e98c9e72d502" class="numbered-list" start="5" dir="auto"><li>Conceptualmente: ¿Cómo se podrían usar los bloques “healthcheck” y “depends_on” para ejecutar una aplicación Web dónde el backend debería ejecutarse si y sólo si la base de datos ya está ejecutándose y lista?</li></ol><details id="36892e76-6b9d-80fa-a3b0-f750b2663522" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="36892e76-6b9d-8035-ad11-fe72f83d0c0d" class="" dir="auto">Los bloques <code>depends_on</code> y <code>healthcheck</code> pueden combinarse para garantizar que un servicio backend se inicie únicamente cuando la base de datos esté realmente disponible y funcionando correctamente.</p><hr id="36892e76-6b9d-80a1-a36a-ea165a55a108" dir="auto"/><h1 id="36892e76-6b9d-80db-becf-d5672f9ce4ca" class="" dir="auto"><code>depends_on</code></h1><p id="36892e76-6b9d-804c-8229-db8ca7e0428c" class="" dir="auto">El bloque <code>depends_on</code> permite indicar que un servicio depende de otro.</p><p id="36892e76-6b9d-8080-8422-d324a24bad2c" class="" dir="auto">Ejemplo conceptual:</p><pre id="36892e76-6b9d-80a7-8eaa-fa31c6d7ae7f" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">backend:
+  depends_on:
+    - db</code></pre><p id="36892e76-6b9d-80d4-9d16-c23b0612a469" class="" dir="auto">Esto hace que Docker Compose inicie primero el contenedor de la base de datos (<code>db</code>) y luego el backend.</p><hr id="36892e76-6b9d-802d-a220-f7568b6fa231" dir="auto"/><h1 id="36892e76-6b9d-80c3-9360-cb2292d1abff" class="" dir="auto">Problema de usar sólo <code>depends_on</code></h1><p id="36892e76-6b9d-80ae-a8f1-c876ab53355b" class="" dir="auto"><code>depends_on</code> únicamente controla el orden de inicio de los contenedores, pero no garantiza que la base de datos ya esté lista para aceptar conexiones.</p><p id="36892e76-6b9d-80e8-acd2-c0d92383273c" class="" dir="auto">Por ejemplo:</p><ul id="36892e76-6b9d-80e7-b86c-daa9d461580f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el contenedor MySQL/PostgreSQL puede tardar algunos segundos en inicializarse</li></ul><ul id="36892e76-6b9d-807a-8cda-d46f02a3fb1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mientras tanto el backend podría intentar conectarse y fallar</li></ul><hr id="36892e76-6b9d-80f8-a613-d570f5227fab" dir="auto"/><h1 id="36892e76-6b9d-806f-bc57-f129d246ba56" class="" dir="auto"><code>healthcheck</code></h1><p id="36892e76-6b9d-80a5-ac0e-cf4b40615811" class="" dir="auto">El bloque <code>healthcheck</code> permite definir una prueba periódica para verificar si un contenedor está “saludable” (healthy).</p><p id="36892e76-6b9d-8076-90af-c34322566be4" class="" dir="auto">Ejemplo conceptual:</p><pre id="36892e76-6b9d-80dc-90b4-c8e99b77bdc8" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">db:
+  healthcheck:
+    test: [&quot;CMD&quot;, &quot;mysqladmin&quot;, &quot;ping&quot;, &quot;-h&quot;, &quot;localhost&quot;]
+    interval: 10s
+    timeout: 5s
+    retries: 5</code></pre><p id="36892e76-6b9d-8064-9a2d-e5bd6f5a42cd" class="" dir="auto">Docker ejecuta ese comando periódicamente:</p><ul id="36892e76-6b9d-800c-9039-e30be1987dab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">si responde correctamente → contenedor healthy</li></ul><ul id="36892e76-6b9d-8061-abd6-e01a76a2ab0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">si falla → unhealthy</li></ul><hr id="36892e76-6b9d-8088-a719-c016644d6867" dir="auto"/><h1 id="36892e76-6b9d-80cf-8127-d85208663c18" class="" dir="auto">Uso conjunto</h1><p id="36892e76-6b9d-80cb-99fd-ca99cd4b3007" class="" dir="auto">Conceptualmente:</p><ol type="1" id="36892e76-6b9d-800f-853f-ef2c528a74be" class="numbered-list" start="1" dir="auto"><li>Compose inicia la base de datos.</li></ol><ol type="1" id="36892e76-6b9d-806d-a949-d8b1068f1adb" class="numbered-list" start="2" dir="auto"><li>Docker ejecuta el <code>healthcheck</code>.</li></ol><ol type="1" id="36892e76-6b9d-80a3-8099-d16792ac824c" class="numbered-list" start="3" dir="auto"><li>Cuando la base de datos pasa el healthcheck:<ul id="36892e76-6b9d-80c3-9b3e-d5f06d0333ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">queda marcada como healthy.</li></ul></li></ol><ol type="1" id="36892e76-6b9d-807c-b89a-dca18e8e454b" class="numbered-list" start="4" dir="auto"><li>Recién entonces se inicia el backend.</li></ol><hr id="36892e76-6b9d-80bd-9f3d-f1f9d3bc1164" dir="auto"/><h1 id="36892e76-6b9d-8007-a7c6-e86e5bb9d6da" class="" dir="auto">Beneficio</h1><p id="36892e76-6b9d-80d4-85e9-efbcfb707ac4" class="" dir="auto">Esto evita errores de conexión al iniciar la aplicación y mejora la coordinación entre servicios distribuidos.</p><p id="36892e76-6b9d-80af-a2a4-d5f866e38694" class="" dir="auto">Es especialmente útil en aplicaciones con:</p><ul id="36892e76-6b9d-80cb-a12d-dd9f6192d533" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos</li></ul><ul id="36892e76-6b9d-806e-ab4b-e1dc050dcdf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">APIs</li></ul><ul id="36892e76-6b9d-80fa-933e-fc619ed7e6c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">microservicios</li></ul><ul id="36892e76-6b9d-8094-9bcb-cbfd183fd93d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">brokers de mensajes</li></ul><ul id="36892e76-6b9d-80ca-8a6a-f95e8e6a64be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">caches distribuidas.</li></ul></div></details><p id="36892e76-6b9d-8097-82e0-d90cb3207481" class="" dir="auto">
+</p><ol type="1" id="36892e76-6b9d-8082-b1ec-d9cbec345d20" class="numbered-list" start="6" dir="auto"><li>Indique qué hacen y cuáles son las diferencias entre los siguientes comandos:<br/>a. docker compose create y docker compose up<br/>b. docker compose stop y docker compose down<br/>c. docker compose run y docker compose exec<br/>d. docker compose ps<br/>e. docker compose logs</li></ol><details id="36892e76-6b9d-807c-9e3e-d9f9c8d280f2" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h1 id="36892e76-6b9d-804c-8da2-e25c3d6ed621" class="" dir="auto">a. <code>docker compose create</code> vs <code>docker compose up</code></h1><h2 id="36892e76-6b9d-80a7-8da5-e430067ca56e" class="" dir="auto"><code>docker compose create</code></h2><p id="36892e76-6b9d-80ba-89c4-f82ad9a2e139" class="" dir="auto">Crea los contenedores definidos en el archivo compose, pero NO los inicia.</p><p id="36892e76-6b9d-8071-b79a-d0400b80c983" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-804c-8932-cb92c81838c4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose create</code></pre><p id="36892e76-6b9d-80fa-a925-e939718d57c8" class="" dir="auto">Resultado:</p><ul id="36892e76-6b9d-8055-a5a5-f3907ff43234" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea contenedores</li></ul><ul id="36892e76-6b9d-80bf-93ee-df4492507199" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea redes</li></ul><ul id="36892e76-6b9d-807b-913a-fef8e1ab068e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea volúmenes</li></ul><ul id="36892e76-6b9d-80d3-b9ce-d89f6cd6a280" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estado: <code>Created</code></li></ul><p id="36892e76-6b9d-8027-92d6-d31bdbee7cf5" class="" dir="auto">Pero los servicios no se ejecutan todavía.</p><hr id="36892e76-6b9d-8005-8142-e4e8ee134963" dir="auto"/><h2 id="36892e76-6b9d-8004-8937-db079ccc376a" class="" dir="auto"><code>docker compose up</code></h2><p id="36892e76-6b9d-8095-9265-db9433d3765d" class="" dir="auto">Crea e inicia los contenedores.</p><p id="36892e76-6b9d-80c3-9942-fcb91c4cf293" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-807d-8712-f6c02e9850c6" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose up</code></pre><p id="36892e76-6b9d-8068-9884-cd9f1343ef7d" class="" dir="auto">Además:</p><ul id="36892e76-6b9d-8046-a222-cc8b6ae9708f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">construye imágenes si hace falta</li></ul><ul id="36892e76-6b9d-80bb-9e7f-e5a1b9401f51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">inicia servicios</li></ul><ul id="36892e76-6b9d-8009-92a8-ca2c74fdb23a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">muestra logs en pantalla</li></ul><hr id="36892e76-6b9d-8035-b8b1-d906fe2b8e90" dir="auto"/><h2 id="36892e76-6b9d-8014-bb05-e01eef9b4ca4" class="" dir="auto">Diferencia principal</h2><ul id="36892e76-6b9d-804f-a122-de48ae872af2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>create</code> → sólo crea</li></ul><ul id="36892e76-6b9d-805d-ab83-ce4613ba2e28" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>up</code> → crea e inicia</li></ul><hr id="36892e76-6b9d-8026-9bc7-ffed1a8fcd9c" dir="auto"/><h1 id="36892e76-6b9d-809c-80dd-d328430bf9a9" class="" dir="auto">b. <code>docker compose stop</code> vs <code>docker compose down</code></h1><h2 id="36892e76-6b9d-806e-9e74-fab091b20c2e" class="" dir="auto"><code>docker compose stop</code></h2><p id="36892e76-6b9d-800c-832f-f75873232210" class="" dir="auto">Detiene los contenedores, pero NO los elimina.</p><p id="36892e76-6b9d-8008-a0fe-d5d7e6283596" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-8080-9f42-e39c2e6a3c5d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose stop</code></pre><p id="36892e76-6b9d-800a-8f2b-c40abf44f2e5" class="" dir="auto">Se conservan:</p><ul id="36892e76-6b9d-800f-9610-f3e37bf8fdc6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contenedores</li></ul><ul id="36892e76-6b9d-800f-b38d-cd3efc33c997" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes</li></ul><ul id="36892e76-6b9d-806b-a7d0-c25809a94a15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">volúmenes</li></ul><p id="36892e76-6b9d-8058-aa69-ce8829adc013" class="" dir="auto">Luego pueden reiniciarse con:</p><pre id="36892e76-6b9d-8091-8804-fb8917732c92" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose start</code></pre><hr id="36892e76-6b9d-8051-878e-f8fc4c670a42" dir="auto"/><h2 id="36892e76-6b9d-8000-aeb5-fa5a41af689f" class="" dir="auto"><code>docker compose down</code></h2><p id="36892e76-6b9d-800d-af48-da53667b994e" class="" dir="auto">Detiene y elimina recursos creados por Compose.</p><p id="36892e76-6b9d-80d2-bae0-eef2cf9e270d" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-8008-a66b-c1df07c1a520" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose down</code></pre><p id="36892e76-6b9d-8067-9d8b-e158b0ea717e" class="" dir="auto">Elimina:</p><ul id="36892e76-6b9d-8062-aa14-c1ecf8bc702c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contenedores</li></ul><ul id="36892e76-6b9d-800a-abff-e59f376a6d7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes</li></ul><p id="36892e76-6b9d-8062-8ad6-fe395ebe5516" class="" dir="auto">Opcionalmente también volúmenes:</p><pre id="36892e76-6b9d-8070-af4a-d5a115dc68ad" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose down -v</code></pre><hr id="36892e76-6b9d-80af-b758-d6059be56904" dir="auto"/><h2 id="36892e76-6b9d-8015-86a0-cc50dfea7c44" class="" dir="auto">Diferencia principal</h2><ul id="36892e76-6b9d-806f-8b4f-f1cbc00d85a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>stop</code> → sólo detiene</li></ul><ul id="36892e76-6b9d-805b-8982-ee3354dde5ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>down</code> → detiene y elimina</li></ul><hr id="36892e76-6b9d-8077-9770-d4f1842217fe" dir="auto"/><h1 id="36892e76-6b9d-80c4-a33d-f986ffa8cae9" class="" dir="auto">c. <code>docker compose run</code> vs <code>docker compose exec</code></h1><h2 id="36892e76-6b9d-80f2-a6b1-fec77e6324cc" class="" dir="auto"><code>docker compose run</code></h2><p id="36892e76-6b9d-80a8-8584-cafcc274faaf" class="" dir="auto">Crea y ejecuta un nuevo contenedor temporal para un servicio.</p><p id="36892e76-6b9d-80ee-8cab-c0c46dba9833" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-80fb-9c14-cf3d0cdaa324" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose run web bash</code></pre><p id="36892e76-6b9d-806a-bcca-c62b4bc04d21" class="" dir="auto">Características:</p><ul id="36892e76-6b9d-8031-a181-edb37cccf5a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea un contenedor nuevo</li></ul><ul id="36892e76-6b9d-803e-a2fe-e0466c46de78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">útil para tareas puntuales</li></ul><ul id="36892e76-6b9d-8068-b4c0-d1970db58510" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no usa necesariamente el contenedor ya ejecutándose</li></ul><hr id="36892e76-6b9d-8043-89f9-ff06af1cc0bc" dir="auto"/><h2 id="36892e76-6b9d-80ab-855f-ef57f16d6c1c" class="" dir="auto"><code>docker compose exec</code></h2><p id="36892e76-6b9d-80ff-936e-ed9dd9d63cb5" class="" dir="auto">Ejecuta un comando dentro de un contenedor ya existente y en ejecución.</p><p id="36892e76-6b9d-8049-b727-e54af8ea9dc6" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-8058-8cb5-c93293402aef" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose exec web bash</code></pre><p id="36892e76-6b9d-8055-9193-c4c43929beb2" class="" dir="auto">Características:</p><ul id="36892e76-6b9d-80dd-99aa-c385fbb3df39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usa el contenedor actual</li></ul><ul id="36892e76-6b9d-807d-9f5c-f33907468913" class="bulleted-list" dir="auto"><li style="list-style-type:disc">similar a <code>docker exec</code></li></ul><hr id="36892e76-6b9d-806e-aa44-cbd0cf1c7b5d" dir="auto"/><h2 id="36892e76-6b9d-801b-80a5-d0d995c0dfbc" class="" dir="auto">Diferencia principal</h2><ul id="36892e76-6b9d-80c9-a475-e99a1a79afb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>run</code> → crea contenedor nuevo</li></ul><ul id="36892e76-6b9d-80e2-853d-ef5e3cd41dab" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>exec</code> → usa contenedor existente</li></ul><hr id="36892e76-6b9d-8005-8b6e-c55c5d46af54" dir="auto"/><h1 id="36892e76-6b9d-8098-a6b5-ef9a72e704a0" class="" dir="auto">d. <code>docker compose ps</code></h1><p id="36892e76-6b9d-802a-921a-cacecfda0eb3" class="" dir="auto">Muestra el estado de los servicios y contenedores del compose.</p><p id="36892e76-6b9d-80e6-ba53-d4c93863aaff" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-80a9-a2f2-f298a2501a67" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose ps</code></pre><p id="36892e76-6b9d-80ec-b05a-cd1bd2b27a22" class="" dir="auto">Muestra:</p><ul id="36892e76-6b9d-80d4-b8a6-e167046aa7d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nombre</li></ul><ul id="36892e76-6b9d-80d3-93c3-d064ea7dbccc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estado</li></ul><ul id="36892e76-6b9d-80ad-9b69-e0da24c8e44d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puertos</li></ul><ul id="36892e76-6b9d-80ec-a0e0-c1ec23d5b22b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IDs</li></ul><ul id="36892e76-6b9d-80a2-8a86-fba627a6095f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">servicios activos</li></ul><p id="36892e76-6b9d-80cc-9769-ffabcd5a6fa7" class="" dir="auto">Similar a <code>docker ps</code>, pero limitado al proyecto Compose actual.</p><hr id="36892e76-6b9d-802c-b6ad-f2b69ff067c5" dir="auto"/><h1 id="36892e76-6b9d-803e-8bd0-c38bc4065bd7" class="" dir="auto">e. <code>docker compose logs</code></h1><p id="36892e76-6b9d-8071-b6c4-c1a0c8badae6" class="" dir="auto">Muestra los logs de los servicios.</p><p id="36892e76-6b9d-800c-ae81-f17429025f2a" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-804d-a4ec-db84eca19a3b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose logs</code></pre><p id="36892e76-6b9d-8024-b495-f57ebc6457de" class="" dir="auto">También puede filtrarse por servicio:</p><pre id="36892e76-6b9d-8040-aab3-efe1e7fc25d5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose logs web</code></pre><p id="36892e76-6b9d-80cb-b6c9-ccfb2f2c8075" class="" dir="auto">Y seguir logs en tiempo real:</p><pre id="36892e76-6b9d-8037-8893-e35f7db7dc77" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose logs -f</code></pre><p id="36892e76-6b9d-8032-96ab-f57140e31180" class="" dir="auto">Es útil para:</p><ul id="36892e76-6b9d-8086-976d-dd5d74262645" class="bulleted-list" dir="auto"><li style="list-style-type:disc">debugging</li></ul><ul id="36892e76-6b9d-80f7-bd0d-ebf727a716f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">monitoreo</li></ul><ul id="36892e76-6b9d-80c5-a5ad-ce98a36b5a4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">errores de aplicación</li></ul><ul id="36892e76-6b9d-800e-9fd3-d21273a2f7ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ver salida de servicios simultáneamente.</li></ul></div></details><p id="36892e76-6b9d-808b-b0f7-dffc72f6f964" class="" dir="auto">
+</p><ol type="1" id="36892e76-6b9d-800c-8c6d-d99617630307" class="numbered-list" start="7" dir="auto"><li>¿Qué tipo de volúmenes puede utilizar con docker compose? ¿Cómo se declara cada<br/>tipo en el archivo compose?</li></ol><details id="36892e76-6b9d-80b0-bbaf-fdee3a1fe56c" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="36892e76-6b9d-80c7-a5ca-f013ecdc5932" class="" dir="auto">Docker Compose permite utilizar principalmente dos tipos de volúmenes:</p><ul id="36892e76-6b9d-806b-ad10-dcec0016772b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bind mounts</li></ul><ul id="36892e76-6b9d-801d-91af-fbb718cf5707" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Named volumes</li></ul><hr id="36892e76-6b9d-8018-81b9-e27a33ed7624" dir="auto"/><h1 id="36892e76-6b9d-8081-89e6-c044cb4ab754" class="" dir="auto">a) Bind mounts</h1><p id="36892e76-6b9d-80ad-be2d-e77f000e9a20" class="" dir="auto">Montan un directorio o archivo del host dentro del contenedor.</p><p id="36892e76-6b9d-8062-aa60-fe79322534f4" class="" dir="auto">Se usan mucho en:</p><ul id="36892e76-6b9d-807c-8e59-c286b3a678d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">desarrollo</li></ul><ul id="36892e76-6b9d-803b-8339-e81ef8ddb487" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compartir código</li></ul><ul id="36892e76-6b9d-8097-99d6-fa428d5b96c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">editar archivos en tiempo real</li></ul><p id="36892e76-6b9d-8009-8fd5-e720f8d0f865" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-804b-93db-fb18301a8a40" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">services:
+  web:
+    volumes:
+      - ./html:/var/www/html</code></pre><h2 id="36892e76-6b9d-804c-a4d1-f169c339ee83" class="" dir="auto">¿Qué significa?</h2><ul id="36892e76-6b9d-80a0-86c8-e6dec846b4f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>./html</code> → directorio del host</li></ul><ul id="36892e76-6b9d-804c-adee-d5712bcef14e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/var/www/html</code> → directorio dentro del contenedor</li></ul><p id="36892e76-6b9d-80f0-80ad-c0e2f3590bec" class="" dir="auto">Los cambios en el host se reflejan inmediatamente en el contenedor.</p><hr id="36892e76-6b9d-80fe-bb2e-d77ba6d0449f" dir="auto"/><h1 id="36892e76-6b9d-80a6-9bdf-e330b4f03433" class="" dir="auto">b) Named volumes</h1><p id="36892e76-6b9d-80b6-9916-dfe38f5d2599" class="" dir="auto">Son volúmenes administrados por Docker.</p><p id="36892e76-6b9d-803e-905c-fef03633abc4" class="" dir="auto">Docker guarda los datos en:</p><pre id="36892e76-6b9d-8024-a289-c68419501087" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/var/lib/docker/volumes</code></pre><p id="36892e76-6b9d-8060-a431-f29d42f6c37c" class="" dir="auto">Se usan principalmente para:</p><ul id="36892e76-6b9d-80e4-b219-c3b7ce0e7402" class="bulleted-list" dir="auto"><li style="list-style-type:disc">persistencia</li></ul><ul id="36892e76-6b9d-8038-96d8-dce6b8459b75" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos</li></ul><ul id="36892e76-6b9d-8069-a755-d28647ce22bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">datos independientes del host</li></ul><p id="36892e76-6b9d-80af-9ed5-dd57bf2de956" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-8074-a0af-fc2e9750a8b0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">services:
+  db:
+    image: mysql
+    volumes:
+      - datosmysql:/var/lib/mysql
+
+volumes:
+  datosmysql:</code></pre><hr id="36892e76-6b9d-8055-838d-cc603ff2154a" dir="auto"/><h1 id="36892e76-6b9d-80a1-81b4-f2800435e6cb" class="" dir="auto">¿Cómo se declara?</h1><p id="36892e76-6b9d-8028-97cd-eededc6835bd" class="" dir="auto">Se declara en dos lugares:</p><h2 id="36892e76-6b9d-8016-8e0d-e788c6b2ce44" class="" dir="auto">Dentro del servicio</h2><pre id="36892e76-6b9d-8026-87e5-dadd257b4a74" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">volumes:
+  - datosmysql:/var/lib/mysql</code></pre><h2 id="36892e76-6b9d-80f0-aaad-d6db1a06ccf4" class="" dir="auto">Y luego globalmente</h2><pre id="36892e76-6b9d-8003-9506-c6f7ac13572c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">volumes:
+  datosmysql:</code></pre><hr id="36892e76-6b9d-80d6-b445-fbb64750cf92" dir="auto"/><h1 id="36892e76-6b9d-8000-bff5-d802e258b822" class="" dir="auto">Diferencia principal</h1><table id="36892e76-6b9d-80c4-bcbd-f34dcdea8d8a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36892e76-6b9d-802e-a5a7-e2d4611ac504" dir="ltr"><th id="zB_A" class="simple-table-header-color simple-table-header">Bind Mount</th><th id="V__g" class="simple-table-header-color simple-table-header">Named Volume</th></tr></thead><tbody><tr id="36892e76-6b9d-8079-958b-fdedf72154ca" dir="ltr"><td id="zB_A" class="">Usa archivos/directorios del host</td><td id="V__g" class="">Administrado por Docker</td></tr><tr id="36892e76-6b9d-80f6-9736-f13f3d8a2a8f" dir="ltr"><td id="zB_A" class="">Cambios visibles directamente</td><td id="V__g" class="">Más aislado</td></tr><tr id="36892e76-6b9d-8030-a6a5-f79c506bcd6f" dir="ltr"><td id="zB_A" class="">Muy usado en desarrollo</td><td id="V__g" class="">Muy usado para persistencia</td></tr><tr id="36892e76-6b9d-80ae-a3e6-e9fb2f12a685" dir="ltr"><td id="zB_A" class="">Depende de rutas del host</td><td id="V__g" class="">Independiente del host</td></tr></tbody></table></div></details><p id="36892e76-6b9d-803f-b477-ed744191fd82" class="" dir="auto">
+</p><ol type="1" id="36892e76-6b9d-8052-918d-e9be8e5dbbe6" class="numbered-list" start="8" dir="auto"><li>¿Qué sucede si en lugar de usar el comando “docker compose down” utilizo “docker<br/>compose down -v/--volumes”?</li></ol><details id="36892e76-6b9d-809c-b020-e6093e8fc123" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><h1 id="36892e76-6b9d-8027-8617-d34a463adf03" class="" dir="auto">8. Diferencia entre <code>docker compose down</code> y <code>docker compose down -v</code></h1><h2 id="36892e76-6b9d-8083-970b-e83cb19bbd3f" class="" dir="auto"><code>docker compose down</code></h2><p id="36892e76-6b9d-8018-b37f-dd86abd3e7ed" class="" dir="auto">Detiene y elimina:</p><ul id="36892e76-6b9d-80a8-8cec-d80234034885" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contenedores</li></ul><ul id="36892e76-6b9d-80ef-8bdf-d4c510183151" class="bulleted-list" dir="auto"><li style="list-style-type:disc">redes</li></ul><p id="36892e76-6b9d-80dd-b9c1-f6ec86f8f735" class="" dir="auto">Pero conserva los volúmenes.</p><p id="36892e76-6b9d-8012-99e5-f542b934e4b3" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-80c3-ac3a-dabfb18e1765" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker compose down</code></pre><p id="36892e76-6b9d-8001-800a-d8cb7901a053" class="" dir="auto">Esto permite mantener datos persistentes, por ejemplo:</p><ul id="36892e76-6b9d-80bc-9ed7-f12f78731bab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos</li></ul><ul id="36892e76-6b9d-803d-8bf0-e6b17544893e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos subidos</li></ul><ul id="36892e76-6b9d-8018-b11c-dc512df9afe4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuraciones</li></ul><hr id="36892e76-6b9d-80f6-a6f8-d1b8c5699d39" dir="auto"/><h1 id="36892e76-6b9d-80bc-9e33-ea252c0f0e6a" class="" dir="auto"><code>docker compose down -v</code></h1><p id="36892e76-6b9d-808f-b68e-daf9bfae82eb" class="" dir="auto">Ejemplo:</p><pre id="36892e76-6b9d-80c5-b7dd-dbf2034784bf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">docker compose down-v</code></pre><p id="36892e76-6b9d-80f7-99ef-c9927779fa0e" class="" dir="auto">Además de eliminar contenedores y redes, elimina también los volúmenes asociados.</p><hr id="36892e76-6b9d-80ba-9692-d9ee10c1e759" dir="auto"/><h1 id="36892e76-6b9d-80b9-9151-d0b959eb0fb4" class="" dir="auto">¿Qué implica esto?</h1><p id="36892e76-6b9d-80f7-abef-ee826d00d54a" class="" dir="auto">Se pierden los datos persistentes almacenados en esos volúmenes.</p><p id="36892e76-6b9d-80de-9a75-f63bf8f16f37" class="" dir="auto">Por ejemplo:</p><ul id="36892e76-6b9d-80ad-977f-dbde45958f0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos quedan vacías</li></ul><ul id="36892e76-6b9d-80f0-920b-f0c617e430c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos persistidos desaparecen</li></ul><ul id="36892e76-6b9d-80dc-b39f-ff2458e880b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuraciones guardadas se eliminan</li></ul><hr id="36892e76-6b9d-80c1-91cc-f20265b1afa0" dir="auto"/><h1 id="36892e76-6b9d-8095-845c-d71f8a54b367" class="" dir="auto">Diferencia principal</h1><table id="36892e76-6b9d-80dd-8c6f-e6238f2dc851" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="36892e76-6b9d-80fc-9f2b-fda5b52f9021" dir="ltr"><th id="uH&lt;x" class="simple-table-header-color simple-table-header">Comando</th><th id="sTnm" class="simple-table-header-color simple-table-header">Elimina contenedores</th><th id="^N`Y" class="simple-table-header-color simple-table-header">Elimina redes</th><th id="?yoY" class="simple-table-header-color simple-table-header">Elimina volúmenes</th></tr></thead><tbody><tr id="36892e76-6b9d-80b5-bc33-fa98e4d24d94" dir="ltr"><td id="uH&lt;x" class=""><code>docker compose down</code></td><td id="sTnm" class="">Sí</td><td id="^N`Y" class="">Sí</td><td id="?yoY" class="">No</td></tr><tr id="36892e76-6b9d-8036-9b00-f55de0e8ea0a" dir="ltr"><td id="uH&lt;x" class=""><code>docker compose down -v</code></td><td id="sTnm" class="">Sí</td><td id="^N`Y" class="">Sí</td><td id="?yoY" class="">Sí</td></tr></tbody></table></div></details><p id="36892e76-6b9d-808d-966a-c58c2e138789" class="" dir="auto">
+</p><h3 id="36892e76-6b9d-80cc-b074-d301a5bc7b7d" class="" dir="auto">Ejercicio guiado - Instanciando un Wordpress y una Base de Datos.</h3><details id="36892e76-6b9d-80dd-832f-c59c322b98c5" open="" class="toggle" dir="auto"><summary>¿Cuántos contenedores se instancian?<br/>¿Por qué no se necesitan Dockerfiles?<br/>¿Por qué el servicio identificado como “wordpress” tiene la siguiente línea?<br/>depends_on:<br/>    - db</summary><div class="indented"><h1 id="36892e76-6b9d-805c-80a1-d03026c0d626" class="" dir="auto">¿Cuántos contenedores se instancian?</h1><p id="36892e76-6b9d-80c4-ac8d-c29537387ddc" class="" dir="auto">Se instancian 2 contenedores.</p><p id="36892e76-6b9d-8016-9190-fa89eea47c3d" class="" dir="auto">Porque dentro del bloque:</p><pre id="36892e76-6b9d-809b-9bc2-e971a839277a" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">services:</code></pre><p id="36892e76-6b9d-8003-a99d-f16d5a33d5f0" class="" dir="auto">hay dos servicios definidos:</p><pre id="36892e76-6b9d-800f-b595-d7246674d51e" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">db:</code></pre><p id="36892e76-6b9d-8083-8e6e-c9c1d9c306f2" class="" dir="auto">y</p><pre id="36892e76-6b9d-803a-bef2-e05097b357f1" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">wordpress:</code></pre><p id="36892e76-6b9d-80ee-97b3-c362617f7c1d" class="" dir="auto">Docker Compose crea un contenedor por cada servicio.</p><p id="36892e76-6b9d-8077-945f-c41efc0d6419" class="" dir="auto">Entonces:</p><ol type="1" id="36892e76-6b9d-8034-a746-cca3cba68a47" class="numbered-list" start="1" dir="auto"><li>Un contenedor con MySQL (<code>mysql:5.7</code>)</li></ol><ol type="1" id="36892e76-6b9d-8057-89f7-e267293cb67c" class="numbered-list" start="2" dir="auto"><li>Un contenedor con Wordpress (<code>wordpress:latest</code>)</li></ol><hr id="36892e76-6b9d-805e-8607-fefcba5a512f" dir="auto"/><h1 id="36892e76-6b9d-80ee-a261-ddcdb53a0443" class="" dir="auto">¿Por qué no se necesitan Dockerfiles?</h1><p id="36892e76-6b9d-8086-9d39-fc8b60507ea3" class="" dir="auto">Porque ambos servicios utilizan imágenes ya existentes descargadas desde Docker Hub mediante la instrucción:</p><pre id="36892e76-6b9d-806e-a09c-fa56b8e7fe10" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">image:</code></pre><p id="36892e76-6b9d-808b-995a-e74518a3aef0" class="" dir="auto">Por ejemplo:</p><pre id="36892e76-6b9d-80c7-a524-cc4b9442a0a1" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">image: mysql:5.7</code></pre><p id="36892e76-6b9d-8082-bdc5-da763ce5cdb3" class="" dir="auto">y</p><pre id="36892e76-6b9d-80f1-80ba-cc19c770c615" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">image: wordpress:latest</code></pre><p id="36892e76-6b9d-8005-817f-e1720056cce9" class="" dir="auto">Docker Compose simplemente descarga esas imágenes oficiales y crea los contenedores.</p><p id="36892e76-6b9d-805f-8c39-c9d80a22f0d4" class="" dir="auto">No hace falta construir imágenes propias.</p><hr id="36892e76-6b9d-807a-aa0c-c35cb1c89296" dir="auto"/><h1 id="36892e76-6b9d-80f5-a626-c1c43f483ce1" class="" dir="auto">¿Por qué el servicio <code>wordpress</code> tiene <code>depends_on</code>?</h1><pre id="36892e76-6b9d-80b2-b7f0-e72948ea2585" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">depends_on:
+  - db</code></pre><p id="36892e76-6b9d-8053-b58c-efb8aba49530" class="" dir="auto">Porque Wordpress necesita que la base de datos exista antes de iniciarse.</p><p id="36892e76-6b9d-804b-bc8e-e3e7a3eff6db" class="" dir="auto">El servicio <code>db</code> es MySQL y Wordpress se conecta a él usando:</p><pre id="36892e76-6b9d-80c6-bbf6-cf010837948d" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">WORDPRESS_DB_HOST: db</code></pre><p id="36892e76-6b9d-800c-acbb-c5c72780ac65" class="" dir="auto">Entonces:</p><ol type="1" id="36892e76-6b9d-806b-9044-fa2f3405896a" class="numbered-list" start="1" dir="auto"><li>Primero debe iniciarse MySQL.</li></ol><ol type="1" id="36892e76-6b9d-8043-b414-c200c0a0461c" class="numbered-list" start="2" dir="auto"><li>Luego Wordpress puede conectarse y funcionar correctamente.</li></ol><hr id="36892e76-6b9d-807e-9b9f-d47b97d8ece5" dir="auto"/><h1 id="36892e76-6b9d-80af-b2c5-ee2dc673932f" class="" dir="auto">¿Qué hace exactamente <code>depends_on</code>?</h1><p id="36892e76-6b9d-8028-bc80-fd2f3a07e20c" class="" dir="auto">Le indica a Docker Compose:</p><ul id="36892e76-6b9d-80ad-bfa0-f1242024eb7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">iniciar primero el contenedor <code>db</code></li></ul><ul id="36892e76-6b9d-80fd-a3c6-f4b76d6af563" class="bulleted-list" dir="auto"><li style="list-style-type:disc">luego iniciar el contenedor <code>wordpress</code></li></ul><hr id="36892e76-6b9d-80bd-a8de-ea3b47069e99" dir="auto"/><h1 id="36892e76-6b9d-805b-9442-ee5cba55a618" class="" dir="auto">Importante</h1><p id="36892e76-6b9d-8040-83cf-c5e49614738d" class="" dir="auto"><code>depends_on</code> sólo controla el orden de inicio.</p><p id="36892e76-6b9d-80c5-892f-ca2d9f15053d" class="" dir="auto">No garantiza que MySQL ya esté listo para aceptar conexiones.</p><p id="36892e76-6b9d-806c-be75-f0bcad645217" class="" dir="auto">Por eso en aplicaciones reales suele combinarse con:</p><ul id="36892e76-6b9d-8065-857b-f2c49cb49ea2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>healthcheck</code></li></ul><ul id="36892e76-6b9d-8058-9656-c03df5798e42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scripts de espera (<code>wait-for-it</code>)</li></ul><ul id="36892e76-6b9d-8086-91c3-e278b133e3a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">retries automáticos.</li></ul></div></details><p id="36892e76-6b9d-80d0-a5d8-f303db9b71f1" class="" dir="auto">
+</p><details id="36892e76-6b9d-805e-9b3e-c4d43e29bd27" open="" class="toggle" dir="auto"><summary>¿Qué volúmenes y de qué tipo tendrá asociado cada contenedor?<br/>¿Por que uso el volumen nombrado<br/>volumes: db_data:/var/lib/mysql<br/>para el servicio db en lugar de dejar que se instancie un volumen anónimo con el contenedor?<br/>¿Qué genera la línea <br/>volumes:<br/>${PWD}:/data<br/>en la definición de wordpress?</summary><div class="indented"><h1 id="36892e76-6b9d-8048-bfbf-dcba1c5cb3fd" class="" dir="auto">¿Qué volúmenes y de qué tipo tendrá asociado cada contenedor?</h1><h2 id="36892e76-6b9d-80a3-8ff9-e8d3ebf23216" class="" dir="auto">Contenedor <code>db</code></h2><p id="36892e76-6b9d-8078-bb3e-c0fd6d7f90a3" class="" dir="auto">Tiene asociado:</p><pre id="36892e76-6b9d-804b-bd16-e6e436434fe0" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">- db_data:/var/lib/mysql</code></pre><p id="36892e76-6b9d-8094-ab17-d9a26be700ab" class="" dir="auto">Tipo:</p><ul id="36892e76-6b9d-8041-b747-d0c9d5fb73c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Named volume (volumen nombrado)</li></ul><hr id="36892e76-6b9d-80f5-aee9-ef5d2e623bd9" dir="auto"/><h2 id="36892e76-6b9d-8099-9f5f-c676883d64c1" class="" dir="auto">¿Para qué se usa?</h2><p id="36892e76-6b9d-808d-82fc-df8a440b38ac" class="" dir="auto">MySQL guarda allí:</p><ul id="36892e76-6b9d-80ad-9861-ef690a95a359" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos</li></ul><ul id="36892e76-6b9d-8082-975d-e6ef6b3f3fc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tablas</li></ul><ul id="36892e76-6b9d-80a5-a2bc-df1e0048e1ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuarios</li></ul><ul id="36892e76-6b9d-80b2-905e-ec7917809383" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuraciones</li></ul><p id="36892e76-6b9d-80db-b06c-fab04a952a2c" class="" dir="auto">La ruta:</p><pre id="36892e76-6b9d-806d-87f8-ed6e6a16cb63" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/var/lib/mysql</code></pre><p id="36892e76-6b9d-80ec-8e69-ca937b9f590d" class="" dir="auto">es donde MySQL almacena sus datos internamente.</p><hr id="36892e76-6b9d-80d7-9345-f6dde6bc49b1" dir="auto"/><h1 id="36892e76-6b9d-8066-818e-cbca88c95ace" class="" dir="auto">Contenedor <code>wordpress</code></h1><p id="36892e76-6b9d-8044-8d2f-ea089e0e636f" class="" dir="auto">Tiene asociados dos volúmenes:</p><hr id="36892e76-6b9d-80f5-baaf-f1cd7d786e39" dir="auto"/><h2 id="36892e76-6b9d-80f1-b46e-cfb7592bcb6d" class="" dir="auto">1)</h2><pre id="36892e76-6b9d-8058-a3b2-e88594a4244d" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">- ${PWD}:/data</code></pre><p id="36892e76-6b9d-8021-a32e-efb9d7847d5a" class="" dir="auto">Tipo:</p><ul id="36892e76-6b9d-8067-bc23-cd0a3ab79019" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bind mount</li></ul><hr id="36892e76-6b9d-805f-b123-f41a7b0d8253" dir="auto"/><h2 id="36892e76-6b9d-8085-90ab-d7e25ac871b8" class="" dir="auto">¿Qué hace?</h2><p id="36892e76-6b9d-8066-a60b-efe73c1c91d9" class="" dir="auto">Monta el directorio actual del host (<code>${PWD}</code>) dentro del contenedor en:</p><pre id="36892e76-6b9d-8089-a17d-c349c84d3133" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/data</code></pre><p id="36892e76-6b9d-8014-9fec-f135ffb804b3" class="" dir="auto"><code>${PWD}</code> significa:</p><pre id="36892e76-6b9d-80d6-b5dc-cb7ec494bc6e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Print Working Directory</code></pre><p id="36892e76-6b9d-8006-bd3a-d90b84e16f42" class="" dir="auto">o sea, el directorio desde donde se ejecuta <code>docker compose</code>.</p><hr id="36892e76-6b9d-80d4-b72e-f383c0ecd294" dir="auto"/><h2 id="36892e76-6b9d-80bb-bb8d-faa256621ff4" class="" dir="auto">2)</h2><pre id="36892e76-6b9d-8067-b2f0-c1b09f5a5540" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">- wordpress_data:/var/www/html</code></pre><p id="36892e76-6b9d-80bf-84a6-c38ef626be44" class="" dir="auto">Tipo:</p><ul id="36892e76-6b9d-8070-8f80-f4e9cb49fc61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Named volume</li></ul><hr id="36892e76-6b9d-807e-aef3-f38e063e0a9a" dir="auto"/><h2 id="36892e76-6b9d-809c-b7c9-ea38e562a47f" class="" dir="auto">¿Para qué sirve?</h2><p id="36892e76-6b9d-806c-acea-e85159420f77" class="" dir="auto">Persistir:</p><ul id="36892e76-6b9d-805f-ad2f-e288b7ba2677" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos de Wordpress</li></ul><ul id="36892e76-6b9d-80a4-9648-e752a4e72456" class="bulleted-list" dir="auto"><li style="list-style-type:disc">plugins</li></ul><ul id="36892e76-6b9d-808b-928e-f1d2118c4cb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">temas</li></ul><ul id="36892e76-6b9d-80d2-94c6-ee50ca751971" class="bulleted-list" dir="auto"><li style="list-style-type:disc">uploads</li></ul><ul id="36892e76-6b9d-808a-8fc4-c01cf35ab734" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configuraciones</li></ul><p id="36892e76-6b9d-80b6-b88a-ff488a798f3e" class="" dir="auto">aunque el contenedor sea eliminado.</p><hr id="36892e76-6b9d-8060-8ad7-ea272b5abf7f" dir="auto"/><h1 id="36892e76-6b9d-801f-bf9d-e041f2b02955" class="" dir="auto">¿Por qué usar <code>db_data</code> en lugar de un volumen anónimo?</h1><p id="36892e76-6b9d-80b0-9f53-df33324a5906" class="" dir="auto">Porque un volumen nombrado:</p><pre id="36892e76-6b9d-80d4-9505-f8c1d8b9e3d9" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">db_data</code></pre><p id="36892e76-6b9d-80a3-8c06-d0c4f60aa8c6" class="" dir="auto">permite:</p><ul id="36892e76-6b9d-80d9-ad03-ec9893f82f31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">persistencia controlada</li></ul><ul id="36892e76-6b9d-80d0-ba53-c2ec9990d435" class="bulleted-list" dir="auto"><li style="list-style-type:disc">reutilización</li></ul><ul id="36892e76-6b9d-800b-b992-eeffbaa11d42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administración sencilla</li></ul><ul id="36892e76-6b9d-803a-a2ee-dbd84942028e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">identificar fácilmente el volumen</li></ul><hr id="36892e76-6b9d-80f6-9acb-ff0d546fefb2" dir="auto"/><h1 id="36892e76-6b9d-80ee-8c8c-e712d366ae10" class="" dir="auto">Problema de los volúmenes anónimos</h1><p id="36892e76-6b9d-80d3-87a2-c94cf9c50344" class="" dir="auto">Si Docker crea un volumen anónimo:</p><ul id="36892e76-6b9d-80ca-8dd1-c1fbd58fe4f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiene nombres aleatorios</li></ul><ul id="36892e76-6b9d-801a-af5a-c7a472b5798e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">es más difícil reutilizarlos</li></ul><ul id="36892e76-6b9d-80e0-b2dc-ce6c5d165e99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más difícil respaldarlos</li></ul><ul id="36892e76-6b9d-80d7-b87c-d2c5dc153903" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pueden quedar “huérfanos”</li></ul><p id="36892e76-6b9d-801c-bc56-db91ad7168a4" class="" dir="auto">Ejemplo típico:</p><pre id="36892e76-6b9d-804a-abbd-d4a64a08ff86" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">3f5f1f8b9c...</code></pre><hr id="36892e76-6b9d-8077-80ef-f424dcdbc198" dir="auto"/><h1 id="36892e76-6b9d-8050-9825-fe45141bb38d" class="" dir="auto">Beneficio importante</h1><p id="36892e76-6b9d-8073-8a5e-cf5bfcb64109" class="" dir="auto">Aunque el contenedor MySQL se elimine:</p><pre id="36892e76-6b9d-8019-9ce4-ecfd8acc04b2" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker compose down</code></pre><p id="36892e76-6b9d-80e3-90c4-f974afca6fbc" class="" dir="auto">los datos siguen existiendo en <code>db_data</code>.</p><p id="36892e76-6b9d-802a-9fd5-d6a045dd8113" class="" dir="auto">Entonces la base no se pierde.</p><hr id="36892e76-6b9d-8013-8fee-d67bf66f5938" dir="auto"/><h1 id="36892e76-6b9d-80a5-bc99-c6b451758735" class="" dir="auto">¿Qué genera la línea <code>${PWD}:/data</code>?</h1><pre id="36892e76-6b9d-8012-b1fc-f5dd21e4dbee" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">- ${PWD}:/data</code></pre><p id="36892e76-6b9d-8012-8442-eb01a7cc73b6" class="" dir="auto">Genera un bind mount entre:</p><ul id="36892e76-6b9d-80a1-a663-ed07d94589f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el directorio actual del host</li></ul><ul id="36892e76-6b9d-80c4-ae36-f49ff1e0c5ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el directorio <code>/data</code> del contenedor</li></ul><hr id="36892e76-6b9d-804d-adf3-c02ddd5e04e1" dir="auto"/><h1 id="36892e76-6b9d-80d2-ac86-e51f5c20effe" class="" dir="auto">Ejemplo</h1><p id="36892e76-6b9d-8098-8a9c-e231b9a8cad3" class="" dir="auto">Si ejecutás compose desde:</p><pre id="36892e76-6b9d-80d3-935d-fb92b931733c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/home/so/wordpress</code></pre><p id="36892e76-6b9d-80b6-a001-e0ad6dd5113c" class="" dir="auto">Docker monta:</p><pre id="36892e76-6b9d-80d4-9fe9-d9c36da4d18a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/home/so/wordpress  →  /data</code></pre><hr id="36892e76-6b9d-8020-9020-d9fe70d12ac1" dir="auto"/><h1 id="36892e76-6b9d-80eb-bc6c-f1ef4a5eac27" class="" dir="auto">Consecuencia</h1><p id="36892e76-6b9d-8022-aab1-ee9764386812" class="" dir="auto">Los archivos del host:</p><ul id="36892e76-6b9d-8013-a925-cf6b4d2c317c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pueden verse dentro del contenedor</li></ul><ul id="36892e76-6b9d-80f5-b495-da9d27f2358c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pueden modificarse desde ambos lados</li></ul><ul id="36892e76-6b9d-8040-a8ed-f9ab0a522e40" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se sincronizan en tiempo real</li></ul><hr id="36892e76-6b9d-8084-b2da-cbb285b613b2" dir="auto"/><h1 id="36892e76-6b9d-802f-bedd-cab3991f09c4" class="" dir="auto">Uso típico</h1><p id="36892e76-6b9d-80d9-94cb-c5324b024443" class="" dir="auto">Los bind mounts suelen usarse para:</p><ul id="36892e76-6b9d-80bc-972d-cc94f88ffaa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">desarrollo</li></ul><ul id="36892e76-6b9d-80a0-8d8d-d9caf5348595" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compartir código fuente</li></ul><ul id="36892e76-6b9d-80b0-8b28-f9660b04d4f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">editar archivos sin reconstruir imágenes</li></ul><ul id="36892e76-6b9d-80aa-8c94-c7d2abe0a67a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">debugging.</li></ul></div></details><p id="36892e76-6b9d-8092-95fb-e400e4f73068" class="" dir="auto">
+</p><details id="36892e76-6b9d-8034-8acf-ea94fe160851" open="" class="toggle" dir="auto"><summary>¿Qué representa la información que estoy definiendo en el bloque environment de cada servicio?¿Cómo se “mapean” al instanciar los contenedores?<br/>¿Qué sucede si cambio los valores de alguna de las variables definidas en bloque “environment” en solo uno de los contenedores y hago que sean diferentes? (Por ej: cambio SOLO en la definición de wordpress la variable WORDPRESS_DB_NAME)<br/>● ¿Cómo sabe comunicarse el contenedor “wordpress” con el contenedor “db” si nunca doy información de direccionamiento?</summary><div class="indented"><h1 id="36a92e76-6b9d-80de-a811-c89d1dc6ac42" class="" dir="auto">¿Qué representa el bloque <code>environment</code>?</h1><p id="36a92e76-6b9d-80d1-af3f-dcd33ea134be" class="" dir="auto">El bloque:</p><pre id="36a92e76-6b9d-8041-a9c3-f86aa91b875b" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">environment:</code></pre><p id="36a92e76-6b9d-803f-b540-ecf19dba527c" class="" dir="auto">define variables de entorno que serán configuradas dentro del contenedor cuando éste se inicie.</p><p id="36a92e76-6b9d-8096-85f8-d5015f188cff" class="" dir="auto">Son utilizadas para configurar automáticamente las aplicaciones.</p><hr id="36a92e76-6b9d-8044-b134-fc176c128bc4" dir="auto"/><h1 id="36a92e76-6b9d-80aa-99e0-dfd367796b14" class="" dir="auto">En el servicio <code>db</code></h1><p id="36a92e76-6b9d-80eb-84da-f3c1222c4efd" class="" dir="auto">Ejemplo:</p><pre id="36a92e76-6b9d-8066-8c56-f552ca65dda2" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">environment:
+  MYSQL_ROOT_PASSWORD: somewordpress
+  MYSQL_DATABASE: wordpress
+  MYSQL_USER: wordpress
+  MYSQL_PASSWORD: wordpress</code></pre><p id="36a92e76-6b9d-80ad-a584-ff603103e3bc" class="" dir="auto">Estas variables son interpretadas por la imagen oficial de MySQL para:</p><ul id="36a92e76-6b9d-8015-a29d-d00ef26c8978" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crear la base de datos</li></ul><ul id="36a92e76-6b9d-80d4-8247-ea9709abd472" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crear usuarios</li></ul><ul id="36a92e76-6b9d-80cf-95e7-fad7d2e9b490" class="bulleted-list" dir="auto"><li style="list-style-type:disc">asignar contraseñas</li></ul><ul id="36a92e76-6b9d-8018-8564-c02cd6568cd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configurar acceso inicial</li></ul><hr id="36a92e76-6b9d-807a-b41f-f4318be6f87d" dir="auto"/><h1 id="36a92e76-6b9d-80cc-b0ae-ddffaf9eb85a" class="" dir="auto">En el servicio <code>wordpress</code></h1><p id="36a92e76-6b9d-8062-b468-e3997fe941cc" class="" dir="auto">Ejemplo:</p><pre id="36a92e76-6b9d-8004-aaee-eb24750ad72a" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">environment:
+  WORDPRESS_DB_HOST: db
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: wordpress
+  WORDPRESS_DB_NAME: wordpress</code></pre><p id="36a92e76-6b9d-805b-9844-d9423b13f685" class="" dir="auto">Estas variables le indican a Wordpress:</p><ul id="36a92e76-6b9d-8094-a5ad-f6f0662003a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dónde está la base de datos</li></ul><ul id="36a92e76-6b9d-803a-912f-dcefb7bfa5de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuario</li></ul><ul id="36a92e76-6b9d-8037-845d-f9bf528913a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contraseña</li></ul><ul id="36a92e76-6b9d-80f2-aadb-fb4fe402708c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nombre de la DB</li></ul><hr id="36a92e76-6b9d-8082-b5dd-fc16f78543a9" dir="auto"/><h1 id="36a92e76-6b9d-805a-9289-da44630fde41" class="" dir="auto">¿Cómo se mapean al instanciar el contenedor?</h1><p id="36a92e76-6b9d-8007-9dcf-dc1d106f090b" class="" dir="auto">Docker Compose convierte cada línea en variables de entorno reales dentro del contenedor.</p><p id="36a92e76-6b9d-80a8-b219-d9976d531a7b" class="" dir="auto">Por ejemplo:</p><pre id="36a92e76-6b9d-8066-add9-eb3b9e87252e" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">MYSQL_DATABASE: wordpress</code></pre><p id="36a92e76-6b9d-8091-b553-f7673fa86345" class="" dir="auto">termina siendo dentro del contenedor algo equivalente a:</p><pre id="36a92e76-6b9d-8042-8d87-e151175b3f2a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">export MYSQL_DATABASE=wordpress</code></pre><p id="36a92e76-6b9d-8084-b462-ed38a8314001" class="" dir="auto">Las aplicaciones dentro del contenedor las leen automáticamente.</p><hr id="36a92e76-6b9d-80f2-babf-ff2131d3a4a5" dir="auto"/><h1 id="36a92e76-6b9d-8027-82dc-edbe91a2eaf4" class="" dir="auto">¿Qué sucede si cambio variables sólo en uno de los contenedores?</h1><p id="36a92e76-6b9d-808b-8251-e93cdc58cbff" class="" dir="auto">Por ejemplo:</p><pre id="36a92e76-6b9d-80b4-876d-fdaa4c120daf" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">WORDPRESS_DB_NAME: otra_db</code></pre><p id="36a92e76-6b9d-805d-84e4-eb78e032fe4a" class="" dir="auto">pero MySQL sigue creando:</p><pre id="36a92e76-6b9d-809d-ab36-daa1e84944ae" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">MYSQL_DATABASE: wordpress</code></pre><p id="36a92e76-6b9d-8002-a65e-c09d9ff73a1c" class="" dir="auto">Entonces Wordpress intentará conectarse a una base llamada:</p><pre id="36a92e76-6b9d-80fe-9bf0-e6294bdca1d8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">otra_db</code></pre><p id="36a92e76-6b9d-8072-8727-c1526bad2c64" class="" dir="auto">que no existe.</p><hr id="36a92e76-6b9d-8064-9750-d046f243ef24" dir="auto"/><h1 id="36a92e76-6b9d-80b5-bc88-f7be9558085c" class="" dir="auto">Resultado</h1><p id="36a92e76-6b9d-803e-85a3-ce1b73c5f836" class="" dir="auto">Wordpress no podrá conectarse correctamente a MySQL.</p><p id="36a92e76-6b9d-8017-aed3-db72b837e017" class="" dir="auto">Probablemente aparecerán errores como:</p><ul id="36a92e76-6b9d-80d3-9ac5-ecf5a6c1d3f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Error establishing a database connection</li></ul><ul id="36a92e76-6b9d-8008-8dfe-f958dbae5491" class="bulleted-list" dir="auto"><li style="list-style-type:disc">fallo de autenticación</li></ul><ul id="36a92e76-6b9d-8045-9009-f70d89a5c911" class="bulleted-list" dir="auto"><li style="list-style-type:disc">base inexistente</li></ul><hr id="36a92e76-6b9d-8012-a060-fe9268562524" dir="auto"/><h1 id="36a92e76-6b9d-8034-87d3-c737cc9645ee" class="" dir="auto">¿Por qué ocurre?</h1><p id="36a92e76-6b9d-80e9-b579-e919c5ec3f2d" class="" dir="auto">Porque ambos contenedores deben compartir la misma configuración de conexión:</p><ul id="36a92e76-6b9d-804b-9e67-f7a25cb3f5f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">host</li></ul><ul id="36a92e76-6b9d-8045-a779-cf3369df084c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuario</li></ul><ul id="36a92e76-6b9d-804d-abe9-f24f75b1da7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contraseña</li></ul><ul id="36a92e76-6b9d-8063-8c99-fe3c71639bf7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nombre de DB</li></ul><p id="36a92e76-6b9d-8037-970e-f9582f9a23d1" class="" dir="auto">Si difieren, la comunicación falla.</p><hr id="36a92e76-6b9d-80ea-91c7-d3d4386a2639" dir="auto"/><h1 id="36a92e76-6b9d-80d0-92db-d0feb59a81b2" class="" dir="auto">¿Cómo se comunican <code>wordpress</code> y <code>db</code> sin direcciones IP?</h1><p id="36a92e76-6b9d-8069-bb9f-d00c0d1605c8" class="" dir="auto">Porque Docker Compose crea automáticamente una red virtual:</p><pre id="36a92e76-6b9d-80d2-8279-e78b71b9ffe6" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">networks:
+  wordpress:</code></pre><p id="36a92e76-6b9d-803e-a05e-d7aed0f39a9c" class="" dir="auto">y conecta ambos contenedores a ella.</p><hr id="36a92e76-6b9d-80e4-9022-c8dd2242c72e" dir="auto"/><h1 id="36a92e76-6b9d-80f5-a8b4-d7574124f610" class="" dir="auto">DNS interno de Docker</h1><p id="36a92e76-6b9d-80b5-95b2-c801bf59c9b0" class="" dir="auto">Docker incluye un DNS interno.</p><p id="36a92e76-6b9d-8027-aa95-cd805e0e098d" class="" dir="auto">Cada servicio puede resolverse usando su nombre como hostname.</p><p id="36a92e76-6b9d-80c0-82a2-c1d25b86d569" class="" dir="auto">Entonces:</p><pre id="36a92e76-6b9d-80ba-9294-e1c76045d2da" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">WORDPRESS_DB_HOST: db</code></pre><p id="36a92e76-6b9d-8054-b340-fa7e3c80d77a" class="" dir="auto">funciona porque:</p><pre id="36a92e76-6b9d-805b-8eda-c671544eaa5b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">db</code></pre><p id="36a92e76-6b9d-80c9-adad-c34697d4fbb7" class="" dir="auto">es el nombre del servicio y también el hostname dentro de la red Docker.</p><hr id="36a92e76-6b9d-80e8-89c7-e1d5caaea85d" dir="auto"/><h1 id="36a92e76-6b9d-802b-9fe5-fd5d25434538" class="" dir="auto">Conceptualmente</h1><p id="36a92e76-6b9d-80f5-a349-c031d2ef91b5" class="" dir="auto">Wordpress puede hacer algo equivalente a:</p><pre id="36a92e76-6b9d-800e-8254-ccacf99ba96a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">conectarse a host &quot;db&quot;</code></pre><p id="36a92e76-6b9d-80ca-86a0-fe4358459d25" class="" dir="auto">y Docker automáticamente traduce eso a la IP interna correcta del contenedor MySQL.</p><hr id="36a92e76-6b9d-8055-b4ae-de97d070a4ad" dir="auto"/><h1 id="36a92e76-6b9d-80dc-9bc6-c5b2318641aa" class="" dir="auto">Ventaja</h1><p id="36a92e76-6b9d-804f-a06d-ddd2f1cdb11c" class="" dir="auto">No hace falta:</p><ul id="36a92e76-6b9d-8030-b7d2-f35891ac4377" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configurar IPs manualmente</li></ul><ul id="36a92e76-6b9d-8040-af48-f7dd17831dd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">conocer direcciones reales</li></ul><ul id="36a92e76-6b9d-8021-8c88-f3b843e87b4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usar DHCP manual</li></ul><ul id="36a92e76-6b9d-804f-acc1-c02d71971411" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar networking complejo</li></ul><p id="36a92e76-6b9d-80ea-b785-c06252b923ab" class="" dir="auto">Docker Compose lo maneja automáticamente.</p></div></details><p id="36a92e76-6b9d-80da-812e-fad04e8e386a" class="" dir="auto">
+</p><details id="36a92e76-6b9d-8050-8799-fb1e54dc1b31" open="" class="toggle" dir="auto"><summary>¿Qué puertos expone cada contenedor según su Dockerfile? (pista: navegue el sitio <a href="https://hub.docker.com/_/wordpress">https://hub.docker.com/_/wordpress</a> y <a href="https://hub.docker.com/_/mysql">https://hub.docker.com/_/mysql</a> para acceder a los<br/>Dockerfiles que generaron esas imágenes y responder esta pregunta.)<br/>¿Qué servicio se “publica” para ser accedido desde el exterior y en qué puerto?¿Es necesario publicar el otro servicio? ¿Por qué?</summary><div class="indented"><h1 id="36a92e76-6b9d-800a-8159-d4dbb22354c7" class="" dir="auto">¿Qué puertos expone cada contenedor según su Dockerfile?</h1><h2 id="36a92e76-6b9d-804a-b0c9-dba4c0f7f5c6" class="" dir="auto">Contenedor <code>wordpress</code></h2><p id="36a92e76-6b9d-801e-a657-d887be0603df" class="" dir="auto">La imagen oficial de Wordpress expone:</p><pre id="36a92e76-6b9d-8030-9638-f0227ba58319" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">EXPOSE 80</code></pre><p id="36a92e76-6b9d-8064-a4ee-d2f921f24506" class="" dir="auto">Porque Wordpress funciona sobre un servidor web Apache que escucha en el puerto HTTP 80.</p><hr id="36a92e76-6b9d-8091-b595-ddd07623cac9" dir="auto"/><h2 id="36a92e76-6b9d-8029-9e2c-c914eb4a2302" class="" dir="auto">Contenedor <code>mysql:5.7</code></h2><p id="36a92e76-6b9d-80b6-8847-e8286440698f" class="" dir="auto">La imagen oficial de MySQL expone:</p><pre id="36a92e76-6b9d-80ea-80e4-df3897d432df" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">EXPOSE 3306</code></pre><p id="36a92e76-6b9d-80ba-8598-d80cd0e677cc" class="" dir="auto">Porque MySQL escucha conexiones de base de datos en el puerto 3306.</p><hr id="36a92e76-6b9d-80b7-82e4-fd775a95bec4" dir="auto"/><h1 id="36a92e76-6b9d-804a-8a0f-da8d86b4a010" class="" dir="auto">Importante</h1><p id="36a92e76-6b9d-8040-a44d-c35e22951056" class="" dir="auto"><code>EXPOSE</code>:</p><ul id="36a92e76-6b9d-8015-954c-d12beee7de9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no publica el puerto al host</li></ul><ul id="36a92e76-6b9d-8052-8587-ea9b4123e3c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sólo documenta qué puerto usa el contenedor</li></ul><ul id="36a92e76-6b9d-801d-8434-c3239d3202ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permite comunicación entre contenedores de la misma red Docker</li></ul><hr id="36a92e76-6b9d-80ff-952b-eb4b7755ad3d" dir="auto"/><h1 id="36a92e76-6b9d-8059-9eb3-c39ea965d1dd" class="" dir="auto">¿Qué servicio se publica hacia el exterior?</h1><p id="36a92e76-6b9d-8031-a339-eabd4ffad463" class="" dir="auto">El servicio publicado es:</p><pre id="36a92e76-6b9d-8095-902f-ebf20e32a03f" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">wordpress:</code></pre><p id="36a92e76-6b9d-800b-9b24-c17da5e5a069" class="" dir="auto">porque tiene:</p><pre id="36a92e76-6b9d-809c-9729-eaac274cb24b" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">ports:
+  - &quot;127.0.0.1:8000:80&quot;</code></pre><hr id="36a92e76-6b9d-80a2-8c33-cd1ee301a8ed" dir="auto"/><h1 id="36a92e76-6b9d-80a3-8e8e-f9959b343042" class="" dir="auto">¿Qué significa?</h1><p id="36a92e76-6b9d-8033-8d87-e99102b80aca" class="" dir="auto">Mapea:</p><pre id="36a92e76-6b9d-8005-8eb5-f717fb71f205" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">HOST:        127.0.0.1:8000
+CONTENEDOR: 80</code></pre><p id="36a92e76-6b9d-80ca-8341-e73b8b7c75e8" class="" dir="auto">Entonces el navegador puede acceder a Wordpress mediante:</p><pre id="36a92e76-6b9d-8058-8678-d026ef61a44d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">http://localhost:8000</code></pre><hr id="36a92e76-6b9d-80f0-b7e7-d07b69f87935" dir="auto"/><h1 id="36a92e76-6b9d-80ed-b883-f0afa5e6af14" class="" dir="auto">¿Es necesario publicar MySQL?</h1><p id="36a92e76-6b9d-804a-90b8-d2743454c2c2" class="" dir="auto">No.</p><p id="36a92e76-6b9d-8080-8ec6-fb52daa3ea63" class="" dir="auto">El servicio <code>db</code> no necesita exponerse al exterior porque:</p><ul id="36a92e76-6b9d-80bd-ae27-c552daca2ce1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sólo Wordpress debe conectarse a MySQL</li></ul><ul id="36a92e76-6b9d-8003-8df5-ef49533b958e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ambos contenedores ya comparten la red interna Docker</li></ul><ul id="36a92e76-6b9d-80f4-8172-e305258f2f0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Docker Compose provee comunicación privada automática</li></ul><hr id="36a92e76-6b9d-8023-8836-cfad6be9faeb" dir="auto"/><h1 id="36a92e76-6b9d-80bf-87fa-ceba26b01eda" class="" dir="auto">¿Por qué es mejor NO publicarlo?</h1><p id="36a92e76-6b9d-8080-9190-f441bbf3b269" class="" dir="auto">Porque mejora:</p><ul id="36a92e76-6b9d-803d-ac49-c0e723b90e81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">seguridad</li></ul><ul id="36a92e76-6b9d-80bf-8e78-e4362dfea610" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aislamiento</li></ul><ul id="36a92e76-6b9d-805b-be16-ec7428d1fc05" class="bulleted-list" dir="auto"><li style="list-style-type:disc">reducción de superficie de ataque</li></ul><p id="36a92e76-6b9d-80fd-b608-d2b5eea6f4ee" class="" dir="auto">Si se publicara MySQL:</p><ul id="36a92e76-6b9d-80ff-aebe-d067742239fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cualquier proceso del host podría intentar conectarse</li></ul><ul id="36a92e76-6b9d-805e-9f55-e92f173779f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">podrían existir accesos no deseados</li></ul><hr id="36a92e76-6b9d-80bd-ab2e-c690b34ab60a" dir="auto"/><h1 id="36a92e76-6b9d-8026-8c19-d09cfeb7e705" class="" dir="auto">Entonces</h1><h2 id="36a92e76-6b9d-800e-b746-d3982d55cc1e" class="" dir="auto">Publicado al host:</h2><ul id="36a92e76-6b9d-80a5-bca6-fc3a0740de54" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wordpress → puerto 8000</li></ul><h2 id="36a92e76-6b9d-80b9-af10-db6fd07f4b6c" class="" dir="auto">No publicado:</h2><ul id="36a92e76-6b9d-8024-89a4-ecf823c052f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MySQL → sólo accesible internamente desde Docker</li></ul><hr id="36a92e76-6b9d-80a9-bc10-e6b0cf341f1f" dir="auto"/><h1 id="36a92e76-6b9d-802f-95cd-d1db889433bf" class="" dir="auto">Comunicación interna</h1><p id="36a92e76-6b9d-806c-b10a-ff825286527d" class="" dir="auto">Wordpress accede a MySQL usando:</p><pre id="36a92e76-6b9d-80d4-ac5a-cd25957414dd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">db:3306</code></pre><p id="36a92e76-6b9d-805e-a875-e1e57ca7a0fd" class="" dir="auto">sin necesidad de exponer el puerto fuera de Docker.</p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

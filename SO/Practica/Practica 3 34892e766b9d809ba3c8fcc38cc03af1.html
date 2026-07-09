@@ -1,0 +1,794 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 3</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="34892e76-6b9d-809b-a3c8-fcc38cc03af1" class="page sans"><header><h1 class="page-title" dir="auto">Practica 3</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="34892e76-6b9d-80f8-a5ea-d37a114a37e8" class="" dir="auto">Conceptos generales</h2><ol type="1" id="34892e76-6b9d-807c-ab4e-d5f4feb11ffd" class="numbered-list" start="1" dir="auto"><li>¿Cuál es la diferencia fundamental entre un proceso y un thread?</li></ol><details id="34892e76-6b9d-809c-9e3c-fab27f88a027" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34892e76-6b9d-80af-acc9-f54a7921e468" class="" dir="auto">La <strong>diferencia fundamental</strong> entre un <strong>proceso</strong> y un <strong>thread (hilo)</strong> está en <strong>cómo usan la memoria y los recursos del sistema</strong>.</p><p id="34892e76-6b9d-803c-b946-fbb1fdcb69fd" class="" dir="auto">Proceso</p><p id="34892e76-6b9d-8080-b50c-cbc4350ab360" class="" dir="auto">Un proceso es una <strong>instancia de un programa en ejecución</strong> con <strong>espacio de memoria propio e independiente</strong>.</p><p id="34892e76-6b9d-80ae-9de3-ee81e85d4d66" class="" dir="auto">Cada proceso tiene:</p><ul id="34892e76-6b9d-80bc-ad06-ea9417d8349b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">su propia memoria (código, variables, heap, stack)</li></ul><ul id="34892e76-6b9d-8074-8e21-c57058c56b1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID propio</li></ul><ul id="34892e76-6b9d-80c3-81a9-f2be9da17cba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos abiertos</li></ul><ul id="34892e76-6b9d-8070-afc8-c935e536e874" class="bulleted-list" dir="auto"><li style="list-style-type:disc">recursos asignados por el SO</li></ul><p id="34892e76-6b9d-8000-b205-c0b8b1040259" class="" dir="auto">👉 Dos procesos distintos están aislados entre sí. Uno no accede directamente a la memoria del otro.</p><p id="34892e76-6b9d-8069-992e-fae81872e7a5" class="" dir="auto"><strong>Ejemplo:</strong> abrir Chrome y abrir VS Code = dos procesos distintos.</p><hr id="34892e76-6b9d-8090-8985-fb00c87130e1" dir="auto"/><p id="34892e76-6b9d-800c-92c5-c08636053d45" class="" dir="auto">Thread (hilo)</p><p id="34892e76-6b9d-8094-a85c-f63ffd1c90f3" class="" dir="auto">Un thread es una <strong>unidad de ejecución dentro de un proceso</strong>.</p><p id="34892e76-6b9d-80f5-b6c6-fd82c99a48d2" class="" dir="auto">Los threads de un mismo proceso:</p><ul id="34892e76-6b9d-805d-b675-c2a8af2c91af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">comparten la misma memoria del proceso</li></ul><ul id="34892e76-6b9d-80d3-84a7-d1d6e0d5e594" class="bulleted-list" dir="auto"><li style="list-style-type:disc">comparten archivos abiertos</li></ul><ul id="34892e76-6b9d-808a-b0f4-e55f591609ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">comparten variables globales y heap</li></ul><ul id="34892e76-6b9d-80da-b349-c55969e0c743" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cada uno tiene su propio stack y registros</li></ul><ul id="34892e76-6b9d-8077-89e2-d4b89dcd9d4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cada hilo tiene TID propio</li></ul><p id="34892e76-6b9d-80eb-bbf0-dc94cc3c0a2c" class="" dir="auto">👉 Sirven para ejecutar varias tareas en paralelo dentro del mismo programa.</p><p id="34892e76-6b9d-80a8-87ef-e52d27232d66" class="" dir="auto"><strong>Ejemplo:</strong> un navegador puede tener:</p><ul id="34892e76-6b9d-80ac-a30a-d1522767e38a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un hilo para la interfaz gráfica</li></ul><ul id="34892e76-6b9d-80a3-9364-cbbabf0e1ee2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">otro para descargar archivos</li></ul><ul id="34892e76-6b9d-800c-b352-f384d10e988b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">otro para renderizar páginas</li></ul><hr id="34892e76-6b9d-8098-b711-f5e5022449c3" dir="auto"/><p id="34892e76-6b9d-8007-a598-fe3cb9077de1" class="" dir="auto">Diferencia clave resumida</p><table id="34892e76-6b9d-80ed-9f47-df3501e9dc49" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34892e76-6b9d-808c-a379-e357df103f25" dir="ltr"><th id="@xE{" class="simple-table-header-color simple-table-header">Característica</th><th id="]tw?" class="simple-table-header-color simple-table-header">Proceso</th><th id="C:Wa" class="simple-table-header-color simple-table-header">Thread</th></tr></thead><tbody><tr id="34892e76-6b9d-807e-b59b-e620711185eb" dir="ltr"><td id="@xE{" class="">Memoria</td><td id="]tw?" class="">Propia</td><td id="C:Wa" class="">Compartida dentro del proceso</td></tr><tr id="34892e76-6b9d-80a1-add2-f60cb88497a6" dir="ltr"><td id="@xE{" class="">Aislamiento</td><td id="]tw?" class="">Alto</td><td id="C:Wa" class="">Bajo</td></tr><tr id="34892e76-6b9d-80c9-bece-dfa1d96c904f" dir="ltr"><td id="@xE{" class="">Creación</td><td id="]tw?" class="">Más costosa</td><td id="C:Wa" class="">Más liviana</td></tr><tr id="34892e76-6b9d-80dd-ac4f-fba2f3e06a4d" dir="ltr"><td id="@xE{" class="">Comunicación</td><td id="]tw?" class="">IPC (pipes, sockets, etc.)</td><td id="C:Wa" class="">Variables compartidas</td></tr><tr id="34892e76-6b9d-808f-b96c-e089963e840b" dir="ltr"><td id="@xE{" class="">Fallo de uno</td><td id="]tw?" class="">No afecta otros procesos normalmente</td><td id="C:Wa" class="">Puede caer todo el proceso</td></tr></tbody></table><hr id="34892e76-6b9d-80df-b16e-df3604e44a55" dir="auto"/><p id="34892e76-6b9d-8072-8915-f401c0ff03b4" class="" dir="auto">Un proceso es una unidad independiente de ejecución con memoria propia, mientras que un thread es una unidad de ejecución más liviana que comparte memoria y recursos con otros hilos del mismo proceso.</p><hr id="34892e76-6b9d-80e2-b055-c5eb2ae56a2b" dir="auto"/><p id="34892e76-6b9d-8097-a91f-d84aeadcc277" class="" dir="auto">En Linux</p><p id="34892e76-6b9d-800d-872a-fdbe365ef99e" class="" dir="auto">Cada thread internamente se maneja parecido a un proceso (<code>task_struct</code>), por eso tools como <code>ps -eLf</code> muestran hilos con IDs propios.</p><hr id="34892e76-6b9d-802f-96ce-fa96182aa5d3" dir="auto"/><p id="34892e76-6b9d-80c8-8c79-cc4de414f04f" class="" dir="auto">Ejemplo simple</p><p id="34892e76-6b9d-8054-8f3d-c3dfa2e6b93b" class="" dir="auto">Word (1 proceso) puede tener:</p><ul id="34892e76-6b9d-8063-8a8b-cbcf29b470bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Thread 1: interfaz</li></ul><ul id="34892e76-6b9d-806c-b62b-f00ec08afef8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Thread 2: guardado automático</li></ul><ul id="34892e76-6b9d-8037-a5f9-d1563c360530" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Thread 3: corrector ortográfico</li></ul><p id="34892e76-6b9d-8085-a36e-e7bf62cda583" class="" dir="auto">Todo dentro del mismo proceso.</p></div></details><p id="34892e76-6b9d-80a2-8af9-dabd6387097e" class="" dir="auto">
+</p><ol type="1" id="34892e76-6b9d-803d-9213-e0888bfa8f34" class="numbered-list" start="2" dir="auto"><li>¿Qué son los User-Level Threads (ULT) y cómo se diferencian de los Kernel-Level Threads (KLT)?</li></ol><details id="34892e76-6b9d-80f8-86c0-e633c98119c5" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34892e76-6b9d-80b8-8de4-feac30669e9b" class="" dir="auto">Los <strong>User-Level Threads (ULT)</strong> y los <strong>Kernel-Level Threads (KLT)</strong> se diferencian principalmente en <strong>quién los administra</strong>: una biblioteca en espacio de usuario o el kernel del sistema operativo.</p><hr id="34892e76-6b9d-80d6-9254-daf746c05889" dir="auto"/><p id="34892e76-6b9d-80c7-8e16-ee99aa5e6aff" class="" dir="auto">User-Level Threads (ULT)</p><p id="34892e76-6b9d-80f4-9572-fa7f73547d8a" class="" dir="auto">Son hilos gestionados <strong>completamente en espacio de usuario</strong>, sin que el kernel conozca su existencia.</p><p id="34892e76-6b9d-800b-b78e-fda3bfe69f30" class="" dir="auto">El sistema operativo ve <strong>un solo proceso</strong>, y dentro de él una biblioteca maneja varios hilos.</p><p id="34892e76-6b9d-80cc-a446-c9e95e8d8324" class="" dir="auto">Características:</p><ul id="34892e76-6b9d-8038-ab15-c2adc71b8b5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El kernel no planifica cada hilo individualmente.</li></ul><ul id="34892e76-6b9d-8033-8576-d258685da248" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El cambio entre hilos es rápido (no requiere modo kernel).</li></ul><ul id="34892e76-6b9d-8008-a81c-c476492652a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Menor overhead.</li></ul><ul id="34892e76-6b9d-8024-82b8-ea85a1704053" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Portables entre sistemas.</li></ul><p id="34892e76-6b9d-8005-a876-c804e8d0d976" class="" dir="auto">Problema principal:</p><p id="34892e76-6b9d-80a3-a5f9-ebbd12ef593a" class="" dir="auto">Si un hilo hace una <strong>llamada bloqueante</strong> (por ejemplo <code>read()</code>), puede bloquear <strong>todo el proceso</strong>, incluyendo los demás hilos.</p><p id="34892e76-6b9d-80ce-9b4f-caafd61c654f" class="" dir="auto">Ejemplo conceptual:</p><p id="34892e76-6b9d-8088-b9ae-d12e5a5f707a" class="" dir="auto">Una librería de threads implementada por la aplicación.</p><hr id="34892e76-6b9d-80fd-b903-c9f27b96806b" dir="auto"/><p id="34892e76-6b9d-8018-8533-ff53fe95b1af" class="" dir="auto">Kernel-Level Threads (KLT)</p><p id="34892e76-6b9d-803b-9e1d-d82be8655c00" class="" dir="auto">Son hilos conocidos y administrados por el kernel.</p><p id="34892e76-6b9d-80e6-a635-e32f2d83dcde" class="" dir="auto">Cada hilo puede ser planificado individualmente por el SO.</p><p id="34892e76-6b9d-8029-99c3-c8ef0bc9bb05" class="" dir="auto">Características:</p><ul id="34892e76-6b9d-8027-8bbf-de1c789e7ca7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verdadero paralelismo en multicore.</li></ul><ul id="34892e76-6b9d-8024-8d41-d286d6b145bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si un hilo se bloquea, los demás pueden seguir ejecutándose.</li></ul><ul id="34892e76-6b9d-8066-8520-e8d90892464e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor integración con scheduler del sistema.</li></ul><p id="34892e76-6b9d-8094-bb7e-da891a9e830b" class="" dir="auto">Desventaja:</p><ul id="34892e76-6b9d-806c-bc03-c76d0627b483" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Crear/cambiar hilos cuesta más que en ULT.</li></ul><ul id="34892e76-6b9d-80ed-94ec-f6d7e15a7f91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Más overhead por intervención del kernel.</li></ul><hr id="34892e76-6b9d-8083-b0ec-ebfbf504358a" dir="auto"/><p id="34892e76-6b9d-8005-8f7b-e6a0c4e9bc65" class="" dir="auto">Diferencia resumida</p><table id="34892e76-6b9d-8057-a87d-fda0c44f3bf2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34892e76-6b9d-80ba-85ae-e3e8aa5c96c8" dir="ltr"><th id="iX`H" class="simple-table-header-color simple-table-header">Característica</th><th id="B^bO" class="simple-table-header-color simple-table-header">ULT</th><th id="m@[d" class="simple-table-header-color simple-table-header">KLT</th></tr></thead><tbody><tr id="34892e76-6b9d-80bd-9e01-e1f52a87c379" dir="ltr"><td id="iX`H" class="">Gestión</td><td id="B^bO" class="">Biblioteca usuario</td><td id="m@[d" class="">Kernel</td></tr><tr id="34892e76-6b9d-80ae-86bf-d76a0221857f" dir="ltr"><td id="iX`H" class="">El kernel conoce cada hilo</td><td id="B^bO" class="">No</td><td id="m@[d" class="">Sí</td></tr><tr id="34892e76-6b9d-80bc-b301-f2bcd30f7074" dir="ltr"><td id="iX`H" class="">Cambio de contexto</td><td id="B^bO" class="">Rápido</td><td id="m@[d" class="">Más costoso</td></tr><tr id="34892e76-6b9d-80ba-b725-d166d9e63327" dir="ltr"><td id="iX`H" class="">Paralelismo real multicore</td><td id="B^bO" class="">Limitado</td><td id="m@[d" class="">Sí</td></tr><tr id="34892e76-6b9d-80c0-9c15-f02e19a70018" dir="ltr"><td id="iX`H" class="">Bloqueo syscall</td><td id="B^bO" class="">Puede frenar todo</td><td id="m@[d" class="">Solo bloquea ese hilo</td></tr></tbody></table><hr id="34892e76-6b9d-80f5-9b23-fac0176ea04f" dir="auto"/><p id="34892e76-6b9d-8086-8722-e2e0cb8c2507" class="" dir="auto">Ejemplo simple</p><p id="34892e76-6b9d-80ad-9f06-d36ed0ecbec3" class="" dir="auto">ULT</p><p id="34892e76-6b9d-80b4-a85f-fac7bf58fccb" class="" dir="auto">Un proceso tiene 5 hilos, pero Linux ve solo 1 proceso.</p><p id="34892e76-6b9d-8014-a4f1-f61ad9efbc4e" class="" dir="auto">KLT</p><p id="34892e76-6b9d-80fe-9c34-d395f2e5017c" class="" dir="auto">Linux ve 5 hilos planificables por separado.</p><hr id="34892e76-6b9d-805e-a327-e48263094b45" dir="auto"/><p id="34892e76-6b9d-8068-99c1-c512c5978e00" class="" dir="auto">En sistemas modernos</p><p id="34892e76-6b9d-8003-8c84-fe3e69248179" class="" dir="auto">Linux con <code>pthreads</code> usa modelo <strong>1:1</strong>, donde cada hilo de usuario corresponde a un hilo del kernel (KLT).</p><hr id="34892e76-6b9d-8004-9634-e0f7685a6a6e" dir="auto"/><p id="34892e76-6b9d-8005-a526-d90dee64736b" class="" dir="auto">Respuesta corta de examen</p><p id="34892e76-6b9d-8026-bbbf-e5ef3e89b03b" class="" dir="auto">Los User-Level Threads son hilos gestionados en espacio de usuario sin intervención directa del kernel. Los Kernel-Level Threads son hilos administrados por el sistema operativo, que puede planificarlos individualmente. Los ULT son más rápidos pero menos flexibles; los KLT permiten paralelismo real y mejor manejo de bloqueos.</p></div></details><p id="34992e76-6b9d-80f0-a7ed-db44230dc2e8" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-805a-bc82-ec585eccb6f6" class="numbered-list" start="3" dir="auto"><li>¿Quién es responsable de la planificación de los ULT? ¿y los KLT? ¿Cómo afecta esto al rendimiento en sistemas con múltiples núcleos?</li></ol><details id="34992e76-6b9d-8028-8162-d173174c87aa" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-8031-9451-c4300ac042e7" class="" dir="auto">¿Quién planifica los ULT?</p><p id="34992e76-6b9d-8034-ad2f-f8e08b46e23c" class="" dir="auto">User-Level Threads (ULT)</p><p id="34992e76-6b9d-8002-a6f2-fe703ca6e469" class="" dir="auto">Los <strong>planifica una biblioteca o runtime en espacio de usuario</strong>, no el kernel.</p><p id="34992e76-6b9d-80da-b5ea-fdeb76989df2" class="" dir="auto">Ejemplos:</p><ul id="34992e76-6b9d-80b1-a67a-e24c324d7316" class="bulleted-list" dir="auto"><li style="list-style-type:disc">biblioteca de threads</li></ul><ul id="34992e76-6b9d-805a-b36b-cec6ba9c5d57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">runtime del lenguaje</li></ul><ul id="34992e76-6b9d-8084-87e7-e23c4498b23a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scheduler propio de la aplicación</li></ul><p id="34992e76-6b9d-809c-bd65-e74b8f651f01" class="" dir="auto">El sistema operativo solo ve <strong>un proceso</strong> y no distingue los hilos internos.</p><p id="34992e76-6b9d-80d6-9106-c6838d6cc124" class="" dir="auto">Consecuencia</p><p id="34992e76-6b9d-80a5-a4fd-fc7280bc1f99" class="" dir="auto">El kernel no puede asignar cada hilo a distintos núcleos directamente.</p><hr id="34992e76-6b9d-8031-97c4-c3b49af167c5" dir="auto"/><p id="34992e76-6b9d-80b6-be30-ce8fd4de3880" class="" dir="auto">¿Quién planifica los KLT?</p><p id="34992e76-6b9d-804d-a471-f614483384b3" class="" dir="auto">Kernel-Level Threads (KLT)</p><p id="34992e76-6b9d-8051-a635-ca9de94850d2" class="" dir="auto">Los planifica el <strong>scheduler del sistema operativo</strong>.</p><p id="34992e76-6b9d-80b2-bf28-d9f074f8fd3c" class="" dir="auto">El kernel conoce cada hilo individualmente y decide:</p><ul id="34992e76-6b9d-8026-b11a-dae0aa084303" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cuándo ejecutarlo</li></ul><ul id="34992e76-6b9d-803a-998d-f9d7a872ee19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">en qué CPU/núcleo</li></ul><ul id="34992e76-6b9d-80b9-afd3-f4bb59ac5088" class="bulleted-list" dir="auto"><li style="list-style-type:disc">prioridades</li></ul><ul id="34992e76-6b9d-8025-b0ec-eca1125560f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">preempción</li></ul><hr id="34992e76-6b9d-80a0-aa0c-e1829cf0eb30" dir="auto"/><p id="34992e76-6b9d-8082-bac3-f4d2839d8d8f" class="" dir="auto">Impacto en sistemas multinúcleo</p><p id="34992e76-6b9d-805e-8563-d82316f378f0" class="" dir="auto">ULT en múltiples núcleos</p><p id="34992e76-6b9d-801b-8f13-f2e4478a401f" class="" dir="auto">Si el modelo es many-to-one (muchos hilos usuario sobre un proceso):</p><ul id="34992e76-6b9d-80e5-8239-e3c343d516b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el SO ve un solo proceso</li></ul><ul id="34992e76-6b9d-8016-a02a-ff4cde9311f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">normalmente solo un núcleo ejecuta ese proceso a la vez</li></ul><ul id="34992e76-6b9d-805e-affb-dd512b8b5ff8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no hay paralelismo real entre hilos</li></ul><p id="34992e76-6b9d-80cf-a79c-fbd2878a6927" class="" dir="auto">👉 Rendimiento limitado en multicore.</p><p id="34992e76-6b9d-808a-b9a2-cf81f047ef04" class="" dir="auto">Además, si un hilo bloquea una syscall, puede bloquear a todos.</p><hr id="34992e76-6b9d-807b-9c26-d2e94e9b4140" dir="auto"/><p id="34992e76-6b9d-802d-b2aa-e8c7ae3c05da" class="" dir="auto">KLT en múltiples núcleos</p><p id="34992e76-6b9d-80ed-9c5a-df4bd751cd0a" class="" dir="auto">Como el kernel conoce cada hilo:</p><ul id="34992e76-6b9d-80a2-abaf-cdc737af0f17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puede ejecutar distintos hilos en distintos núcleos simultáneamente</li></ul><ul id="34992e76-6b9d-80cb-93a3-e707d381f9fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aprovecha multicore real</li></ul><ul id="34992e76-6b9d-80ce-849e-ffeda0753107" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mejor rendimiento en tareas paralelas</li></ul><p id="34992e76-6b9d-80f2-a688-ddfe2c3a2aeb" class="" dir="auto">👉 Escalabilidad mucho mejor.</p></div></details><p id="34992e76-6b9d-80f0-9c9d-cc39365d4777" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-80b0-ba00-de02b89a532f" class="numbered-list" start="4" dir="auto"><li>¿Cómo maneja el sistema operativo los KLT y en qué se diferencian de los procesos?</li></ol><details id="34992e76-6b9d-80aa-887b-ef86fd096fca" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-800c-92b6-d4c6f23f6181" class="" dir="auto">El sistema operativo maneja los <strong>Kernel-Level Threads (KLT)</strong> como <strong>entidades planificables directamente por el kernel</strong>, muy similares a los procesos, pero con una diferencia clave: <strong>comparten recursos dentro del mismo proceso</strong>.</p><hr id="34992e76-6b9d-8065-9fd1-d2b0d4f2fa9b" dir="auto"/><p id="34992e76-6b9d-80c2-b5be-cc464e1b70bd" class="" dir="auto">¿Cómo maneja el SO los KLT?</p><p id="34992e76-6b9d-80f3-b3dc-da6c2097fb46" class="" dir="auto">El kernel:</p><ul id="34992e76-6b9d-80b8-8f17-d6b38f9985e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crea y destruye hilos</li></ul><ul id="34992e76-6b9d-8031-977f-f15b7920b9cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los pone en estados (ready, running, blocked)</li></ul><ul id="34992e76-6b9d-806c-ac51-ccc62c856e82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los planifica con el scheduler</li></ul><ul id="34992e76-6b9d-80ab-9ebd-f1aec6550225" class="bulleted-list" dir="auto"><li style="list-style-type:disc">les asigna CPU</li></ul><ul id="34992e76-6b9d-8025-b02e-f4992e30f90d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">maneja prioridades</li></ul><ul id="34992e76-6b9d-80b1-9c8c-e88f749a8884" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hace cambios de contexto</li></ul><ul id="34992e76-6b9d-80bc-93b8-deb959d1762b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sincroniza acceso a recursos compartidos</li></ul><p id="34992e76-6b9d-80a3-bbd8-d5347532f286" class="" dir="auto">Cada KLT tiene normalmente:</p><ul id="34992e76-6b9d-80f4-80f0-db5ba7bff44b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ID propio (TID)</li></ul><ul id="34992e76-6b9d-806d-acc7-cafa6a1465be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registros de CPU propios</li></ul><ul id="34992e76-6b9d-80fb-a3fa-c2163e402130" class="bulleted-list" dir="auto"><li style="list-style-type:disc">stack propio</li></ul><ul id="34992e76-6b9d-8074-ad04-e633154a3e8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contador de programa propio</li></ul><ul id="34992e76-6b9d-80d9-9a74-e24393b242c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estado de ejecución propio</li></ul><p id="34992e76-6b9d-8085-8bfc-f5b606eb42d4" class="" dir="auto">En Linux, cada hilo se representa con una estructura interna tipo <code>task_struct</code>.</p><hr id="34992e76-6b9d-80d0-a631-f9e0f969cd43" dir="auto"/><p id="34992e76-6b9d-802e-bb56-d10f2bbe69f0" class="" dir="auto">¿En qué se diferencian de los procesos?</p><p id="34992e76-6b9d-8029-a2ef-fe80ae4b3dbf" class="" dir="auto">Proceso</p><p id="34992e76-6b9d-8007-b448-c1cc746f386d" class="" dir="auto">Un proceso tiene:</p><ul id="34992e76-6b9d-8043-a8f5-e5f77f8705eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">espacio de memoria propio</li></ul><ul id="34992e76-6b9d-804d-a719-cf7f4ec91daa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos abiertos</li></ul><ul id="34992e76-6b9d-803d-b6da-c4b370eec836" class="bulleted-list" dir="auto"><li style="list-style-type:disc">heap</li></ul><ul id="34992e76-6b9d-80ef-b235-f3137aea5c1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables globales</li></ul><ul id="34992e76-6b9d-80df-afad-f905d791999f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">recursos propios</li></ul><p id="34992e76-6b9d-80fe-b644-fc1a272ce6e0" class="" dir="auto">Es una unidad independiente.</p><p id="34992e76-6b9d-8065-a5c5-d9b66222bd1b" class="" dir="auto">KLT</p><p id="34992e76-6b9d-80d4-a8f6-cb72d41a8d88" class="" dir="auto">Un hilo del kernel pertenece a un proceso y <strong>comparte con otros hilos del mismo proceso</strong>:</p><ul id="34992e76-6b9d-80f5-bb58-e59463dee411" class="bulleted-list" dir="auto"><li style="list-style-type:disc">código</li></ul><ul id="34992e76-6b9d-8022-8fed-ca2cdab2a4d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="34992e76-6b9d-803c-9d42-e786bd127e3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">heap</li></ul><ul id="34992e76-6b9d-8086-b23c-e7372ee87b6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos abiertos</li></ul><ul id="34992e76-6b9d-800f-a087-cc9d29eff805" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables globales</li></ul><p id="34992e76-6b9d-80d7-b0cf-de4b0a907395" class="" dir="auto">Pero cada hilo tiene:</p><ul id="34992e76-6b9d-8042-bb0b-dab7d5a29311" class="bulleted-list" dir="auto"><li style="list-style-type:disc">stack propio</li></ul><ul id="34992e76-6b9d-805a-82fe-dc54ce00d960" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registros propios</li></ul><ul id="34992e76-6b9d-80b6-85a3-d97777963940" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contexto propio</li></ul><hr id="34992e76-6b9d-8096-ba52-e5e02e197490" dir="auto"/><p id="34992e76-6b9d-8029-8481-cc036e8a3dc3" class="" dir="auto">Tabla comparativa</p><table id="34992e76-6b9d-8026-9f12-c81784208792" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34992e76-6b9d-80f6-bc59-e2016545b75a" dir="ltr"><th id="MndH" class="simple-table-header-color simple-table-header">Característica</th><th id="jGEV" class="simple-table-header-color simple-table-header">Proceso</th><th id="y@`v" class="simple-table-header-color simple-table-header">KLT</th></tr></thead><tbody><tr id="34992e76-6b9d-8059-98cb-d1bb33adb979" dir="ltr"><td id="MndH" class="">Planificado por kernel</td><td id="jGEV" class="">Sí</td><td id="y@`v" class="">Sí</td></tr><tr id="34992e76-6b9d-8048-93e1-f5f3cb3f1354" dir="ltr"><td id="MndH" class="">Espacio de memoria</td><td id="jGEV" class="">Propio</td><td id="y@`v" class="">Compartido con su proceso</td></tr><tr id="34992e76-6b9d-808d-8e32-da8406263ed1" dir="ltr"><td id="MndH" class="">Stack propio</td><td id="jGEV" class="">Sí</td><td id="y@`v" class="">Sí</td></tr><tr id="34992e76-6b9d-806f-8c4b-ce325b0bc099" dir="ltr"><td id="MndH" class="">Registros propios</td><td id="jGEV" class="">Sí</td><td id="y@`v" class="">Sí</td></tr><tr id="34992e76-6b9d-8024-97f8-d8821376e3b3" dir="ltr"><td id="MndH" class="">Aislamiento</td><td id="jGEV" class="">Alto</td><td id="y@`v" class="">Bajo</td></tr><tr id="34992e76-6b9d-80ad-a317-f6602d0bac60" dir="ltr"><td id="MndH" class="">Comunicación interna</td><td id="jGEV" class="">IPC</td><td id="y@`v" class="">Memoria compartida</td></tr></tbody></table><hr id="34992e76-6b9d-8023-8063-f629f463b5b8" dir="auto"/><p id="34992e76-6b9d-802e-b027-c1d4096b5396" class="" dir="auto">Ejemplo práctico</p><p id="34992e76-6b9d-8055-8d0f-c6340e22b8a5" class="" dir="auto">Un navegador web:</p><p id="34992e76-6b9d-803c-a152-d572587dda27" class="" dir="auto">Proceso único</p><p id="34992e76-6b9d-80c4-85b8-f00aca729ec7" class="" dir="auto">Chrome.exe</p><p id="34992e76-6b9d-800b-af04-eb30a2806542" class="" dir="auto">Hilos KLT dentro del proceso</p><ul id="34992e76-6b9d-805b-90aa-f664f29c377c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hilo UI</li></ul><ul id="34992e76-6b9d-801e-92b4-c74a2863c90d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hilo red</li></ul><ul id="34992e76-6b9d-8046-995b-c9f96788d52a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hilo render</li></ul><ul id="34992e76-6b9d-80c2-b945-e8f8021fa2e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hilo audio</li></ul><p id="34992e76-6b9d-8002-a777-db3f0796d7e2" class="" dir="auto">Todos planificados por el kernel.</p><hr id="34992e76-6b9d-80be-861a-e40949934c25" dir="auto"/><p id="34992e76-6b9d-8050-87e4-ef4969acba92" class="" dir="auto">En Linux (muy importante)</p><p id="34992e76-6b9d-8005-a299-cdadada67cdc" class="" dir="auto">Linux trata procesos e hilos de forma muy parecida. Ambos usan <code>task_struct</code>.</p><p id="34992e76-6b9d-80a9-b458-c987322f2c62" class="" dir="auto">La diferencia es que los hilos se crean compartiendo recursos (<code>clone()</code> con flags como <code>CLONE_VM</code>).</p></div></details><p id="34992e76-6b9d-806e-909b-ce4323e54e8d" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-8043-8809-c08ba6dc74a4" class="numbered-list" start="5" dir="auto"><li>¿Qué ventajas tienen los KLT sobre los ULT? ¿Cuáles son sus desventajas?</li></ol><details id="34992e76-6b9d-809e-891d-f001c84cd198" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-803d-b06b-fbbd03886c94" class="" dir="auto">Ventajas de los KLT sobre los ULT</p><p id="34992e76-6b9d-80a6-b9b0-f67f630b3746" class="" dir="auto">1. Aprovechan múltiples núcleos reales</p><p id="34992e76-6b9d-8059-876a-fcda0783d450" class="" dir="auto">El kernel puede ejecutar distintos hilos en distintos CPUs al mismo tiempo.</p><p id="34992e76-6b9d-8025-8888-f8cbd2d705b7" class="" dir="auto">👉 Mejor rendimiento en multicore.</p><p id="34992e76-6b9d-8014-b848-c107010cf993" class="" dir="auto">2. Si un hilo se bloquea, los demás siguen</p><p id="34992e76-6b9d-80dd-86e6-c8f2bffb2321" class="" dir="auto">Si un hilo hace una syscall bloqueante (<code>read</code>, <code>sleep</code>, etc.), solo se bloquea ese hilo.</p><p id="34992e76-6b9d-80b3-a77f-fbb198edce91" class="" dir="auto">👉 No se detiene todo el proceso.</p><p id="34992e76-6b9d-8077-bb5b-c81adc07aebf" class="" dir="auto">3. Planificación más justa y eficiente</p><p id="34992e76-6b9d-80c9-9515-dc7c68149ddc" class="" dir="auto">El scheduler del SO puede asignar:</p><ul id="34992e76-6b9d-8058-8b69-fd5fa3d68f33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">prioridades</li></ul><ul id="34992e76-6b9d-8005-b837-f84e5b847f17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">time slice</li></ul><ul id="34992e76-6b9d-807f-b415-dd20d42502ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">balanceo entre CPUs</li></ul><ul id="34992e76-6b9d-80c3-8a70-de685a174fca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">afinidad de procesador</li></ul><p id="34992e76-6b9d-8032-b482-d9fca3e258ab" class="" dir="auto">4. Mejor integración con el sistema</p><p id="34992e76-6b9d-801c-8511-c3f4d2446988" class="" dir="auto">Funcionan naturalmente con:</p><ul id="34992e76-6b9d-8011-bb90-f6a403c22741" class="bulleted-list" dir="auto"><li style="list-style-type:disc">señales</li></ul><ul id="34992e76-6b9d-80f2-bc5d-de7065ce5a5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I/O</li></ul><ul id="34992e76-6b9d-8092-9775-c1965b2cebe6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">timers</li></ul><ul id="34992e76-6b9d-8056-986f-ecde87ac261d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">depuración</li></ul><ul id="34992e76-6b9d-801d-828a-dac790549e5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">monitoreo del sistema</li></ul><hr id="34992e76-6b9d-8096-9050-c0cf930863b7" dir="auto"/><p id="34992e76-6b9d-806e-be4f-e10bc4e3a751" class="" dir="auto">Desventajas de los KLT</p><p id="34992e76-6b9d-80c6-9a1d-d5fdf6bfff9f" class="" dir="auto">1. Mayor overhead</p><p id="34992e76-6b9d-80f9-9158-f570f99085eb" class="" dir="auto">Crear, destruir o cambiar de hilo requiere intervención del kernel.</p><p id="34992e76-6b9d-808d-87ed-e66d90458578" class="" dir="auto">👉 Más costoso que en ULT.</p><p id="34992e76-6b9d-8047-8077-e87d3489ccd9" class="" dir="auto">2. Cambio de contexto más lento</p><p id="34992e76-6b9d-8023-855d-d14d3a631ded" class="" dir="auto">Pasar de un hilo a otro implica modo kernel y estructuras del SO.</p><p id="34992e76-6b9d-8017-8cf3-d8dd743a6151" class="" dir="auto">3. Mayor consumo de recursos</p><p id="34992e76-6b9d-807d-97cf-cd620ff03760" class="" dir="auto">Cada hilo necesita estructuras del kernel y stack propio.</p><p id="34992e76-6b9d-804a-8d24-da59fcd4a5ba" class="" dir="auto">4. Escalabilidad limitada si hay demasiados hilos</p><p id="34992e76-6b9d-8003-93e8-f5e34e057738" class="" dir="auto">Miles de hilos KLT pueden generar overhead importante.</p></div></details><p id="34992e76-6b9d-8047-8833-e7aad9831aa2" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-8013-9298-c6c3af959edb" class="numbered-list" start="6" dir="auto"><li>Qué retornan las siguientes funciones: a. getpid() b. getppid() c. gettid() d. pthread_self() e. pth_self()</li></ol><details id="34992e76-6b9d-8016-a0d4-fbe5eb229a82" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-80fe-a3b4-e1a5bb4efc3b" class="" dir="auto">a. <code>getpid()</code></p><p id="34992e76-6b9d-803e-8c10-c2955a68a518" class="" dir="auto">Retorna el <strong>PID (Process ID)</strong> del proceso que ejecuta la llamada.</p><p id="34992e76-6b9d-8092-8362-debd56176c16" class="" dir="auto">👉 Identifica al proceso actual.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="34992e76-6b9d-8002-b137-d3b854494615" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">printf(&quot;%d\n&quot;,getpid());</code></pre><hr id="34992e76-6b9d-80c6-841b-d608125d010b" dir="auto"/><p id="34992e76-6b9d-80cf-9ef9-c2ed17375836" class="" dir="auto">b. <code>getppid()</code></p><p id="34992e76-6b9d-8066-94ba-cae1db71079d" class="" dir="auto">Retorna el <strong>PID del proceso padre</strong> del proceso actual.</p><p id="34992e76-6b9d-80a4-80c2-ff5b7834a666" class="" dir="auto">👉 Sirve para saber quién creó o lanzó este proceso.</p><pre id="34992e76-6b9d-80e1-9bb0-f41485f1ecf8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">printf(&quot;%d\n&quot;,getppid());</code></pre><p id="34992e76-6b9d-802a-9c97-f2dda3a39d08" class="" dir="auto">Ejemplo: si corrés desde bash, suele devolver el PID de la shell.</p><hr id="34992e76-6b9d-80bb-8dd0-eddc0761bf10" dir="auto"/><p id="34992e76-6b9d-80dd-b429-cb2cb832ea77" class="" dir="auto">c. <code>gettid()</code></p><p id="34992e76-6b9d-80a6-8c03-f87d707a4ae8" class="" dir="auto">Retorna el <strong>TID (Thread ID)</strong> del hilo actual en Linux.</p><p id="34992e76-6b9d-800f-a1f8-ce105558be8e" class="" dir="auto">👉 Identifica al hilo dentro del kernel.</p><ul id="34992e76-6b9d-80a9-9532-d20ed91a81b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">En proceso monohilo, muchas veces coincide con <code>getpid()</code>.</li></ul><ul id="34992e76-6b9d-8071-8245-f679018c44f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">En multihilo, cada thread tiene TID distinto.</li></ul><pre id="34992e76-6b9d-8071-a991-e0de5e30457b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall(SYS_gettid);</code></pre><p id="34992e76-6b9d-807d-a7e4-e9a5abce4110" class="" dir="auto">(En algunos entornos no está como función estándar y se usa syscall).</p><hr id="34992e76-6b9d-805f-a674-da444bbe5299" dir="auto"/><p id="34992e76-6b9d-8086-b890-f5438d74f98b" class="" dir="auto">d. <code>pthread_self()</code></p><p id="34992e76-6b9d-8020-9865-cad0995152e8" class="" dir="auto">Retorna el identificador del hilo POSIX actual (<code>pthread_t</code>).</p><p id="34992e76-6b9d-8043-832e-cac53233f269" class="" dir="auto">👉 Es el ID manejado por la biblioteca pthreads, no necesariamente igual al TID del kernel.</p><pre id="34992e76-6b9d-805b-8525-c47d9f322007" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">pthread_ttid=pthread_self();</code></pre><p id="34992e76-6b9d-8016-ba4e-e74011176482" class="" dir="auto">No siempre es un entero; puede ser puntero o estructura interna.</p><hr id="34992e76-6b9d-809f-acc1-ce25b7537c1f" dir="auto"/><p id="34992e76-6b9d-8031-ba5a-d7893fab5cd0" class="" dir="auto">e. <code>pth_self()</code></p><p id="34992e76-6b9d-803b-bef2-cfc22c891cdd" class="" dir="auto">Retorna el identificador del hilo actual en la biblioteca <strong>GNU Pth</strong> (user-level threads).</p><p id="34992e76-6b9d-80ee-a160-e592883fc9ba" class="" dir="auto">👉 Similar a <code>pthread_self()</code>, pero pertenece a GNU Portable Threads (<code>pth</code>), no a POSIX threads.</p><pre id="34992e76-6b9d-8046-8693-dabc07f2cb8b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">pth_tt=pth_self();</code></pre><p id="34992e76-6b9d-8057-9406-ce13c73ab8b0" class="" dir="auto">Se usa en sistemas con threads a nivel usuario.</p></div></details><p id="34992e76-6b9d-8046-8018-ddc8c6d100fb" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-805b-a90f-eb3eb78fb698" class="numbered-list" start="7" dir="auto"><li>¿Qué mecanismos de sincronización se pueden usar? ¿Es necesario usar mecanismos de sincronización si se usan ULT?</li></ol><details id="34992e76-6b9d-805b-a68c-e7511a8b39ea" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-80e5-ada0-c5934b26fcc0" class="" dir="auto">Para coordinar hilos/procesos que comparten recursos se usan <strong>mecanismos de sincronización</strong>. Su objetivo es evitar <strong>condiciones de carrera</strong>, inconsistencias y ordenar la ejecución.</p><hr id="34992e76-6b9d-8005-8596-c5a194a9230f" dir="auto"/><p id="34992e76-6b9d-80fe-a5f2-ceff8c10bc66" class="" dir="auto">Mecanismos de sincronización comunes</p><p id="34992e76-6b9d-80f3-9f4e-d75c62556eaf" class="" dir="auto">1. Mutex (candado)</p><p id="34992e76-6b9d-8054-a304-d1792d379a5c" class="" dir="auto">Permite que <strong>solo un hilo a la vez</strong> entre a una sección crítica.</p><p id="34992e76-6b9d-8020-bb87-d1094278ae7b" class="" dir="auto">Uso típico:</p><ul id="34992e76-6b9d-806c-96bf-ca0bd6c1bb08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">proteger variables compartidas</li></ul><ul id="34992e76-6b9d-80ed-8d6d-e3065be773d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estructuras de datos</li></ul><p id="34992e76-6b9d-805a-b123-f53dd261ccc9" class="" dir="auto">2. Semáforos</p><p id="34992e76-6b9d-80ea-b587-cfa64e11e307" class="" dir="auto">Contadores que controlan acceso a recursos.</p><p id="34992e76-6b9d-803b-a261-f7d782ea4550" class="" dir="auto">Tipos:</p><ul id="34992e76-6b9d-800a-be17-e87423697957" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>binario</strong> → parecido a mutex</li></ul><ul id="34992e76-6b9d-80af-9d8c-d1f9cea262ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>contador</strong> → permite N accesos simultáneos</li></ul><p id="34992e76-6b9d-8047-997e-e569f4edf6a5" class="" dir="auto">3. Monitores / Variables de condición</p><p id="34992e76-6b9d-8080-aedd-d7fbfc4020b7" class="" dir="auto">Permiten esperar hasta que ocurra una condición.</p><p id="34992e76-6b9d-802a-baca-d9152170e4dc" class="" dir="auto">Ejemplo:</p><ul id="34992e76-6b9d-8079-91ca-ec1da009fe36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">productor/consumidor</li></ul><ul id="34992e76-6b9d-8051-bb29-cbd0ac28cf1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">buffer lleno/vacío</li></ul><p id="34992e76-6b9d-807f-bc0d-f5afb1189dbc" class="" dir="auto">4. Spinlocks</p><p id="34992e76-6b9d-80a8-a431-c3455d7cca15" class="" dir="auto">El hilo espera activamente girando hasta liberar lock.</p><p id="34992e76-6b9d-807d-b106-c0b989525bd8" class="" dir="auto">Útil en kernel o esperas muy cortas.</p><p id="34992e76-6b9d-8054-b0a0-cabd8721f61c" class="" dir="auto">5. Barreras (barriers)</p><p id="34992e76-6b9d-8048-8e23-c8ec4b046d4a" class="" dir="auto">Todos los hilos esperan hasta que lleguen los demás.</p><p id="34992e76-6b9d-8025-afba-ea6fbeb7b87f" class="" dir="auto">6. Operaciones atómicas</p><p id="34992e76-6b9d-8086-832d-df11ff637e8f" class="" dir="auto">Incrementos/intercambios indivisibles.</p><p id="34992e76-6b9d-806c-85f9-fe54c97eb2b8" class="" dir="auto">Ejemplo:</p><ul id="34992e76-6b9d-8093-9ae8-d19d5d6559d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compare-and-swap</li></ul><ul id="34992e76-6b9d-80f5-aa8f-c0147e41638f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">atomic increment</li></ul><hr id="34992e76-6b9d-80f0-b15d-c20669732036" dir="auto"/><p id="34992e76-6b9d-80f8-9525-f4096884e171" class="" dir="auto">¿Es necesario usar sincronización con ULT?</p><p id="34992e76-6b9d-805d-b946-cd8c6bf72ef3" class="" dir="auto">Sí, generalmente sí.</p><p id="34992e76-6b9d-8032-a6de-eae0f82690bb" class="" dir="auto">Aunque sean <strong>User-Level Threads</strong>, si varios hilos comparten datos:</p><ul id="34992e76-6b9d-8086-b778-ce2deff57445" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables globales</li></ul><ul id="34992e76-6b9d-800d-b649-e61367b93dd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">buffers</li></ul><ul id="34992e76-6b9d-80c9-9319-da00f39ec00f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">listas</li></ul><ul id="34992e76-6b9d-8021-83f5-fb563c32a247" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contadores</li></ul><p id="34992e76-6b9d-80f1-8ad2-c164f1638189" class="" dir="auto">pueden producirse condiciones de carrera igual.</p><p id="34992e76-6b9d-8067-a458-d5d23e6a7507" class="" dir="auto">Ejemplo</p><p id="34992e76-6b9d-8027-8209-c373d5b7bd94" class="" dir="auto">Dos ULT incrementan:</p><pre id="34992e76-6b9d-8063-bcda-ec9752ad5b4e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">contador=contador+1;</code></pre><p id="34992e76-6b9d-80f0-a5c5-f5bcd4862a71" class="" dir="auto">Si se intercalan mal, se pierde una actualización.</p><hr id="34992e76-6b9d-8071-894f-f9d55dc09bd0" dir="auto"/><p id="34992e76-6b9d-802a-9fdf-e9c6210bf6e1" class="" dir="auto">Entonces, ¿qué cambia con ULT?</p><p id="34992e76-6b9d-80df-9c5c-ea262f4dd1fe" class="" dir="auto">En ULT puros:</p><p id="34992e76-6b9d-808b-aa2a-ffa56d89ca2c" class="" dir="auto">Como la biblioteca maneja el scheduler:</p><ul id="34992e76-6b9d-801c-ba28-ef97b32c2eba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puede haber menos paralelismo real</li></ul><ul id="34992e76-6b9d-802a-a711-d3452f4339e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pero sigue habiendo concurrencia</li></ul><ul id="34992e76-6b9d-8001-b303-ec77525752f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puede haber cambio de hilo en momentos críticos</li></ul><p id="34992e76-6b9d-80ef-b340-d00ef4f514e7" class="" dir="auto">Por eso igual se necesitan locks u otros mecanismos.</p><p id="34992e76-6b9d-80de-8d3e-de6811a27df7" class="" dir="auto">Incluso si hay un solo núcleo</p><p id="34992e76-6b9d-805f-ba75-d737ec9c6f2c" class="" dir="auto">La concurrencia ya alcanza para generar errores lógicos.</p><hr id="34992e76-6b9d-80db-b75c-eb276e82d312" dir="auto"/><p id="34992e76-6b9d-80ca-a307-ee875b683dcb" class="" dir="auto">Diferencia práctica ULT vs KLT</p><table id="34992e76-6b9d-80a5-990c-d6d5baeb5b1d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34992e76-6b9d-80af-a409-c8f5a7744760" dir="ltr"><th id="ipJ=" class="simple-table-header-color simple-table-header">Tema</th><th id="cii}" class="simple-table-header-color simple-table-header">ULT</th><th id="wxWj" class="simple-table-header-color simple-table-header">KLT</th></tr></thead><tbody><tr id="34992e76-6b9d-80ec-af01-c195070067c9" dir="ltr"><td id="ipJ=" class="">Riesgo de race condition</td><td id="cii}" class="">Sí</td><td id="wxWj" class="">Sí</td></tr><tr id="34992e76-6b9d-8050-bc17-f59348990e4a" dir="ltr"><td id="ipJ=" class="">Paralelismo real</td><td id="cii}" class="">Limitado</td><td id="wxWj" class="">Sí</td></tr><tr id="34992e76-6b9d-80e8-8cb0-eacfb0cf759b" dir="ltr"><td id="ipJ=" class="">Necesidad de sincronización</td><td id="cii}" class="">Sí</td><td id="wxWj" class="">Sí</td></tr></tbody></table></div></details><p id="34992e76-6b9d-800d-a651-dcb8fac98afa" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-80e6-9bfe-c4a26b662269" class="numbered-list" start="8" dir="auto"><li>Procesos<br/>a. ¿Qué utilidad tiene ejecutar fork() sin ejecutar exec()?<br/>b. ¿Qué utilidad tiene ejecutar fork() + exec()?<br/>c. ¿Cuál de las 2 asigna un nuevo PID fork() o exec()?<br/>d. ¿Qué implica el uso de Copy-On-Write (COW) cuando se hace fork()?<br/>e. ¿Qué consecuencias tiene no hacer wait() sobre un proceso hijo?<br/>f. ¿Quién tendrá la responsabilidad de hacer el wait() si el proceso padre termina sin<br/>hacer wait()?</li></ol><details id="34992e76-6b9d-800b-ac6a-f18deb319bfc" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-801a-bbaa-fcfd68c75440" class="" dir="auto">a. ¿Qué utilidad tiene ejecutar <code>fork()</code> sin ejecutar <code>exec()</code>?</p><p id="34992e76-6b9d-80e3-8088-f18531f3a1a0" class="" dir="auto"><code>fork()</code> crea un <strong>proceso hijo duplicando al padre</strong>. Si no se hace <code>exec()</code>, el hijo continúa ejecutando el mismo código que el padre desde la siguiente instrucción.</p><p id="34992e76-6b9d-8020-a859-eeb2e988aa56" class="" dir="auto">Utilidad:</p><ul id="34992e76-6b9d-80e6-bb6a-e5b1e9c9dcbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crear procesos trabajadores</li></ul><ul id="34992e76-6b9d-8072-b0d2-d24a1bc60f4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dividir tareas en paralelo</li></ul><ul id="34992e76-6b9d-8073-b559-d93edc5efba3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesamiento concurrente</li></ul><ul id="34992e76-6b9d-80db-a50d-c9c1dfe05b00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">que padre e hijo sigan caminos distintos con <code>if (pid==0)</code></li></ul><p id="34992e76-6b9d-80dc-ba6c-e453fe2f2152" class="" dir="auto">Ejemplo:</p><pre id="34992e76-6b9d-80e8-a698-d1abbe00c75c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">pid=fork();
+
+if(pid==0)
+tarea_hijo();
+else
+tarea_padre();</code></pre><hr id="34992e76-6b9d-80b6-8039-c7231b8bcf13" dir="auto"/><p id="34992e76-6b9d-805d-943b-dd8aa9f4f085" class="" dir="auto">b. ¿Qué utilidad tiene ejecutar <code>fork() + exec()</code>?</p><p id="34992e76-6b9d-80c5-9f22-d61806b62b75" class="" dir="auto">Es el mecanismo clásico para <strong>crear un nuevo proceso y cargar otro programa distinto</strong>.</p><ol type="1" id="34992e76-6b9d-80ed-9175-d3e6aaa702e9" class="numbered-list" start="1" dir="auto"><li><code>fork()</code> crea el hijo.</li></ol><ol type="1" id="34992e76-6b9d-80a4-9f92-f7d6cc77ac92" class="numbered-list" start="2" dir="auto"><li><code>exec()</code> reemplaza la imagen del hijo por otro programa.</li></ol><p id="34992e76-6b9d-8040-aa71-fc020b172fd8" class="" dir="auto">Uso típico:</p><ul id="34992e76-6b9d-808c-9acd-f6551b30637a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">shells (<code>bash</code>) al ejecutar comandos</li></ul><ul id="34992e76-6b9d-8053-8b4f-cad54eb59a4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">lanzar programas desde otro programa</li></ul><p id="34992e76-6b9d-805d-adab-d90662874704" class="" dir="auto">Ejemplo:</p><pre id="34992e76-6b9d-809e-a281-e2608aaf6099" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">fork();
+execvp(&quot;ls&quot;,args);</code></pre><hr id="34992e76-6b9d-8053-ba5f-c2d32b57a327" dir="auto"/><p id="34992e76-6b9d-8053-9b0f-f6827468c0dc" class="" dir="auto">c. ¿Cuál asigna nuevo PID: <code>fork()</code> o <code>exec()</code>?</p><p id="34992e76-6b9d-805d-8fa2-f6c573319f5a" class="" dir="auto">👉 <code><strong>fork()</strong></code></p><p id="34992e76-6b9d-80f0-a0e1-eb971c881bc5" class="" dir="auto">Porque crea un <strong>nuevo proceso</strong>.</p><ul id="34992e76-6b9d-8036-bf04-dd2323b81daa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Padre conserva su PID</li></ul><ul id="34992e76-6b9d-8037-950c-cc2e8e7efe25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hijo recibe PID nuevo</li></ul><p id="34992e76-6b9d-8030-9dfe-d93b09d66441" class="" dir="auto">👉 <code>exec()</code> <strong>no crea proceso nuevo</strong>, solo reemplaza el programa dentro del proceso actual.</p><p id="34992e76-6b9d-80b0-b6d5-d6e38e648bb0" class="" dir="auto">El PID se mantiene.</p><hr id="34992e76-6b9d-8043-941a-d58f7aecbf24" dir="auto"/><p id="34992e76-6b9d-80d9-8b35-e213ad1f8b5c" class="" dir="auto">d. ¿Qué implica Copy-On-Write (COW) al hacer <code>fork()</code>?</p><p id="34992e76-6b9d-80f1-9528-e754acd357b7" class="" dir="auto">Significa que al hacer <code>fork()</code>, padre e hijo <strong>comparten inicialmente las mismas páginas de memoria en modo lectura</strong>.</p><p id="34992e76-6b9d-80f4-af7e-cea683474d77" class="" dir="auto">Solo cuando alguno modifica una página:</p><ul id="34992e76-6b9d-8061-9c45-c60ab03317d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se copia esa página</li></ul><ul id="34992e76-6b9d-80d2-83bf-ea90318d411a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cada uno obtiene su versión privada</li></ul><p id="34992e76-6b9d-809d-9bd3-db69867fd179" class="" dir="auto">Ventajas:</p><ul id="34992e76-6b9d-80ce-9155-cf7248fd89bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>fork()</code> más rápido</li></ul><ul id="34992e76-6b9d-808e-88b1-cb274381b022" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor uso de memoria</li></ul><ul id="34992e76-6b9d-80b8-b61f-cafb332aecc7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ideal para <code>fork()+exec()</code> porque casi no copia nada</li></ul><hr id="34992e76-6b9d-80b2-b3f6-fc54a2a4f045" dir="auto"/><p id="34992e76-6b9d-8083-b6b2-ec17cd1fbcf3" class="" dir="auto">e. ¿Qué consecuencias tiene no hacer <code>wait()</code> sobre un hijo?</p><p id="34992e76-6b9d-8097-85a7-d7b6086fb049" class="" dir="auto">Si el hijo termina y el padre no hace <code>wait()</code>, el hijo queda como <strong>proceso zombie</strong>.</p><p id="34992e76-6b9d-801a-b134-d1f242a7ce91" class="" dir="auto">Zombie = proceso terminado pero cuya entrada en la tabla de procesos sigue reservada para guardar:</p><ul id="34992e76-6b9d-806b-91d5-d1d0e1d8c375" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID</li></ul><ul id="34992e76-6b9d-80d4-8bbe-d878247af1c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">código de salida</li></ul><ul id="34992e76-6b9d-807f-a7f3-de53fd3196fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estadísticas</li></ul><p id="34992e76-6b9d-80f7-a056-c773ac86f28f" class="" dir="auto">Consecuencias:</p><ul id="34992e76-6b9d-8057-9bd3-c9ffef41600e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">consumo de entradas en tabla de procesos</li></ul><ul id="34992e76-6b9d-806d-8dd5-fb36446e7f99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acumulación de zombies</li></ul><hr id="34992e76-6b9d-8098-8621-daef676e85ca" dir="auto"/><p id="34992e76-6b9d-80df-93b2-f79032aa1849" class="" dir="auto">f. ¿Quién hace <code>wait()</code> si el padre termina sin hacerlo?</p><p id="34992e76-6b9d-8037-b969-c10f1f34b610" class="" dir="auto">Si el padre finaliza antes:</p><ul id="34992e76-6b9d-80bf-9e18-eaeca09b6806" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el hijo queda <strong>huérfano</strong></li></ul><ul id="34992e76-6b9d-8011-9d54-f514e97e1dfe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el sistema lo reasigna a <strong>PID 1</strong> (<code>init</code>, <code>systemd</code>, o subreaper)</li></ul><p id="34992e76-6b9d-80d1-963f-d417596ee054" class="" dir="auto">Ese nuevo padre será quien haga el <code>wait()</code> cuando el hijo termine.</p><hr id="34992e76-6b9d-80c1-ac3c-e3abe49deabf" dir="auto"/><p id="34992e76-6b9d-80b5-80e4-e847a6a0c54f" class="" dir="auto">Resumen rápido</p><table id="34992e76-6b9d-8029-9135-fc240256a1fc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34992e76-6b9d-80e2-ae70-c6876378cb3b" dir="ltr"><th id="qyMK" class="simple-table-header-color simple-table-header">Pregunta</th><th id="go?W" class="simple-table-header-color simple-table-header">Respuesta</th></tr></thead><tbody><tr id="34992e76-6b9d-80e7-83e7-f2357029f96f" dir="ltr"><td id="qyMK" class=""><code>fork()</code> sin <code>exec()</code></td><td id="go?W" class="">Crear hijo que sigue mismo programa</td></tr><tr id="34992e76-6b9d-80c1-9181-c2ff05d74c60" dir="ltr"><td id="qyMK" class=""><code>fork()+exec()</code></td><td id="go?W" class="">Ejecutar otro programa</td></tr><tr id="34992e76-6b9d-8029-a2ca-f9d8f5fe677b" dir="ltr"><td id="qyMK" class="">Nuevo PID</td><td id="go?W" class=""><code>fork()</code></td></tr><tr id="34992e76-6b9d-80e3-a3c0-ebf062e6cf16" dir="ltr"><td id="qyMK" class=""><code>exec()</code> cambia PID</td><td id="go?W" class="">No</td></tr><tr id="34992e76-6b9d-80a6-8eaa-cfdbb5fb146f" dir="ltr"><td id="qyMK" class="">COW</td><td id="go?W" class="">Copia memoria solo al escribir</td></tr><tr id="34992e76-6b9d-80b9-a863-dc4df91e9a5a" dir="ltr"><td id="qyMK" class="">No hacer <code>wait()</code></td><td id="go?W" class="">Zombie</td></tr><tr id="34992e76-6b9d-8040-befb-e9b1df5fabcd" dir="ltr"><td id="qyMK" class="">Si padre muere</td><td id="go?W" class=""><code>init/systemd</code> recolecta</td></tr></tbody></table></div></details><p id="34992e76-6b9d-8064-aa3f-c81c32bb063f" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-80a7-9538-c5916efb1d1c" class="numbered-list" start="9" dir="auto"><li>Kernel Level Threads<br/>a. ¿Qué elementos del espacio de direcciones comparten los threads creados con<br/>pthread_create()?<br/>b. ¿Qué relaciones hay entre getpid() y gettid() en los KLT?<br/>c. ¿Por qué pthread_join() es importante en programas que usan múltiples hilos?<br/>¿Cuándo se liberan los recursos de un hilo zombie?<br/>d. ¿Qué pasaría si un hilo del proceso bloquea en read()? ¿Afecta a los demás hilos?<br/>e. Describí qué ocurre a nivel de sistema operativo cuando se invoca pthread_create()<br/>(¿es syscall? ¿usa clone?).</li></ol><details id="34992e76-6b9d-80bd-8c89-c28590e67513" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-807b-b342-efe9e340dbe3" class="" dir="auto">a. ¿Qué elementos del espacio de direcciones comparten los threads creados con <code>pthread_create()</code>?</p><p id="34992e76-6b9d-80a9-adcb-c61b56cd815f" class="" dir="auto">Los hilos creados con <code>pthread_create()</code> pertenecen al <strong>mismo proceso</strong>, por lo tanto comparten el espacio de direcciones.</p><p id="34992e76-6b9d-80ba-a6d3-c3f36aa573f9" class="" dir="auto">Comparten:</p><ul id="34992e76-6b9d-804f-870a-f171a4e0b001" class="bulleted-list" dir="auto"><li style="list-style-type:disc">segmento de código (text)</li></ul><ul id="34992e76-6b9d-80e7-9010-d7a99341c40d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables globales</li></ul><ul id="34992e76-6b9d-8051-b069-e471a277a84c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables estáticas</li></ul><ul id="34992e76-6b9d-8037-8fc6-d86961f2c25e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">heap (<code>malloc</code>, <code>new</code>)</li></ul><ul id="34992e76-6b9d-80f4-a0fc-e5ec9b1036e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos abiertos / file descriptors</li></ul><ul id="34992e76-6b9d-80fc-9c1e-fd641ef8006c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">señales del proceso (en parte)</li></ul><ul id="34992e76-6b9d-800e-972d-d681e729e542" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria mapeada (<code>mmap</code>)</li></ul><p id="34992e76-6b9d-8043-9e35-fca071662eda" class="" dir="auto">Cada hilo tiene propio:</p><ul id="34992e76-6b9d-804c-ad67-e52d9a03a637" class="bulleted-list" dir="auto"><li style="list-style-type:disc">stack</li></ul><ul id="34992e76-6b9d-80a4-8ce1-cc13448cd028" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registros CPU</li></ul><ul id="34992e76-6b9d-8086-9946-f66b5945621a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">contador de programa</li></ul><ul id="34992e76-6b9d-80ce-b8b4-d2257c3d6b43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TID</li></ul><ul id="34992e76-6b9d-80ad-a37d-d66d08b69b81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables locales automáticas</li></ul><hr id="34992e76-6b9d-80c6-8bf4-f01aea3e085a" dir="auto"/><p id="34992e76-6b9d-8039-9c20-d6f7f14be05a" class="" dir="auto">b. ¿Qué relación hay entre <code>getpid()</code> y <code>gettid()</code> en los KLT?</p><p id="34992e76-6b9d-8003-aa77-dddb31a4978e" class="" dir="auto">En Linux con Kernel-Level Threads:</p><p id="34992e76-6b9d-806c-aa2a-c0dc0f53ef84" class="" dir="auto"><code>getpid()</code></p><p id="34992e76-6b9d-8082-8c30-cce66d18331c" class="" dir="auto">Devuelve el <strong>PID del proceso</strong>, común para todos los threads del proceso.</p><p id="34992e76-6b9d-8077-9090-e5a1639963a1" class="" dir="auto"><code>gettid()</code></p><p id="34992e76-6b9d-8005-86cc-d485898362a6" class="" dir="auto">Devuelve el <strong>Thread ID</strong> del hilo actual, distinto para cada hilo.</p><p id="34992e76-6b9d-80d6-964c-e456411d4506" class="" dir="auto">Entonces:</p><ul id="34992e76-6b9d-806b-9052-c841397ccad2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">todos los hilos comparten <code>getpid()</code></li></ul><ul id="34992e76-6b9d-8070-ad88-cd015fc63024" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cada hilo tiene distinto <code>gettid()</code></li></ul><p id="34992e76-6b9d-80c4-b058-d6e67d93a0f2" class="" dir="auto">En el hilo principal:</p><p id="34992e76-6b9d-80ad-b2f5-faec84cc230e" class="" dir="auto">Muchas veces el TID del hilo principal coincide con el PID del proceso.</p><hr id="34992e76-6b9d-80f7-92e1-f569d586cfec" dir="auto"/><p id="34992e76-6b9d-80dc-b59e-ff42810f2bb3" class="" dir="auto">c. ¿Por qué <code>pthread_join()</code> es importante? ¿Cuándo se liberan los recursos de un hilo zombie?</p><p id="34992e76-6b9d-80f0-9678-c61bf9eb7f2c" class="" dir="auto">Importancia de <code>pthread_join()</code></p><p id="34992e76-6b9d-80d7-83af-c553970a58b5" class="" dir="auto">Permite:</p><ul id="34992e76-6b9d-8020-8d32-ffcd8ca0c8c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">esperar que termine un hilo</li></ul><ul id="34992e76-6b9d-8052-87f1-f82af972dafc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">obtener su valor de retorno</li></ul><ul id="34992e76-6b9d-80ec-9f43-f568b84ee887" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sincronizar ejecución</li></ul><ul id="34992e76-6b9d-80c2-8b9b-d479edca95ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">liberar recursos asociados al hilo terminado</li></ul><p id="34992e76-6b9d-80c6-9412-c1941c12fae3" class="" dir="auto">Hilo zombie</p><p id="34992e76-6b9d-80b2-9438-f343a2b8e74c" class="" dir="auto">Si un hilo termina y nadie hace <code>pthread_join()</code> (ni fue detached), puede quedar con recursos pendientes.</p><p id="34992e76-6b9d-80e4-a03e-f68e658bdbf2" class="" dir="auto">¿Cuándo se liberan?</p><ul id="34992e76-6b9d-809f-8d32-ca20a5df22e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cuando otro hilo hace <code>pthread_join()</code></li></ul><ul id="34992e76-6b9d-80ae-a424-e83987297804" class="bulleted-list" dir="auto"><li style="list-style-type:disc">o si fue creado detached (<code>pthread_detach()</code>)</li></ul><hr id="34992e76-6b9d-8083-8b4c-d7e44e554156" dir="auto"/><p id="34992e76-6b9d-803c-ac3b-ec500052751f" class="" dir="auto">d. ¿Qué pasa si un hilo bloquea en <code>read()</code>? ¿Afecta a los demás hilos?</p><p id="34992e76-6b9d-80d6-a272-ec05fbccd9d0" class="" dir="auto">En KLT:</p><p id="34992e76-6b9d-80d2-bc6c-f43cdc4ff1b8" class="" dir="auto">👉 Solo se bloquea ese hilo.</p><p id="34992e76-6b9d-8067-ba43-ce095fb58b03" class="" dir="auto">El kernel conoce cada hilo individualmente, entonces:</p><ul id="34992e76-6b9d-801d-9176-e1a2f2978df4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">otros threads pueden seguir ejecutándose</li></ul><ul id="34992e76-6b9d-80ca-827c-c5cb53b91630" class="bulleted-list" dir="auto"><li style="list-style-type:disc">incluso en otros núcleos</li></ul><p id="34992e76-6b9d-8040-b795-e9991d990fa8" class="" dir="auto">Diferencia con ULT</p><p id="34992e76-6b9d-80af-b6b7-d60c56032c46" class="" dir="auto">En ULT puros podría bloquear todo el proceso.</p><hr id="34992e76-6b9d-80ef-b3a5-ef1de226ec68" dir="auto"/><p id="34992e76-6b9d-802d-967a-fb06cc599b86" class="" dir="auto">e. ¿Qué ocurre a nivel SO cuando se invoca <code>pthread_create()</code>? ¿Es syscall? ¿Usa <code>clone()</code>?</p><p id="34992e76-6b9d-8090-8908-fe5b9ea22e54" class="" dir="auto">Sí. En Linux, <code>pthread_create()</code> generalmente usa internamente la syscall <code><strong>clone()</strong></code> (o variantes modernas como <code>clone3()</code>).</p><p id="34992e76-6b9d-80e4-83b3-c320228a7bbd" class="" dir="auto">Qué hace <code>clone()</code>:</p><p id="34992e76-6b9d-80f4-afe5-dcf0fabb3002" class="" dir="auto">Crea una nueva tarea (<code>task_struct</code>) compartiendo recursos del proceso padre según flags.</p><p id="34992e76-6b9d-8002-8f59-d558a37d616f" class="" dir="auto">Para threads se usan flags como:</p><ul id="34992e76-6b9d-803c-8b4b-f4d595d6d80b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>CLONE_VM</code> → comparte memoria</li></ul><ul id="34992e76-6b9d-80ac-a4c9-eeb2086c264d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>CLONE_FILES</code> → comparte archivos</li></ul><ul id="34992e76-6b9d-80ba-99db-cc5f6e391e9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>CLONE_SIGHAND</code> → comparte señales</li></ul><ul id="34992e76-6b9d-8029-bcd0-db363c7755fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>CLONE_THREAD</code> → mismo thread group</li></ul><p id="34992e76-6b9d-80ef-8950-e386e1f53ae7" class="" dir="auto">Resultado:</p><p id="34992e76-6b9d-8044-b897-ed4914071d10" class="" dir="auto">Se crea un nuevo hilo del mismo proceso con:</p><ul id="34992e76-6b9d-80c9-bce7-e42a630bd149" class="bulleted-list" dir="auto"><li style="list-style-type:disc">stack propio</li></ul><ul id="34992e76-6b9d-808c-a227-d43987aa23db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TID propio</li></ul><ul id="34992e76-6b9d-80cc-90c2-d54ae6c3a1d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mismo PID grupal</li></ul></div></details><p id="34992e76-6b9d-80f2-ab15-e233ff2d6dd2" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-8082-9e60-f5f7a8b84796" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>User Level Threads<br/>a. ¿Por qué los ULTs no se pueden ejecutar en paralelo sobre múltiples núcleos?<br/>b. ¿Qué ventajas tiene el uso de ULTs respecto de los KLTs?<br/>c. ¿Qué relaciones hay entre getpid(), gettid() y pth_self() (en GNU Pth)?<br/>d. ¿Qué pasaría si un ULT realiza una syscall bloqueante como read()?<br/>e. ¿Qué tipos de scheduling pueden tener los ULTs? ¿Cuál es el más común?</li></ol><details id="34992e76-6b9d-8039-90b8-c5c1dc7db453" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-80ba-9f61-c874b8670674" class="" dir="auto">a. ¿Por qué los ULTs no se pueden ejecutar en paralelo sobre múltiples núcleos?</p><p id="34992e76-6b9d-80ee-8b94-ed44722e1e3e" class="" dir="auto">Porque <strong>el kernel no conoce la existencia de cada ULT individual</strong>.</p><p id="34992e76-6b9d-8061-8109-c9efcd08a7ce" class="" dir="auto">Para el sistema operativo, todo el proceso que contiene los ULT aparece como <strong>un solo hilo de ejecución</strong> (o un único schedulable entity).</p><p id="34992e76-6b9d-803d-9667-dd84a4eb5f33" class="" dir="auto">Entonces:</p><ul id="34992e76-6b9d-801a-99d8-c1122047897d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El kernel planifica <strong>al proceso</strong>, no a cada ULT.</li></ul><ul id="34992e76-6b9d-8064-bd1c-d21f7f2790fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si solo ve un hilo, solo puede asignarlo a <strong>un núcleo a la vez</strong>.</li></ul><ul id="34992e76-6b9d-8059-b254-c7fea9fde9fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Los distintos ULT se alternan internamente mediante una biblioteca de usuario.</li></ul><p id="34992e76-6b9d-8087-a400-e80137e92bbb" class="" dir="auto">👉 Resultado: pueden ejecutar <strong>concurrencia</strong>, pero no <strong>paralelismo real</strong> en varios cores al mismo tiempo (modelo many-to-one clásico).</p><blockquote id="34992e76-6b9d-804d-950a-f82a8b6b177c" class="" dir="auto">Excepción: si la biblioteca ULT usa varios KLT por debajo (modelo híbrido M:N), sí puede haber paralelismo.</blockquote><hr id="34992e76-6b9d-8035-84ca-e84a951d542d" dir="auto"/><p id="34992e76-6b9d-8084-b657-f1a90235fc8e" class="" dir="auto">b. ¿Qué ventajas tiene el uso de ULTs respecto de los KLTs?</p><p id="34992e76-6b9d-80b1-b455-ef9bd0b81b6c" class="" dir="auto">1. Creación y destrucción más rápidas</p><p id="34992e76-6b9d-80ce-815d-e43f3fce3bd1" class="" dir="auto">No requieren entrar al kernel para crear/cambiar hilos.</p><p id="34992e76-6b9d-80a6-a23d-c2ef70d978c7" class="" dir="auto">2. Cambio de contexto más barato</p><p id="34992e76-6b9d-8067-9cd9-e1a7c00f508f" class="" dir="auto">El scheduler está en user space, sin syscall.</p><p id="34992e76-6b9d-80a7-afbb-c67a901032cb" class="" dir="auto">3. Menor overhead</p><p id="34992e76-6b9d-8022-aca9-d7d96ba23666" class="" dir="auto">Consumen menos recursos del sistema.</p><p id="34992e76-6b9d-803f-9dc6-d3180b8cdf11" class="" dir="auto">4. Scheduler personalizable</p><p id="34992e76-6b9d-80ef-8a59-f1d791e45c56" class="" dir="auto">La aplicación puede decidir políticas propias:</p><ul id="34992e76-6b9d-8012-bf3d-e51b69c12fcc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">prioridades</li></ul><ul id="34992e76-6b9d-8011-8520-e9d0aa107845" class="bulleted-list" dir="auto"><li style="list-style-type:disc">round robin</li></ul><ul id="34992e76-6b9d-806c-b4ac-cef66d01b131" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cooperativo</li></ul><ul id="34992e76-6b9d-80e2-a329-d41f89514527" class="bulleted-list" dir="auto"><li style="list-style-type:disc">deadlines</li></ul><p id="34992e76-6b9d-80c4-a73e-d38d1cf4cfcc" class="" dir="auto">5. Portabilidad</p><p id="34992e76-6b9d-80ed-b471-e4e1aebf2395" class="" dir="auto">Funcionan incluso en sistemas sin soporte nativo de threads del kernel.</p><hr id="34992e76-6b9d-8081-8468-cc2419e69912" dir="auto"/><p id="34992e76-6b9d-8079-b73c-ffe873a31029" class="" dir="auto">c. ¿Qué relaciones hay entre getpid(), gettid() y pth_self() (GNU Pth)?</p><p id="34992e76-6b9d-80a4-906a-f624c19ac747" class="" dir="auto">En GNU Pth (ULT):</p><p id="34992e76-6b9d-80c3-b0b8-d01b51e1a512" class="" dir="auto">getpid()</p><p id="34992e76-6b9d-8001-9279-e5aade3a16df" class="" dir="auto">Devuelve el <strong>PID del proceso</strong>.</p><p id="34992e76-6b9d-808e-8892-cb5429e0f617" class="" dir="auto">gettid()</p><p id="34992e76-6b9d-808d-861c-d7b741897b61" class="" dir="auto">En Linux devuelve el TID del hilo kernel actual.</p><p id="34992e76-6b9d-8021-8569-fd414de54efc" class="" dir="auto">Pero como GNU Pth usa ULT clásicos, normalmente hay <strong>un solo hilo kernel</strong>, entonces:</p><ul id="34992e76-6b9d-8023-b9f3-e8bbaa6eec1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>gettid()</code> ≈ único hilo real del proceso.</li></ul><p id="34992e76-6b9d-804d-a88a-c662754a36f2" class="" dir="auto">pth_self()</p><p id="34992e76-6b9d-805d-b2d6-e99fbc40bc80" class="" dir="auto">Devuelve el <strong>identificador del ULT actual</strong> manejado por GNU Pth.</p><p id="34992e76-6b9d-80ff-9a93-f5e014b20c4b" class="" dir="auto">Entonces:</p><table id="34992e76-6b9d-8058-bee7-ff50706978cb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34992e76-6b9d-801c-b779-fa084038c1df" dir="ltr"><th id="B`~n" class="simple-table-header-color simple-table-header">Función</th><th id="M_@o" class="simple-table-header-color simple-table-header">Qué identifica</th></tr></thead><tbody><tr id="34992e76-6b9d-809b-a947-d92be4655ade" dir="ltr"><td id="B`~n" class="">getpid()</td><td id="M_@o" class="">proceso</td></tr><tr id="34992e76-6b9d-80fb-8ea7-ca937b342166" dir="ltr"><td id="B`~n" class="">gettid()</td><td id="M_@o" class="">hilo kernel real</td></tr><tr id="34992e76-6b9d-8049-ab1d-d8a9dea52d58" dir="ltr"><td id="B`~n" class="">pth_self()</td><td id="M_@o" class="">hilo usuario (ULT)</td></tr></tbody></table><p id="34992e76-6b9d-808d-9a3e-e282c874e0eb" class="" dir="auto">👉 Muchos ULT distintos pueden tener:</p><ul id="34992e76-6b9d-8029-a312-e534f29e43f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mismo <code>getpid()</code></li></ul><ul id="34992e76-6b9d-8064-be93-dbf16111d6e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mismo <code>gettid()</code></li></ul><ul id="34992e76-6b9d-806d-bad7-ef05416f6e9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">distinto <code>pth_self()</code></li></ul><hr id="34992e76-6b9d-80d2-81f4-f41014e5b885" dir="auto"/><p id="34992e76-6b9d-801a-866f-c8f1dfe2ec36" class="" dir="auto">d. ¿Qué pasaría si un ULT realiza una syscall bloqueante como read()?</p><p id="34992e76-6b9d-80fc-9903-da62695e7add" class="" dir="auto">Es uno de los principales problemas de ULT.</p><p id="34992e76-6b9d-8089-b6f2-f5dc95f737c1" class="" dir="auto">Si un ULT hace:</p><pre id="34992e76-6b9d-8008-827c-f552b3a35d8a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">read(fd,...)</code></pre><p id="34992e76-6b9d-8052-9938-eeee7d4b5bd8" class="" dir="auto">y esa syscall bloquea:</p><ul id="34992e76-6b9d-8046-8563-c883c944dd68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se bloquea el <strong>único hilo kernel asociado al proceso</strong></li></ul><ul id="34992e76-6b9d-8039-8cc7-dc9451843100" class="bulleted-list" dir="auto"><li style="list-style-type:disc">por lo tanto <strong>todos los demás ULT quedan detenidos</strong></li></ul><p id="34992e76-6b9d-802a-974d-f52d95b0d61a" class="" dir="auto">Aunque otros ULT podrían seguir trabajando, no pueden ejecutarse.</p><p id="34992e76-6b9d-807b-9b3b-c3f134075937" class="" dir="auto">👉 Un bloqueo de uno afecta a todos.</p><p id="34992e76-6b9d-80c3-bde7-c8b11bb8e1e7" class="" dir="auto">Por eso muchas bibliotecas ULT usan:</p><ul id="34992e76-6b9d-80b3-a0bc-f24efe205dcd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I/O no bloqueante</li></ul><ul id="34992e76-6b9d-80bf-adea-e5e2bc05ee2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">select/poll/epoll</li></ul><ul id="34992e76-6b9d-800f-adf3-d81b9956a3c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">wrappers especiales</li></ul><hr id="34992e76-6b9d-808b-beb5-ffa6bdd3aadc" dir="auto"/><p id="34992e76-6b9d-8099-ae70-d048e6e2ced2" class="" dir="auto">e. ¿Qué tipos de scheduling pueden tener los ULTs? ¿Cuál es el más común?</p><p id="34992e76-6b9d-80a3-93e5-f1785cc09fa6" class="" dir="auto">Como el scheduler está en user space, puede implementarse cualquier política.</p><p id="34992e76-6b9d-80e6-ab00-f405ccfcf7e3" class="" dir="auto">Tipos comunes:</p><p id="34992e76-6b9d-80a1-86ac-c7188424abca" class="" dir="auto">1. Cooperativo (más común históricamente)</p><p id="34992e76-6b9d-808b-9cf4-f82f3437fb14" class="" dir="auto">Cada hilo cede voluntariamente CPU:</p><pre id="34992e76-6b9d-80ea-b522-ffeb682f6f9f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">yield()</code></pre><p id="34992e76-6b9d-8084-954e-d9ad432298e7" class="" dir="auto">Si no cede, monopoliza CPU.</p><p id="34992e76-6b9d-80f0-8df3-d6f7c3655a49" class="" dir="auto">✅ Simple</p><p id="34992e76-6b9d-80e9-b60d-f78d5ab24df7" class="" dir="auto">❌ Riesgo de starvation</p><hr id="34992e76-6b9d-80f1-aa69-eb7989d31630" dir="auto"/><p id="34992e76-6b9d-80f5-bcc1-ed8532f0cec8" class="" dir="auto">2. Preemptive</p><p id="34992e76-6b9d-8004-b4f0-c44e652eb800" class="" dir="auto">Un timer interrumpe y cambia de hilo automáticamente.</p><p id="34992e76-6b9d-8077-afad-c3a9c99daa62" class="" dir="auto">Más complejo de implementar.</p><hr id="34992e76-6b9d-8076-8ef4-cfae57327441" dir="auto"/><p id="34992e76-6b9d-80f7-ab55-fe20f8f47830" class="" dir="auto">3. Prioridades</p><p id="34992e76-6b9d-80ed-b915-ef01644fa44e" class="" dir="auto">Algunos ULT tienen preferencia.</p><hr id="34992e76-6b9d-80aa-a70f-ee217467001b" dir="auto"/><p id="34992e76-6b9d-8085-a651-c7aceff2e00e" class="" dir="auto">4. Round Robin</p><p id="34992e76-6b9d-803a-9588-f6f44926e823" class="" dir="auto">Turnos rotativos entre ULT listos.</p><hr id="34992e76-6b9d-80a5-af30-d865bdc909c0" dir="auto"/><p id="34992e76-6b9d-8050-a032-d729db83bcfa" class="" dir="auto">¿Cuál es el más común?</p><p id="34992e76-6b9d-8088-ab07-d471c1092907" class="" dir="auto">En bibliotecas clásicas como GNU Pth:</p><p id="34992e76-6b9d-808b-b849-d74319d5ff75" class="" dir="auto">👉 <strong>Cooperativo + event-driven</strong></p><p id="34992e76-6b9d-80cb-a971-cfe08e664a56" class="" dir="auto">Porque es más simple y eficiente en user space.</p><hr id="34992e76-6b9d-80cd-993c-c18f73efbd8b" dir="auto"/><p id="34992e76-6b9d-80e8-a68a-d56821bdff76" class="" dir="auto">Resumen Final</p><table id="34992e76-6b9d-808a-a760-fa9b984b876a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34992e76-6b9d-80bd-988a-e4e6e0567b50" dir="ltr"><th id="iJJa" class="simple-table-header-color simple-table-header">Tema</th><th id="{[;v" class="simple-table-header-color simple-table-header">ULT</th></tr></thead><tbody><tr id="34992e76-6b9d-80fa-98c1-fc650982ae62" dir="ltr"><td id="iJJa" class="">Paralelismo multicore</td><td id="{[;v" class="">No (many-to-one clásico)</td></tr><tr id="34992e76-6b9d-80c9-93e3-ef8ef4d1d276" dir="ltr"><td id="iJJa" class="">Creación/context switch</td><td id="{[;v" class="">Muy rápidos</td></tr><tr id="34992e76-6b9d-804b-9b0c-e21b63014bc4" dir="ltr"><td id="iJJa" class="">Bloqueo syscall</td><td id="{[;v" class="">Bloquea todos</td></tr><tr id="34992e76-6b9d-8017-80c7-ec0e57a6752c" dir="ltr"><td id="iJJa" class="">Scheduler</td><td id="{[;v" class="">En user space</td></tr><tr id="34992e76-6b9d-80c5-830a-e71aa2425408" dir="ltr"><td id="iJJa" class="">Identificador propio</td><td id="{[;v" class="">pth_self()</td></tr><tr id="34992e76-6b9d-80d1-93f5-d8bbcf895dae" dir="ltr"><td id="iJJa" class="">Scheduling típico</td><td id="{[;v" class="">Cooperativo</td></tr></tbody></table></div></details><p id="34992e76-6b9d-8013-aafe-c91f44a653c0" class="" dir="auto">
+</p><ol type="1" id="34992e76-6b9d-8057-82af-cf2fd961a1ba" class="numbered-list numbered-list-digits-2" start="11" dir="auto"><li>Global Interpreter Lock<br/>a. ¿Qué es el GIL (Global Interpreter Lock)? ¿Qué impacto tiene sobre programas<br/>multi-thread en Python y Ruby?<br/>b. ¿Por qué en CPython o MRI se recomienda usar procesos en vez de hilos para tareas intensivas en CPU?</li></ol><details id="34992e76-6b9d-80c9-ba89-f4ca7dc492c6" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34992e76-6b9d-80d2-92d4-ddf39eae0959" class="" dir="auto">a. ¿Qué es el GIL (Global Interpreter Lock)? ¿Qué impacto tiene sobre programas multi-thread en Python y Ruby?</p><p id="34992e76-6b9d-80cd-a9d8-df8251773920" class="" dir="auto">El <strong>GIL</strong> (Global Interpreter Lock) es un <strong>mutex global</strong> usado por algunos intérpretes (como <strong>CPython</strong> y <strong>MRI Ruby</strong>) que permite que <strong>solo un hilo ejecute bytecode del intérprete a la vez dentro de un proceso</strong>.</p><p id="34992e76-6b9d-80c7-ad5f-cb82bfefc30a" class="" dir="auto">Es decir:</p><ul id="34992e76-6b9d-80d9-ba0e-eb6d66749daa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede haber muchos threads creados.</li></ul><ul id="34992e76-6b9d-80c0-8b7a-e3039e08a611" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pero <strong>no ejecutan código Python/Ruby simultáneamente en varios núcleos</strong>.</li></ul><ul id="34992e76-6b9d-8031-a5ca-c6f911c35c0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">El intérprete va alternando cuál hilo posee el lock.</li></ul><p id="34992e76-6b9d-801b-906b-dd9ceffcd83d" class="" dir="auto">¿Por qué existe?</p><p id="34992e76-6b9d-801f-b65b-e12ac5f6b742" class="" dir="auto">Principalmente para simplificar:</p><ul id="34992e76-6b9d-8047-8349-f1ab793fd15f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">manejo de memoria</li></ul><ul id="34992e76-6b9d-8086-83b9-dd8e7361afdc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">conteo de referencias (CPython)</li></ul><ul id="34992e76-6b9d-803d-8097-db987a1e07dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estructuras internas del intérprete</li></ul><ul id="34992e76-6b9d-80d2-bb88-efb4956ddcbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">evitar muchas condiciones de carrera internas</li></ul><hr id="34992e76-6b9d-8058-a3f0-fc3be51f4ac8" dir="auto"/><p id="34992e76-6b9d-8001-81dd-c360429bea71" class="" dir="auto">Impacto en programas multithread</p><p id="34992e76-6b9d-809c-95ee-c15c5db702f7" class="" dir="auto">Para tareas CPU-bound (mucho cálculo)</p><p id="34992e76-6b9d-80f3-8303-c5252c4df2c5" class="" dir="auto">Ejemplo:</p><ul id="34992e76-6b9d-804e-b520-d09718ddd516" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cálculos matemáticos</li></ul><ul id="34992e76-6b9d-8098-9330-cfa595a06d37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compresión</li></ul><ul id="34992e76-6b9d-8002-957c-d448df9dce86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesamiento intensivo</li></ul><ul id="34992e76-6b9d-80b4-b760-e069b9eeb646" class="bulleted-list" dir="auto"><li style="list-style-type:disc">loops pesados</li></ul><p id="34992e76-6b9d-8055-8910-ec9b1f98e8d4" class="" dir="auto">👉 Los threads <strong>compiten por el GIL</strong>, entonces:</p><ul id="34992e76-6b9d-805e-b1b0-c0c20a3afef6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no aprovechan múltiples núcleos realmente</li></ul><ul id="34992e76-6b9d-8007-ac94-d1563d9dbd3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el rendimiento puede ser igual o peor que un solo hilo</li></ul><p id="34992e76-6b9d-80bc-a456-fc7cdbe20561" class="" dir="auto">Para tareas I/O-bound</p><p id="34992e76-6b9d-809c-8cb6-de7d21b98721" class="" dir="auto">Ejemplo:</p><ul id="34992e76-6b9d-80ab-b0b4-cde7486f614d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">red</li></ul><ul id="34992e76-6b9d-805a-b0ad-da63eff32f67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos</li></ul><ul id="34992e76-6b9d-8046-93d1-de8108a59695" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bases de datos</li></ul><ul id="34992e76-6b9d-8012-8c8a-d996e5064012" class="bulleted-list" dir="auto"><li style="list-style-type:disc">esperar respuestas</li></ul><p id="34992e76-6b9d-8057-9556-d06ecb18130e" class="" dir="auto">👉 Sí puede ayudar usar threads, porque cuando un hilo espera I/O suele liberar el GIL.</p><p id="34992e76-6b9d-80ed-b617-cb51287edab3" class="" dir="auto">Entonces otro hilo puede avanzar.</p><hr id="34992e76-6b9d-808b-a923-e0dd9085d7b1" dir="auto"/><p id="34992e76-6b9d-808c-a123-f2738270b93f" class="" dir="auto">En Python y Ruby</p><p id="34992e76-6b9d-80f5-8357-da9accca4fa5" class="" dir="auto">CPython</p><p id="34992e76-6b9d-8046-a5a1-dac661217564" class="" dir="auto">Tiene GIL clásico.</p><p id="34992e76-6b9d-806c-bc4e-dc2811dacf84" class="" dir="auto">MRI Ruby (CRuby)</p><p id="34992e76-6b9d-8033-bb35-f516b37660a7" class="" dir="auto">También usa un lock global similar (GVL/GIL).</p><p id="34992e76-6b9d-8074-8e64-d7dcb2b4aefe" class="" dir="auto">Resultado parecido:</p><ul id="34992e76-6b9d-801b-92a3-ccd10c0833ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Threads buenos para I/O</li></ul><ul id="34992e76-6b9d-800c-9e7d-fb2fb4aa2728" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limitados para CPU paralela</li></ul><hr id="34992e76-6b9d-8070-b30d-ce0ce17c98cb" dir="auto"/><p id="34992e76-6b9d-80a6-a8b8-daf21671dd87" class="" dir="auto">b. ¿Por qué en CPython o MRI se recomienda usar procesos en vez de hilos para tareas intensivas en CPU?</p><p id="34992e76-6b9d-8052-a6de-e974fbcd7be9" class="" dir="auto">Porque <strong>cada proceso tiene su propio intérprete y su propio GIL</strong>.</p><p id="34992e76-6b9d-807e-b5a8-e6a7eee9cee0" class="" dir="auto">Entonces si creás varios procesos:</p><ul id="34992e76-6b9d-80df-90a9-e9e29ed2d386" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Proceso 1 usa núcleo 1</li></ul><ul id="34992e76-6b9d-80ed-ae47-cb924021578b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Proceso 2 usa núcleo 2</li></ul><ul id="34992e76-6b9d-8093-aada-f4a0403d6e20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Proceso 3 usa núcleo 3</li></ul><p id="34992e76-6b9d-809b-8bfd-eedb17f0724f" class="" dir="auto">👉 Sí hay paralelismo real multicore.</p><hr id="34992e76-6b9d-808b-a823-ec5a3893b581" dir="auto"/><p id="34992e76-6b9d-8035-8f29-e47733451e40" class="" dir="auto">Ejemplo</p><p id="34992e76-6b9d-80e1-a04a-de64ebc1f6d5" class="" dir="auto">En Python:</p><pre id="34992e76-6b9d-8096-8a2a-eb9e593fffc6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">frommultiprocessingimportProcess</code></pre><p id="34992e76-6b9d-80af-ab29-cba88bb1f3ac" class="" dir="auto">En vez de:</p><pre id="34992e76-6b9d-80e8-ba1d-cc09fa45fa77" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">fromthreadingimportThread</code></pre><p id="34992e76-6b9d-80c9-9016-f90c180fdbeb" class="" dir="auto">Para tareas CPU-bound.</p><hr id="34992e76-6b9d-8047-b29e-edc52da94dc9" dir="auto"/><p id="34992e76-6b9d-8061-8ae9-daf58bb07135" class="" dir="auto">Comparación rápida</p><table id="34992e76-6b9d-809f-b9e5-fa2ca9b5c242" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34992e76-6b9d-8009-9480-e141f83c49ca" dir="ltr"><th id="KG:q" class="simple-table-header-color simple-table-header">Caso</th><th id="R}dm" class="simple-table-header-color simple-table-header">Threads</th><th id=";ak|" class="simple-table-header-color simple-table-header">Procesos</th></tr></thead><tbody><tr id="34992e76-6b9d-80c0-adcb-fe1b06c8ae94" dir="ltr"><td id="KG:q" class="">Mucho cálculo CPU</td><td id="R}dm" class="">Malo con GIL</td><td id=";ak|" class="">Mejor</td></tr><tr id="34992e76-6b9d-808c-a485-ed2440e34014" dir="ltr"><td id="KG:q" class="">Espera I/O</td><td id="R}dm" class="">Bueno</td><td id=";ak|" class="">También sirve</td></tr><tr id="34992e76-6b9d-80e9-8215-ff1ca68c8324" dir="ltr"><td id="KG:q" class="">Memoria compartida fácil</td><td id="R}dm" class="">Sí</td><td id=";ak|" class="">No tan fácil</td></tr><tr id="34992e76-6b9d-8025-8697-edfd8fd1a2ce" dir="ltr"><td id="KG:q" class="">Paralelismo multicore real</td><td id="R}dm" class="">No</td><td id=";ak|" class="">Sí</td></tr></tbody></table><hr id="34992e76-6b9d-80c0-af1b-f4991fcf1539" dir="auto"/><p id="34992e76-6b9d-80d4-b40b-f5a8f030f16f" class="" dir="auto">Resumen para parcial</p><p id="34992e76-6b9d-8088-807f-daea5c3b15f4" class="" dir="auto">GIL</p><p id="34992e76-6b9d-80c8-856f-c752f045173f" class="" dir="auto">Lock global que permite que solo un thread ejecute bytecode del intérprete por vez.</p><p id="34992e76-6b9d-802e-878c-dec84f1956f5" class="" dir="auto">Impacto</p><p id="34992e76-6b9d-80f6-89d9-e0b128eac4b8" class="" dir="auto">En Python/Ruby los threads no escalan bien en CPU-bound.</p><p id="34992e76-6b9d-8089-acf4-dce9a24278fa" class="" dir="auto">Recomendación</p><p id="34992e76-6b9d-805c-8259-c8784d5cf6aa" class="" dir="auto">Usar <strong>procesos</strong> para aprovechar varios núcleos en tareas intensivas de CPU.</p><hr id="34992e76-6b9d-80de-bebd-e154bb1211c3" dir="auto"/><p id="34992e76-6b9d-80ab-8cf8-d9ef921a1e79" class="" dir="auto">Frase corta para examen</p><blockquote id="34992e76-6b9d-8066-98cc-c3cb1695258d" class="" dir="auto">El GIL serializa la ejecución de threads dentro de un proceso, por eso en CPython y MRI Ruby se prefieren procesos para tareas CPU-bound y threads para tareas I/O-bound.</blockquote></div></details><p id="34a92e76-6b9d-80ec-a0d5-d08b5a16c1d6" class="" dir="auto">
+</p><h2 id="34a92e76-6b9d-80d9-9cbc-eac8714e17eb" class="" dir="auto">Practica guiada</h2><h3 id="34a92e76-6b9d-803b-aca9-d8ebe5238964" class="" dir="auto">Ejercicio 3</h3><p id="34b92e76-6b9d-8017-babf-fbfd6926b203" class="" dir="auto">Ejecute cada programa usando strace (strace ./nombre_programa &gt; /dev/null) y responda:<br/>i. ¿En qué casos se invoca a la systemcall clone o clone3 y en cuál no? ¿Por qué?<br/>ii. Observe los flags que se pasan al invocar a clone o clone3 y verifique en qué caso se usan los flags CLONE_THREAD y CLONE_VM.<br/>iii. Investigue qué significan los flags CLONE_THREAD y CLONE_VM usando la manpage de clone y explique cómo se relacionan con las diferencias entre procesos e hilos.<br/>iv. printf() eventualmente invoca la syscall write (con primer argumento 1, indicando que el file descriptor donde se escribirá el texto es STDOUT). Vea la salida de strace y verifique qué invocaciones a write(1, ...) ocurren en cada caso.<br/>v. Pruebe invocar de nuevo strace con la opción -f y vea qué sucede respecto a las invocaciones a write(1, …). Investigue qué es esa opción en la manpage de strace. ¿Por qué en el caso del ULT se puede ver la invocación a write(1, …) por parte del thread hijo aún sin usar -f?</p><details id="34a92e76-6b9d-803d-8000-e0157595766f" open="" class="toggle" dir="auto"><summary>Respuesta b</summary><div class="indented"><p id="34a92e76-6b9d-80d0-8437-cbb96816bde8" class="" dir="auto">Observación de cada programa</p><p id="34a92e76-6b9d-80cf-8897-d4eb9d0724fa" class="" dir="auto">1. <code>./01-subprocess</code></p><pre id="34a92e76-6b9d-8057-acf7-d5b4da87887a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parent process: PID = 3991, THREAD_ID = 3991
+Child process:  PID = 3992, THREAD_ID = 3992</code></pre><p id="34a92e76-6b9d-8025-9050-e6bf4f811a77" class="" dir="auto">Análisis:</p><ul id="34a92e76-6b9d-805f-b6b5-fc4d924c5d34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Padre y hijo tienen <strong>PID distintos</strong></li></ul><ul id="34a92e76-6b9d-807a-95ec-c5b43a440114" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cada proceso tiene su propio TID</li></ul><p id="34a92e76-6b9d-809a-b140-e57ad4512955" class="" dir="auto">👉 Se creó un <strong>nuevo proceso</strong> usando <code>fork()</code>.</p><hr id="34a92e76-6b9d-808a-99ea-cab476b28486" dir="auto"/><p id="34a92e76-6b9d-8001-8e3a-ca211027f9cc" class="" dir="auto">2. <code>./02-kl-thread</code></p><pre id="34a92e76-6b9d-8070-857d-d59dbbb5abc9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parent process: PID = 3993, THREAD_ID = 3993
+Child thread:   PID = 3993, THREAD_ID = 3994</code></pre><p id="34a92e76-6b9d-80a0-8f34-d1abcff7b8eb" class="" dir="auto">Análisis:</p><ul id="34a92e76-6b9d-804a-a6d6-d2b08d7119ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mismo PID</li></ul><ul id="34a92e76-6b9d-80c6-b6dc-fad67f1ee70d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Distinto THREAD_ID</li></ul><p id="34a92e76-6b9d-8039-aab3-ede56279be1f" class="" dir="auto">👉 Son <strong>Kernel Level Threads (KLT)</strong> creados con <code>pthread_create()</code>.</p><hr id="34a92e76-6b9d-8058-9b48-ceaad4f45fdc" dir="auto"/><p id="34a92e76-6b9d-806d-919f-ced92e18824b" class="" dir="auto">3. <code>./03-ul-thread</code></p><pre id="34a92e76-6b9d-80d2-a924-ea088c4ac4ef" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parent process: PID = 3995, THREAD_ID = 3995, PTH_ID = ...
+Child thread:   PID = 3995, THREAD_ID = 3995, PTH_ID = ...</code></pre><p id="34a92e76-6b9d-805d-b028-f8c2d531b098" class="" dir="auto">Análisis:</p><ul id="34a92e76-6b9d-8079-b483-f426d1b0de4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mismo PID</li></ul><ul id="34a92e76-6b9d-80b9-a7fc-cfdfb0143e47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mismo THREAD_ID</li></ul><ul id="34a92e76-6b9d-8059-8dc0-c1fa5131b9fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Distinto <code>PTH_ID</code></li></ul><p id="34a92e76-6b9d-8047-9a05-fe3c3da529b6" class="" dir="auto">👉 Son <strong>User Level Threads (ULT)</strong> usando GNU Pth.</p><p id="34a92e76-6b9d-8023-86fb-edb20cecfc68" class="" dir="auto">El kernel solo ve <strong>un hilo real</strong>, pero la librería maneja varios hilos lógicos.</p><hr id="34a92e76-6b9d-8072-9ba2-cd098ceafc69" dir="auto"/><p id="34a92e76-6b9d-8083-a573-c3ef97d8c499" class="" dir="auto">b. Observe diferencias y similitudes del PID y THREAD_ID</p><p id="34a92e76-6b9d-802a-9761-ffd4f12e737a" class="" dir="auto">i. Comparten el mismo PID y THREAD_ID</p><p id="34a92e76-6b9d-8044-94d4-ceb3497bd97b" class="" dir="auto">Corresponde a:</p><p id="34a92e76-6b9d-80f3-8486-e009e7ac330b" class="" dir="auto">✅ <strong>User Level Threads (ULT)</strong></p><p id="34a92e76-6b9d-80d8-95ac-fbfd07f13370" class="" dir="auto">Porque el kernel solo ve un hilo real, aunque la librería maneje múltiples hilos de usuario. La distinción entre tareas se observa en <code>PTH_ID</code>.</p><hr id="34a92e76-6b9d-80c8-b902-cfbeaee05c4c" dir="auto"/><p id="34a92e76-6b9d-8035-bb90-c8d7f90f21c1" class="" dir="auto">ii. Comparten el mismo PID pero diferente THREAD_ID</p><p id="34a92e76-6b9d-8067-8358-f083ca19eedf" class="" dir="auto">Corresponde a:</p><p id="34a92e76-6b9d-8035-a513-d08408d59cfa" class="" dir="auto">✅ <strong>Kernel Level Threads (KLT)</strong></p><p id="34a92e76-6b9d-8067-bbca-c360b4121302" class="" dir="auto">Porque pertenecen al mismo proceso pero cada hilo tiene identificador propio asignado por el kernel.</p><hr id="34a92e76-6b9d-80f3-87be-e2bfa11c6eb5" dir="auto"/><p id="34a92e76-6b9d-8073-82b1-cc949e81b075" class="" dir="auto">iii. Tienen distinto PID</p><p id="34a92e76-6b9d-80a3-8636-f2676c6ba996" class="" dir="auto">Corresponde a:</p><p id="34a92e76-6b9d-8082-b627-c550a3f82656" class="" dir="auto">✅ <strong>Procesos (subprocesses)</strong></p><p id="34a92e76-6b9d-8093-81ac-fd9d8765fac5" class="" dir="auto">Porque cada proceso creado con <code>fork()</code> tiene PID propio y espacio de direcciones independiente.</p></div></details><details id="34a92e76-6b9d-8065-b33d-ea2c36f023b4" open="" class="toggle" dir="auto"><summary>Respuesta c</summary><div class="indented"><ol type="i" id="34a92e76-6b9d-8061-ac8f-ff41db9b268b" class="numbered-list" start="1" dir="auto"><li>Se invoca <code>clone()</code> o <code>clone3()</code> cuando se necesita crear una nueva tarea administrada por el kernel. En <code>01-subprocess</code> se usa para implementar <code>fork()</code> y crear un nuevo proceso hijo. En <code>02-kl-thread</code> se usa para crear un Kernel-Level Thread mediante <code>pthread_create()</code>, compartiendo recursos según los flags <code>CLONE_*</code>. En <code>03-ul-thread</code> no se invoca <code>clone()</code> porque los User-Level Threads son administrados completamente por una librería en espacio de usuario, sin intervención del kernel.</li></ol><ol type="i" id="34a92e76-6b9d-8078-b0ac-f27f49c40517" class="numbered-list" start="2" dir="auto"><li>Los flags <strong>CLONE_THREAD</strong> y <strong>CLONE_VM</strong> aparecen únicamente en <code>02-kl-thread</code>, cuando se crean hilos de kernel mediante <code>pthread_create()</code>. <code>CLONE_VM</code> hace que los hilos compartan el mismo espacio de memoria, mientras que <code>CLONE_THREAD</code> indica que pertenecen al mismo proceso (mismo PID y distinto TID). En <code>01-subprocess</code> no se usan porque se crea un proceso independiente, y en <code>03-ul-thread</code> no se invoca <code>clone()</code> ya que los hilos son gestionados en espacio de usuario.<br/></li></ol><ol type="i" id="34b92e76-6b9d-8083-9341-f95cac30b148" class="numbered-list" start="3" dir="auto"><li>Según la manpage de <code>clone</code>, <code>CLONE_VM</code> hace que la nueva tarea comparta el mismo espacio de memoria virtual con quien la crea, mientras que <code>CLONE_THREAD</code> hace que pertenezca al mismo grupo de threads (mismo PID y distinto TID). Cuando estos flags se usan juntos, la nueva tarea funciona como un hilo: comparte memoria y recursos con el proceso original. Si no se usan, la nueva tarea se comporta como un proceso independiente, con PID y memoria propios.<br/></li></ol><ol type="i" id="34b92e76-6b9d-803c-9071-d092e6e86164" class="numbered-list" start="4" dir="auto"><li>Al observar <code>strace</code>, en los tres casos los <code>printf()</code> terminan invocando <code>write(1, ...)</code>, donde <code>1</code> corresponde a STDOUT. En <code>01-subprocess</code> los <code>write()</code> son ejecutados por procesos distintos (padre e hijo). En <code>02-kl-thread</code> son ejecutados por distintos threads kernel del mismo proceso. En <code>03-ul-thread</code> también aparecen varios <code>write()</code>, pero todos son realizados por el mismo thread del kernel, ya que los User-Level Threads son gestionados en espacio de usuario.<br/></li></ol><ol type="i" id="34b92e76-6b9d-80e9-8787-d7b5a16992b6" class="numbered-list" start="5" dir="auto"><li>La opción <code>-f</code> de <code>strace</code> indica que debe seguir procesos/hilos hijos creados mediante <code>fork</code>, <code>clone</code> o similares. Al usarla aparecen también las syscalls <code>write(1, ...)</code> ejecutadas por los hijos. En <code>01-subprocess</code> se observa el <code>write()</code> del proceso hijo y en <code>02-kl-thread</code> el del thread hijo. En cambio, en <code>03-ul-thread</code> el <code>write()</code> del thread hijo ya se veía sin <code>-f</code> porque los ULT no crean hilos del kernel ni procesos nuevos: todo se ejecuta dentro del mismo proceso original.<br/><br/></li></ol></div></details><h3 id="34a92e76-6b9d-8027-a574-ce97fef462b6" class="" dir="auto">Ejercicio 4</h3><p id="34b92e76-6b9d-8041-b62d-dd09b66776aa" class="" dir="auto">Resuelva y responda utilizando el contenido del directorio practica3/02-memory:<br/>a. Compile los 3 programas C usando el comando make.<br/>b. Ejecute los 3 programas.<br/>c. Observe qué pasa con la modificación a la variable number en cada caso. ¿Por qué suceden cosas distintas en cada caso?</p><details id="34b92e76-6b9d-807d-b4f9-e07cd25f152f" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34b92e76-6b9d-8067-9a11-c8f899a21f30" class="" dir="auto">Se ejecutaron los tres programas y se obtuvo:</p><p id="34b92e76-6b9d-80db-b275-da4570460ba7" class="" dir="auto">1. Proceso hijo (<code>01-subprocess</code>)</p><pre id="34b92e76-6b9d-80ab-8aea-dcd65042db7f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parent process: number = 42
+Child process: number = 84
+Parent process: number = 42</code></pre><p id="34b92e76-6b9d-8059-a9b5-e25bbf18e4f4" class="" dir="auto">2. Kernel thread (<code>02-kl-thread</code>)</p><pre id="34b92e76-6b9d-80f7-b959-c58bcbb90571" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parent process: number = 42
+Child process: number = 84
+Parent process: number = 84</code></pre><p id="34b92e76-6b9d-809b-9f41-d0490472a995" class="" dir="auto">3. User level thread (<code>03-ul-thread</code>)</p><pre id="34b92e76-6b9d-8026-94e7-d927fea1d4a0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parent process: number = 42
+Child thread: number = 84
+Parent process: number = 84</code></pre><hr id="34b92e76-6b9d-8069-a9bf-c56de0efc7b8" dir="auto"/><p id="34b92e76-6b9d-8063-aab3-f1a0bd1c17fd" class="" dir="auto">c. ¿Qué pasa con la variable <code>number</code> y por qué?</p><p id="34b92e76-6b9d-8019-a7fd-e9459215adc3" class="" dir="auto">La variable global <code>number</code> comienza con valor <code>42</code>. El hilo/proceso hijo la cambia a <code>84</code>.</p><hr id="34b92e76-6b9d-80d3-8d3e-e89bdb0f4e3f" dir="auto"/><p id="34b92e76-6b9d-8049-86f2-c04c30fd65a4" class="" dir="auto">Caso 1: <code>01-subprocess</code></p><p id="34b92e76-6b9d-805e-9ac7-d76abb4f089f" class="" dir="auto">El padre sigue viendo:</p><pre id="34b92e76-6b9d-80f8-ad0f-d1743e1baca9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">number = 42</code></pre><p id="34b92e76-6b9d-80bf-ba6a-ea569fd9b389" class="" dir="auto">¿Por qué?</p><p id="34b92e76-6b9d-8054-8cc7-f825dd644694" class="" dir="auto">Porque al crear un proceso hijo con <code>fork()</code> (o equivalente), el sistema operativo crea <strong>otro espacio de memoria independiente</strong>.</p><p id="34b92e76-6b9d-8000-936c-ddeea990242b" class="" dir="auto">El hijo recibe una copia de la memoria del padre, pero luego cada proceso modifica su propia copia.</p><p id="34b92e76-6b9d-8096-a513-fe8ae9a07cb8" class="" dir="auto">➡️ Entonces:</p><ul id="34b92e76-6b9d-8065-9b6a-db3e6d339abe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hijo cambia su copia a <code>84</code></li></ul><ul id="34b92e76-6b9d-80dd-8659-c39b8fee59df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Padre conserva <code>42</code></li></ul><p id="34b92e76-6b9d-80fa-bf81-e2f75e3765b3" class="" dir="auto">Conclusión:</p><p id="34b92e76-6b9d-802e-8fa4-f16c0af4eef1" class="" dir="auto"><strong>Los procesos no comparten memoria por defecto.</strong></p><hr id="34b92e76-6b9d-8062-a79b-c0d0761d735f" dir="auto"/><p id="34b92e76-6b9d-80b4-9bae-d863e8655b51" class="" dir="auto">Caso 2: <code>02-kl-thread</code></p><p id="34b92e76-6b9d-805d-80ba-e52d9621c7af" class="" dir="auto">El padre luego ve:</p><pre id="34b92e76-6b9d-80fb-9955-cf9972ea0197" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">number = 84</code></pre><p id="34b92e76-6b9d-80cc-8a65-eb895b6157fa" class="" dir="auto">¿Por qué?</p><p id="34b92e76-6b9d-80c3-b9b5-e732fca9d714" class="" dir="auto">Porque los <strong>kernel threads</strong> pertenecen al mismo proceso y comparten el mismo espacio de direcciones (<code>CLONE_VM</code>).</p><p id="34b92e76-6b9d-8014-a567-f9e16c47fe3d" class="" dir="auto">Eso significa que la variable global <code>number</code> es la misma para ambos hilos.</p><p id="34b92e76-6b9d-806a-832e-d713ad419222" class="" dir="auto">➡️ Cuando el hilo hijo cambia <code>number = 84</code>, el hilo padre ve ese cambio.</p><p id="34b92e76-6b9d-8059-8df6-d9fd4bf53ad9" class="" dir="auto">Conclusión:</p><p id="34b92e76-6b9d-80d2-a408-d35a00b61b05" class="" dir="auto"><strong>Los hilos del kernel comparten memoria.</strong></p><hr id="34b92e76-6b9d-8016-ba3a-c3af844851dd" dir="auto"/><p id="34b92e76-6b9d-8039-b76d-e7e3e9146124" class="" dir="auto">Caso 3: <code>03-ul-thread</code></p><p id="34b92e76-6b9d-800d-a632-e6274b194bb9" class="" dir="auto">El padre también ve:</p><pre id="34b92e76-6b9d-80b1-9dc6-fac06cad549c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">number = 84</code></pre><p id="34b92e76-6b9d-80b1-bd18-cc4fac0d4876" class="" dir="auto">¿Por qué?</p><p id="34b92e76-6b9d-801a-b177-f6122f7f6141" class="" dir="auto">Porque los <strong>user level threads</strong> se implementan completamente dentro del mismo proceso, usando una biblioteca (por ejemplo <code>pth</code>).</p><p id="34b92e76-6b9d-80cc-b5ab-d3379df25807" class="" dir="auto">No crean procesos nuevos, por lo tanto todos los hilos usan la misma memoria del proceso.</p><p id="34b92e76-6b9d-8048-bf34-d248e12fb3d9" class="" dir="auto">➡️ Al modificar <code>number</code>, el cambio es visible para todos.</p><p id="34b92e76-6b9d-8089-8a50-cf224213c9df" class="" dir="auto">Conclusión:</p><p id="34b92e76-6b9d-802e-a6cd-c9c26b0d668f" class="" dir="auto"><strong>Los hilos de usuario también comparten memoria.</strong></p></div></details><h3 id="34b92e76-6b9d-80da-a0ad-f36c34c2e146" class="" dir="auto">Ejercicio 5</h3><details id="34b92e76-6b9d-806c-9d14-dfc9e56ad6b6" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34b92e76-6b9d-80c8-ac37-cee9b4e7edf8" class="" dir="auto">b. Al ejecutar los programas y monitorear con htop, se observa que los ejemplos con kernel threads en C distribuyen la carga entre varios núcleos y reducen el tiempo total de ejecución, ya que las tareas CPU-bound se ejecutan en paralelo real.</p><p id="34b92e76-6b9d-80e7-9eb9-c58f935acd6d" class="" dir="auto">En cambio, los user-level threads utilizan un único hilo del sistema operativo, por lo que no aprovechan múltiples CPUs y el tiempo total resulta mayor.</p><p id="34b92e76-6b9d-803e-8470-c0df28008142" class="" dir="auto">En Python, aun usando múltiples threads, las tareas CPU-bound no escalan correctamente debido al GIL (Global Interpreter Lock), que impide la ejecución simultánea de bytecode en varios núcleos.</p><p id="34b92e76-6b9d-8095-8570-f8b861bbdfdb" class="" dir="auto">c. ¿Cuántos threads se crean en cada caso?</p><p id="34b92e76-6b9d-80bf-ae90-e76aeb2a9b3f" class="" dir="auto">Depende del valor definido como <code>NUM_THREADS</code> en los archivos fuente.</p><p id="34b92e76-6b9d-80d8-bb05-c7f21263db56" class="" dir="auto">Normalmente estos ejemplos crean:</p><ul id="34b92e76-6b9d-8075-b933-eff0fabce02a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>1 thread principal (main)</strong> + <code>NUM_THREADS</code> workers</li></ul><p id="34b92e76-6b9d-801c-96ca-ca7ec7d85a49" class="" dir="auto">Por lo tanto:</p><table id="34b92e76-6b9d-80ee-b521-fafde43269dd" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34b92e76-6b9d-8010-8f82-d22434189b5d" dir="ltr"><th id="p]&lt;t" class="simple-table-header-color simple-table-header">Programa</th><th id="KtK^" class="simple-table-header-color simple-table-header">Threads creados</th></tr></thead><tbody><tr id="34b92e76-6b9d-806b-8087-c4e6d64cab60" dir="ltr"><td id="p]&lt;t" class=""><code>klt.c</code></td><td id="KtK^" class=""><code>NUM_THREADS</code> kernel threads + main</td></tr><tr id="34b92e76-6b9d-8094-84af-e7b282b75e48" dir="ltr"><td id="p]&lt;t" class=""><code>ult.c</code></td><td id="KtK^" class=""><code>NUM_THREADS</code> user-level threads + main</td></tr><tr id="34b92e76-6b9d-804f-a61e-d89269e7a597" dir="ltr"><td id="p]&lt;t" class=""><code>klt.py</code></td><td id="KtK^" class=""><code>NUM_THREADS</code> threads Python + main</td></tr><tr id="34b92e76-6b9d-80bd-935f-ccde9756dfb0" dir="ltr"><td id="p]&lt;t" class=""><code>ult.py</code></td><td id="KtK^" class=""><code>NUM_THREADS</code> user-level threads/coroutines + main</td></tr></tbody></table><p id="34b92e76-6b9d-80d8-9d57-d116fc06f34b" class="" dir="auto">👉 Para saber el número exacto:</p><pre id="34b92e76-6b9d-8083-b947-c8d52e8bfffc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">grep NUM_THREADS *.py *.c</code></pre><hr id="34b92e76-6b9d-800e-b5a1-e5c6c3a4476b" dir="auto"/><p id="34b92e76-6b9d-806b-8284-d5ce81ea6d7a" class="" dir="auto">d. Comparación tiempos en C (<code>ult</code> vs <code>klt</code>)</p><p id="34b92e76-6b9d-80b7-8fd4-f94b02182281" class="" dir="auto">Resultado esperado:</p><h3 id="34b92e76-6b9d-80cf-bfed-c5e0b353d51f" class="" dir="auto"><code>klt.c</code></h3><p id="34b92e76-6b9d-808c-8088-eb112fc6b5ac" class="" dir="auto">Más rápido.</p><p id="34b92e76-6b9d-80c3-b313-e2f2f36c6aec" class="" dir="auto">Porque los kernel threads pueden ejecutarse realmente en paralelo en múltiples núcleos.</p><h3 id="34b92e76-6b9d-808e-a93e-e24b9c8275ab" class="" dir="auto"><code>ult.c</code></h3><p id="34b92e76-6b9d-80c6-9ffe-cd93f1fbacc9" class="" dir="auto">Más lento.</p><p id="34b92e76-6b9d-8022-8f9c-c0702d178930" class="" dir="auto">Porque los user-level threads suelen correr sobre un solo hilo del SO y no aprovechan multicore en tareas CPU-Bound.</p><p id="34b92e76-6b9d-8071-82e0-c1ad01ab3b9c" class="" dir="auto">Conclusión:</p><pre id="34b92e76-6b9d-8051-b8b8-cd79acbab756" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">klt.c &lt; ult.c   (menor tiempo = mejor)</code></pre><hr id="34b92e76-6b9d-80e9-a299-fd6301d63ddd" dir="auto"/><p id="34b92e76-6b9d-80ca-b8e4-e7fdc65bea7e" class="" dir="auto">e. Comparación tiempos en Python (<code>ult.py</code> vs <code>klt.py</code>)</p><p id="34b92e76-6b9d-807b-9f5c-f8274a651a2d" class="" dir="auto">Resultado esperado:</p><p id="34b92e76-6b9d-8079-8e2b-f5369b4ecd3c" class="" dir="auto">Ambos similares, y muchas veces <code>klt.py</code> no mejora.</p><p id="34b92e76-6b9d-8077-9893-e93ae2586053" class="" dir="auto">Porque Python tiene <strong>GIL (Global Interpreter Lock)</strong>:</p><ul id="34b92e76-6b9d-8038-bd3f-cf07fa6a7509" class="bulleted-list" dir="auto"><li style="list-style-type:disc">solo un thread ejecuta bytecode Python a la vez.</li></ul><p id="34b92e76-6b9d-8031-b6b5-d66aafbd305b" class="" dir="auto">Entonces en tareas CPU-Bound:</p><ul id="34b92e76-6b9d-80fe-af9b-fd8c4e64293d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">threads no paralelizan realmente.</li></ul><p id="34b92e76-6b9d-800a-9119-e0288ba654ef" class="" dir="auto">Conclusión:</p><pre id="34b92e76-6b9d-807b-b581-e5ccea5e99bf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">klt.py ≈ ult.py</code></pre><p id="34b92e76-6b9d-8098-b379-ef9643a4dcf2" class="" dir="auto">(o incluso <code>klt.py</code> puede ser peor por overhead)</p><hr id="34b92e76-6b9d-809f-9f04-cda85a609528" dir="auto"/><p id="34b92e76-6b9d-80b9-9d20-f6a8009fbc47" class="" dir="auto">f. Cambiar <code>NUM_THREADS = 2</code></p><p id="34b92e76-6b9d-809a-89ed-cafdc785e396" class="" dir="auto">Modificar en ambos <code>.py</code>:</p><pre id="34b92e76-6b9d-8016-a2ec-c0ea54f5c220" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">NUM_THREADS=2</code></pre><p id="34b92e76-6b9d-8062-bc89-ff31e79962be" class="" dir="auto">Luego ejecutar:</p><pre id="34b92e76-6b9d-80bc-b21d-c7d9d15b36a8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">make run_klt_py
+make run_ult_py</code></pre><hr id="34b92e76-6b9d-800e-8b04-e75ce605057d" dir="auto"/><p id="34b92e76-6b9d-80cf-887d-fd2bf610032f" class="" dir="auto">¿Se nota cambio?</p><p id="34b92e76-6b9d-80c8-bf90-d5bf4a316859" class="" dir="auto">Sí.</p><p id="34b92e76-6b9d-80d2-ae33-ddca5459606c" class="" dir="auto">Generalmente:</p><ul id="34b92e76-6b9d-80d2-b54d-dc53bd36368a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menos threads = menos overhead de creación/context switching</li></ul><ul id="34b92e76-6b9d-80c1-a6c8-d4c2194ce844" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor competencia por CPU</li></ul><ul id="34b92e76-6b9d-80ef-9feb-c0631049734f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiempos iguales o mejores que con muchos threads</li></ul><p id="34b92e76-6b9d-809b-8209-f4aa55662dcd" class="" dir="auto">Pero <strong>no mejora linealmente</strong>, porque sigue existiendo GIL.</p><p id="34b92e76-6b9d-80af-a0de-e3043d36cc89" class="" dir="auto">En Python:</p><p id="34b92e76-6b9d-80a5-b044-cfc5a8d2a165" class="" dir="auto">Pasar de 4 threads a 2 threads puede incluso mejorar.</p><p id="34b92e76-6b9d-8055-9dba-e651d3657c3c" class="" dir="auto">Porque con muchos threads:</p><ul id="34b92e76-6b9d-80c0-aa0e-d417c2188976" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más cambios de contexto</li></ul><ul id="34b92e76-6b9d-8003-aa08-c6d2863a2daa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más espera del GIL</li></ul><hr id="34b92e76-6b9d-80b2-b357-d7b61cf257d7" dir="auto"/><p id="34b92e76-6b9d-803f-bc74-c5204f4b3268" class="" dir="auto">g. Conclusión sobre ULT en tareas CPU-Bound</p><p id="34b92e76-6b9d-8006-8da0-e68f84e627f7" class="" dir="auto">Conclusión principal:</p><p id="34b92e76-6b9d-801f-a675-c87c395b1653" class="" dir="auto">Los <strong>ULT no son convenientes para tareas CPU-Bound</strong> cuando se busca rendimiento paralelo.</p><p id="34b92e76-6b9d-8058-8112-c48be70c4f20" class="" dir="auto">Porque:</p><ul id="34b92e76-6b9d-8094-85eb-e6e194662649" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no aprovechan varios núcleos por sí solos</li></ul><ul id="34b92e76-6b9d-806c-b52d-fb249598d00d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ejecutan cooperativamente o sobre un único hilo kernel</li></ul><ul id="34b92e76-6b9d-802d-b1b5-e18cf836b63f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">una tarea intensiva bloquea el progreso de las demás</li></ul><p id="34b92e76-6b9d-8002-80ed-c49e742ff057" class="" dir="auto">Sirven más para:</p><ul id="34b92e76-6b9d-80b3-b8ea-eaced473f40b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tareas I/O-Bound</li></ul><ul id="34b92e76-6b9d-8007-ac10-c9e94a35fa34" class="bulleted-list" dir="auto"><li style="list-style-type:disc">concurrencia liviana</li></ul><ul id="34b92e76-6b9d-80a1-bda5-f96ec0a05169" class="bulleted-list" dir="auto"><li style="list-style-type:disc">miles de tareas esperando red/disco</li></ul></div></details><h3 id="34b92e76-6b9d-806a-abb8-fc3c4ece2cff" class="" dir="auto">Ejercicio 6</h3><details id="34b92e76-6b9d-8085-b73f-e37fb84deaee" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34b92e76-6b9d-8063-9877-c6031cf92aca" class="" dir="auto">Qué pasa en una tarea IO-Bound</p><p id="34b92e76-6b9d-8061-b320-ff272cf71e40" class="" dir="auto">Estos programas usan <code>sleep()</code>, que simula espera de disco/red.</p><p id="34b92e76-6b9d-80a4-8549-ccd6a46b3bdd" class="" dir="auto">Mientras un thread duerme:</p><ul id="34b92e76-6b9d-8028-abdd-f16d93515c61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no usa CPU</li></ul><ul id="34b92e76-6b9d-8046-a97e-f1fd159435fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">otro thread puede ejecutarse</li></ul><p id="34b92e76-6b9d-80f3-8cbe-e95468bfcec4" class="" dir="auto">Eso permite <strong>interleaving eficiente</strong>.</p><hr id="34b92e76-6b9d-8002-8bd6-edb0a9994496" dir="auto"/><p id="34b92e76-6b9d-8010-994f-e2191794bb7c" class="" dir="auto">c. Comparación tiempos en C (<code>ult</code> vs <code>klt</code>)</p><p id="34b92e76-6b9d-8027-8f88-c13893be525b" class="" dir="auto">Resultado esperado:</p><h3 id="34b92e76-6b9d-80ed-8c2b-dc4e0b520e27" class="" dir="auto"><code>klt.c</code></h3><p id="34b92e76-6b9d-80e6-8da4-c08d4376ad3f" class="" dir="auto">Buen rendimiento.</p><h3 id="34b92e76-6b9d-8039-b59c-cc7e3e052550" class="" dir="auto"><code>ult.c</code></h3><p id="34b92e76-6b9d-80c0-81a1-c866d6b17840" class="" dir="auto">También muy buen rendimiento, muchas veces similar.</p><p id="34b92e76-6b9d-8043-8a95-c1c0800278bc" class="" dir="auto">¿Por qué?</p><p id="34b92e76-6b9d-808e-9c23-fa88b369c84d" class="" dir="auto">Porque cuando un thread hace <code>sleep</code>, cede CPU. Entonces los demás avanzan.</p><p id="34b92e76-6b9d-80a3-91c8-f2c882bcf4b3" class="" dir="auto">En tareas IO-Bound no se necesita paralelismo real de CPU, sino poder alternar tareas.</p><p id="34b92e76-6b9d-805d-b1f6-c4fd73378a1b" class="" dir="auto">Conclusión:</p><pre id="34b92e76-6b9d-80d7-89ee-e8f3519328a8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ult.c ≈ klt.c</code></pre><p id="34b92e76-6b9d-80c8-8dcd-fd5037e3a2cc" class="" dir="auto">A veces ULT puede ser incluso levemente mejor por menor overhead.</p><hr id="34b92e76-6b9d-8031-aea4-ce8c79ee420a" dir="auto"/><p id="34b92e76-6b9d-808b-af32-c22d6eb5bccd" class="" dir="auto">d. Comparación tiempos en Python (<code>ult.py</code> vs <code>klt.py</code>)</p><p id="34b92e76-6b9d-800f-852f-dbed6619e6f8" class="" dir="auto">Resultado esperado:</p><p id="34b92e76-6b9d-802a-8792-d897467e5f99" class="" dir="auto">También similares.</p><p id="34b92e76-6b9d-8073-9db2-e5da60aeaad6" class="" dir="auto">¿Por qué no afecta tanto el GIL?</p><p id="34b92e76-6b9d-8075-88b7-fc4bc22847a5" class="" dir="auto">Porque cuando un thread hace <code>sleep()</code> o espera I/O:</p><ul id="34b92e76-6b9d-80e2-a9c6-dab2ffff8bee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">libera el GIL</li></ul><ul id="34b92e76-6b9d-806c-8363-ca57a44ef93e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">otro thread puede correr</li></ul><p id="34b92e76-6b9d-8046-adc4-e66c6ceec6ee" class="" dir="auto">Entonces en tareas IO-Bound los threads Python sí sirven.</p><p id="34b92e76-6b9d-80ae-bf46-e4c3da6342fa" class="" dir="auto">Conclusión:</p><pre id="34b92e76-6b9d-80b2-be08-d4f1db598e69" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ult.py ≈ klt.py</code></pre><p id="34b92e76-6b9d-80a4-8b36-d4b2cdbca312" class="" dir="auto">Y ambos mucho mejores que hacerlo secuencialmente.</p><hr id="34b92e76-6b9d-80cf-b2f1-e91a71b78377" dir="auto"/><p id="34b92e76-6b9d-806d-ba5b-ef727e857152" class="" dir="auto">e. Conclusión sobre ULT en tareas IO-Bound</p><p id="34b92e76-6b9d-80e3-9ff8-d5a071610e23" class="" dir="auto">Conclusión principal:</p><p id="34b92e76-6b9d-809e-8c65-dc65af20f908" class="" dir="auto">Los <strong>ULT son adecuados y eficientes para tareas IO-Bound</strong>.</p><p id="34b92e76-6b9d-80fb-a70a-cc970f4eeba2" class="" dir="auto">Porque:</p><ul id="34b92e76-6b9d-80c3-b288-c1de9d3e95d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mientras un hilo espera I/O, otro puede ejecutarse</li></ul><ul id="34b92e76-6b9d-8019-9cec-d332d6b77382" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permiten alta concurrencia</li></ul><ul id="34b92e76-6b9d-8082-8c70-dcc0e155e7b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bajo costo de creación/cambio de contexto</li></ul><ul id="34b92e76-6b9d-804d-96d8-c73ba3e0d5cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no requieren múltiples CPUs para mejorar rendimiento</li></ul><p id="34b92e76-6b9d-8098-bdbe-c47b14467afd" class="" dir="auto">Respuesta formal:</p><blockquote id="34b92e76-6b9d-803c-9157-f2da6b99c153" class="" dir="auto">En tareas IO-Bound, los ULT resultan una muy buena alternativa, ya que permiten superponer tiempos de espera de entrada/salida con trabajo de otros hilos. Como el cuello de botella no es la CPU, la falta de paralelismo real no perjudica significativamente el rendimiento. Por eso los tiempos suelen ser similares a los KLT.</blockquote><hr id="34b92e76-6b9d-8097-ad29-cd4be78eeb11" dir="auto"/><p id="34b92e76-6b9d-80ec-aa6c-c79fb3790d7d" class="" dir="auto">Resumen final</p><table id="34b92e76-6b9d-80af-a96e-f872a85a4259" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="34b92e76-6b9d-8015-98dd-e142fb39be7e" dir="ltr"><th id="x{f:" class="simple-table-header-color simple-table-header">Tipo de tarea</th><th id="m&gt;wB" class="simple-table-header-color simple-table-header">Mejor opción</th></tr></thead><tbody><tr id="34b92e76-6b9d-8085-9898-e71c7ccc0e3f" dir="ltr"><td id="x{f:" class="">CPU-Bound</td><td id="m&gt;wB" class="">KLT / procesos</td></tr><tr id="34b92e76-6b9d-808a-ab79-c14de3f1fd13" dir="ltr"><td id="x{f:" class="">IO-Bound</td><td id="m&gt;wB" class="">ULT o KLT</td></tr><tr id="34b92e76-6b9d-802b-934e-cbea85150889" dir="ltr"><td id="x{f:" class="">Python IO-Bound</td><td id="m&gt;wB" class="">threads funcionan bien</td></tr></tbody></table><hr id="34b92e76-6b9d-8069-82e5-fd087642da95" dir="auto"/><p id="34b92e76-6b9d-800f-9e4c-f70a60252f1d" class="" dir="auto">Idea clave que busca la práctica</p><p id="34b92e76-6b9d-80b8-8aeb-e91b892b9aed" class="" dir="auto">CPU-Bound</p><p id="34b92e76-6b9d-8080-bd95-fea1a5cff29b" class="" dir="auto">Necesita núcleos reales.</p><p id="34b92e76-6b9d-8088-b1f7-fba66ad9672d" class="" dir="auto">IO-Bound</p><p id="34b92e76-6b9d-8057-a627-e9c377c39258" class="" dir="auto">Necesita ocultar tiempos de espera.</p><p id="34b92e76-6b9d-8066-8d32-c24385ba8134" class="" dir="auto">Por eso los ULT brillan en IO-Bound.</p></div></details><h3 id="34b92e76-6b9d-8087-a748-d3b167e6b5a5" class="" dir="auto">Ejercicio 7</h3><details id="34b92e76-6b9d-8048-a757-c75c0244c4ad" open="" class="toggle" dir="auto"><summary>Respuesta</summary><div class="indented"><p id="34b92e76-6b9d-8047-aba0-cfe92fabcf33" class="" dir="auto">c. Comparación tiempos: Python normal vs Python sin GIL</p><p id="34b92e76-6b9d-8008-970a-fc44d0364576" class="" dir="auto">Python normal (con GIL)</p><p id="34b92e76-6b9d-8009-8344-d05aa05f01a1" class="" dir="auto">Aunque haya 5 threads:</p><ul id="34b92e76-6b9d-80ae-bac2-c01eedf61b15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">solo <strong>uno ejecuta bytecode Python a la vez</strong></li></ul><ul id="34b92e76-6b9d-8071-b6a4-d5cdb8db057e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">los threads compiten por el GIL</li></ul><ul id="34b92e76-6b9d-80e1-ab5b-f8d62d46279f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no hay paralelismo real CPU-Bound</li></ul><p id="34b92e76-6b9d-8056-8a24-e2905c113238" class="" dir="auto">Resultado esperado:</p><p id="34b92e76-6b9d-8019-bed9-e50048c3d3d2" class="" dir="auto">Tiempo parecido a 1 thread, o incluso peor por overhead.</p><hr id="34b92e76-6b9d-8041-bc92-ebe86b479803" dir="auto"/><p id="34b92e76-6b9d-801b-8ae1-f2f34fee7755" class="" dir="auto">Python sin GIL</p><p id="34b92e76-6b9d-808f-a685-cb9e3217b18a" class="" dir="auto">Con 5 threads:</p><ul id="34b92e76-6b9d-804f-9a64-cb06305b5708" class="bulleted-list" dir="auto"><li style="list-style-type:disc">varios threads pueden ejecutar simultáneamente</li></ul><ul id="34b92e76-6b9d-8072-bbb9-dd31ca0943be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se aprovechan múltiples núcleos</li></ul><ul id="34b92e76-6b9d-8020-851d-e4ede4c3faf6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mejora notable en CPU-Bound</li></ul><p id="34b92e76-6b9d-8099-bb1e-e8081f82673f" class="" dir="auto">Resultado esperado:</p><p id="34b92e76-6b9d-8073-91b7-ec86bd322b1a" class="" dir="auto">Tiempo bastante menor que con GIL.</p><hr id="34b92e76-6b9d-8018-be23-fa1dae831889" dir="auto"/><p id="34b92e76-6b9d-808f-815b-e11bfe031418" class="" dir="auto">Respuesta formal:</p><blockquote id="34b92e76-6b9d-80d6-aa92-de5a42f4e740" class="" dir="auto">La versión sin GIL presenta menores tiempos de ejecución que la versión estándar de Python. Mientras que con GIL los threads compiten por el intérprete y no ejecutan cálculos en paralelo real, al deshabilitarlo los 5 threads pueden aprovechar múltiples núcleos simultáneamente.</blockquote><hr id="34b92e76-6b9d-8066-b748-c58039e4ee84" dir="auto"/><p id="34b92e76-6b9d-8092-adab-cc9e44368c7e" class="" dir="auto">d. Conclusión sobre KLT + GIL en tareas CPU-Bound</p><p id="34b92e76-6b9d-8027-90bb-c03d3df3ea6c" class="" dir="auto">Idea principal</p><p id="34b92e76-6b9d-805a-af56-f6590bbe7c44" class="" dir="auto">Los <strong>Kernel Level Threads existen</strong>, pero en Python estándar quedan limitados por el GIL.</p><p id="34b92e76-6b9d-808e-94a8-f410351cf18c" class="" dir="auto">Es decir:</p><ul id="34b92e76-6b9d-8094-a7b2-d56c66927e12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el sistema operativo sí crea threads reales</li></ul><ul id="34b92e76-6b9d-8041-b1c8-f917b9ccd8c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pero Python permite ejecutar bytecode de a uno</li></ul><p id="34b92e76-6b9d-8068-9b4d-ff12dfd62e4f" class="" dir="auto">Entonces:</p><ul id="34b92e76-6b9d-80f7-bbb1-e16878bdfb6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">hay concurrencia</li></ul><ul id="34b92e76-6b9d-80c1-986c-df749c198ae2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no hay paralelismo efectivo para cálculo pesado</li></ul><p id="34b92e76-6b9d-802a-a781-ddb58cb8415c" class="" dir="auto">Respuesta formal:</p><blockquote id="34b92e76-6b9d-80cb-9ffc-e80f695bd5e8" class="" dir="auto">En tareas CPU-Bound, los KLT en Python estándar no logran aprovechar completamente el hardware multicore debido al GIL. Aunque el sistema operativo planifica varios threads, el intérprete restringe la ejecución simultánea de bytecode. Por ello, para tareas intensivas conviene usar multiprocessing o versiones de Python sin GIL.</blockquote><hr id="34b92e76-6b9d-80d1-a097-f2340914f5fc" dir="auto"/><p id="34b92e76-6b9d-80b1-bdfe-e3b8fa553641" class="" dir="auto">Qué vas a ver en <code>htop</code></p><p id="34b92e76-6b9d-804d-a3a2-d92323334cac" class="" dir="auto">Con GIL</p><ul id="34b92e76-6b9d-800a-a9d3-e29cdbd0cc73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">varios threads visibles</li></ul><ul id="34b92e76-6b9d-805e-9b88-c7f2b271f53c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">uno o pocos cores activos fuerte</li></ul><ul id="34b92e76-6b9d-802a-9e44-f09444babeb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">uso cercano a 100% de un core</li></ul><p id="34b92e76-6b9d-8031-9dad-e629f4b768f8" class="" dir="auto">Sin GIL</p><ul id="34b92e76-6b9d-805e-bc40-eeb224a1299c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">varios cores trabajando</li></ul><ul id="34b92e76-6b9d-80e5-9ce4-c4b3672f9332" class="bulleted-list" dir="auto"><li style="list-style-type:disc">uso total mucho mayor</li></ul><ul id="34b92e76-6b9d-80b9-be9e-f9e44ea5c851" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mejor escalamiento</li></ul></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

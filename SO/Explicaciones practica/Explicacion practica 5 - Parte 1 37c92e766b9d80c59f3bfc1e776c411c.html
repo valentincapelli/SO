@@ -1,0 +1,828 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 5 - Parte 1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37c92e76-6b9d-80c5-9f3b-fc1e776c411c" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 5 - Parte 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37c92e76-6b9d-80b6-949c-d3bdef081117" class="" dir="auto">Esta clase es una introducción a <strong>seguridad en Linux</strong>, pero el foco real de esta primera parte está en entender <strong>cómo funciona la memoria de un proceso</strong>, <strong>cómo ocurre un Stack Buffer Overflow</strong> y <strong>cómo ASLR intenta mitigarlo</strong>.</p><hr id="37c92e76-6b9d-8007-ae6d-f8633bf497c3" dir="auto"/><h1 id="37c92e76-6b9d-80f7-b8c4-ceefe1ca3aa8" class="" dir="auto">1. Mecanismos de seguridad en Linux</h1><p id="37c92e76-6b9d-80c4-bb29-cf4cc473efc4" class="" dir="auto">Linux tiene varias capas de seguridad:</p><h3 id="37c92e76-6b9d-8036-8284-eaeba42d0e61" class="" dir="auto">Permisos UGO</h3><p id="37c92e76-6b9d-80f4-a20c-ee09bcf86183" class="" dir="auto">Los permisos clásicos:</p><ul id="37c92e76-6b9d-806c-a8b0-f16cb35949b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">User (dueño)</li></ul><ul id="37c92e76-6b9d-8089-9262-c8296a06295a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Group</li></ul><ul id="37c92e76-6b9d-8085-8dd2-eeb3ed133cb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Others</li></ul><p id="37c92e76-6b9d-8037-a32a-f5d6ec735589" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37c92e76-6b9d-80bd-a3a6-de7ac03be47c" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">-rwxr-x---</code></pre><hr id="37c92e76-6b9d-801b-bb32-cfe04beded0d" dir="auto"/><h3 id="37c92e76-6b9d-805e-951e-e6dbfbd11f3c" class="" dir="auto">ACLs</h3><p id="37c92e76-6b9d-80f6-a601-d1414f4c9f34" class="" dir="auto">Permisos más detallados que UGO.</p><p id="37c92e76-6b9d-8046-b4f1-ca7a5f80606d" class="" dir="auto">Permiten decir:</p><blockquote id="37c92e76-6b9d-807b-a12d-fb81daf85ae0" class="" dir="auto">&quot;Juan puede leer este archivo aunque no sea dueño ni pertenezca al grupo&quot;</blockquote><hr id="37c92e76-6b9d-80f9-a8aa-fbb24a32a9a8" dir="auto"/><h3 id="37c92e76-6b9d-80a0-b16a-fa80f9b21988" class="" dir="auto">Namespaces</h3><p id="37c92e76-6b9d-80b6-b147-f05298f8454f" class="" dir="auto">Aíslan procesos.</p><p id="37c92e76-6b9d-80f4-9232-d781e68f031d" class="" dir="auto">Un proceso puede creer que:</p><ul id="37c92e76-6b9d-8076-bbcf-fcc0029ae94e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">es PID 1</li></ul><ul id="37c92e76-6b9d-807c-accb-ee9ae421723e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiene su propio filesystem</li></ul><ul id="37c92e76-6b9d-8011-b8c7-f4bdc485d8fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tiene su propia red</li></ul><p id="37c92e76-6b9d-80c1-b4a9-e8a481649daf" class="" dir="auto">Es una de las bases de Docker.</p><hr id="37c92e76-6b9d-80f6-8dea-e73952c184b6" dir="auto"/><h3 id="37c92e76-6b9d-80d8-84e5-f8f8aa552fcc" class="" dir="auto">CGroups</h3><p id="37c92e76-6b9d-8045-aa21-d73996d5c8b0" class="" dir="auto">Controlan recursos:</p><ul id="37c92e76-6b9d-80fc-bbfc-e7cf4835aa5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37c92e76-6b9d-80e2-b7d4-c69b1cb9b064" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memoria</li></ul><ul id="37c92e76-6b9d-80e2-848b-f949341acbf7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Disco</li></ul><p id="37c92e76-6b9d-8097-8cc8-c8a257942532" class="" dir="auto">También son fundamentales para contenedores.</p><hr id="37c92e76-6b9d-807e-89d7-ef8da6405cc8" dir="auto"/><h3 id="37c92e76-6b9d-80c7-89f3-cf30a4c0a903" class="" dir="auto">Capabilities</h3><p id="37c92e76-6b9d-80e6-8ec7-e599d2d56532" class="" dir="auto">Dividen los privilegios de root.</p><p id="37c92e76-6b9d-8047-8331-d62cabf1e6ed" class="" dir="auto">En lugar de dar todos los permisos:</p><pre id="37c92e76-6b9d-80a9-b465-ce90ca6cebaf" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">UID = 0</code></pre><p id="37c92e76-6b9d-80da-a8ca-d6705a0902df" class="" dir="auto">podés otorgar sólo algunos privilegios específicos.</p><hr id="37c92e76-6b9d-805d-8f21-f88e05679751" dir="auto"/><h3 id="37c92e76-6b9d-80b9-9db6-e16996a1bdfa" class="" dir="auto">SELinux y AppArmor</h3><p id="37c92e76-6b9d-80f7-9864-c3f1277ea407" class="" dir="auto">Son sistemas de control de acceso obligatorios (MAC).</p><p id="37c92e76-6b9d-8005-b122-c978973f7cc7" class="" dir="auto">Definen políticas como:</p><blockquote id="37c92e76-6b9d-80dc-b181-d3022b7f498c" class="" dir="auto">&quot;Apache puede leer estos directorios y ningún otro&quot;</blockquote><p id="37c92e76-6b9d-80a3-88c9-d041b2b62eac" class="" dir="auto">aunque sea root.</p><hr id="37c92e76-6b9d-803e-b901-ca9a21db4af2" dir="auto"/><h1 id="37c92e76-6b9d-809a-a212-e2a48e094378" class="" dir="auto">2. Protecciones contra ataques</h1><p id="37c92e76-6b9d-8098-b2e4-d1f70456a056" class="" dir="auto">El kernel incorpora mecanismos para dificultar la explotación de vulnerabilidades.</p><hr id="37c92e76-6b9d-8021-8187-cb1efdfcd55c" dir="auto"/><h2 id="37c92e76-6b9d-80d8-97ea-eea2ff92cec1" class="" dir="auto">ASLR</h2><p id="37c92e76-6b9d-8028-b5bf-c3db8b032c99" class="" dir="auto">Address Space Layout Randomization.</p><p id="37c92e76-6b9d-8042-a1e0-f0e67c97d5f8" class="" dir="auto">La idea:</p><p id="37c92e76-6b9d-8058-8e36-e05cd39cf571" class="" dir="auto">Cada vez que ejecutás un programa:</p><pre id="37c92e76-6b9d-8088-a720-f2954d679117" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Ejecución 1
+Stack -&gt; 0x7ffd1234
+
+Ejecución 2
+Stack -&gt; 0x7ffb8899
+
+Ejecución 3
+Stack -&gt; 0x7ffcaa11</code></pre><p id="37c92e76-6b9d-80fc-a068-f1be2eb70f54" class="" dir="auto">Las direcciones cambian.</p><p id="37c92e76-6b9d-80eb-9ad6-f88ada350973" class="" dir="auto">Esto dificulta ataques que dependen de conocer direcciones de memoria.</p><hr id="37c92e76-6b9d-80d5-b256-de420f5af782" dir="auto"/><h2 id="37c92e76-6b9d-805e-b78a-c706d8d09622" class="" dir="auto">KASLR</h2><p id="37c92e76-6b9d-8032-9011-cc188db62d23" class="" dir="auto">Lo mismo pero para el kernel.</p><hr id="37c92e76-6b9d-804d-9010-ee80695f679b" dir="auto"/><h2 id="37c92e76-6b9d-8043-aaca-c1549eeb6dda" class="" dir="auto">NX Bit</h2><p id="37c92e76-6b9d-808c-9aff-ebaf7a11a0a5" class="" dir="auto">Permite marcar memoria como:</p><pre id="37c92e76-6b9d-80a0-9ce6-dbe041fc3ca3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">No ejecutable</code></pre><p id="37c92e76-6b9d-808b-9105-d9e875677a40" class="" dir="auto">Así un atacante no puede inyectar código y ejecutarlo fácilmente.</p><hr id="37c92e76-6b9d-80b4-b971-d7d66db61a5a" dir="auto"/><h1 id="37c92e76-6b9d-806f-9a5f-c9811254824b" class="" dir="auto">3. Otros mecanismos</h1><h3 id="37c92e76-6b9d-8097-9d3a-e7500baad84c" class="" dir="auto">Secure Boot</h3><p id="37c92e76-6b9d-804b-bd7c-f4cae93ab2f5" class="" dir="auto">Verifica que:</p><ul id="37c92e76-6b9d-807c-9ef8-ef24f0dc4329" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UEFI</li></ul><ul id="37c92e76-6b9d-80a3-a558-c67ef2e1a149" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bootloader</li></ul><ul id="37c92e76-6b9d-8005-96b6-c10b396e2035" class="bulleted-list" dir="auto"><li style="list-style-type:disc">kernel</li></ul><ul id="37c92e76-6b9d-8099-8931-d45bd9a4b475" class="bulleted-list" dir="auto"><li style="list-style-type:disc">módulos</li></ul><p id="37c92e76-6b9d-807f-a591-e48989a1c8ab" class="" dir="auto">estén firmados.</p><hr id="37c92e76-6b9d-8005-a06f-f53c63c20db9" dir="auto"/><h3 id="37c92e76-6b9d-80a9-ab97-d1dc5377839b" class="" dir="auto">Cifrado de disco</h3><p id="37c92e76-6b9d-80f2-82d6-f02d5266a1a4" class="" dir="auto">Protege los datos almacenados.</p><hr id="37c92e76-6b9d-8029-a763-d3b418f92a23" dir="auto"/><h3 id="37c92e76-6b9d-80e8-9869-ea95b4165679" class="" dir="auto">Firewalls</h3><p id="37c92e76-6b9d-80d4-acfd-dc3b825bd825" class="" dir="auto">Filtran tráfico de red.</p><p id="37c92e76-6b9d-80e1-ab5f-f5321181f947" class="" dir="auto">Herramientas típicas:</p><ul id="37c92e76-6b9d-8055-90ae-fb86dd8ff3af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">iptables</li></ul><ul id="37c92e76-6b9d-804a-93e7-f0d3c1710bf3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">firewalld</li></ul><hr id="37c92e76-6b9d-8094-a9f2-eed4af3516a7" dir="auto"/><h1 id="37c92e76-6b9d-805b-a1e3-e2a3aefe44c7" class="" dir="auto">4. ¿Qué van a ver en la práctica?</h1><p id="37c92e76-6b9d-8046-93f2-c3d05da7534d" class="" dir="auto">La materia se enfoca en:</p><ul id="37c92e76-6b9d-80f4-950a-e8bc56c787d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Stack Overflow</li></ul><ul id="37c92e76-6b9d-80f7-bca5-f254b0d9a70c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ASLR</li></ul><ul id="37c92e76-6b9d-80b2-9f5f-e65211584c3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Namespaces</li></ul><ul id="37c92e76-6b9d-805e-a5f1-c5b17ab508b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CGroups</li></ul><ul id="37c92e76-6b9d-8011-aaf0-ec671b8e526e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Capabilities</li></ul><ul id="37c92e76-6b9d-800a-a75b-dd42e763a8de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AppArmor</li></ul><ul id="37c92e76-6b9d-80c4-9ee3-ea8c65cc08f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Secrets</li></ul><hr id="37c92e76-6b9d-8010-bdd4-cf959d5e53d5" dir="auto"/><h1 id="37c92e76-6b9d-80a9-a9d1-daa40517a011" class="" dir="auto">5. Layout de memoria de un proceso</h1><p id="37c92e76-6b9d-80bd-bead-cdaff730b83f" class="" dir="auto">Esta parte es CLAVE para entender stack overflow.</p><p id="37c92e76-6b9d-80b3-a0ae-e9308b1a502e" class="" dir="auto">Un proceso se divide en regiones de memoria.</p><pre id="37c92e76-6b9d-80b9-8479-d6f5f21e2524" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Direcciones altas
++----------------+
+|     Stack      |
++----------------+
+|                |
+|                |
++----------------+
+|      Heap      |
++----------------+
+|      Data      |
++----------------+
+|      Text      |
++----------------+
+
+Direcciones bajas</code></pre><hr id="37c92e76-6b9d-80d4-ac53-f7df8a2c8c3e" dir="auto"/><h2 id="37c92e76-6b9d-80e7-bea9-d13cbf3b4227" class="" dir="auto">Text</h2><p id="37c92e76-6b9d-80bf-af48-f82818892d26" class="" dir="auto">Contiene las instrucciones del programa.</p><p id="37c92e76-6b9d-80e7-93b7-ca4ee418c8c9" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37c92e76-6b9d-807e-85a9-f795b981b61b" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printf(&quot;hola&quot;);</code></pre><p id="37c92e76-6b9d-8062-a5a9-deda1c7e821f" class="" dir="auto">El código compilado termina aquí.</p><hr id="37c92e76-6b9d-80fa-b24e-da785fc0f72a" dir="auto"/><h2 id="37c92e76-6b9d-8065-87a6-c491022018e0" class="" dir="auto">Data</h2><p id="37c92e76-6b9d-801d-959d-d8967d23556b" class="" dir="auto">Variables globales.</p><pre id="37c92e76-6b9d-8033-b4a4-f77d30fd1de1" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int contador = 0;</code></pre><hr id="37c92e76-6b9d-8015-af9d-c9cc9171e3cb" dir="auto"/><h2 id="37c92e76-6b9d-80ac-bda9-f6f1648015dd" class="" dir="auto">Heap</h2><p id="37c92e76-6b9d-80a7-b145-c240cef270eb" class="" dir="auto">Memoria dinámica.</p><pre id="37c92e76-6b9d-80ce-be59-c3521a9e8218" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">malloc()
+calloc()
+realloc()</code></pre><hr id="37c92e76-6b9d-8013-8e7e-e4c6fd923872" dir="auto"/><h2 id="37c92e76-6b9d-8031-b1da-c7399cce627e" class="" dir="auto">Stack</h2><p id="37c92e76-6b9d-80d7-8cd8-f1bde2e8ab01" class="" dir="auto">La parte más importante para esta práctica.</p><p id="37c92e76-6b9d-8075-b409-eb0650a66c19" class="" dir="auto">Guarda:</p><ul id="37c92e76-6b9d-8024-ad23-f803059bc5f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables locales</li></ul><ul id="37c92e76-6b9d-8098-9a98-c50f4f20fe9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">parámetros</li></ul><ul id="37c92e76-6b9d-80a1-90f1-fe917547f2c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dirección de retorno</li></ul><hr id="37c92e76-6b9d-8085-bcea-ef4cb0cee843" dir="auto"/><h1 id="37c92e76-6b9d-8053-a33a-f7db5e92fe72" class="" dir="auto">6. Registros importantes en x86_64</h1><p id="37c92e76-6b9d-809a-85f1-ecf43fd4299c" class="" dir="auto">Dos registros son fundamentales:</p><h3 id="37c92e76-6b9d-80e6-ba21-d122888ef293" class="" dir="auto">rsp</h3><p id="37c92e76-6b9d-806f-8986-f5bb1258700c" class="" dir="auto">Stack Pointer</p><p id="37c92e76-6b9d-801f-9236-e456ec37a5af" class="" dir="auto">Apunta al tope de la pila.</p><hr id="37c92e76-6b9d-8067-8324-f11922c969a7" dir="auto"/><h3 id="37c92e76-6b9d-8032-a4f9-f3833122fedd" class="" dir="auto">rbp</h3><p id="37c92e76-6b9d-802e-a2b7-c61673180163" class="" dir="auto">Base Pointer</p><p id="37c92e76-6b9d-8008-ae33-f1f0df93b791" class="" dir="auto">Apunta al comienzo del frame actual.</p><pre id="37c92e76-6b9d-8044-9525-e662d7402427" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rbp
+ |
+ v
++------------+
+| variables  |
+| locales    |
++------------+
+       ^
+       |
+      rsp</code></pre><hr id="37c92e76-6b9d-80d1-b583-e12a17a285a2" dir="auto"/><h1 id="37c92e76-6b9d-80d4-9a69-cfc377592335" class="" dir="auto">7. Push y Pop</h1><h3 id="37c92e76-6b9d-805f-a9c5-ca63dd64e63e" class="" dir="auto">Push</h3><pre id="37c92e76-6b9d-80a1-8a21-f3b7fce6ca27" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">push rax</code></pre><p id="37c92e76-6b9d-8003-b2d7-d1411a239e83" class="" dir="auto">Hace:</p><ol type="1" id="37c92e76-6b9d-8044-b34a-d8625899030b" class="numbered-list" start="1" dir="auto"><li>Guarda el valor.</li></ol><ol type="1" id="37c92e76-6b9d-80cf-ae33-f3121d2216f7" class="numbered-list" start="2" dir="auto"><li>Decrementa rsp.</li></ol><hr id="37c92e76-6b9d-809c-b474-ec7b689d9f99" dir="auto"/><h3 id="37c92e76-6b9d-809f-a797-f9f580c89999" class="" dir="auto">Pop</h3><pre id="37c92e76-6b9d-8021-bf1a-d63fffad8598" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">pop rax</code></pre><p id="37c92e76-6b9d-8063-a3c6-f0232c34d7c9" class="" dir="auto">Hace:</p><ol type="1" id="37c92e76-6b9d-80b6-9b12-fd3ff9a3d9be" class="numbered-list" start="1" dir="auto"><li>Recupera el valor.</li></ol><ol type="1" id="37c92e76-6b9d-80ff-8c9b-ff669ab98e88" class="numbered-list" start="2" dir="auto"><li>Incrementa rsp.</li></ol><hr id="37c92e76-6b9d-8029-83e7-fa62174332e7" dir="auto"/><h1 id="37c92e76-6b9d-8026-88d5-e6ff1205e96d" class="" dir="auto">8. Las funciones y la pila</h1><p id="37c92e76-6b9d-8006-a131-c1645ca106f8" class="" dir="auto">Cuando llamás una función:</p><pre id="37c92e76-6b9d-80fc-937e-c6ce1e427025" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">foo();</code></pre><p id="37c92e76-6b9d-8024-a962-eb2d72e5916c" class="" dir="auto">ocurren varias cosas.</p><hr id="37c92e76-6b9d-80a8-885a-f4031b23b2d9" dir="auto"/><h2 id="37c92e76-6b9d-80d6-8659-eb47c6254af3" class="" dir="auto">Paso 1</h2><p id="37c92e76-6b9d-8029-a232-e7a830338923" class="" dir="auto">Se guarda la dirección de retorno.</p><pre id="37c92e76-6b9d-8079-9260-cee68cf04205" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">main()
+ |
+ +--&gt; foo()</code></pre><p id="37c92e76-6b9d-8018-871b-fdf223d285d0" class="" dir="auto">El procesador debe saber dónde volver.</p><p id="37c92e76-6b9d-8017-8e2b-c4af46f6e036" class="" dir="auto">Esa dirección se guarda en el stack.</p><hr id="37c92e76-6b9d-8065-830f-de8382ea9dd8" dir="auto"/><h2 id="37c92e76-6b9d-80ff-b6ab-ec31ba66d5d1" class="" dir="auto">Paso 2</h2><p id="37c92e76-6b9d-8063-9eb0-c127b5471940" class="" dir="auto">Se crea un stack frame.</p><p id="37c92e76-6b9d-80f2-a942-f6a1f8558528" class="" dir="auto">Ejemplo:</p><pre id="37c92e76-6b9d-807e-93fb-cc57ea7ec35f" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">void foo() {
+    char buffer[32];
+}</code></pre><p id="37c92e76-6b9d-80ca-835c-cc225e914c41" class="" dir="auto">En el stack queda algo parecido a:</p><pre id="37c92e76-6b9d-80ab-9fb1-f5b1fe4eccc0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">+------------------+
+| Return Address   |
++------------------+
+| Old RBP          |
++------------------+
+| buffer[32]       |
++------------------+</code></pre><hr id="37c92e76-6b9d-80bd-8ac2-cf8d3a3f89ad" dir="auto"/><h2 id="37c92e76-6b9d-80c0-951a-e989cdff776a" class="" dir="auto">Paso 3</h2><p id="37c92e76-6b9d-8077-a53f-febe5088d62d" class="" dir="auto">Cuando termina:</p><pre id="37c92e76-6b9d-803e-a949-f2f2052ed5f7" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">return;</code></pre><p id="37c92e76-6b9d-806b-96c5-f391cf6674e8" class="" dir="auto">La CPU recupera la dirección guardada.</p><pre id="37c92e76-6b9d-808c-9d22-e0d7c51497c4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ret</code></pre><p id="37c92e76-6b9d-8017-81f5-fac22f99e2e1" class="" dir="auto">y vuelve a la función anterior.</p><hr id="37c92e76-6b9d-80e2-8488-fcdc904c0e97" dir="auto"/><h1 id="37c92e76-6b9d-8078-9865-f20cb85292df" class="" dir="auto">9. Stack Buffer Overflow</h1><p id="37c92e76-6b9d-807e-ab92-e2f3dc3fdc2f" class="" dir="auto">Acá está el corazón de la clase.</p><p id="37c92e76-6b9d-807a-96c1-d7181eb701e6" class="" dir="auto">Supongamos:</p><pre id="37c92e76-6b9d-8000-ba28-c7452837a587" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">void foo() {
+    char buffer[16];
+
+    gets(buffer);
+}</code></pre><p id="37c92e76-6b9d-80d7-be27-f62453ad94bd" class="" dir="auto">Problema:</p><pre id="37c92e76-6b9d-8006-a464-d40ab094de4e" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">gets()</code></pre><p id="37c92e76-6b9d-807f-b43b-d9cbc47240e3" class="" dir="auto">no verifica límites.</p><hr id="37c92e76-6b9d-80e3-b690-f6c3fe703ce1" dir="auto"/><p id="37c92e76-6b9d-80a1-93e4-cfa87d6051c8" class="" dir="auto">Si el usuario escribe:</p><pre id="37c92e76-6b9d-809a-bdf9-c75b3b78763d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">hola</code></pre><p id="37c92e76-6b9d-80fc-a006-d66773de1b31" class="" dir="auto">todo bien.</p><hr id="37c92e76-6b9d-8055-ab75-f06c647bb608" dir="auto"/><p id="37c92e76-6b9d-80de-abed-ef4c9b895f03" class="" dir="auto">Pero si escribe:</p><pre id="37c92e76-6b9d-8038-8b1f-cd33a2c03704" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA</code></pre><p id="37c92e76-6b9d-80a2-892e-d997900d8113" class="" dir="auto">los datos siguen avanzando por memoria.</p><pre id="37c92e76-6b9d-80a9-8a51-d6a28888f3ec" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">+----------------+
+| Return Address |
++----------------+
+| Old RBP        |
++----------------+
+| buffer[16]     |
++----------------+</code></pre><p id="37c92e76-6b9d-80a0-b7ab-c368890d3509" class="" dir="auto">El exceso puede sobrescribir:</p><ul id="37c92e76-6b9d-8053-85ed-de2b63107b22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables</li></ul><ul id="37c92e76-6b9d-8041-934e-d75a20c91f89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rbp</li></ul><ul id="37c92e76-6b9d-80a7-9c39-d0b39a6891f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dirección de retorno</li></ul><hr id="37c92e76-6b9d-80f9-9f52-fff832a8e133" dir="auto"/><h1 id="37c92e76-6b9d-80dd-a4f8-f733aebd14cf" class="" dir="auto">10. ¿Qué busca un atacante?</h1><p id="37c92e76-6b9d-80ef-b345-eec325f0ae61" class="" dir="auto">Modificar la dirección de retorno.</p><p id="37c92e76-6b9d-80d5-be21-d44763e61b69" class="" dir="auto">Originalmente:</p><pre id="37c92e76-6b9d-80c4-a56c-fc823e318189" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Return Address
+= 0x401245</code></pre><p id="37c92e76-6b9d-803a-9619-f9acc6805caf" class="" dir="auto">El atacante intenta reemplazarla por:</p><pre id="37c92e76-6b9d-80ec-af39-e9ecefdf42fb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0x401900</code></pre><p id="37c92e76-6b9d-80d6-9c02-f06cfd44a71b" class="" dir="auto">Cuando se ejecute:</p><pre id="37c92e76-6b9d-80a8-a37a-d9e56d7e2e7f" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">ret</code></pre><p id="37c92e76-6b9d-8074-860c-fbd5cc1a852b" class="" dir="auto">la CPU saltará a otra dirección.</p><p id="37c92e76-6b9d-80f6-b66a-c628e5c79528" class="" dir="auto">Eso permite secuestrar el flujo del programa.</p><hr id="37c92e76-6b9d-8086-b01d-e8b4c87dcb06" dir="auto"/><h1 id="37c92e76-6b9d-804c-a9c6-d7768844c20f" class="" dir="auto">11. ¿Cómo ayuda ASLR?</h1><p id="37c92e76-6b9d-80f1-8861-ff4a9b3513dd" class="" dir="auto">Sin ASLR:</p><pre id="37c92e76-6b9d-80dd-b05f-facd5fd4322c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">system() = 0x7fff12345678</code></pre><p id="37c92e76-6b9d-80c5-8845-ff618eb8b7a6" class="" dir="auto">siempre.</p><hr id="37c92e76-6b9d-8019-85b7-e3a630238327" dir="auto"/><p id="37c92e76-6b9d-8028-b8d1-e84631fd516c" class="" dir="auto">Con ASLR:</p><pre id="37c92e76-6b9d-80d3-bf26-e6f63caa50d0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Ejecución 1:
+system() = 0x7abc1234
+
+Ejecución 2:
+system() = 0x7def5678
+
+Ejecución 3:
+system() = 0x7aaa9999</code></pre><p id="37c92e76-6b9d-8085-8b8e-d564ef79a27b" class="" dir="auto">El atacante ya no sabe a dónde saltar.</p><hr id="37c92e76-6b9d-8050-8379-f481e13c75eb" dir="auto"/><h1 id="37c92e76-6b9d-80cb-be44-c037f4c33f65" class="" dir="auto">Lo más importante para el parcial</h1><p id="37c92e76-6b9d-802f-b820-fee6ee93153a" class="" dir="auto">Si te toman esta clase, yo memorizaría:</p><ol type="1" id="37c92e76-6b9d-80dd-94d9-f466e3c2841a" class="numbered-list" start="1" dir="auto"><li><strong>Layout de memoria</strong><ul id="37c92e76-6b9d-809c-a9a4-f5e7f8e87a30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text</li></ul><ul id="37c92e76-6b9d-80d8-9491-df933910fe15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Data</li></ul><ul id="37c92e76-6b9d-803e-8a10-e47fc34a0566" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Heap</li></ul><ul id="37c92e76-6b9d-801e-b222-c34baedb7f87" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Stack</li></ul></li></ol><ol type="1" id="37c92e76-6b9d-8077-ae1b-fdb3203fc97c" class="numbered-list" start="2" dir="auto"><li><strong>Qué guarda el stack</strong><ul id="37c92e76-6b9d-80bf-a704-f24f7345c967" class="bulleted-list" dir="auto"><li style="list-style-type:disc">variables locales</li></ul><ul id="37c92e76-6b9d-80d0-81aa-df3789bfcc22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">parámetros</li></ul><ul id="37c92e76-6b9d-800e-885d-d016cf31c859" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dirección de retorno</li></ul></li></ol><ol type="1" id="37c92e76-6b9d-8048-b1af-ed32e02f42a0" class="numbered-list" start="3" dir="auto"><li><strong>rsp y rbp</strong><ul id="37c92e76-6b9d-80f0-bd64-f66d7981e550" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rsp = tope de pila</li></ul><ul id="37c92e76-6b9d-802b-9cd3-f0bd61179ad9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">rbp = base del frame</li></ul></li></ol><ol type="1" id="37c92e76-6b9d-80e4-b9bf-d42224e1bb3f" class="numbered-list" start="4" dir="auto"><li><strong>Qué es un Stack Buffer Overflow</strong><ul id="37c92e76-6b9d-8024-a90c-c0f2b9e0c95c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">escribir más allá de los límites de un buffer</li></ul><ul id="37c92e76-6b9d-80bb-a2f6-f304d4c0035e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sobrescribir memoria adyacente</li></ul><ul id="37c92e76-6b9d-8006-9411-cd2e8fc58e17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">eventualmente modificar la dirección de retorno</li></ul></li></ol><ol type="1" id="37c92e76-6b9d-80cc-8032-e1498f993312" class="numbered-list" start="5" dir="auto"><li><strong>Qué es ASLR</strong><ul id="37c92e76-6b9d-807d-b18a-d32022be30f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">randomiza direcciones de memoria</li></ul><ul id="37c92e76-6b9d-806d-9c65-dc416de5cd28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dificulta ataques basados en direcciones conocidas</li></ul></li></ol><ol type="1" id="37c92e76-6b9d-8014-8afb-fb35c27b8a11" class="numbered-list" start="6" dir="auto"><li><strong>Diferencia entre Namespaces y CGroups</strong><ul id="37c92e76-6b9d-80a6-8fa5-f917775777fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Namespaces → aislamiento</li></ul><ul id="37c92e76-6b9d-806f-839e-e0399b385f2a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CGroups → limitación de recursos</li></ul></li></ol><p id="37c92e76-6b9d-800d-9777-db99fc3e8345" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

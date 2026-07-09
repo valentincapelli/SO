@@ -1,0 +1,855 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 2</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="38d92e76-6b9d-80bd-a570-d67659072189" class="page sans"><header><h1 class="page-title" dir="auto">Practica 2</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><details id="38d92e76-6b9d-8075-9948-cf06d30f28ff" open="" class="toggle" dir="auto"><summary>Respuestas</summary><div class="indented"><h2 id="38d92e76-6b9d-8095-bff5-d71024a65988" class="" dir="auto">Parte 1: Módulos del Kernel</h2><h3 id="38d92e76-6b9d-809b-83ec-cea379b0b82f" class="" dir="auto">1.a ¿Cómo se denomina la porción de código que se agrega al kernel en tiempo de ejecución?</h3><p id="38d92e76-6b9d-8043-9a9a-cb8c224de552" class="" dir="auto">Se denomina <strong>módulo del kernel (Kernel Module)</strong>. Es una porción de código compilada de forma independiente que puede cargarse y descargarse dinámicamente mientras el kernel está en ejecución, sin necesidad de recompilarlo ni reiniciar el sistema.</p><hr id="38d92e76-6b9d-8040-bf75-e08084b724aa" dir="auto"/><h3 id="38d92e76-6b9d-80ed-8dde-cc07870811d3" class="" dir="auto">1.b ¿Qué es un driver?</h3><p id="38d92e76-6b9d-800a-b972-d400d53c9ed8" class="" dir="auto">Un <strong>driver</strong> (controlador de dispositivo) es un componente de software que permite al sistema operativo comunicarse y controlar un dispositivo de hardware o un dispositivo virtual. Traduce las operaciones genéricas del sistema operativo (leer, escribir, configurar, etc.) en instrucciones específicas para el dispositivo.</p><hr id="38d92e76-6b9d-80bd-899f-fbaed168a476" dir="auto"/><h3 id="38d92e76-6b9d-80a9-9a43-e103b44af0d9" class="" dir="auto">1.c ¿Por qué es necesario escribir drivers?</h3><p id="38d92e76-6b9d-8003-8ac5-fe604b45b281" class="" dir="auto">Porque cada dispositivo posee una arquitectura, registros, comandos y protocolos de comunicación diferentes. El kernel no puede conocer el funcionamiento específico de todos los dispositivos, por lo que necesita drivers que abstraigan esas diferencias y proporcionen una interfaz estándar para acceder al hardware.</p><hr id="38d92e76-6b9d-8002-a74b-d63770096fb8" dir="auto"/><h3 id="38d92e76-6b9d-8089-ae75-db7513c65aa7" class="" dir="auto">1.d ¿Cuál es la relación entre un módulo y un driver?</h3><p id="38d92e76-6b9d-8037-897b-e08ba8c82784" class="" dir="auto">No son sinónimos.</p><ul id="38d92e76-6b9d-8015-88f6-c335042c0544" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un <strong>driver</strong> es un software encargado de controlar un dispositivo.</li></ul><ul id="38d92e76-6b9d-807d-924e-c134ce0f7b2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Un <strong>módulo</strong> es una forma de incorporar código al kernel dinámicamente.</li></ul><p id="38d92e76-6b9d-8033-a2a2-cdf96e0652c8" class="" dir="auto">Un driver puede implementarse como un módulo (<code>.ko</code>) o puede estar compilado directamente dentro del kernel (<em>built-in</em>). Además, no todos los módulos son drivers, ya que existen módulos para sistemas de archivos, protocolos de red, algoritmos criptográficos, etc.</p><hr id="38d92e76-6b9d-80c4-82cd-d20b686d1ef2" dir="auto"/><h3 id="38d92e76-6b9d-80c2-9eab-fac7eb9dc8da" class="" dir="auto">1.e ¿Qué pasa si un módulo tiene un bug?</h3><p id="38d92e76-6b9d-8077-be76-e9e8a1b3a627" class="" dir="auto">Como los módulos se ejecutan en <strong>espacio de kernel</strong>, poseen los mismos privilegios que el kernel. Un error puede provocar:</p><ul id="38d92e76-6b9d-8019-9d99-e11553d2a5a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kernel Panic.</li></ul><ul id="38d92e76-6b9d-8043-8d7f-d6bcf87020ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bloqueo completo del sistema.</li></ul><ul id="38d92e76-6b9d-8092-aee2-cadba40412d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Corrupción de memoria.</li></ul><ul id="38d92e76-6b9d-8013-947a-dffcda851ecf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pérdida de datos.</li></ul><ul id="38d92e76-6b9d-80a7-8253-d0cf406e9963" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reinicio del sistema.</li></ul><p id="38d92e76-6b9d-8027-869e-e8b0dae97c2c" class="" dir="auto">A diferencia de un programa de usuario, un módulo no está aislado.</p><hr id="38d92e76-6b9d-8030-bcf2-d10eaf120ffe" dir="auto"/><h3 id="38d92e76-6b9d-8035-a2e3-cb1754249e7f" class="" dir="auto">1.f Clasifique los tipos de drivers.</h3><p id="38d92e76-6b9d-8048-95e0-d0d184bee6d3" class="" dir="auto">Los principales tipos de drivers son:</p><p id="38d92e76-6b9d-805b-b9ac-d610d2ac9656" class="" dir="auto"><strong>Drivers de dispositivos de caracteres (Character Devices)</strong></p><ul id="38d92e76-6b9d-8039-b750-f5d09d8a4b2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Acceso secuencial.</li></ul><ul id="38d92e76-6b9d-80a3-aa1c-d5bb5df1add1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Transfieren datos carácter a carácter o flujo de bytes.</li></ul><ul id="38d92e76-6b9d-8081-9a07-c897d6ba3d8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejemplos: teclado, mouse, puerto serie.</li></ul><p id="38d92e76-6b9d-80d2-a629-fe4b8260424c" class="" dir="auto"><strong>Drivers de dispositivos de bloques (Block Devices)</strong></p><ul id="38d92e76-6b9d-80cb-b33b-e2cd45823894" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Acceso aleatorio.</li></ul><ul id="38d92e76-6b9d-8077-897c-cc36cf17cc38" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Trabajan con bloques de datos de tamaño fijo.</li></ul><ul id="38d92e76-6b9d-80bb-8625-ec422b64436e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejemplos: discos rígidos, SSD, pendrives.</li></ul><p id="38d92e76-6b9d-80a0-866e-fc5fbd1d1256" class="" dir="auto"><strong>Drivers de dispositivos de red (Network Devices)</strong></p><ul id="38d92e76-6b9d-808d-a22e-f35ef5cf97e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Envían y reciben paquetes de red.</li></ul><ul id="38d92e76-6b9d-80b0-a843-e24f8a277dba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No utilizan las operaciones tradicionales de lectura y escritura sobre archivos.</li></ul><ul id="38d92e76-6b9d-8071-b88f-e9989f1d8ee8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejemplos: placas Ethernet, WiFi.</li></ul><hr id="38d92e76-6b9d-806e-8ea5-f8497f91d04c" dir="auto"/><h3 id="38d92e76-6b9d-80ec-8c21-d22b6c1c3346" class="" dir="auto">1.g ¿Qué tipos de archivos se encuentran en <code>/dev</code>? ¿Qué representan?</h3><p id="38d92e76-6b9d-80ab-8b6d-c2427f947b45" class="" dir="auto">En <code>/dev</code> se encuentran principalmente <strong>archivos especiales de dispositivo</strong>.</p><p id="38d92e76-6b9d-8024-94a2-f2183b4ab320" class="" dir="auto">Representan una interfaz mediante la cual los procesos de usuario pueden acceder a dispositivos físicos o virtuales utilizando operaciones comunes como <code>open()</code>, <code>read()</code>, <code>write()</code> y <code>close()</code>.</p><p id="38d92e76-6b9d-8019-8cb1-e70ccd6a7f83" class="" dir="auto">Existen dos tipos principales:</p><ul id="38d92e76-6b9d-80b4-9e77-fe2f2dd9dcad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dispositivos de caracteres.</li></ul><ul id="38d92e76-6b9d-8084-9a08-d2ed5cdf9fc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dispositivos de bloques.</li></ul><p id="38d92e76-6b9d-807c-af97-c8a76e52fa98" class="" dir="auto">También pueden encontrarse otros archivos especiales como FIFOs, sockets y pseudoterminales.</p><hr id="38d92e76-6b9d-808d-8a22-fec8bc2415c0" dir="auto"/><h3 id="38d92e76-6b9d-80b6-a7c6-debaeefa1d30" class="" dir="auto">1.h ¿Qué contiene el archivo <code>modules.dep</code>?</h3><p id="38d92e76-6b9d-807a-940c-d627fbf025c8" class="" dir="auto">Es un archivo generado automáticamente por <code>depmod</code> que almacena las <strong>dependencias entre módulos</strong>.</p><p id="38d92e76-6b9d-8044-b3df-c852b53de34b" class="" dir="auto">Indica qué módulos deben cargarse antes que otros.</p><p id="38d92e76-6b9d-8078-b78a-c3b08e05bfa2" class="" dir="auto">Es utilizado principalmente por <code>modprobe</code> para cargar automáticamente las dependencias necesarias.</p><hr id="38d92e76-6b9d-8095-9fb6-c9aa7f62d97c" dir="auto"/><h3 id="38d92e76-6b9d-804e-a5ff-c1bf6720e319" class="" dir="auto">1.i ¿Cuándo se genera el initramfs?</h3><p id="38d92e76-6b9d-800c-961b-fefdd6ca8eab" class="" dir="auto">El <strong>initramfs</strong> se genera normalmente cuando:</p><ul id="38d92e76-6b9d-808e-bbd1-df204c178123" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se instala un nuevo kernel;</li></ul><ul id="38d92e76-6b9d-807f-9871-c640ce704585" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se actualiza el kernel;</li></ul><ul id="38d92e76-6b9d-8011-90fa-f8df1c271b0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se agregan o eliminan módulos necesarios para el arranque;</li></ul><ul id="38d92e76-6b9d-80e6-9e67-de232717ec36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se ejecuta manualmente la herramienta correspondiente (<code>update-initramfs</code> en Debian/Ubuntu).</li></ul><hr id="38d92e76-6b9d-800d-8603-f5945d9cb472" dir="auto"/><h3 id="38d92e76-6b9d-8003-b207-e0e7edc802be" class="" dir="auto">1.j ¿Qué debe contener un initramfs?</h3><p id="38d92e76-6b9d-80cd-bc9b-e61ba6a1e979" class="" dir="auto">Debe contener todos los componentes mínimos necesarios para que el kernel pueda montar el sistema de archivos raíz.</p><p id="38d92e76-6b9d-80ff-a8b8-dc521a444a7f" class="" dir="auto">Generalmente incluye:</p><ul id="38d92e76-6b9d-802c-8d6c-e0d050cc520b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">módulos necesarios para acceder al disco;</li></ul><ul id="38d92e76-6b9d-8072-8e36-e3572f96d902" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers del controlador SATA/NVMe/SCSI;</li></ul><ul id="38d92e76-6b9d-80be-b89b-ecd6806f7403" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers del sistema de archivos (ext4, xfs, etc.);</li></ul><ul id="38d92e76-6b9d-80fc-a19e-c5b13429f554" class="bulleted-list" dir="auto"><li style="list-style-type:disc">utilidades básicas;</li></ul><ul id="38d92e76-6b9d-80a8-9aee-def47487fac8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">scripts de inicialización.</li></ul><hr id="38d92e76-6b9d-8004-8b76-c910438f2412" dir="auto"/><h1 id="38d92e76-6b9d-80a9-99a5-f66301ffa391" class="" dir="auto">4.a ¿Para qué sirven <code>insmod</code> y <code>modprobe</code>? ¿En qué se diferencian?</h1><p id="38d92e76-6b9d-8012-9ff7-c9e47862edf2" class="" dir="auto"><strong>insmod</strong></p><p id="38d92e76-6b9d-801b-9c2d-e8a14d644dca" class="" dir="auto">Carga un módulo específico (<code>.ko</code>) indicado por el usuario.</p><p id="38d92e76-6b9d-806d-aebc-def522ccb44b" class="" dir="auto">No verifica ni carga dependencias.</p><p id="38d92e76-6b9d-8087-9ec6-fc1a48039a5e" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="38d92e76-6b9d-80ab-a86f-f2cc174c3a28" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">insmod memory.ko</code></pre><hr id="38d92e76-6b9d-80a7-8626-d15b7ada1213" dir="auto"/><p id="38d92e76-6b9d-8011-a424-c79df808c456" class="" dir="auto"><strong>modprobe</strong></p><p id="38d92e76-6b9d-8097-adfe-f3d5e6a2b5a2" class="" dir="auto">Carga un módulo y además resuelve automáticamente todas sus dependencias utilizando la información de <code>modules.dep</code>.</p><p id="38d92e76-6b9d-80ae-b251-eae93f94969b" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-8007-ab61-ddb416e17595" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">modprobe memory</code></pre><p id="38d92e76-6b9d-8087-9a06-e4dd67221200" class="" dir="auto"><strong>Diferencia principal</strong></p><ul id="38d92e76-6b9d-80af-a0a5-c5161c2e1a18" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>insmod</code> carga únicamente el módulo indicado.</li></ul><ul id="38d92e76-6b9d-8066-ada3-c3306d24f5ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>modprobe</code> carga el módulo y todas las dependencias necesarias.</li></ul><p id="38d92e76-6b9d-80e7-8ecd-d4a657d45ce6" class="" dir="auto">Por ello, en la práctica se recomienda utilizar <code>modprobe</code>.</p><hr id="38d92e76-6b9d-8068-acbe-f612718fdc4b" dir="auto"/><h1 id="38d92e76-6b9d-8075-be30-ff1848f3fdb1" class="" dir="auto">5.a ¿Cuál es la utilidad del comando <code>lsmod</code>?</h1><p id="38d92e76-6b9d-80d1-833c-cc0243a5cae3" class="" dir="auto"><code>lsmod</code> muestra todos los módulos cargados actualmente en el kernel.</p><p id="38d92e76-6b9d-80d9-b8fe-fe9becf4dc7a" class="" dir="auto">Para cada módulo informa:</p><ul id="38d92e76-6b9d-8089-b90a-c8925722c5b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nombre;</li></ul><ul id="38d92e76-6b9d-80fa-bb9a-d1779cbb0000" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tamaño;</li></ul><ul id="38d92e76-6b9d-800e-ab1d-f0c625b45528" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cantidad de referencias (qué otros módulos lo utilizan).</li></ul><hr id="38d92e76-6b9d-8043-8289-c58900becb07" dir="auto"/><h1 id="38d92e76-6b9d-80de-8040-eb5942191ca0" class="" dir="auto">5.b ¿Qué información contiene <code>/proc/modules</code>?</h1><p id="38d92e76-6b9d-805d-abe9-ded1b5ae98d3" class="" dir="auto">Contiene prácticamente la misma información que muestra <code>lsmod</code>.</p><p id="38d92e76-6b9d-809f-97d0-fa968774a18c" class="" dir="auto">Cada línea representa un módulo cargado e incluye:</p><ul id="38d92e76-6b9d-808c-825b-ea35394b1ae5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nombre;</li></ul><ul id="38d92e76-6b9d-800c-acff-d655150e76d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tamaño;</li></ul><ul id="38d92e76-6b9d-80bb-a11e-f10c2bd24627" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cantidad de referencias;</li></ul><ul id="38d92e76-6b9d-8077-95f5-d76206e1abe3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dependencias;</li></ul><ul id="38d92e76-6b9d-80db-875f-fca5135f2c09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estado (Live);</li></ul><ul id="38d92e76-6b9d-80f5-9a21-cd087b8d51a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">dirección de memoria.</li></ul><hr id="38d92e76-6b9d-80d1-92a3-d529cafa29b3" dir="auto"/><h1 id="38d92e76-6b9d-80dd-93a1-c83122d12e64" class="" dir="auto">5.c Analice la salida de <code>/proc/modules</code></h1><p id="38d92e76-6b9d-80ba-aeb1-cec3b241fcff" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-80d2-ac1f-cd0d1c0f3e27" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">memory 8192 0 - Live ...</code></pre><ul id="38d92e76-6b9d-80a6-a9d9-c0efb450ca20" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>memory</strong> → nombre del módulo.</li></ul><ul id="38d92e76-6b9d-80dc-8600-cc5ec5f5145f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>8192</strong> → tamaño del módulo en bytes.</li></ul><ul id="38d92e76-6b9d-8020-96ba-f77a8dffb8d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>0</strong> → ningún otro módulo depende de él.</li></ul><ul id="38d92e76-6b9d-806b-a666-e02b6e31ca17" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Live</strong> → el módulo está cargado y activo.</li></ul><hr id="38d92e76-6b9d-80b2-a8a5-d85dfdc9fa16" dir="auto"/><h1 id="38d92e76-6b9d-807e-92ae-fb1b1f17aa61" class="" dir="auto">5.d ¿Con qué comando descargamos un módulo?</h1><pre id="38d92e76-6b9d-8075-8051-e3df439c8964" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">rmmod memory</code></pre><p id="38d92e76-6b9d-8018-8e96-f32130d2c866" class="" dir="auto">También puede utilizarse:</p><pre id="38d92e76-6b9d-8079-a8de-fd3d714cd59a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">modprobe -r memory</code></pre><hr id="38d92e76-6b9d-80bb-9a4d-c589b595054c" dir="auto"/><h1 id="38d92e76-6b9d-805d-8fa9-ed82ff97d7d3" class="" dir="auto">8.a ¿Para qué sirven <code>module_init</code> y <code>module_exit</code>?</h1><p id="38d92e76-6b9d-80af-bf63-ef8dc0f51d8a" class="" dir="auto"><code>module_init</code></p><p id="38d92e76-6b9d-808f-b763-d10eb6a6b68c" class="" dir="auto">Indica la función que el kernel ejecutará automáticamente cuando el módulo sea cargado mediante <code>insmod</code> o <code>modprobe</code>.</p><p id="38d92e76-6b9d-803f-b573-c5909b199c2e" class="" dir="auto">Generalmente inicializa estructuras, registra dispositivos o reserva recursos.</p><hr id="38d92e76-6b9d-8069-9205-ff30a90316f8" dir="auto"/><p id="38d92e76-6b9d-806c-bb76-d62b52c6797f" class="" dir="auto"><code>module_exit</code></p><p id="38d92e76-6b9d-802b-bbee-f01a5502a204" class="" dir="auto">Indica la función que se ejecutará cuando el módulo sea descargado mediante <code>rmmod</code>.</p><p id="38d92e76-6b9d-80e2-9ad2-ff7f3dede0ff" class="" dir="auto">Generalmente libera memoria, desregistra dispositivos y libera recursos.</p><hr id="38d92e76-6b9d-805c-ad05-c558096ad391" dir="auto"/><p id="38d92e76-6b9d-80ea-af78-fc76ddaded92" class="" dir="auto">Para visualizar los mensajes impresos por estas funciones mediante <code>printk()</code>, se utiliza:</p><pre id="38d92e76-6b9d-801b-be40-eab0c853c45e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">dmesg</code></pre><hr id="38d92e76-6b9d-80ed-bbf5-cae84ecd938c" dir="auto"/><h1 id="38d92e76-6b9d-803f-ac6e-ecda8a42a375" class="" dir="auto">8.b ¿Qué falta para tener un driver completo?</h1><p id="38d92e76-6b9d-8096-b5c8-f0388673e742" class="" dir="auto">Hasta ese punto solo se desarrolló un <strong>módulo</strong>.</p><p id="38d92e76-6b9d-80e5-9748-e514eff86db5" class="" dir="auto">Para convertirlo en un driver completo falta:</p><ul id="38d92e76-6b9d-8016-a85e-fe4f02b3faf1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registrar un dispositivo (<code>register_chrdev()</code>);</li></ul><ul id="38d92e76-6b9d-8002-8d6b-d55db36782eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">definir las operaciones del dispositivo (<code>file_operations</code>);</li></ul><ul id="38d92e76-6b9d-80a6-b9c7-caa011e9608d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">implementar las funciones de lectura y escritura;</li></ul><ul id="38d92e76-6b9d-8007-8208-da1dacb84d62" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crear el archivo correspondiente en <code>/dev</code>.</li></ul><hr id="38d92e76-6b9d-8035-9940-f9f91f47f271" dir="auto"/><h1 id="38d92e76-6b9d-80ae-86ab-e46fc10fb1f9" class="" dir="auto">8.c Clasifique los tipos de dispositivos en Linux</h1><p id="38d92e76-6b9d-807f-b090-cea83b9c4442" class="" dir="auto">Se clasifican en:</p><h3 id="38d92e76-6b9d-80f0-b85f-ca55ce76f933" class="" dir="auto">Dispositivos de caracteres</h3><p id="38d92e76-6b9d-805b-82ab-e0313dc41d76" class="" dir="auto">Acceso secuencial mediante flujo de bytes.</p><p id="38d92e76-6b9d-8023-853a-d2aad474f423" class="" dir="auto">Ejemplos:</p><ul id="38d92e76-6b9d-8020-b54a-dd1604974880" class="bulleted-list" dir="auto"><li style="list-style-type:disc">teclado;</li></ul><ul id="38d92e76-6b9d-80b3-a93c-f435a8516ee7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mouse;</li></ul><ul id="38d92e76-6b9d-800f-bde1-c163e544f2fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">puerto serie.</li></ul><hr id="38d92e76-6b9d-80d5-bb10-c6bf1a8a884e" dir="auto"/><h3 id="38d92e76-6b9d-80be-84eb-d494c6af2762" class="" dir="auto">Dispositivos de bloques</h3><p id="38d92e76-6b9d-807e-b56d-da548cca8efc" class="" dir="auto">Acceso mediante bloques de tamaño fijo y acceso aleatorio.</p><p id="38d92e76-6b9d-8062-92f7-fbe445468c83" class="" dir="auto">Ejemplos:</p><ul id="38d92e76-6b9d-8002-8e79-eab962e4ecef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">discos;</li></ul><ul id="38d92e76-6b9d-8033-b3e4-e62804c39ee1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SSD;</li></ul><ul id="38d92e76-6b9d-80fe-9d06-f8e8d5c34c03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pendrives.</li></ul><hr id="38d92e76-6b9d-8037-9be3-e04d005756c4" dir="auto"/><h3 id="38d92e76-6b9d-8021-8480-c1b3e2d2e9df" class="" dir="auto">Dispositivos de red</h3><p id="38d92e76-6b9d-8063-841a-f9b541d93981" class="" dir="auto">Transmiten y reciben paquetes de red.</p><p id="38d92e76-6b9d-8083-b1c6-cc9591678544" class="" dir="auto">Ejemplos:</p><ul id="38d92e76-6b9d-809e-ba92-f80e0fb1f022" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ethernet;</li></ul><ul id="38d92e76-6b9d-80d3-8753-f18e4affa89f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">WiFi.</li></ul><hr id="38d92e76-6b9d-8073-aa8d-ed8fa6d3feef" dir="auto"/><h1 id="38d92e76-6b9d-8071-949a-d5824b0ce40e" class="" dir="auto">2. Drivers</h1><h2 id="38d92e76-6b9d-8061-a957-ec9017e0f97f" class="" dir="auto">1. ¿Qué es <code>register_chrdev()</code>? ¿Cuál es su función?</h2><p id="38d92e76-6b9d-8061-94f4-e04450028ec4" class="" dir="auto"><code>register_chrdev()</code> es una función del kernel que <strong>registra un dispositivo de caracteres (Character Device)</strong>.</p><p id="38d92e76-6b9d-800d-9b00-ce5b6f7d6179" class="" dir="auto">Su función es:</p><ul id="38d92e76-6b9d-809b-807e-cf8a11516eb8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">informar al kernel que existe un nuevo driver;</li></ul><ul id="38d92e76-6b9d-80d1-b7f8-c205b7313d96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">asociarle un número <strong>major</strong>;</li></ul><ul id="38d92e76-6b9d-8009-86c6-d3c3cf5d8b81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">vincular las operaciones que implementa el driver (<code>open</code>, <code>read</code>, <code>write</code>, <code>release</code>, etc.) mediante la estructura <code>file_operations</code>.</li></ul><p id="38d92e76-6b9d-80f9-8cf4-e285dffbb356" class="" dir="auto">Una vez registrado, el dispositivo puede ser accedido desde el espacio de usuario a través de un archivo especial en <code>/dev</code>.</p><hr id="38d92e76-6b9d-805b-948e-f0e105c299e7" dir="auto"/><h2 id="38d92e76-6b9d-8053-8c81-ffc6e9afd47b" class="" dir="auto">2. ¿Qué representa la estructura <code>file_operations</code>?</h2><p id="38d92e76-6b9d-8020-9830-f145032c5d52" class="" dir="auto"><code>file_operations</code> es una estructura que contiene punteros a las funciones que implementa el comportamiento del dispositivo.</p><p id="38d92e76-6b9d-8090-9d91-cd63023bfce4" class="" dir="auto">Cada vez que un proceso realiza una operación sobre el archivo del dispositivo (<code>open</code>, <code>read</code>, <code>write</code>, etc.), el kernel consulta esta estructura para saber qué función del driver debe ejecutar.</p><p id="38d92e76-6b9d-80ee-b29b-fab42be23aab" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="38d92e76-6b9d-808d-bd7f-e7f7ea2a7bb7" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">static struct file_operations memory_fops = {
+    .read = memory_read,
+    .write = memory_write,
+    .open = memory_open,
+    .release = memory_release,
+};</code></pre><p id="38d92e76-6b9d-805d-a287-cedfe2596aa4" class="" dir="auto">Si el usuario ejecuta:</p><pre id="38d92e76-6b9d-8055-bd8b-eef34b270103" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cat /dev/memory</code></pre><p id="38d92e76-6b9d-806e-a915-fd0a8339f3e8" class="" dir="auto">el kernel invoca la función <code>memory_read()</code>.</p><hr id="38d92e76-6b9d-8010-ad47-d5780ebe5df8" dir="auto"/><h2 id="38d92e76-6b9d-80d0-b5fe-e78d09c34637" class="" dir="auto">3. ¿Qué hace <code>register_chrdev()</code> cuando recibe <code>file_operations</code>?</h2><p id="38d92e76-6b9d-803b-b89d-fec01c775f20" class="" dir="auto">Guarda la estructura <code>file_operations</code> dentro del kernel asociándola al número <strong>major</strong> del dispositivo.</p><p id="38d92e76-6b9d-80b5-93fa-dbde20a16f03" class="" dir="auto">Posteriormente, cuando un proceso realiza una syscall como <code>read()</code> o <code>write()</code>, el kernel consulta esa estructura para determinar qué función del driver ejecutar.</p><hr id="38d92e76-6b9d-8059-9ec4-fb94c4f0ca0b" dir="auto"/><h2 id="38d92e76-6b9d-8049-a6e0-d5f44ce0e2f6" class="" dir="auto">4. ¿Qué hacen <code>copy_to_user()</code> y <code>copy_from_user()</code>?</h2><h3 id="38d92e76-6b9d-80e2-8930-cc6cfc124d0b" class="" dir="auto"><code>copy_to_user()</code></h3><p id="38d92e76-6b9d-80c2-a3bf-ffe253b79524" class="" dir="auto">Copia datos <strong>desde el espacio del kernel hacia el espacio de usuario</strong>.</p><p id="38d92e76-6b9d-809a-bdb6-fbd2a2af53ea" class="" dir="auto">Se utiliza normalmente en funciones de lectura (<code>read</code>).</p><p id="38d92e76-6b9d-80bb-acb8-e1dde363e192" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-803a-9196-e84228d0e69c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel  -----------&gt;  Usuario</code></pre><hr id="38d92e76-6b9d-804f-bff1-d7a4ec84b558" dir="auto"/><h3 id="38d92e76-6b9d-80aa-88ab-e3eaac76e5d0" class="" dir="auto"><code>copy_from_user()</code></h3><p id="38d92e76-6b9d-80bf-922a-d30d3b581653" class="" dir="auto">Copia datos <strong>desde el espacio de usuario hacia el espacio del kernel</strong>.</p><p id="38d92e76-6b9d-80ae-abce-e7359426a752" class="" dir="auto">Se utiliza normalmente en funciones de escritura (<code>write</code>).</p><p id="38d92e76-6b9d-806a-9535-f15412e5a205" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-807f-9b9b-e4d5fe4f066c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Usuario -----------&gt; Kernel</code></pre><hr id="38d92e76-6b9d-80b6-b2cb-fea9dfcd83b9" dir="auto"/><h2 id="38d92e76-6b9d-8078-9448-d9d784a8342e" class="" dir="auto">5. ¿Por qué no puede utilizarse <code>memcpy()</code>?</h2><p id="38d92e76-6b9d-80f8-91a0-d419bfd440c0" class="" dir="auto">Porque el kernel y los procesos de usuario utilizan espacios de memoria diferentes.</p><p id="38d92e76-6b9d-8012-8790-e9c197a3645c" class="" dir="auto">Un puntero recibido desde un proceso puede:</p><ul id="38d92e76-6b9d-807f-967c-de61f5b17a84" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no existir;</li></ul><ul id="38d92e76-6b9d-8002-9021-c4e90db1409d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">apuntar a memoria inválida;</li></ul><ul id="38d92e76-6b9d-8086-80b7-cebe7fa3deab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pertenecer a otro proceso.</li></ul><p id="38d92e76-6b9d-8059-abf6-dd9abb5c337b" class="" dir="auto">Las funciones <code>copy_to_user()</code> y <code>copy_from_user()</code> verifican que la dirección sea válida antes de copiar los datos, evitando accesos ilegales y posibles fallos del sistema.</p><hr id="38d92e76-6b9d-806d-97f3-da4e8e31e58c" dir="auto"/><h1 id="38d92e76-6b9d-8009-8f39-e32a3aec9143" class="" dir="auto">3. Creación del dispositivo</h1><h2 id="38d92e76-6b9d-8052-aaf1-dbd7327e1c1b" class="" dir="auto">1. ¿Para qué sirve <code>mknod</code>?</h2><p id="38d92e76-6b9d-80a5-8cfb-e1ee9c7a7ad5" class="" dir="auto"><code>mknod</code> crea un archivo especial de dispositivo dentro del directorio <code>/dev</code>.</p><p id="38d92e76-6b9d-8021-81b2-fc4aa41b64b5" class="" dir="auto">Este archivo permite que los procesos de usuario interactúen con el driver mediante operaciones estándar como <code>open</code>, <code>read</code>, <code>write</code> y <code>close</code>.</p><hr id="38d92e76-6b9d-8039-a2b9-f38e2494c8e5" dir="auto"/><h2 id="38d92e76-6b9d-80b0-a0c0-e6f3fe1262c4" class="" dir="auto">2. ¿Qué significan sus parámetros?</h2><p id="38d92e76-6b9d-8024-b9ec-df6bdc740ae3" class="" dir="auto">Ejemplo:</p><pre id="38d92e76-6b9d-802e-a707-f37f7e3ab45a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">mknod /dev/memory c 60 0</code></pre><ul id="38d92e76-6b9d-8093-bc2b-cc2a16d61663" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/dev/memory</code> → nombre del dispositivo.</li></ul><ul id="38d92e76-6b9d-80f9-89ee-f39fcfa3d6f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>c</code> → indica que es un dispositivo de caracteres.</li></ul><ul id="38d92e76-6b9d-80bf-93bc-f0b9ca193031" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>60</code> → número <strong>major</strong>.</li></ul><ul id="38d92e76-6b9d-80b7-a585-ee8fc16ae7c1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>0</code> → número <strong>minor</strong>.</li></ul><hr id="38d92e76-6b9d-80c9-97ce-c03826e08fe3" dir="auto"/><h2 id="38d92e76-6b9d-8001-bb83-d176f7d12b09" class="" dir="auto">3. ¿Qué es el Major Number?</h2><p id="38d92e76-6b9d-80ff-9fa2-d71b84420f0f" class="" dir="auto">El <strong>major number</strong> identifica al driver responsable del dispositivo.</p><p id="38d92e76-6b9d-8070-a9a5-f671b9e5d7aa" class="" dir="auto">Cuando un proceso abre <code>/dev/memory</code>, el kernel consulta el major para determinar qué driver debe atender la solicitud.</p><p id="38d92e76-6b9d-8087-b0d5-c3e410b99964" class="" dir="auto">Es, en otras palabras, el identificador del driver.</p><hr id="38d92e76-6b9d-806c-8966-d9fe06f58597" dir="auto"/><h2 id="38d92e76-6b9d-8087-81c9-c060a1a3c0a5" class="" dir="auto">4. ¿Qué es el Minor Number?</h2><p id="38d92e76-6b9d-80b8-adfd-e9996a79be69" class="" dir="auto">El <strong>minor number</strong> identifica un dispositivo particular controlado por el mismo driver.</p><p id="38d92e76-6b9d-803d-b255-d9919e8f363f" class="" dir="auto">Permite que un único driver controle múltiples dispositivos.</p><p id="38d92e76-6b9d-80f0-86a3-db047ad1c688" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-8083-b46b-fdcf74f93d66" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Major 8 → Driver de discos
+
+Minor 0 → sda
+Minor 1 → sda1
+Minor 2 → sda2</code></pre><p id="38d92e76-6b9d-80b1-8a53-e46b92c2d758" class="" dir="auto">Todos utilizan el mismo driver, pero representan dispositivos diferentes.</p><hr id="38d92e76-6b9d-8015-a4f9-f3d5eaaa4fcc" dir="auto"/><h1 id="38d92e76-6b9d-805e-84bd-f88d602ddf8c" class="" dir="auto">4. Escritura y lectura</h1><h2 id="38d92e76-6b9d-809d-b6f5-c7de7b30cd04" class="" dir="auto">a. ¿Qué salida tiene <code>more /dev/memory</code>? ¿Por qué?</h2><p id="38d92e76-6b9d-8056-bae5-d3232d3511b1" class="" dir="auto">Devuelve el contenido almacenado previamente mediante <code>memory_write()</code>.</p><p id="38d92e76-6b9d-8055-a3c2-ec68769e966e" class="" dir="auto">Cuando se ejecuta:</p><pre id="38d92e76-6b9d-8033-bbc6-f711f471a2ea" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">echo -n abcdef &gt; /dev/memory</code></pre><p id="38d92e76-6b9d-80ea-8c71-e80102830095" class="" dir="auto">el kernel llama a <code>memory_write()</code>, que copia los caracteres al buffer del driver.</p><p id="38d92e76-6b9d-80eb-92d5-cfb57469f2dd" class="" dir="auto">Luego:</p><pre id="38d92e76-6b9d-8081-96a1-d3ea355e58c8" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">more /dev/memory</code></pre><p id="38d92e76-6b9d-80ff-87d3-df47f06578ca" class="" dir="auto">invoca <code>memory_read()</code>, que copia ese contenido nuevamente al proceso utilizando <code>copy_to_user()</code>.</p><hr id="38d92e76-6b9d-8047-835c-cd3b6e8925b4" dir="auto"/><h2 id="38d92e76-6b9d-8044-b2b0-e6d5a711c84e" class="" dir="auto">b. ¿Cuántas invocaciones a <code>memory_write()</code> se realizan?</h2><p id="38d92e76-6b9d-808f-afa2-dfc254dc8ef9" class="" dir="auto">Generalmente <strong>una</strong>.</p><p id="38d92e76-6b9d-8018-b295-ec6fc5437480" class="" dir="auto">El comando:</p><pre id="38d92e76-6b9d-80c6-b6e3-d9c55b56d5be" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">echo -n abcdef &gt; /dev/memory</code></pre><p id="38d92e76-6b9d-80d9-9bcd-f45dea1d12d8" class="" dir="auto">realiza una única operación <code>write()</code>.</p><p id="38d92e76-6b9d-804a-bc29-dd1afb49d7e6" class="" dir="auto">Puede verificarse observando los mensajes impresos con <code>printk()</code> mediante:</p><pre id="38d92e76-6b9d-808e-8baa-c04b42582ac4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">dmesg</code></pre><hr id="38d92e76-6b9d-8017-b8ae-d019d836f2ef" dir="auto"/><h2 id="38d92e76-6b9d-8052-be64-c9ab71c86b4e" class="" dir="auto">c. ¿Cuál es el efecto del comando anterior?</h2><p id="38d92e76-6b9d-8091-b286-e51e96d453f8" class="" dir="auto">El comando escribe el texto <code>&quot;abcdef&quot;</code> en el buffer interno del driver.</p><p id="38d92e76-6b9d-80da-bf3c-dc04caf6e55e" class="" dir="auto">No escribe en un archivo del disco.</p><p id="38d92e76-6b9d-80e8-ae8a-cac2999ace44" class="" dir="auto">Los datos quedan almacenados únicamente en la memoria que administra el propio driver.</p><hr id="38d92e76-6b9d-8027-975c-ebd30cbc1308" dir="auto"/><h2 id="38d92e76-6b9d-8075-8f49-f5f79b0e3183" class="" dir="auto">d. ¿Qué demuestra este ejemplo?</h2><p id="38d92e76-6b9d-8095-bdc0-cde22614277d" class="" dir="auto">Demuestra el funcionamiento básico de un driver de caracteres.</p><p id="38d92e76-6b9d-803b-858a-f35fd8974c1d" class="" dir="auto">El dispositivo <code>/dev/memory</code> es una abstracción que permite leer y escribir utilizando las syscalls estándar, aunque internamente el driver simplemente almacena información en un buffer de memoria.</p><p id="38d92e76-6b9d-8060-b122-ff50ecef49c7" class="" dir="auto">Es un ejemplo didáctico para comprender cómo interactúan el espacio de usuario y el kernel.</p><hr id="38d92e76-6b9d-807f-9460-cca611309369" dir="auto"/><h2 id="38d92e76-6b9d-8069-add5-fd96631f4c39" class="" dir="auto">e. ¿Qué aspectos faltan para que sea un driver real?</h2><p id="38d92e76-6b9d-80af-b889-df37d772b1be" class="" dir="auto">El ejemplo omite muchos mecanismos necesarios en un driver de producción:</p><h3 id="38d92e76-6b9d-8099-bd06-ead136d068e9" class="" dir="auto">Sincronización</h3><p id="38d92e76-6b9d-80c6-9375-c4c65d8e567a" class="" dir="auto">Si varios procesos acceden simultáneamente al dispositivo, podrían producirse condiciones de carrera.</p><p id="38d92e76-6b9d-8073-8d9d-d4994e2655c7" class="" dir="auto">Se utilizan:</p><ul id="38d92e76-6b9d-80c8-9bee-e5e285051a98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mutex;</li></ul><ul id="38d92e76-6b9d-80a0-a84a-f277bdff20eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">semáforos;</li></ul><ul id="38d92e76-6b9d-801d-bab0-d8ecbe66ee47" class="bulleted-list" dir="auto"><li style="list-style-type:disc">spinlocks.</li></ul><hr id="38d92e76-6b9d-805b-a106-e6aefe6c9d07" dir="auto"/><h3 id="38d92e76-6b9d-80d3-935c-e07d35600146" class="" dir="auto"><code>ioctl</code></h3><p id="38d92e76-6b9d-80bc-b95f-eac20c8a5c94" class="" dir="auto">Permite implementar operaciones especiales que no corresponden a lectura o escritura.</p><p id="38d92e76-6b9d-80e9-9c33-c8a2ccc27436" class="" dir="auto">Por ejemplo:</p><ul id="38d92e76-6b9d-809b-b79f-cb3ab1b46c79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">configurar velocidad de un puerto serie;</li></ul><ul id="38d92e76-6b9d-80ac-b368-fb0d7a50499b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">cambiar resolución de una cámara;</li></ul><ul id="38d92e76-6b9d-80ed-9510-ee32b8d2e7b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">controlar LEDs.</li></ul><hr id="38d92e76-6b9d-80a2-af9c-ea2470126429" dir="auto"/><h3 id="38d92e76-6b9d-807a-91b7-d76a0a4b1065" class="" dir="auto">Acceso al hardware</h3><p id="38d92e76-6b9d-80cd-9a62-c24895852862" class="" dir="auto">Un driver real debe comunicarse con el dispositivo mediante registros de entrada/salida.</p><p id="38d92e76-6b9d-80a9-90c3-ebe5b4e537b6" class="" dir="auto">Funciones típicas:</p><pre id="38d92e76-6b9d-8063-99cb-dda8f9ae20ac" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">inb()
+inw()
+inl()
+
+outb()
+outw()
+outl()</code></pre><p id="38d92e76-6b9d-80fd-a554-d0edf0a9c2f7" class="" dir="auto">Estas permiten leer y escribir directamente en los puertos de hardware.</p><hr id="38d92e76-6b9d-8075-9eea-c95a68e8ccc2" dir="auto"/><h3 id="38d92e76-6b9d-80e6-99fe-c873e3009ccd" class="" dir="auto">Manejo de interrupciones</h3><p id="38d92e76-6b9d-8090-9f2e-f811c970069a" class="" dir="auto">Muchos dispositivos generan interrupciones cuando finalizan una operación.</p><p id="38d92e76-6b9d-80d2-ba94-fc0dfecf4434" class="" dir="auto">Un driver real debe registrar y atender dichas interrupciones.</p><hr id="38d92e76-6b9d-808e-bda7-e08b2d23b113" dir="auto"/><h3 id="38d92e76-6b9d-8022-9945-e2889d522f6d" class="" dir="auto">Manejo de errores</h3><p id="38d92e76-6b9d-805f-8472-d5e3789866fb" class="" dir="auto">Debe verificar:</p><ul id="38d92e76-6b9d-8015-afe0-c47ace17e1d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">errores de hardware;</li></ul><ul id="38d92e76-6b9d-80ae-9336-c3f5537d42f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">desconexión de dispositivos;</li></ul><ul id="38d92e76-6b9d-8016-b605-cae09accb2ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">fallos de comunicación;</li></ul><ul id="38d92e76-6b9d-8083-be83-e14d6a168f39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">accesos inválidos.</li></ul><hr id="38d92e76-6b9d-805a-bef2-fab481fa73d4" dir="auto"/><h1 id="38d92e76-6b9d-809a-976a-c806fb463a5e" class="" dir="auto">Resumen para el parcial</h1><p id="38d92e76-6b9d-809f-901b-f2ce2c42134f" class="" dir="auto">Si te preguntan <strong>qué conceptos nuevos aprendiste en esta práctica</strong>, los más importantes son:</p><ul id="38d92e76-6b9d-80b5-9b51-e10fc121cd4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Módulos del kernel (<code>.ko</code>).</li></ul><ul id="38d92e76-6b9d-8065-9912-c345650012d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Diferencia entre módulo y driver.</li></ul><ul id="38d92e76-6b9d-80c8-8c3a-daf69b53a53b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Drivers de caracteres.</li></ul><ul id="38d92e76-6b9d-8047-a109-c79018b14faf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>register_chrdev()</code>.</li></ul><ul id="38d92e76-6b9d-807a-8303-df6bbbcac79e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>file_operations</code>.</li></ul><ul id="38d92e76-6b9d-80a1-b706-c1c5829403ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>copy_to_user()</code> y <code>copy_from_user()</code>.</li></ul><ul id="38d92e76-6b9d-80c8-b305-c97a21a3c5c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Espacio de usuario vs espacio de kernel.</li></ul><ul id="38d92e76-6b9d-8003-90fe-f029bd251e16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>mknod</code>.</li></ul><ul id="38d92e76-6b9d-80c9-ba33-c331709b8568" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Major y Minor Number.</li></ul><ul id="38d92e76-6b9d-8096-8f2c-c7c2332e2e63" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>insmod</code>, <code>rmmod</code>, <code>modprobe</code>, <code>lsmod</code>.</li></ul><ul id="38d92e76-6b9d-80f2-b485-da923f2d5681" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>module_init()</code> y <code>module_exit()</code>.</li></ul><ul id="38d92e76-6b9d-80be-abcb-c7e199757104" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>dmesg</code> y <code>printk()</code>.</li></ul><ul id="38d92e76-6b9d-80c5-b4c6-fbd0bb394b82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cómo un <code>read()</code> o <code>write()</code> desde un proceso termina ejecutando una función dentro del driver.</li></ul><p id="38d92e76-6b9d-80d9-9a4b-e326d82c3f03" class="" dir="auto"><strong>Mi recomendación para el parcial</strong> es que no memorices estas respuestas. Intentá relacionar todos estos conceptos con el recorrido completo de una operación. Por ejemplo, si un usuario ejecuta:</p><pre id="38d92e76-6b9d-8038-ab1c-d7783425f87f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">echo &quot;hola&quot; &gt; /dev/memory</code></pre><p id="38d92e76-6b9d-8020-9e28-e92df5f21854" class="" dir="auto">deberías poder explicar todo el flujo:</p><ol type="1" id="38d92e76-6b9d-8079-9bfe-e99b7144ec8d" class="numbered-list" start="1" dir="auto"><li><code>echo</code> llama a la syscall <code>write()</code>.</li></ol><ol type="1" id="38d92e76-6b9d-80ed-8613-cb68a047e403" class="numbered-list" start="2" dir="auto"><li>El kernel identifica el dispositivo por su <strong>major</strong>.</li></ol><ol type="1" id="38d92e76-6b9d-80db-90f7-f51b88518de8" class="numbered-list" start="3" dir="auto"><li>Busca la estructura <code>file_operations</code>.</li></ol><ol type="1" id="38d92e76-6b9d-80e4-b2e4-cf8ac6a5d8b8" class="numbered-list" start="4" dir="auto"><li>Invoca <code>memory_write()</code>.</li></ol><ol type="1" id="38d92e76-6b9d-80f8-befe-f6507f2ca203" class="numbered-list" start="5" dir="auto"><li>El driver usa <code>copy_from_user()</code> para copiar los datos al espacio del kernel.</li></ol><ol type="1" id="38d92e76-6b9d-80e2-96af-c4952948174c" class="numbered-list" start="6" dir="auto"><li>El driver procesa o almacena esos datos.</li></ol><p id="38d92e76-6b9d-8003-bc9b-fdcef7f67224" class="" dir="auto">Si entendés ese recorrido, prácticamente dominás toda la práctica.</p></div></details><details id="38d92e76-6b9d-80de-830a-f85a94440a71" open="" class="toggle" dir="auto"><summary>Explicacion</summary><div class="indented"><h1 id="38d92e76-6b9d-809a-9d87-f22b33cfce9c" class="" dir="auto">Clase 1: ¿Qué significa agregar una System Call?</h1><p id="38d92e76-6b9d-8007-8393-ec40e2734697" class="" dir="auto">Antes de mirar el código quiero que entiendas qué estás haciendo.</p><p id="38d92e76-6b9d-80f1-8c8c-d8010be060f4" class="" dir="auto">Supongamos este programa:</p><pre id="38d92e76-6b9d-80a1-b40f-f688b5f8a8ce" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">int fd = open(&quot;archivo.txt&quot;, O_RDONLY);</code></pre><p id="38d92e76-6b9d-8060-8b12-ea10eaf13553" class="" dir="auto">Vos ya sabés lo siguiente:</p><pre id="38d92e76-6b9d-8051-b69b-fcef1406fbdc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Programa
+      │
+      ▼
+libc (open())
+      │
+      ▼
+syscall
+      │
+      ▼
+Kernel
+      │
+      ▼
+Sistema de archivos
+      │
+      ▼
+Disco</code></pre><p id="38d92e76-6b9d-80f5-b459-d4ac855cc2c4" class="" dir="auto">Hasta ahora siempre usamos <strong>system calls que ya existían</strong>.</p><p id="38d92e76-6b9d-80f8-8500-d915262cafe2" class="" dir="auto">Por ejemplo:</p><ul id="38d92e76-6b9d-80ca-8722-c5dd77b772f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">open</li></ul><ul id="38d92e76-6b9d-8051-98f7-e1ad53322fe1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">read</li></ul><ul id="38d92e76-6b9d-807e-8427-eb8bc349f251" class="bulleted-list" dir="auto"><li style="list-style-type:disc">write</li></ul><ul id="38d92e76-6b9d-800a-a592-efea6adc6bc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">fork</li></ul><ul id="38d92e76-6b9d-80e6-b56d-f50557d8d217" class="bulleted-list" dir="auto"><li style="list-style-type:disc">execve</li></ul><p id="38d92e76-6b9d-8005-b761-ce731a683f34" class="" dir="auto">La práctica propone hacer algo distinto.</p><blockquote id="38d92e76-6b9d-804e-81fb-eed0af3c212b" class="" dir="auto"><strong>Agregar una syscall completamente nueva al kernel.</strong></blockquote><p id="38d92e76-6b9d-80c3-9b52-f5b081965afa" class="" dir="auto">Es decir, crear una función que Linux nunca tuvo.</p><p id="38d92e76-6b9d-80a7-b026-fa7e3b87d727" class="" dir="auto">Por ejemplo:</p><pre id="38d92e76-6b9d-8087-98ad-e1d1d2dd93b4" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">get_task_info()</code></pre><p id="38d92e76-6b9d-80da-92d2-c0c2333c1a77" class="" dir="auto">que devuelve información de todos los procesos.</p><hr id="38d92e76-6b9d-803f-b9fe-d5249272c723" dir="auto"/><h2 id="38d92e76-6b9d-8002-9c3c-fc775605e3ef" class="" dir="auto">¿Qué ocurre cuando un programa llama una syscall?</h2><p id="38d92e76-6b9d-80a8-9587-ef8ff7f08603" class="" dir="auto">Supongamos que hacemos:</p><pre id="38d92e76-6b9d-8064-a9fc-fef9ca959813" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">syscall(SYS_get_task_info, buffer, sizeof(buffer));</code></pre><p id="38d92e76-6b9d-800f-a3c7-e8960887515e" class="" dir="auto">El flujo es:</p><pre id="38d92e76-6b9d-804d-ac31-f8f168b6f7b5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Programa
+        │
+        ▼
+syscall()
+        │
+        ▼
+CPU cambia a modo kernel
+        │
+        ▼
+Kernel busca el número de syscall
+        │
+        ▼
+Tabla de syscalls
+        │
+        ▼
+sys_get_task_info()</code></pre><p id="38d92e76-6b9d-8085-8e5c-fcfc49b0b8d4" class="" dir="auto">Y aquí aparece algo importante.</p><hr id="38d92e76-6b9d-80da-914a-e224ae946b34" dir="auto"/><h2 id="38d92e76-6b9d-8025-8bd2-da0ee3dd9caa" class="" dir="auto">¿Cómo sabe Linux qué función ejecutar?</h2><p id="38d92e76-6b9d-80ca-bab1-d1dbfa35afe9" class="" dir="auto">No busca por nombre.</p><p id="38d92e76-6b9d-80bb-b978-eba939344cf2" class="" dir="auto">Busca por <strong>número</strong>.</p><p id="38d92e76-6b9d-80f5-a0ce-f34c7ac0e652" class="" dir="auto">Por eso en la práctica modifican:</p><pre id="38d92e76-6b9d-80e2-8c45-e889c7412370" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall_64.tbl</code></pre><p id="38d92e76-6b9d-8035-b8e3-f51d873f4c16" class="" dir="auto">y agregan algo como:</p><pre id="38d92e76-6b9d-80cd-9973-c42803abecb5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">467 common my_sys_call sys_my_sys_call
+468 common get_task_info sys_get_task_info
+469 common get_threads_info sys_get_threads_info</code></pre><p id="38d92e76-6b9d-80dc-b803-db5691f64568" class="" dir="auto">Eso significa:</p><blockquote id="38d92e76-6b9d-80c7-a680-c9ae4e8b2ced" class="" dir="auto">Cuando un proceso invoque la syscall <strong>468</strong>, el kernel ejecutará <code>sys_get_task_info()</code>.</blockquote><hr id="38d92e76-6b9d-8074-bf73-ecd4d7412511" dir="auto"/><h2 id="38d92e76-6b9d-8029-836a-c056440b302c" class="" dir="auto">¿Y dónde está implementada?</h2><p id="38d92e76-6b9d-8082-8d0a-cb05461d5ffb" class="" dir="auto">En el archivo nuevo:</p><pre id="38d92e76-6b9d-8045-853c-dd36f329a71d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">kernel/my_sys_call.c</code></pre><p id="38d92e76-6b9d-8017-84b1-e67d026945f6" class="" dir="auto">Allí aparece:</p><pre id="38d92e76-6b9d-80c3-bbe2-f29509f04f25" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">SYSCALL_DEFINE2(get_task_info, ...)</code></pre><hr id="38d92e76-6b9d-801b-b0a2-c0469f7f9477" dir="auto"/><h2 id="38d92e76-6b9d-80b5-8a80-eb28626f0bd4" class="" dir="auto">¿Qué hace realmente esa syscall?</h2><p id="38d92e76-6b9d-808e-b779-e806756ff0fb" class="" dir="auto">Recorre todos los procesos del sistema.</p><p id="38d92e76-6b9d-8032-bc41-ebba61265acb" class="" dir="auto">Algo parecido a:</p><pre id="38d92e76-6b9d-8024-91ec-fcbf98d95752" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">init
+
+systemd
+
+bash
+
+sshd
+
+chrome
+
+firefox
+
+docker
+
+...</code></pre><p id="38d92e76-6b9d-80ae-b245-c42872f735b2" class="" dir="auto">y para cada uno obtiene:</p><pre id="38d92e76-6b9d-80e8-a245-cfdd86d2072f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PID
+Nombre
+Estado</code></pre><p id="38d92e76-6b9d-80e9-a060-f1074e1305cf" class="" dir="auto">Luego arma un texto y lo copia al programa que la llamó.</p><hr id="38d92e76-6b9d-806e-bf5e-d9e3d819d9be" dir="auto"/><h1 id="38d92e76-6b9d-8083-9b34-ecc3894c08e6" class="" dir="auto">Veamos el código paso por paso</h1><p id="38d92e76-6b9d-8008-b9e6-d0fef261be1d" class="" dir="auto">La primera línea importante es:</p><pre id="38d92e76-6b9d-800f-989e-d3e7f9bf4db0" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">SYSCALL_DEFINE2(get_task_info,
+                char __user *buffer,
+                size_t length)</code></pre><p id="38d92e76-6b9d-8099-8d31-e0401bc285a3" class="" dir="auto">Muchos alumnos creen que es una función común.</p><p id="38d92e76-6b9d-8001-8e44-eb298f325f7a" class="" dir="auto">No.</p><p id="38d92e76-6b9d-8015-9725-f9dbcd9b353b" class="" dir="auto">Es un <strong>macro</strong>.</p><p id="38d92e76-6b9d-80ca-89bc-e8431bbb715f" class="" dir="auto">Cuando el compilador procesa el código genera automáticamente la función con el formato que necesita el kernel.</p><p id="38d92e76-6b9d-8007-afbd-d7f130100035" class="" dir="auto">Es una forma de que todas las syscalls tengan la estructura correcta.</p><hr id="38d92e76-6b9d-8028-a471-e956b43fc7f1" dir="auto"/><p id="38d92e76-6b9d-8023-8e58-f2a2686104f7" class="" dir="auto">Después aparece:</p><pre id="38d92e76-6b9d-80d1-aef8-e98bee3f5763" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">struct task_struct *task;</code></pre><p id="38d92e76-6b9d-8006-8455-d8ec4499f93e" class="" dir="auto">¿Te acordás qué era <code>task_struct</code>?</p><p id="38d92e76-6b9d-80c8-8f9c-c0ba58282d6a" class="" dir="auto">Lo vimos hace unos días.</p><p id="38d92e76-6b9d-8077-a253-cba899444385" class="" dir="auto">Es la estructura que representa un proceso dentro del kernel.</p><p id="38d92e76-6b9d-8063-b137-e682782ea19d" class="" dir="auto">En términos clásicos de Sistemas Operativos:</p><blockquote id="38d92e76-6b9d-80b0-8520-fdfb25730cbe" class="" dir="auto">Es la implementación del <strong>PCB (Process Control Block)</strong> en Linux.</blockquote><hr id="38d92e76-6b9d-8074-aa84-ec63af24a8a6" dir="auto"/><p id="38d92e76-6b9d-809b-b1b4-e070c747bb53" class="" dir="auto">Luego aparece:</p><pre id="38d92e76-6b9d-80ac-a6ff-e84db62300c4" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">for_each_process(task)</code></pre><p id="38d92e76-6b9d-8064-b581-f873adcc5806" class="" dir="auto">Este macro hace algo equivalente a:</p><pre id="38d92e76-6b9d-80c1-b04d-db6f7b3a3ef8" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">for (cada proceso del sistema)</code></pre><p id="38d92e76-6b9d-8011-8f36-ffcf9cf9f79f" class="" dir="auto">No tenés que recorrer listas enlazadas manualmente.</p><p id="38d92e76-6b9d-8003-b120-e3c5e68f820e" class="" dir="auto">Linux ya provee este macro.</p><hr id="38d92e76-6b9d-8059-a7b6-c015b839c62e" dir="auto"/><p id="38d92e76-6b9d-806f-a6f5-df29408a6d6e" class="" dir="auto">Dentro del <code>for</code> aparece:</p><pre id="38d92e76-6b9d-8019-8c76-f3e64346efdc" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">task-&gt;pid</code></pre><p id="38d92e76-6b9d-8020-9c2e-d499aa1ce70c" class="" dir="auto">PID.</p><hr id="38d92e76-6b9d-8089-8b23-c75312f6f7fb" dir="auto"/><pre id="38d92e76-6b9d-806e-a25d-dedae1a0723d" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">task-&gt;comm</code></pre><p id="38d92e76-6b9d-80ac-b9ea-c3a511cd69e7" class="" dir="auto">Nombre del proceso.</p><hr id="38d92e76-6b9d-80dd-a830-f34f1e34c35f" dir="auto"/><pre id="38d92e76-6b9d-809d-ad7c-c4d172301500" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">task_state_index(task)</code></pre><p id="38d92e76-6b9d-802c-b315-ca7260f8895d" class="" dir="auto">Estado del proceso.</p><hr id="38d92e76-6b9d-8072-9210-eb13f65f1927" dir="auto"/><p id="38d92e76-6b9d-8062-a502-e359951f2727" class="" dir="auto">Después hace:</p><pre id="38d92e76-6b9d-80e5-9d9b-d116813282aa" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">snprintf(...)</code></pre><p id="38d92e76-6b9d-809a-b47d-f3d0d84cb756" class="" dir="auto">para construir un texto como:</p><pre id="38d92e76-6b9d-803c-88a9-c70365c53268" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PID: 1 Nombre:init
+
+PID: 300 bash
+
+PID: 450 firefox</code></pre><hr id="38d92e76-6b9d-80d5-ae97-f00c0d86457b" dir="auto"/><p id="38d92e76-6b9d-8032-9267-e0ac08d3df5a" class="" dir="auto">Y finalmente llega una función MUY importante:</p><pre id="38d92e76-6b9d-808b-916f-d1d6ac1af60c" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">copy_to_user(...)</code></pre><p id="38d92e76-6b9d-8018-a3ae-dd8e83a639f1" class="" dir="auto">¿Por qué existe?</p><p id="38d92e76-6b9d-8072-8173-fcbb9f64d79d" class="" dir="auto">Porque el kernel <strong>no puede escribir directamente</strong> sobre la memoria de un proceso de usuario.</p><p id="38d92e76-6b9d-80f7-adaa-f9466a96de87" class="" dir="auto">Debe hacerlo mediante funciones especiales que verifican que la dirección sea válida y segura.</p><p id="38d92e76-6b9d-8095-836c-f749eaa60cc7" class="" dir="auto">Por eso existen:</p><pre id="38d92e76-6b9d-806d-9192-c718b51d13f4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">copy_to_user()
+
+copy_from_user()</code></pre><p id="38d92e76-6b9d-80b9-a923-c51c8f12cf4e" class="" dir="auto">Son mecanismos de protección entre el espacio de usuario y el espacio de kernel.</p><hr id="38d92e76-6b9d-8010-9461-f9f35e26d60a" dir="auto"/><h1 id="38d92e76-6b9d-80f2-81fa-f9cadaf8bd67" class="" dir="auto">Ejercicio para vos</h1><p id="38d92e76-6b9d-806b-ab5b-c6c085cc910b" class="" dir="auto">Antes de seguir con la práctica, respondeme estas cinco preguntas como si estuvieras en el parcial (sin mirar la respuesta anterior):</p><ol type="1" id="38d92e76-6b9d-8065-8854-dd77a5a9003b" class="numbered-list" start="1" dir="auto"><li>¿Por qué las syscalls tienen un número y no alcanza con su nombre?</li></ol><ol type="1" id="38d92e76-6b9d-808c-8496-f8c4eef4032c" class="numbered-list" start="2" dir="auto"><li>¿Qué representa <code>task_struct</code> dentro del kernel?</li></ol><ol type="1" id="38d92e76-6b9d-801d-b2f6-e68e004fe2c0" class="numbered-list" start="3" dir="auto"><li>¿Para qué sirve el macro <code>for_each_process</code>?</li></ol><ol type="1" id="38d92e76-6b9d-8025-9016-f1ba1cc9cd50" class="numbered-list" start="4" dir="auto"><li>¿Por qué el kernel utiliza <code>copy_to_user()</code> en lugar de escribir directamente en el buffer del proceso?</li></ol><ol type="1" id="38d92e76-6b9d-80da-ac64-fef1eb9fbfc7" class="numbered-list" start="5" dir="auto"><li>¿Qué diferencia hay entre una función común del kernel y una función declarada con <code>SYSCALL_DEFINE</code>?</li></ol><p id="38d92e76-6b9d-8071-a385-dc5381c65f81" class="" dir="auto">Cuando me respondas, corregimos y recién pasamos a la <strong>Clase 2</strong>, donde vamos a entender por qué hay que modificar <code>Makefile</code>, <code>syscall_64.tbl</code>, <code>unistd.h</code> y cómo el kernel &quot;descubre&quot; la nueva syscall. Esa parte suele ser la más preguntada en los exámenes.</p><h1 id="38d92e76-6b9d-8057-9aef-cc02b6d2593f" class="" dir="auto">1. ¿Por qué las syscalls tienen un número y no alcanza con su nombre?</h1><h3 id="38d92e76-6b9d-80de-99b0-f33cf7f74604" class="" dir="auto">Tu respuesta</h3><blockquote id="38d92e76-6b9d-80ab-b1df-c2a4a1c0220c" class="" dir="auto">la syscalls se listan en el archivo syscall_64.tbl con un numero identificador junto con el nombre de la syscall</blockquote><h3 id="38d92e76-6b9d-80fb-a723-e6eaadd63047" class="" dir="auto">Corrección</h3><p id="38d92e76-6b9d-801e-883f-e1981475f74e" class="" dir="auto">Está <strong>parcialmente correcta (7/10)</strong>.</p><p id="38d92e76-6b9d-80cb-80e5-c01ab3b40194" class="" dir="auto">Explicaste <strong>dónde</strong> está el número, pero no <strong>por qué existe</strong>.</p><p id="38d92e76-6b9d-807e-b29b-e2c4857d5b12" class="" dir="auto">La idea importante es:</p><blockquote id="38d92e76-6b9d-80e9-bedf-f4f80062a7eb" class="" dir="auto">Cuando un programa ejecuta una syscall, el procesador cambia a modo kernel y le pasa <strong>un número</strong> al kernel. El kernel utiliza ese número como índice en la tabla de syscalls para saber qué función ejecutar. El nombre (<code>open</code>, <code>read</code>, etc.) solo existe para los programadores; internamente el kernel identifica las syscalls por su número.</blockquote><p id="38d92e76-6b9d-8068-b996-e7abeaf313f6" class="" dir="auto">Ese es el concepto que buscan en un examen.</p><hr id="38d92e76-6b9d-801d-92a5-d31e91b48809" dir="auto"/><h1 id="38d92e76-6b9d-8014-b960-e7f7f4af6fbf" class="" dir="auto">2. ¿Qué representa task_struct?</h1><h3 id="38d92e76-6b9d-8044-a8aa-dad64067b482" class="" dir="auto">Tu respuesta</h3><blockquote id="38d92e76-6b9d-8089-8a48-e5a287063063" class="" dir="auto">task_struct representa lo que seria la PCB de un proceso, contiene los datos principales sobre ese proceso como el PID</blockquote><h3 id="38d92e76-6b9d-803f-bd5d-d0af268e79bc" class="" dir="auto">Corrección</h3><p id="38d92e76-6b9d-8009-9325-f9368cc62c6e" class="" dir="auto"><strong>10/10</strong></p><p id="38d92e76-6b9d-80f6-ae5a-f57860af55d7" class="" dir="auto">Muy bien.</p><p id="38d92e76-6b9d-8005-a638-d11027d69b3f" class="" dir="auto">Incluso podrías agregar:</p><ul id="38d92e76-6b9d-805c-8bc4-e85088f06913" class="bulleted-list" dir="auto"><li style="list-style-type:disc">estado</li></ul><ul id="38d92e76-6b9d-804a-804f-ff9433f15d18" class="bulleted-list" dir="auto"><li style="list-style-type:disc">prioridad</li></ul><ul id="38d92e76-6b9d-8040-b011-ed9d6417f33f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="38d92e76-6b9d-8002-98ea-ce3a90be50a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">credenciales</li></ul><ul id="38d92e76-6b9d-804e-a4d7-d32d5c735100" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos abiertos</li></ul><ul id="38d92e76-6b9d-80e5-b07b-d7ea8c698265" class="bulleted-list" dir="auto"><li style="list-style-type:disc">información de scheduling</li></ul><p id="38d92e76-6b9d-80c7-8fe4-fbf71f1a79e3" class="" dir="auto">Pero conceptualmente está perfecta.</p><hr id="38d92e76-6b9d-80f2-bc07-e8f45418ee11" dir="auto"/><h1 id="38d92e76-6b9d-80d0-9355-eb9c99ccb757" class="" dir="auto">3. ¿Para qué sirve for_each_process?</h1><h3 id="38d92e76-6b9d-804f-8dd2-e71dfe2b8f85" class="" dir="auto">Tu respuesta</h3><blockquote id="38d92e76-6b9d-80ae-8972-edc7aaf46e95" class="" dir="auto">sirve para recorrer todos los procesos como si fueran una lista</blockquote><h3 id="38d92e76-6b9d-8074-a8e9-c3703c5d88c1" class="" dir="auto">Corrección</h3><p id="38d92e76-6b9d-8054-8f5d-f363096bb6a6" class="" dir="auto"><strong>10/10</strong></p><p id="38d92e76-6b9d-803d-a9e5-eb225b9ada41" class="" dir="auto">Exactamente.</p><p id="38d92e76-6b9d-8065-a8fe-f241920053b7" class="" dir="auto">Es un macro que abstrae el recorrido de la lista de procesos del kernel.</p><hr id="38d92e76-6b9d-80a9-b5dc-e7bf820e81d4" dir="auto"/><h1 id="38d92e76-6b9d-8076-9511-de7ef300d329" class="" dir="auto">4. ¿Por qué usar copy_to_user()?</h1><h3 id="38d92e76-6b9d-8090-b35e-c6fc19b08de3" class="" dir="auto">Tu respuesta</h3><blockquote id="38d92e76-6b9d-8062-a8a2-cabb582323b7" class="" dir="auto">porque el kernel no puede escribir directamente sobre un proceso de usuario, debe hacerlo mediante funciones que aseguren que la direccion sea valida y segura</blockquote><h3 id="38d92e76-6b9d-8048-a7a1-f75c6d75c876" class="" dir="auto">Corrección</h3><p id="38d92e76-6b9d-80e9-92f4-c9a82dbe5a89" class="" dir="auto"><strong>10/10</strong></p><p id="38d92e76-6b9d-8073-9ce9-e5af23238b93" class="" dir="auto">Muy buena.</p><p id="38d92e76-6b9d-8011-a6ee-c89aa8c8a09f" class="" dir="auto">Incluso diría:</p><blockquote id="38d92e76-6b9d-800d-a883-d07cb88ed6c5" class="" dir="auto">protege al kernel frente a punteros inválidos provenientes del espacio de usuario.</blockquote><p id="38d92e76-6b9d-8037-884f-f955ee0a94c2" class="" dir="auto">Eso demuestra que entendés la separación entre User Space y Kernel Space.</p><hr id="38d92e76-6b9d-807f-a0df-fec2f1f501c1" dir="auto"/><h1 id="38d92e76-6b9d-80eb-a1ff-d27b6c891d29" class="" dir="auto">5. ¿Qué diferencia hay entre una función común y una declarada con SYSCALL_DEFINE?</h1><h3 id="38d92e76-6b9d-8004-9e13-fd4f9ca3fb81" class="" dir="auto">Tu respuesta</h3><blockquote id="38d92e76-6b9d-8093-967c-eb71f9fe74b1" class="" dir="auto">es un macro, cuando el compilaodor procesa el codigo genera la funcion con el formato que necesita el kernel, es una forma de que todas las syscalls tengan la estructura correcta</blockquote><h3 id="38d92e76-6b9d-807a-9ed8-fd439ad05a9f" class="" dir="auto">Corrección</h3><p id="38d92e76-6b9d-8014-8c38-ce5e3edc4c0a" class="" dir="auto"><strong>10/10</strong></p><p id="38d92e76-6b9d-801c-8c5b-ff22589ef812" class="" dir="auto">Perfecto.</p><p id="38d92e76-6b9d-80bb-bd44-d733961b11dc" class="" dir="auto">Incluso podrías agregar:</p><blockquote id="38d92e76-6b9d-8045-b6b1-e2ae8448448a" class="" dir="auto">además registra la función con la convención utilizada por el subsistema de syscalls.</blockquote><p id="38d92e76-6b9d-80e9-a3a1-d5fad371366f" class="" dir="auto">Pero para un parcial alcanza.</p><hr id="38d92e76-6b9d-80db-979e-dcc6d368a553" dir="auto"/><h1 id="38d92e76-6b9d-806b-b7dd-eb1b89edc042" class="" dir="auto">Nota general</h1><p id="38d92e76-6b9d-80fd-8930-fa8fb306a7d8" class="" dir="auto">Yo te pondría aproximadamente:</p><p id="38d92e76-6b9d-800d-81da-f03daced7102" class="" dir="auto"><strong>9,5/10</strong></p><p id="38d92e76-6b9d-8066-b274-c5f4e636e39e" class="" dir="auto">La única que le faltó profundidad fue la primera.</p><hr id="38d92e76-6b9d-8019-b00f-f45433c5ca29" dir="auto"/><h1 id="38d92e76-6b9d-800d-b2d9-da4b98978235" class="" dir="auto">Ahora pasemos a la parte que más cuesta entender</h1><p id="38d92e76-6b9d-80bf-87bc-d4cc1f805906" class="" dir="auto">Hasta ahora agregamos el archivo:</p><pre id="38d92e76-6b9d-80e7-bdfd-c0095a457b95" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">kernel/my_sys_call.c</code></pre><p id="38d92e76-6b9d-80c8-9407-c41900d6b8b6" class="" dir="auto">Pero...</p><p id="38d92e76-6b9d-804a-8fb8-eb3f37334edd" class="" dir="auto"><strong>¿Por qué no alcanza con crear ese archivo?</strong></p><p id="38d92e76-6b9d-8024-8538-ca417634446a" class="" dir="auto">¿Por qué además la práctica modifica:</p><pre id="38d92e76-6b9d-8021-8166-c9c0f7ce7a4a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">kernel/Makefile</code></pre><p id="38d92e76-6b9d-80a0-9364-f7ca13666776" class="" dir="auto">después modifica:</p><pre id="38d92e76-6b9d-8018-bef4-ef51174d2b99" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall_64.tbl</code></pre><p id="38d92e76-6b9d-804a-9eeb-f2dcd835ef1a" class="" dir="auto">y finalmente modifica:</p><pre id="38d92e76-6b9d-80db-9681-efdb1f36bc09" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">unistd.h</code></pre><p id="38d92e76-6b9d-804b-bf34-f57db476aa17" class="" dir="auto">Muchos alumnos creen que es &quot;porque sí&quot;.</p><p id="38d92e76-6b9d-804e-9c0d-fb5860eeb7a2" class="" dir="auto">En realidad <strong>cada uno cumple una función distinta</strong>.</p><p id="38d92e76-6b9d-80e9-81c8-dd272abdeaff" class="" dir="auto">Vamos a razonarlo.</p><hr id="38d92e76-6b9d-80c5-b395-d4b2ede93365" dir="auto"/><h2 id="38d92e76-6b9d-8049-ba6d-d6194177173f" class="" dir="auto">Primer paso</h2><p id="38d92e76-6b9d-800f-9995-c66b3dbfde59" class="" dir="auto">Creamos el archivo:</p><pre id="38d92e76-6b9d-80c0-886c-c3389c15c47f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">kernel/my_sys_call.c</code></pre><p id="38d92e76-6b9d-80bf-9ea0-c2c377e5c3c1" class="" dir="auto">Supongamos que adentro tenemos:</p><pre id="38d92e76-6b9d-806e-9585-e4d88cb21a7f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SYSCALL_DEFINE0(mi_syscall)
+{
+return0;
+}</code></pre><h3 id="38d92e76-6b9d-8013-94e5-fce877f81689" class="" dir="auto">Pregunta</h3><p id="38d92e76-6b9d-8077-ba49-e84011a18f20" class="" dir="auto"><strong>Si yo dejo únicamente ese archivo dentro del código fuente del kernel y ejecuto </strong><code><strong>make</strong></code><strong>, ¿por qué ese código NO termina formando parte del kernel compilado?</strong></p><p id="38d92e76-6b9d-8020-886a-e782f2b2e97a" class="" dir="auto">No hace falta que sepas la respuesta exacta; razonala. Es una pregunta muy común en parciales sobre compilación del kernel.</p><p id="38d92e76-6b9d-8080-9b52-fcaed751c050" class="" dir="auto">Muy buen razonamiento, pero todavía estás mezclando <strong>dos etapas distintas</strong>:</p><ol type="1" id="38d92e76-6b9d-80bd-9cb6-eae90e7fae1c" class="numbered-list" start="1" dir="auto"><li><strong>Compilar el código.</strong></li></ol><ol type="1" id="38d92e76-6b9d-80a4-822d-f8af5c8bc470" class="numbered-list" start="2" dir="auto"><li><strong>Registrar la syscall.</strong></li></ol><p id="38d92e76-6b9d-803b-b900-fe89e0d7a4e9" class="" dir="auto">Vamos a separarlas.</p><hr id="38d92e76-6b9d-803b-b024-d3671ea32435" dir="auto"/><h2 id="38d92e76-6b9d-803c-8617-e87d854e298e" class="" dir="auto">Imaginemos este escenario</h2><p id="38d92e76-6b9d-8080-92fd-e9a1052a4da1" class="" dir="auto">Creás un archivo nuevo:</p><pre id="38d92e76-6b9d-809b-a22a-d68197ae87ca" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">kernel/my_sys_call.c</code></pre><p id="38d92e76-6b9d-80af-bde2-e327474622a4" class="" dir="auto">con:</p><pre id="38d92e76-6b9d-8052-8a67-e3e0e3010cf5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">SYSCALL_DEFINE0(mi_syscall)
+{
+return0;
+}</code></pre><p id="38d92e76-6b9d-809a-813e-dcb7a627a719" class="" dir="auto">Y <strong>no tocás absolutamente nada más</strong>.</p><p id="38d92e76-6b9d-808c-9de9-f102b38d83d6" class="" dir="auto">Ahora ejecutás:</p><pre id="38d92e76-6b9d-80de-b16d-fae59b1b6492" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">make</code></pre><h3 id="38d92e76-6b9d-80a6-b6e6-e93b626d0542" class="" dir="auto">Pregunta</h3><p id="38d92e76-6b9d-80ab-a033-f3531cbaa5f9" class="" dir="auto">¿Cómo sabe <code>make</code> que debe compilar ese archivo?</p><p id="38d92e76-6b9d-80d4-8c5d-d63bceca67d8" class="" dir="auto">La respuesta es:</p><blockquote id="38d92e76-6b9d-8051-97b3-f9f54613ddb0" class="" dir="auto"><strong>No lo sabe.</strong></blockquote><p id="38d92e76-6b9d-8061-992d-c6558d8595bd" class="" dir="auto">Porque el <code>Makefile</code> del directorio <code>kernel/</code> tiene una lista de archivos <code>.c</code> que deben compilarse.</p><p id="38d92e76-6b9d-803c-bbb3-f344972e2d81" class="" dir="auto">Si tu archivo no aparece ahí:</p><pre id="38d92e76-6b9d-8035-bf57-cc1438d8eb68" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">obj-y += my_sys_call.o</code></pre><p id="38d92e76-6b9d-8002-bebe-f1cded301dbe" class="" dir="auto">o</p><pre id="38d92e76-6b9d-80ec-aa3e-f6bb07f9115f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">obj-m += ...</code></pre><p id="38d92e76-6b9d-809f-8274-ecde93450a0c" class="" dir="auto">(según corresponda),</p><p id="38d92e76-6b9d-8074-8096-d09398e6feb6" class="" dir="auto"><strong>el compilador nunca lo compila.</strong></p><p id="38d92e76-6b9d-80a1-8e32-e1df004e8351" class="" dir="auto">Es como tener un archivo <code>ejemplo.c</code> perdido en una carpeta: GCC no lo va a compilar si nunca se lo indicás.</p><hr id="38d92e76-6b9d-8044-bb17-cef0504b442c" dir="auto"/><h2 id="38d92e76-6b9d-80a8-b35d-fc45059f75d9" class="" dir="auto">Entonces, ¿para qué sirve el Makefile?</h2><p id="38d92e76-6b9d-80ea-88b5-f0d491f75db2" class="" dir="auto">Su función es decirle al sistema de compilación:</p><blockquote id="38d92e76-6b9d-803b-b958-c88119767fcb" class="" dir="auto">&quot;Este archivo forma parte del kernel y debe compilarse.&quot;</blockquote><p id="38d92e76-6b9d-80bc-abf8-e9bca9afc5d3" class="" dir="auto">Sin modificar el Makefile:</p><pre id="38d92e76-6b9d-802f-9e9e-eac6f6bc86fe" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">my_sys_call.c
+        ↓
+Nunca se compila
+        ↓
+Nunca genera my_sys_call.o
+        ↓
+Nunca se enlaza con el kernel</code></pre><hr id="38d92e76-6b9d-8024-8be4-ff4b10b2b7b6" dir="auto"/><h2 id="38d92e76-6b9d-8026-976e-de886788013f" class="" dir="auto">Recién después aparece <code>syscall_64.tbl</code></h2><p id="38d92e76-6b9d-80d2-8f17-df9854f15576" class="" dir="auto">Supongamos que ya agregaste:</p><pre id="38d92e76-6b9d-80f2-93f7-f98a0ef1e310" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">obj-y += my_sys_call.o</code></pre><p id="38d92e76-6b9d-808f-a646-f5681c13af48" class="" dir="auto">Ahora el código <strong>sí existe dentro del kernel</strong>.</p><p id="38d92e76-6b9d-801d-bbb0-efcceeb7b891" class="" dir="auto">Pero todavía hay otro problema.</p><p id="38d92e76-6b9d-80b5-82d0-cf6945c200b6" class="" dir="auto">Cuando un programa hace:</p><pre id="38d92e76-6b9d-80f8-9237-d779637bd652" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall(468);</code></pre><p id="38d92e76-6b9d-80b8-a61d-c60c6107795c" class="" dir="auto">el kernel pregunta:</p><blockquote id="38d92e76-6b9d-808b-a260-c6c76b758496" class="" dir="auto">¿Qué función corresponde a la syscall 468?</blockquote><p id="38d92e76-6b9d-803b-8f5c-fde3e4becab7" class="" dir="auto">Si nunca modificaste:</p><pre id="38d92e76-6b9d-80e3-ba16-c4ce18bd4c75" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall_64.tbl</code></pre><p id="38d92e76-6b9d-808a-a83f-ebc6223e258d" class="" dir="auto">el kernel responde:</p><blockquote id="38d92e76-6b9d-80df-b622-efb504324ec9" class="" dir="auto">No existe ninguna syscall con ese número.</blockquote><p id="38d92e76-6b9d-8002-a631-d4aa708d3d2f" class="" dir="auto">Aunque la función esté compilada.</p><p id="38d92e76-6b9d-8059-af43-c6fa924a1751" class="" dir="auto">Por eso en ese archivo agregás algo como:</p><pre id="38d92e76-6b9d-806a-8165-dffc2a30f1d7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">468    common    get_task_info    sys_get_task_info</code></pre><p id="38d92e76-6b9d-80c8-a409-e5361dfe4e56" class="" dir="auto">Ahora el kernel puede relacionar:</p><pre id="38d92e76-6b9d-80c0-a118-f3e12cff65b1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">468
+ ↓
+sys_get_task_info()</code></pre><hr id="38d92e76-6b9d-802a-89ef-fd31d6fc9910" dir="auto"/><h2 id="38d92e76-6b9d-8060-9c0d-dd239bae9573" class="" dir="auto">¿Y <code>unistd.h</code> para qué sirve?</h2><p id="38d92e76-6b9d-8069-b212-eb72ff59982e" class="" dir="auto">Todavía falta una última pieza.</p><p id="38d92e76-6b9d-80fc-ac1b-c1c07da84e6f" class="" dir="auto">Desde un programa de usuario querés escribir:</p><pre id="38d92e76-6b9d-80e3-abaa-d91d3a7075e3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall(SYS_get_task_info, ...);</code></pre><p id="38d92e76-6b9d-80b0-8fbd-f56b686779ff" class="" dir="auto">Pero...</p><p id="38d92e76-6b9d-80fd-bbae-c4006605889c" class="" dir="auto">¿Quién define <code>SYS_get_task_info</code>?</p><p id="38d92e76-6b9d-8035-8d40-ebbd81afbbea" class="" dir="auto">Lo hace:</p><pre id="38d92e76-6b9d-805e-9535-fc157fbc102d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">unistd.h</code></pre><p id="38d92e76-6b9d-8042-bbe8-f55d1ec9e847" class="" dir="auto">con algo como:</p><pre id="38d92e76-6b9d-8075-8b6b-e0e52fb89007" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">#define SYS_get_task_info 468</code></pre><p id="38d92e76-6b9d-8075-9e18-f28465bf3679" class="" dir="auto">Así evitás escribir el número &quot;a mano&quot;.</p><hr id="38d92e76-6b9d-808a-ad30-dc2305692f2b" dir="auto"/><h2 id="38d92e76-6b9d-8041-9993-fe1c40380506" class="" dir="auto">En resumen</h2><p id="38d92e76-6b9d-803f-9235-d4935f8aee10" class="" dir="auto">Cada modificación tiene una responsabilidad distinta:</p><table id="38d92e76-6b9d-800c-8a25-fa743cb19b28" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="38d92e76-6b9d-80b9-a0a1-ee8097645918" dir="ltr"><th id="b_qF" class="simple-table-header-color simple-table-header">Archivo</th><th id="XbTk" class="simple-table-header-color simple-table-header">¿Para qué sirve?</th></tr></thead><tbody><tr id="38d92e76-6b9d-8017-977c-cfa324feeaed" dir="ltr"><td id="b_qF" class=""><code>kernel/my_sys_call.c</code></td><td id="XbTk" class="">Contiene la implementación de la syscall.</td></tr><tr id="38d92e76-6b9d-8012-836b-d4526a15ef53" dir="ltr"><td id="b_qF" class=""><code>kernel/Makefile</code></td><td id="XbTk" class="">Indica que ese archivo debe compilarse e incluirse en el kernel.</td></tr><tr id="38d92e76-6b9d-80c4-a941-ed862906f163" dir="ltr"><td id="b_qF" class=""><code>syscall_64.tbl</code></td><td id="XbTk" class="">Asocia un número de syscall con la función correspondiente.</td></tr><tr id="38d92e76-6b9d-80a4-b787-f77bfdda5b13" dir="ltr"><td id="b_qF" class=""><code>unistd.h</code></td><td id="XbTk" class="">Define la constante (<code>SYS_get_task_info</code>) para que los programas de usuario puedan invocar la syscall fácilmente.</td></tr></tbody></table><hr id="38d92e76-6b9d-800f-bb27-ed7f6eb1aa3e" dir="auto"/><h2 id="38d92e76-6b9d-8034-aa7b-fb824518a217" class="" dir="auto">Pregunta de parcial</h2><p id="38d92e76-6b9d-807a-a98f-f81a7de127a6" class="" dir="auto">Si en un examen te preguntaran:</p><blockquote id="38d92e76-6b9d-80db-98a3-ddfc2d6ae5ae" class="" dir="auto"><strong>¿Qué ocurriría si implemento la syscall y la agrego al Makefile, pero NO modifico </strong><code><strong>syscall_64.tbl</strong></code><strong>?</strong></blockquote><p id="38d92e76-6b9d-8032-a0ba-d6cbc6d8be53" class="" dir="auto">¿Cómo responderías? Esa pregunta aparece muy seguido porque evalúa si entendés la diferencia entre <strong>compilar</strong> una función y <strong>registrarla</strong> como una syscall.</p><p id="38d92e76-6b9d-807c-81bc-eaf7663efbfc" class="" dir="auto">lo que ocurriria es que la funcion estaria compilada en el kernel, pero no podria nunca ser invocada por un proceso mediante syscall ya que no definida en la tabla de syscalls</p><p id="38d92e76-6b9d-80d9-8243-d4978581f43b" class="" dir="auto"><strong>¡Exacto!</strong> Esa respuesta es de <strong>10/10</strong>. Ya estás entendiendo cómo está organizada la arquitectura del kernel.</p><p id="38d92e76-6b9d-8090-bc0b-de7ce6cac0e1" class="" dir="auto">Yo en un parcial la respondería así:</p><blockquote id="38d92e76-6b9d-8040-baae-e228431486a9" class="" dir="auto">La función quedaría compilada e incluida dentro del kernel porque fue agregada al <code>Makefile</code>. Sin embargo, no podría ser invocada mediante una syscall desde un proceso de usuario, ya que no existe una entrada en <code>syscall_64.tbl</code> que asocie un número de syscall con esa función. Cuando un proceso intente invocarla, el kernel no la encontrará en la tabla de syscalls y devolverá un error (<code>ENOSYS</code>, &quot;Function not implemented&quot;).</blockquote><p id="38d92e76-6b9d-8011-bea3-c23369413aca" class="" dir="auto">Ese último detalle (<strong>ENOSYS</strong>) suele gustar mucho a los docentes porque demuestra que sabés qué ocurre en tiempo de ejecución.</p><hr id="38d92e76-6b9d-8057-88f3-f3029a01a43f" dir="auto"/><h2 id="38d92e76-6b9d-809f-97d4-eefeb60f1c84" class="" dir="auto">Vamos con una pregunta un poco más difícil</h2><p id="38d92e76-6b9d-8007-bb10-e5f34f795766" class="" dir="auto">Imaginemos que hiciste todo esto:</p><p id="38d92e76-6b9d-8059-b362-d67c9151cf53" class="" dir="auto">✅ Implementaste la función.</p><p id="38d92e76-6b9d-808f-b6f6-e8b0c122d6ee" class="" dir="auto">✅ La agregaste al <code>Makefile</code>.</p><p id="38d92e76-6b9d-80fd-9955-eb3851d08092" class="" dir="auto">✅ La registraste en <code>syscall_64.tbl</code>.</p><p id="38d92e76-6b9d-8071-a0f4-f128ce2ba0fa" class="" dir="auto">Pero <strong>te olvidaste de agregar</strong>:</p><pre id="38d92e76-6b9d-800c-abb0-df94b374233e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">#define __NR_get_task_info 468</code></pre><p id="38d92e76-6b9d-806b-98e5-d8a4ccdea1d0" class="" dir="auto">en <code>unistd.h</code>.</p><h3 id="38d92e76-6b9d-8024-8907-e08f87a17ea2" class="" dir="auto">Pregunta</h3><p id="38d92e76-6b9d-8061-8cc2-c6bbd37a351b" class="" dir="auto">¿Qué pasa ahora?</p><p id="38d92e76-6b9d-80cc-a1fa-fc4d7e73a3bd" class="" dir="auto">¿La syscall existe o no existe?</p><p id="38d92e76-6b9d-80da-ba05-e09c13bd77b2" class="" dir="auto">¿Puede ejecutarse desde un programa de usuario? ¿Por qué?</p><p id="38d92e76-6b9d-807f-8d62-ca3cda2421da" class="" dir="auto">no se</p><p id="38d92e76-6b9d-8038-bef9-dc7851a170da" class="" dir="auto">Esta es una de las preguntas que realmente separa a quien memorizó la práctica de quien entendió cómo funciona.</p><p id="38d92e76-6b9d-80a9-89c8-f2b42a8415e8" class="" dir="auto">Pensemos el recorrido completo.</p><p id="38d92e76-6b9d-805b-a948-f21c1268d4f0" class="" dir="auto">Un programa normalmente llama a una syscall así:</p><pre id="38d92e76-6b9d-80ec-8e57-fb8bf23280ed" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall(__NR_get_task_info, ...);</code></pre><p id="38d92e76-6b9d-8071-8198-ce62e607f840" class="" dir="auto">o mediante una función de <code>libc</code>, que internamente también utiliza el <strong>número</strong> de la syscall.</p><p id="38d92e76-6b9d-8003-8fa5-e3da4e398216" class="" dir="auto">Entonces surge la pregunta:</p><blockquote id="38d92e76-6b9d-8063-ae92-c33341d45ac1" class="" dir="auto">¿De dónde sale <code>__NR_get_task_info</code>?</blockquote><p id="38d92e76-6b9d-80d9-b808-ef84f1f92b3f" class="" dir="auto">Sale justamente de:</p><pre id="38d92e76-6b9d-80b3-8a6c-f714a87eaaf5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">unistd.h</code></pre><p id="38d92e76-6b9d-806b-82a9-fdbab5c0da25" class="" dir="auto">donde está definido:</p><pre id="38d92e76-6b9d-80dc-9da8-fb5962f4171a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">#define __NR_get_task_info 468</code></pre><hr id="38d92e76-6b9d-802c-97f4-d9c2101947d7" dir="auto"/><h2 id="38d92e76-6b9d-8083-992a-fc9447b92642" class="" dir="auto">Si no agrego esa definición...</h2><p id="38d92e76-6b9d-80cb-9790-d6ac74f6bacb" class="" dir="auto">La syscall <strong>sí existe</strong> dentro del kernel.</p><p id="38d92e76-6b9d-804b-9a2a-cc371e3ff092" class="" dir="auto">También está registrada en <code>syscall_64.tbl</code>.</p><p id="38d92e76-6b9d-80cc-8ed7-c9a287e2803c" class="" dir="auto">O sea que el kernel sabe perfectamente que:</p><pre id="38d92e76-6b9d-80ca-8bda-e63280eed74d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">468
+ ↓
+sys_get_task_info()</code></pre><p id="38d92e76-6b9d-8002-96ee-c1585957f33e" class="" dir="auto">El problema está del lado del programa de usuario.</p><p id="38d92e76-6b9d-80a3-9c4c-c61a1f935746" class="" dir="auto">Cuando escribís:</p><pre id="38d92e76-6b9d-8011-80ca-eab418195339" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall(__NR_get_task_info);</code></pre><p id="38d92e76-6b9d-8038-a969-d9e6961867f3" class="" dir="auto">el compilador te dice algo parecido a:</p><pre id="38d92e76-6b9d-80b3-8068-d4373f867f51" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">error: &#x27;__NR_get_task_info&#x27; undeclared</code></pre><p id="38d92e76-6b9d-803b-8231-e6e52e134ae9" class="" dir="auto">porque esa constante no existe.</p><hr id="38d92e76-6b9d-800f-95ce-d0903f39f7bc" dir="auto"/><h2 id="38d92e76-6b9d-8091-99a8-c323785c152d" class="" dir="auto">Entonces, ¿la syscall funciona?</h2><p id="38d92e76-6b9d-8015-86d9-c1326fe0af84" class="" dir="auto"><strong>Sí.</strong></p><p id="38d92e76-6b9d-804e-884b-cde71b402c8f" class="" dir="auto">Lo que no existe es la constante que facilita invocarla.</p><p id="38d92e76-6b9d-8008-8dc0-ec65eb933687" class="" dir="auto">De hecho, podrías hacer:</p><pre id="38d92e76-6b9d-80c8-9be2-d03d73a50054" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall(468);</code></pre><p id="38d92e76-6b9d-801f-810d-e4bf434ae6e9" class="" dir="auto">y la syscall funcionaría perfectamente, porque el kernel solo recibe el número.</p><hr id="38d92e76-6b9d-808b-8d50-f621ab817cb7" dir="auto"/><h2 id="38d92e76-6b9d-809c-bff1-e2add29c25cf" class="" dir="auto">Entonces, ¿para qué sirve <code>unistd.h</code>?</h2><p id="38d92e76-6b9d-80f9-8254-e89e66b85b88" class="" dir="auto">No registra la syscall.</p><p id="38d92e76-6b9d-80fd-90ac-d27ced1eb2c8" class="" dir="auto">No la implementa.</p><p id="38d92e76-6b9d-800a-b1a8-ef0dd139917a" class="" dir="auto">Simplemente le dice a los programas de usuario:</p><blockquote id="38d92e76-6b9d-80e9-b036-e1161da8b344" class="" dir="auto">&quot;La syscall <code>get_task_info</code> corresponde al número 468.&quot;</blockquote><p id="38d92e76-6b9d-8019-8fa2-d7d811de46a4" class="" dir="auto">Es una comodidad para no escribir números &quot;mágicos&quot; en el código.</p><hr id="38d92e76-6b9d-8019-ada1-fe26fc852950" dir="auto"/><h3 id="38d92e76-6b9d-8088-9974-ebd81ba3e8f8" class="" dir="auto">Resumen</h3><table id="38d92e76-6b9d-8046-9815-d6ee0424f470" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="38d92e76-6b9d-8003-8f64-f335fa561e31" dir="ltr"><th id="PU?x" class="simple-table-header-color simple-table-header">Falta...</th><th id="P?ZQ" class="simple-table-header-color simple-table-header">¿Qué ocurre?</th></tr></thead><tbody><tr id="38d92e76-6b9d-806c-99af-ed73b6fd1d2a" dir="ltr"><td id="PU?x" class=""><code>Makefile</code></td><td id="P?ZQ" class="">La función ni siquiera se compila.</td></tr><tr id="38d92e76-6b9d-806b-8c0a-c6158efbfbfd" dir="ltr"><td id="PU?x" class=""><code>syscall_64.tbl</code></td><td id="P?ZQ" class="">La función existe, pero el kernel no puede invocarla como syscall (<code>ENOSYS</code>).</td></tr><tr id="38d92e76-6b9d-804d-8aa4-f7907b0394b7" dir="ltr"><td id="PU?x" class=""><code>unistd.h</code></td><td id="P?ZQ" class="">La syscall existe y funciona, pero el programa de usuario no tiene definida la constante <code>__NR_get_task_info</code>; habría que invocarla usando el número directamente (<code>syscall(468)</code>).</td></tr></tbody></table><p id="38d92e76-6b9d-80d1-846a-fbd78dfadd23" class="" dir="auto">
+</p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

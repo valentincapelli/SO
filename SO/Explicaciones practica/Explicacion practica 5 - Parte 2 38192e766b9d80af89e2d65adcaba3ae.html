@@ -1,0 +1,784 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 5 - Parte 2</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="38192e76-6b9d-80af-89e2-d65adcaba3ae" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 5 - Parte 2</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="38192e76-6b9d-8016-bd0f-e84d14515499" class="" dir="auto">Perfecto. Esta clase está dentro del tema <strong>Seguridad en Linux</strong>, y lo que intenta mostrar es que los permisos tradicionales de Linux no siempre son suficientes. Por eso aparecen mecanismos como <strong>SystemD Hardening</strong>, <strong>AppArmor</strong> y <strong>Docker Secrets</strong> para agregar capas extra de seguridad.</p><p id="38192e76-6b9d-8079-a32d-f086c2076f3f" class="" dir="auto">Voy a explicártela como lo haría en una clase de Sistemas Operativos.</p><hr id="38192e76-6b9d-80b9-ae0b-ce17c9a83319" dir="auto"/><h1 id="38192e76-6b9d-8020-a3bb-cb3afbefb046" class="" dir="auto">1. El problema de seguridad en Linux</h1><p id="38192e76-6b9d-8091-8a7b-d59b7b4aa534" class="" dir="auto">Imaginemos que tenemos un servidor web:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="38192e76-6b9d-8053-a399-dd521457a8cc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nginx</code></pre><p id="38192e76-6b9d-80dc-bac5-fa091850ea42" class="" dir="auto">o una aplicación:</p><pre id="38192e76-6b9d-80ec-96f2-f3eee3b07bdf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">mi_app</code></pre><p id="38192e76-6b9d-809d-9b1e-daf58bcf1353" class="" dir="auto">Aunque funcione correctamente, existe la posibilidad de que:</p><ul id="38192e76-6b9d-80b3-b4eb-ed7d1b0051d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">tenga una vulnerabilidad</li></ul><ul id="38192e76-6b9d-807e-be32-d3d43306eda5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">un atacante logre ejecutar código</li></ul><ul id="38192e76-6b9d-801b-82cf-cf680f120e9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">alguien robe información</li></ul><p id="38192e76-6b9d-80f7-b1b0-fbde6b940b7a" class="" dir="auto">La pregunta es:</p><blockquote id="38192e76-6b9d-8077-a867-e3fbcc406ba5" class="" dir="auto">¿Qué pasa si ese programa es comprometido?</blockquote><p id="38192e76-6b9d-8005-992a-d6034b4eef1c" class="" dir="auto">La respuesta moderna es:</p><blockquote id="38192e76-6b9d-80b9-aa97-ce24f05a6eec" class="" dir="auto">Debemos limitar el daño que puede hacer.</blockquote><p id="38192e76-6b9d-80b0-9fe7-c53e7e40dbd9" class="" dir="auto">Este concepto se llama:</p><h1 id="38192e76-6b9d-8042-a5fb-c52535456ebd" class="" dir="auto">Principio de Mínimo Privilegio</h1><p id="38192e76-6b9d-8073-ae59-deca57e259d7" class="" dir="auto">Un proceso debe tener:</p><ul id="38192e76-6b9d-8054-94ab-d29563a51f7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">únicamente los permisos que necesita</li></ul><ul id="38192e76-6b9d-8071-b9cf-da866edab855" class="bulleted-list" dir="auto"><li style="list-style-type:disc">nada más</li></ul><hr id="38192e76-6b9d-802f-825e-fc90f5c8abf0" dir="auto"/><h1 id="38192e76-6b9d-8035-94bc-f43711af3222" class="" dir="auto">2. SystemD como mecanismo de seguridad</h1><p id="38192e76-6b9d-8030-bb4d-d64740119d22" class="" dir="auto">Normalmente pensamos en SystemD como:</p><pre id="38192e76-6b9d-8057-bc18-cdfcaedd7901" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PID 1</code></pre><p id="38192e76-6b9d-80fc-85ac-ccd51ef24729" class="" dir="auto">o</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="38192e76-6b9d-8035-9ada-e588ef277499" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">systemctl start nginx</code></pre><p id="38192e76-6b9d-80b5-81a3-ce849be53273" class="" dir="auto">Pero además puede actuar como una herramienta de seguridad.</p><hr id="38192e76-6b9d-8022-822b-ef0736f103fc" dir="auto"/><h2 id="38192e76-6b9d-8009-ab3a-d68fd88485b3" class="" dir="auto">¿Qué puede hacer SystemD?</h2><p id="38192e76-6b9d-805a-a919-cc40ee6a786d" class="" dir="auto">Puede restringir servicios utilizando:</p><ul id="38192e76-6b9d-8070-9816-eb44b2d7360e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cgroups</li></ul><ul id="38192e76-6b9d-8024-b6c8-ca2de974fdab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Namespaces</li></ul><ul id="38192e76-6b9d-80bf-85f5-d4e097899163" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ulimits</li></ul><ul id="38192e76-6b9d-8072-a86e-c9f9b346b474" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Capabilities</li></ul><ul id="38192e76-6b9d-807f-9826-e2e439c41438" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Filtrado de syscalls</li></ul><ul id="38192e76-6b9d-8009-b884-d2649ac2d6c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chroot</li></ul><ul id="38192e76-6b9d-80cb-9739-fbf72a082854" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Protección de directorios sensibles</li></ul><hr id="38192e76-6b9d-800f-995a-d7403788cdad" dir="auto"/><h2 id="38192e76-6b9d-80f5-b922-d1fe2032c159" class="" dir="auto">Ejemplo</h2><p id="38192e76-6b9d-80dc-a23d-f3ba87f0bc02" class="" dir="auto">Supongamos:</p><pre id="38192e76-6b9d-80b6-b625-d1222c433387" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Servidor Web</code></pre><p id="38192e76-6b9d-8063-bc4c-e5e0261d332e" class="" dir="auto">Necesita:</p><pre id="38192e76-6b9d-806b-aca7-d17aa2cb1f67" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">leer /var/www
+escuchar puerto 80</code></pre><p id="38192e76-6b9d-8059-be55-f128b577fd64" class="" dir="auto">No necesita:</p><pre id="38192e76-6b9d-8011-9db0-cd399a22efac" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">leer /home
+modificar /etc/passwd</code></pre><p id="38192e76-6b9d-80c2-b9ed-d030919968ee" class="" dir="auto">Entonces podemos decirle a SystemD:</p><pre id="38192e76-6b9d-8075-8355-ef79e8cb2720" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ProtectHome=yes</code></pre><p id="38192e76-6b9d-80cd-a8ca-d95f1805f4f0" class="" dir="auto">y el servicio no podrá acceder a:</p><pre id="38192e76-6b9d-8019-9826-f717f6ba6405" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/home</code></pre><p id="38192e76-6b9d-804d-9b5a-c4e88909ecc3" class="" dir="auto">aunque tenga permisos de Linux suficientes.</p><hr id="38192e76-6b9d-8003-9495-e2484bd8520f" dir="auto"/><h1 id="38192e76-6b9d-80a1-888d-cf409f296140" class="" dir="auto">3. DAC vs MAC</h1><p id="38192e76-6b9d-8035-bf76-e05df6a9ffe9" class="" dir="auto">Esta es probablemente la parte más importante de la clase.</p><hr id="38192e76-6b9d-8058-95f7-d8bcc8e32a3d" dir="auto"/><h2 id="38192e76-6b9d-8091-9478-dd7170c344d3" class="" dir="auto">DAC (Discretionary Access Control)</h2><p id="38192e76-6b9d-80d9-bd1c-ddd8ec838c87" class="" dir="auto">Es el sistema clásico de Linux.</p><p id="38192e76-6b9d-809f-a222-ffad9f72cb16" class="" dir="auto">Ejemplo:</p><pre id="38192e76-6b9d-80db-98e9-f3591e54d374" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">-rwxr-x---</code></pre><p id="38192e76-6b9d-806e-a22c-cd42ae4eba59" class="" dir="auto">o</p><pre id="38192e76-6b9d-80ad-a2df-f86a9340cfc4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">chmod
+chown</code></pre><hr id="38192e76-6b9d-80e0-85de-c453986b5a07" dir="auto"/><h3 id="38192e76-6b9d-80db-8e8d-d2b25dbe1685" class="" dir="auto">¿Cómo funciona?</h3><p id="38192e76-6b9d-80d2-a621-e602ca1385f3" class="" dir="auto">Cada archivo tiene:</p><pre id="38192e76-6b9d-80a4-946a-d41fd2d830be" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">owner
+group
+otros</code></pre><p id="38192e76-6b9d-8094-90d9-cc17271cb48e" class="" dir="auto">Ejemplo:</p><pre id="38192e76-6b9d-80a4-8f19-d17e7fb1a837" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">-rw------- passwd.txt</code></pre><p id="38192e76-6b9d-8071-9ce5-f0ed0563e8fe" class="" dir="auto">Sólo el dueño puede leerlo.</p><hr id="38192e76-6b9d-8076-9264-d9315e7ac435" dir="auto"/><h3 id="38192e76-6b9d-80da-81ef-cab71ab7fcb1" class="" dir="auto">Problema</h3><p id="38192e76-6b9d-80bf-b18e-d426c1d11b19" class="" dir="auto">El dueño puede cambiar los permisos.</p><pre id="38192e76-6b9d-8031-9eb4-df58cc7582f8" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">chmod 777 passwd.txt</code></pre><p id="38192e76-6b9d-803c-8016-f87e25e993a8" class="" dir="auto">y listo.</p><p id="38192e76-6b9d-8056-ba3f-cd2a0c611c6f" class="" dir="auto">Por eso se llama:</p><p id="38192e76-6b9d-805b-97db-f4aa2582b396" class="" dir="auto"><strong>Discretionary</strong></p><p id="38192e76-6b9d-8044-ad94-e34a4d5aaf99" class="" dir="auto">porque el propietario decide.</p><hr id="38192e76-6b9d-80c3-8864-f6b42655a32a" dir="auto"/><h1 id="38192e76-6b9d-804b-aa98-e60cb49a71bc" class="" dir="auto">4. MAC (Mandatory Access Control)</h1><p id="38192e76-6b9d-80a5-88cf-f09e3fcc5b86" class="" dir="auto">Acá cambia completamente la filosofía.</p><p id="38192e76-6b9d-8036-bf7d-f263bbfc8b76" class="" dir="auto">Las reglas ya no las decide el usuario.</p><p id="38192e76-6b9d-80de-8eab-cc5a813a92a1" class="" dir="auto">Las decide el administrador mediante políticas.</p><hr id="38192e76-6b9d-80e8-b126-c168f87e3996" dir="auto"/><h2 id="38192e76-6b9d-807d-8dd6-d74bbad6ed0c" class="" dir="auto">Ejemplo</h2><p id="38192e76-6b9d-8018-908e-c063d2bbf608" class="" dir="auto">Supongamos:</p><pre id="38192e76-6b9d-80ea-a6ed-e3fbff35e8b5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Usuario: root</code></pre><p id="38192e76-6b9d-8077-a5af-fef1eea62b62" class="" dir="auto">Normalmente root puede hacer todo.</p><p id="38192e76-6b9d-803f-b8ec-eb7b0f55273d" class="" dir="auto">Con MAC podríamos definir:</p><pre id="38192e76-6b9d-80be-ad40-e5725c2405cb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nginx</code></pre><p id="38192e76-6b9d-80d7-80f2-c9baa38aa3e9" class="" dir="auto">solo puede acceder a:</p><pre id="38192e76-6b9d-8079-a69e-f08746071401" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/var/www</code></pre><p id="38192e76-6b9d-8094-ad77-f0ee2bc58833" class="" dir="auto">aunque sea root.</p><hr id="38192e76-6b9d-8096-8a2b-fd11daadb407" dir="auto"/><h2 id="38192e76-6b9d-805c-8d18-df43758db318" class="" dir="auto">Flujo de validación</h2><p id="38192e76-6b9d-80be-a0e2-ea4b7a39ddcc" class="" dir="auto">Cuando un proceso quiere acceder a un archivo:</p><p id="38192e76-6b9d-80b7-9df8-c65b74bc6751" class="" dir="auto">Primero:</p><pre id="38192e76-6b9d-80f5-8fbc-f3d0ffd8ba4b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DAC</code></pre><p id="38192e76-6b9d-8019-b7dd-f9e9afbbb2a3" class="" dir="auto">Luego:</p><pre id="38192e76-6b9d-80c0-b3e1-c4bf30f527bc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">MAC</code></pre><p id="38192e76-6b9d-8095-a8af-ecee7b34a9bd" class="" dir="auto">Debe pasar ambos controles.</p><hr id="38192e76-6b9d-8093-8f43-ccd710d57626" dir="auto"/><h2 id="38192e76-6b9d-8071-a2a1-c72a2b625638" class="" dir="auto">Ejemplo práctico</h2><p id="38192e76-6b9d-801e-9a56-dee59f6f23a7" class="" dir="auto">Archivo:</p><pre id="38192e76-6b9d-805e-aaaa-f34ede70971f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/etc/shadow</code></pre><p id="38192e76-6b9d-809c-9ce2-cc80bb875df7" class="" dir="auto">Linux dice:</p><pre id="38192e76-6b9d-8053-ae3e-fc1721f8dfa7" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">root puede leerlo</code></pre><p id="38192e76-6b9d-8025-a379-f131cb188740" class="" dir="auto">DAC:</p><pre id="38192e76-6b9d-807b-aef5-c36fcd94d7ad" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Permitido</code></pre><p id="38192e76-6b9d-800b-8d8f-c470321e7ef4" class="" dir="auto">Pero AppArmor dice:</p><pre id="38192e76-6b9d-805d-b4a7-e947017d4391" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">nginx NO puede leerlo</code></pre><p id="38192e76-6b9d-80c0-9e4a-d1bdefb9c5b4" class="" dir="auto">MAC:</p><pre id="38192e76-6b9d-801a-aab6-f7fabd23e9f2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Denegado</code></pre><p id="38192e76-6b9d-80db-8ef2-e798bb600c86" class="" dir="auto">Resultado:</p><pre id="38192e76-6b9d-80c2-a735-c9d11f7dcad0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Acceso denegado</code></pre><p id="38192e76-6b9d-80e6-88fe-cd2ee7a5c3cb" class="" dir="auto">aunque el proceso corra como root.</p><hr id="38192e76-6b9d-8018-ba57-e5ee59466e90" dir="auto"/><h1 id="38192e76-6b9d-80f2-9912-ddd3d5c9ffd3" class="" dir="auto">5. Linux Security Modules</h1><p id="38192e76-6b9d-8069-be06-c63d2e26943c" class="" dir="auto">Linux implementa MAC mediante:</p><ul id="38192e76-6b9d-80af-b2ca-efd66af89469" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AppArmor</li></ul><ul id="38192e76-6b9d-80a1-8752-ee1c728d5173" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SELinux</li></ul><ul id="38192e76-6b9d-804e-a438-eea8d01be290" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tomoyo</li></ul><ul id="38192e76-6b9d-80e4-bb2e-e1e31757c793" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lockdown</li></ul><hr id="38192e76-6b9d-8009-8f58-dd6cb6bbd4e3" dir="auto"/><h1 id="38192e76-6b9d-806c-b191-ea11a7e9c29f" class="" dir="auto">6. ¿Qué es AppArmor?</h1><p id="38192e76-6b9d-8056-922a-c265eeb148b9" class="" dir="auto">AppArmor es un:</p><p id="38192e76-6b9d-80ee-9314-cce1c5d932ff" class="" dir="auto"><strong>Linux Security Module (LSM)</strong>.</p><p id="38192e76-6b9d-808a-9ef3-f4a2f38f243e" class="" dir="auto">Su función es:</p><blockquote id="38192e76-6b9d-8000-935c-c7a4132b7e31" class="" dir="auto">Restringir qué puede hacer un proceso.</blockquote><hr id="38192e76-6b9d-80c2-8c89-e0bdacf7a831" dir="auto"/><h2 id="38192e76-6b9d-8077-b964-d27c62356a23" class="" dir="auto">Idea central</h2><p id="38192e76-6b9d-8069-8881-f524cb384781" class="" dir="auto">Cada programa tiene un perfil.</p><p id="38192e76-6b9d-80f2-ae0a-f86dabc0435a" class="" dir="auto">Ejemplo:</p><pre id="38192e76-6b9d-80ed-8bb9-f0b27dbe72ba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/usr/bin/nginx</code></pre><p id="38192e76-6b9d-803d-b14b-c8e15cc1c3e4" class="" dir="auto">Perfil:</p><pre id="38192e76-6b9d-80cf-aa49-eb534a54ff41" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Puede leer:
+    /var/www/*
+
+Puede escribir:
+    /var/log/nginx/*
+
+No puede:
+    /etc/shadow
+    /home</code></pre><hr id="38192e76-6b9d-8044-a149-c33129e2679e" dir="auto"/><h2 id="38192e76-6b9d-8086-99b6-c2c498363271" class="" dir="auto">¿Por qué gusta tanto?</h2><p id="38192e76-6b9d-809e-8ad9-cbc7ceec0bc0" class="" dir="auto">Porque es mucho más simple que SELinux.</p><p id="38192e76-6b9d-80ed-a1f5-f0eacff954ef" class="" dir="auto">SELinux suele ser más potente.</p><p id="38192e76-6b9d-8002-b199-e5fa840bf17d" class="" dir="auto">AppArmor suele ser más fácil de administrar.</p><hr id="38192e76-6b9d-80ff-a497-d168a1aafd99" dir="auto"/><h1 id="38192e76-6b9d-809a-9f36-fb96554af5c7" class="" dir="auto">7. ¿Cómo funciona un perfil?</h1><p id="38192e76-6b9d-80ea-be9e-fcc99fb3d14a" class="" dir="auto">Un perfil define:</p><h3 id="38192e76-6b9d-80b5-a25d-dcc3dd172141" class="" dir="auto">Archivos permitidos</h3><pre id="38192e76-6b9d-805b-ac3b-c143b8d9a629" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/var/www/*</code></pre><h3 id="38192e76-6b9d-806b-88c1-f1770e8afb08" class="" dir="auto">Operaciones permitidas</h3><pre id="38192e76-6b9d-8002-86be-f03b7aab37ac" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">read
+write
+execute</code></pre><h3 id="38192e76-6b9d-807d-9603-cd10329a8569" class="" dir="auto">Recursos permitidos</h3><p id="38192e76-6b9d-8070-ac45-fdcb3d0bd02f" class="" dir="auto">Sockets, red, dispositivos, etc.</p><hr id="38192e76-6b9d-8075-9f1f-fc875c1020d8" dir="auto"/><h2 id="38192e76-6b9d-80d1-8697-dae5fa0c95c0" class="" dir="auto">Ejemplo mental</h2><p id="38192e76-6b9d-8056-b637-ffcfbd248530" class="" dir="auto">Imaginemos un perro.</p><p id="38192e76-6b9d-80ab-af77-c48ca1d2a991" class="" dir="auto">Linux DAC sería:</p><pre id="38192e76-6b9d-8080-b3dc-ea00235fa205" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">La puerta está abierta</code></pre><p id="38192e76-6b9d-8084-90c6-f90056a8a75b" class="" dir="auto">AppArmor sería:</p><pre id="38192e76-6b9d-8079-badd-fad415cb1bc5" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">pero el perro está atado con una correa</code></pre><p id="38192e76-6b9d-801a-8f83-f059eb81c125" class="" dir="auto">Aunque la puerta esté abierta:</p><pre id="38192e76-6b9d-80dd-b74e-ca31cf61aa9b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">no puede salir</code></pre><hr id="38192e76-6b9d-80af-a7cb-ec98ed06c14c" dir="auto"/><h1 id="38192e76-6b9d-801a-ad6e-cf3ee91f88d3" class="" dir="auto">8. Modos de AppArmor</h1><p id="38192e76-6b9d-8086-8ed7-e9732ddac67c" class="" dir="auto">Hay dos.</p><hr id="38192e76-6b9d-8068-b2cb-f339943d0e27" dir="auto"/><h2 id="38192e76-6b9d-8075-9840-dbebe665a1bc" class="" dir="auto">Complain</h2><p id="38192e76-6b9d-8051-8f79-f45448948fcc" class="" dir="auto">Modo aprendizaje.</p><p id="38192e76-6b9d-8084-b2c9-d3eb697f689c" class="" dir="auto">El proceso hace algo prohibido:</p><pre id="38192e76-6b9d-80dd-b7dc-d7081003647a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">NO se bloquea</code></pre><p id="38192e76-6b9d-80bc-bc2f-e85ed71aa3b0" class="" dir="auto">pero queda registrado.</p><pre id="38192e76-6b9d-8051-ba93-fd7f0bf739c8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">LOG:
+nginx intentó leer /home</code></pre><p id="38192e76-6b9d-8003-b1b4-e5e1aca7603a" class="" dir="auto">Sirve para construir perfiles.</p><hr id="38192e76-6b9d-8019-bf2e-c2f9098bcb30" dir="auto"/><h2 id="38192e76-6b9d-800a-a9a8-e4bbc40cf3aa" class="" dir="auto">Enforce</h2><p id="38192e76-6b9d-8049-8fca-c171b3b9f262" class="" dir="auto">Modo real.</p><p id="38192e76-6b9d-8065-bab3-c911769e98e7" class="" dir="auto">El proceso intenta:</p><pre id="38192e76-6b9d-8092-b532-d7a85bb9885b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">leer /home</code></pre><p id="38192e76-6b9d-806b-a13a-dd0cfeecfb3a" class="" dir="auto">Resultado:</p><pre id="38192e76-6b9d-80f2-b839-ded011ec0857" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">DENEGADO</code></pre><hr id="38192e76-6b9d-80c7-9a02-c4bf9c364b4a" dir="auto"/><h1 id="38192e76-6b9d-80f3-875e-d4ca8adf983b" class="" dir="auto">9. Herramientas de AppArmor</h1><p id="38192e76-6b9d-808c-add4-da4ee65ec17e" class="" dir="auto">Las que suelen preguntar en laboratorio:</p><h3 id="38192e76-6b9d-80d7-8e9e-de1106c73acb" class="" dir="auto">Ver si AppArmor está activo</h3><pre id="38192e76-6b9d-80f7-85da-e6ea440ce15f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">aa-enabled</code></pre><hr id="38192e76-6b9d-8059-8396-faf24ba34beb" dir="auto"/><h3 id="38192e76-6b9d-8008-8a53-d73eca59f6ff" class="" dir="auto">Ver perfiles cargados</h3><pre id="38192e76-6b9d-8063-a4da-e6e188a367c5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">aa-status</code></pre><hr id="38192e76-6b9d-8002-ab08-d4a958037943" dir="auto"/><h3 id="38192e76-6b9d-80ae-ba66-e0cbfb8d5e63" class="" dir="auto">Pasar a modo aprendizaje</h3><pre id="38192e76-6b9d-8029-9a66-f75f51e1d606" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">aa-complain programa</code></pre><hr id="38192e76-6b9d-8002-bd6b-ce5772bbcb1a" dir="auto"/><h3 id="38192e76-6b9d-80bd-a49b-d7a84f956de3" class="" dir="auto">Pasar a modo estricto</h3><pre id="38192e76-6b9d-8026-a8c0-c4201205b155" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">aa-enforce programa</code></pre><hr id="38192e76-6b9d-806a-bb32-ef57c514cca2" dir="auto"/><h3 id="38192e76-6b9d-80f5-9f92-ce21e666782e" class="" dir="auto">Generar perfiles automáticamente</h3><pre id="38192e76-6b9d-8031-9efb-ed9afa4dd4b3" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">aa-genprof programa</code></pre><hr id="38192e76-6b9d-8053-91f0-f1cc57cced40" dir="auto"/><h1 id="38192e76-6b9d-8055-8060-fa3df9fd444b" class="" dir="auto">10. Secrets en Docker</h1><p id="38192e76-6b9d-80a1-b5bd-f3b51a4e6f55" class="" dir="auto">Ahora la clase cambia a contenedores.</p><p id="38192e76-6b9d-80da-9be7-e9b2925b3252" class="" dir="auto">Pregunta:</p><p id="38192e76-6b9d-8013-9184-faa602eb3f6b" class="" dir="auto">¿Dónde guardamos contraseñas?</p><hr id="38192e76-6b9d-80c8-a253-faac1f1bb689" dir="auto"/><h2 id="38192e76-6b9d-8024-aa7e-fa670904a4a7" class="" dir="auto">Método clásico</h2><p id="38192e76-6b9d-8094-bf5d-f05c8c90a4f5" class="" dir="auto">Variables de entorno.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-yaml.min.js" integrity="sha512-6O/PZimM3TD1NN3yrazePA4AbZrPcwt1QCGJrVY7WoHDJROZFc9TlBvIKMe+QfqgcslW4lQeBzNJEJvIMC8WhA==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="38192e76-6b9d-80b0-ab80-c71f00e660c8" class="code code-wrap" data-notion-code-syntax="yaml"><code class="language-yaml" style="white-space:pre-wrap;word-break:break-all">POSTGRES_PASSWORD=1234</code></pre><p id="38192e76-6b9d-8003-86e9-e53e72d19a4d" class="" dir="auto">Problema:</p><p id="38192e76-6b9d-8050-994c-fb0a9e9e9ed1" class="" dir="auto">pueden verse mediante:</p><pre id="38192e76-6b9d-803b-ad0e-c13e839c32c1" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker inspect</code></pre><p id="38192e76-6b9d-80ee-b34c-f4133953eb16" class="" dir="auto">o</p><pre id="38192e76-6b9d-80be-b7ae-f90222fe5286" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">env</code></pre><hr id="38192e76-6b9d-8063-bef7-f08ce33bb353" dir="auto"/><h2 id="38192e76-6b9d-80b4-91f2-e01afada6bba" class="" dir="auto">Docker Secrets</h2><p id="38192e76-6b9d-8058-8242-e360eb822702" class="" dir="auto">Idea:</p><p id="38192e76-6b9d-8051-a34b-ca0607274fc1" class="" dir="auto">En lugar de una variable:</p><pre id="38192e76-6b9d-8054-b45a-ec3d3d1c8b2b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">archivo temporal protegido</code></pre><p id="38192e76-6b9d-80be-b68c-e918b2fab508" class="" dir="auto">Dentro del contenedor:</p><pre id="38192e76-6b9d-8086-a431-c2bcf7e68abb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/run/secrets/db_password</code></pre><hr id="38192e76-6b9d-8017-9082-e7b7eaa31cef" dir="auto"/><h3 id="38192e76-6b9d-800e-8964-d1d0e221886e" class="" dir="auto">Ventajas</h3><p id="38192e76-6b9d-80a2-bbf9-fa700b6dd38f" class="" dir="auto">No aparece en:</p><pre id="38192e76-6b9d-8060-86be-eed9d6a4c9f9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ps</code></pre><p id="38192e76-6b9d-8043-b35e-ce2d6da71757" class="" dir="auto">Ni en:</p><pre id="38192e76-6b9d-802a-934b-e65a5c153fa9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">docker inspect</code></pre><p id="38192e76-6b9d-807e-8cf6-cfb4d312e564" class="" dir="auto">Además permite:</p><ul id="38192e76-6b9d-80d4-a8b7-f34418af86cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permisos específicos</li></ul><ul id="38192e76-6b9d-809e-b22e-cb8ba4f93296" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor exposición</li></ul><ul id="38192e76-6b9d-80cb-ba68-c67d858c5ffe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor riesgo de filtración</li></ul><hr id="38192e76-6b9d-8038-92f6-d8ef461e5d36" dir="auto"/><h1 id="38192e76-6b9d-808e-ab4a-c6b58cc6d1b4" class="" dir="auto">11. Copyfail</h1><p id="38192e76-6b9d-804b-9881-e01eeaf1887e" class="" dir="auto">Esta es la parte más avanzada.</p><p id="38192e76-6b9d-802f-bb99-f6b4ba918c22" class="" dir="auto">La clase la menciona como ejemplo de vulnerabilidad del kernel.</p><hr id="38192e76-6b9d-8004-9df1-cf531d8bc4a9" dir="auto"/><h2 id="38192e76-6b9d-8025-9c88-ea09c490620b" class="" dir="auto">Idea simplificada</h2><p id="38192e76-6b9d-800e-bbfe-ef4838995ebd" class="" dir="auto">Linux mantiene una:</p><pre id="38192e76-6b9d-8096-ad9e-dad272876f20" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Page Cache</code></pre><p id="38192e76-6b9d-80db-978b-cb8dde1f1583" class="" dir="auto">para acelerar accesos a disco.</p><hr id="38192e76-6b9d-80c8-8f5f-e5535065d760" dir="auto"/><h3 id="38192e76-6b9d-80fb-b61c-c49e52e3e569" class="" dir="auto">Problema</h3><p id="38192e76-6b9d-80c1-9f63-e23869474410" class="" dir="auto">Un atacante puede modificar páginas que deberían ser:</p><pre id="38192e76-6b9d-8030-99af-e43d24f2dba1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">read-only</code></pre><hr id="38192e76-6b9d-8050-b9a3-dfa84fdc3af8" dir="auto"/><h2 id="38192e76-6b9d-8006-ab2e-ebc2da8d2904" class="" dir="auto">Consecuencia</h2><p id="38192e76-6b9d-80e5-b338-dfcf2ef1005a" class="" dir="auto">Si otro proceso reutiliza esa página:</p><p id="38192e76-6b9d-8025-bc35-e6a46d20e587" class="" dir="auto">ve la versión modificada.</p><hr id="38192e76-6b9d-80bc-8277-d32bf3fd4d0b" dir="auto"/><h1 id="38192e76-6b9d-806a-b958-e85bf00c7533" class="" dir="auto">12. ¿Por qué afecta a Docker?</h1><p id="38192e76-6b9d-8020-9942-ca70b05d4dc0" class="" dir="auto">Porque los contenedores comparten:</p><ul id="38192e76-6b9d-8039-9e6d-df1b46ed282a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">kernel</li></ul><ul id="38192e76-6b9d-80b3-b2c2-ca977e7e83a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">capas de imágenes</li></ul><ul id="38192e76-6b9d-807f-956c-c5f319b8004b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">page cache</li></ul><hr id="38192e76-6b9d-8018-9d9b-d48959647016" dir="auto"/><p id="38192e76-6b9d-8073-b123-dbf513574d61" class="" dir="auto">Imaginemos:</p><pre id="38192e76-6b9d-809d-b32a-ed7e943c1965" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Container A
+Container B</code></pre><p id="38192e76-6b9d-8093-8f5a-f31e662ae864" class="" dir="auto">usan el mismo ejecutable.</p><p id="38192e76-6b9d-803c-a9bc-f986c17dbd3a" class="" dir="auto">Si A logra modificar una página compartida:</p><p id="38192e76-6b9d-80ba-b0cc-de45a7616c2e" class="" dir="auto">B podría ejecutar código alterado.</p><hr id="38192e76-6b9d-802f-a8b2-d8aef6eebc34" dir="auto"/><h2 id="38192e76-6b9d-8066-8142-d22922122d6f" class="" dir="auto">Caso más peligroso</h2><p id="38192e76-6b9d-800c-b7ba-ce0447a4d211" class="" dir="auto">Si existe un contenedor:</p><pre id="38192e76-6b9d-8014-8862-e56f69a81555" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">--privileged</code></pre><p id="38192e76-6b9d-80de-8c94-c58f4fd342b4" class="" dir="auto">podría llegar a afectar al host.</p><hr id="38192e76-6b9d-808e-8527-f1c1608f59b2" dir="auto"/><h1 id="38192e76-6b9d-8035-8d15-d4ec84ea1e84" class="" dir="auto">Qué deberías saber para el parcial</h1><p id="38192e76-6b9d-80c6-931e-e8b4260e50a4" class="" dir="auto">Si te toman esta clase, las preguntas más probables son:</p><h3 id="38192e76-6b9d-80c6-8f61-e48fbc5ac3e0" class="" dir="auto">Teóricas</h3><ol type="1" id="38192e76-6b9d-8089-871b-ed323b174792" class="numbered-list" start="1" dir="auto"><li>Diferencia entre DAC y MAC.</li></ol><ol type="1" id="38192e76-6b9d-8071-89dc-e8b572797682" class="numbered-list" start="2" dir="auto"><li>¿Por qué MAC complementa a DAC?</li></ol><ol type="1" id="38192e76-6b9d-8019-8918-d13eb340d60b" class="numbered-list" start="3" dir="auto"><li>¿Qué es un Linux Security Module?</li></ol><ol type="1" id="38192e76-6b9d-80fa-a8ac-da2c437cbf0a" class="numbered-list" start="4" dir="auto"><li>¿Qué es AppArmor?</li></ol><ol type="1" id="38192e76-6b9d-8090-a340-f87e809a3642" class="numbered-list" start="5" dir="auto"><li>Diferencia entre modo complain y enforce.</li></ol><ol type="1" id="38192e76-6b9d-8034-82f5-e46d2732a949" class="numbered-list" start="6" dir="auto"><li>¿Qué ventajas tiene AppArmor frente a SELinux?</li></ol><ol type="1" id="38192e76-6b9d-80a4-adfc-e84855271caa" class="numbered-list" start="7" dir="auto"><li>¿Qué problema solucionan los Docker Secrets?</li></ol><ol type="1" id="38192e76-6b9d-800a-8724-d2d59c3b7587" class="numbered-list" start="8" dir="auto"><li>¿Qué mecanismos usa SystemD para aislar servicios?</li></ol><h3 id="38192e76-6b9d-8076-af52-c07781d16107" class="" dir="auto">Prácticas</h3><ul id="38192e76-6b9d-80cd-b7fe-decc0a9f22d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Interpretar un perfil de AppArmor.</li></ul><ul id="38192e76-6b9d-801c-9207-d1d6576d1927" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explicar por qué un proceso fue bloqueado.</li></ul><ul id="38192e76-6b9d-808a-8479-cfdd92153152" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mostrar cómo pasar un perfil de complain a enforce.</li></ul><ul id="38192e76-6b9d-8058-8ce1-e95197dd2c0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Comparar variables de entorno vs Docker Secrets.</li></ul><p id="38192e76-6b9d-80a6-bbf6-c3c9d1d38fa7" class="" dir="auto">La idea principal de toda la clase es:</p><blockquote id="38192e76-6b9d-80fc-8e84-fb309d0ff1eb" class="" dir="auto">Los permisos tradicionales de Linux (DAC) ya no alcanzan para proteger aplicaciones modernas. Por eso se agregan capas de defensa como SystemD Hardening, AppArmor y Secrets, que limitan el impacto de una vulnerabilidad incluso cuando el atacante logra ejecutar código dentro del proceso.</blockquote></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

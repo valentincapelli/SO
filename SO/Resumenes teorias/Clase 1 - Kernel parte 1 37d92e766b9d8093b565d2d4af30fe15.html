@@ -1,0 +1,799 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Clase 1 - Kernel parte 1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37d92e76-6b9d-8093-b565-d2d4af30fe15" class="page sans"><header><h1 class="page-title" dir="auto">Clase 1 - Kernel parte 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="37d92e76-6b9d-80b7-abb7-d01308c78186" class="" dir="auto">Tema 1: Kernel (Parte 1)</h1><h2 id="37d92e76-6b9d-8055-971c-f3baddbd1e02" class="" dir="auto">1. ¿Qué es un Sistema Operativo?</h2><p id="37d92e76-6b9d-807c-987c-f61bbb6a0090" class="" dir="auto">La definición formal es:</p><blockquote id="37d92e76-6b9d-80b5-8903-fbcf412ffbd9" class="" dir="auto">Un Sistema Operativo (SO) es un software que actúa como intermediario entre el usuario y el hardware de la computadora.</blockquote><h3 id="37d92e76-6b9d-80e2-8cef-ffe0fc8e2a90" class="" dir="auto">¿Qué significa &quot;intermediario&quot;?</h3><p id="37d92e76-6b9d-8094-8162-d885f4da9191" class="" dir="auto">Imaginá que querés guardar un archivo.</p><p id="37d92e76-6b9d-80be-8635-e78023167391" class="" dir="auto">Vos no le decís al disco rígido:</p><blockquote id="37d92e76-6b9d-80fe-9317-c56d7e545ea8" class="" dir="auto">&quot;escribí estos bytes en el sector 53241&quot;</blockquote><p id="37d92e76-6b9d-80f4-8960-f9ed0ea05449" class="" dir="auto">Simplemente hacés:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37d92e76-6b9d-809e-9ccc-c7a2e7916e74" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Guardar archivo</code></pre><p id="37d92e76-6b9d-8049-81fe-f765d3ac6358" class="" dir="auto">El Sistema Operativo recibe esa petición y se encarga del resto.</p><p id="37d92e76-6b9d-8014-af68-f598086ce5c2" class="" dir="auto">Por eso se dice que:</p><pre id="37d92e76-6b9d-80ce-b215-fcd2e7ebb6d0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Usuario
+   ↓
+Aplicación
+   ↓
+Sistema Operativo
+   ↓
+Hardware</code></pre><p id="37d92e76-6b9d-8049-bbe8-f8c439c33349" class="" dir="auto">El SO es una capa que oculta la complejidad del hardware.</p><hr id="37d92e76-6b9d-8078-8531-efecaec8c8fb" dir="auto"/><h2 id="37d92e76-6b9d-8014-9153-e15a7ac806e6" class="" dir="auto">2. Funciones principales del SO</h2><p id="37d92e76-6b9d-8077-92fb-fcb445b2f3a7" class="" dir="auto">El sistema operativo:</p><ul id="37d92e76-6b9d-80c7-813b-c9b98a29dad1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gestiona el hardware</li></ul><ul id="37d92e76-6b9d-8086-a2a7-ef2a27fb1be9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Controla la ejecución de procesos</li></ul><ul id="37d92e76-6b9d-80eb-adff-ceaa43e802cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Actúa como interfaz entre aplicaciones y hardware</li></ul><h3 id="37d92e76-6b9d-8045-99c3-fc030fe727d9" class="" dir="auto">Ejemplo</h3><p id="37d92e76-6b9d-80bf-8816-d46df3ad4e2f" class="" dir="auto">Supongamos que tenés abiertos:</p><ul id="37d92e76-6b9d-80ab-b98b-f401a10a0acb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chrome</li></ul><ul id="37d92e76-6b9d-807f-b83a-e7c03d372cde" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Spotify</li></ul><ul id="37d92e76-6b9d-808a-ae71-fc33f1c45a1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VS Code</li></ul><ul id="37d92e76-6b9d-802d-b25b-d0cd085e7b2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Discord</li></ul><p id="37d92e76-6b9d-8006-9b87-d7af4919ae49" class="" dir="auto">Todos quieren usar:</p><ul id="37d92e76-6b9d-8043-9b09-c561387c406d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37d92e76-6b9d-8035-acc3-ef896ff98191" class="bulleted-list" dir="auto"><li style="list-style-type:disc">RAM</li></ul><ul id="37d92e76-6b9d-8009-9eb6-f4c698bf319f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Disco</li></ul><ul id="37d92e76-6b9d-80c4-8797-d2d22f66f67c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Red</li></ul><p id="37d92e76-6b9d-806a-b599-d7cced9f7224" class="" dir="auto">¿Quién decide cuánto recurso recibe cada uno?</p><p id="37d92e76-6b9d-805d-b7d9-f63a2293765b" class="" dir="auto">➡️ El Sistema Operativo.</p><hr id="37d92e76-6b9d-8046-89da-ec952b872773" dir="auto"/><h1 id="37d92e76-6b9d-80f2-898e-f3f449f5cb44" class="" dir="auto">3. Dos formas de ver un Sistema Operativo</h1><p id="37d92e76-6b9d-80c7-8c69-f24637df305e" class="" dir="auto">La clase plantea dos perspectivas.</p><hr id="37d92e76-6b9d-8055-b1f4-ff78b9aea0af" dir="auto"/><h2 id="37d92e76-6b9d-80da-a836-c22095d79475" class="" dir="auto">Perspectiva del usuario</h2><p id="37d92e76-6b9d-8095-8841-f4b85210c86a" class="" dir="auto">El usuario quiere comodidad.</p><p id="37d92e76-6b9d-8010-89a5-de30c9683acf" class="" dir="auto">El SO abstrae el hardware.</p><h3 id="37d92e76-6b9d-8044-8ad4-deb5d4811f38" class="" dir="auto">Abstracción</h3><p id="37d92e76-6b9d-807e-85f5-dc2ec2a399fb" class="" dir="auto">La idea más importante del tema.</p><p id="37d92e76-6b9d-80fb-af86-d79aea741d97" class="" dir="auto">El hardware es complicado.</p><p id="37d92e76-6b9d-80c8-9194-dcd7e319b66a" class="" dir="auto">Por ejemplo:</p><ul id="37d92e76-6b9d-80c1-aa41-e42ec5f3f264" class="bulleted-list" dir="auto"><li style="list-style-type:disc">registros</li></ul><ul id="37d92e76-6b9d-8076-9858-f160eb719ebd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">buses</li></ul><ul id="37d92e76-6b9d-80f8-8962-fab9ecfa8d4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">interrupciones</li></ul><ul id="37d92e76-6b9d-80b2-b4c2-f0cf600d862d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">direcciones físicas</li></ul><p id="37d92e76-6b9d-80fd-8060-f2592d721e6d" class="" dir="auto">El SO convierte todo eso en conceptos simples:</p><table id="37d92e76-6b9d-80ac-bb8a-f1642db051f5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37d92e76-6b9d-8067-80ba-fc2f4a90b0dc" dir="ltr"><th id="yH[P" class="simple-table-header-color simple-table-header">Hardware real</th><th id="M_&gt;y" class="simple-table-header-color simple-table-header">Abstracción del SO</th></tr></thead><tbody><tr id="37d92e76-6b9d-801a-8f33-d75629b2ec9d" dir="ltr"><td id="yH[P" class="">Sectores del disco</td><td id="M_&gt;y" class="">Archivo</td></tr><tr id="37d92e76-6b9d-8074-aaca-c47c2447224a" dir="ltr"><td id="yH[P" class="">Memoria física</td><td id="M_&gt;y" class="">Proceso</td></tr><tr id="37d92e76-6b9d-804d-ab69-c2951919dcc9" dir="ltr"><td id="yH[P" class="">Teclado</td><td id="M_&gt;y" class="">Entrada estándar</td></tr><tr id="37d92e76-6b9d-80b4-8352-c957cc10899a" dir="ltr"><td id="yH[P" class="">Tarjeta de red</td><td id="M_&gt;y" class="">Socket</td></tr></tbody></table><p id="37d92e76-6b9d-8041-b761-d29165aa3d4c" class="" dir="auto">Por eso podemos programar sin preocuparnos por los detalles eléctricos.</p><hr id="37d92e76-6b9d-808c-a182-e3a0fe59eb7a" dir="auto"/><h2 id="37d92e76-6b9d-8024-bacf-dcd6bbc7447c" class="" dir="auto">Perspectiva del sistema</h2><p id="37d92e76-6b9d-80a7-8401-c5881bf75c5a" class="" dir="auto">Desde abajo hacia arriba.</p><p id="37d92e76-6b9d-804d-98f6-cb644bf93a86" class="" dir="auto">Acá el SO se ve como un:</p><h1 id="37d92e76-6b9d-8071-a347-cebf770be7c8" class="" dir="auto">Administrador de recursos</h1><p id="37d92e76-6b9d-806d-a082-fd4de7f296ce" class="" dir="auto">Los recursos son:</p><ul id="37d92e76-6b9d-8017-b4ae-dee733bfd357" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37d92e76-6b9d-8031-87ea-f66d086c91d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memoria</li></ul><ul id="37d92e76-6b9d-8021-991d-d02cf524e478" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Disco</li></ul><ul id="37d92e76-6b9d-8049-b3b0-f3f0ed345ecc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dispositivos de E/S</li></ul><p id="37d92e76-6b9d-8054-80a1-c584f2b715aa" class="" dir="auto">El objetivo es repartirlos eficientemente.</p><h3 id="37d92e76-6b9d-8017-9178-c1e07d8dd2da" class="" dir="auto">Multiplexación</h3><p id="37d92e76-6b9d-809a-8bd2-f39999572c4d" class="" dir="auto">Palabra importante para parcial.</p><p id="37d92e76-6b9d-808d-9c3d-d660a04603b4" class="" dir="auto">La diapositiva menciona:</p><h3 id="37d92e76-6b9d-805c-9dec-cb6c3b2a1247" class="" dir="auto">Multiplexación temporal</h3><p id="37d92e76-6b9d-8014-b9b6-d55818f581ae" class="" dir="auto">Se comparte la CPU en el tiempo.</p><p id="37d92e76-6b9d-80b6-bd43-e92a69ca85a8" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-8037-86c4-c30462c0f159" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0-5 ms   Chrome
+5-10 ms  Spotify
+10-15 ms VS Code</code></pre><p id="37d92e76-6b9d-806d-a4ed-c6f307fb16e1" class="" dir="auto">Parece simultáneo, pero la CPU cambia rápidamente.</p><hr id="37d92e76-6b9d-8033-9fe2-c1badfc26b70" dir="auto"/><h3 id="37d92e76-6b9d-8028-9741-d36f026a26cd" class="" dir="auto">Multiplexación espacial</h3><p id="37d92e76-6b9d-8008-a028-dda2add38740" class="" dir="auto">Se comparte la memoria.</p><p id="37d92e76-6b9d-8080-a954-e23bef2dd068" class="" dir="auto">Ejemplo:</p><pre id="37d92e76-6b9d-8098-95ae-d0c2b41e9e19" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">RAM
+├─ Chrome
+├─ Spotify
+├─ VSCode
+└─ Discord</code></pre><p id="37d92e76-6b9d-8014-99ef-e3a355ae9b3a" class="" dir="auto">Cada proceso ocupa una región distinta.</p><hr id="37d92e76-6b9d-8012-b505-ebf7c12f4882" dir="auto"/><h1 id="37d92e76-6b9d-8010-85ef-d97e60d5f61e" class="" dir="auto">4. Objetivos de un Sistema Operativo</h1><p id="37d92e76-6b9d-802b-b7a3-c1c8c47d8c8a" class="" dir="auto">Tres objetivos fundamentales.</p><h2 id="37d92e76-6b9d-8080-a2af-d6d22158e1bf" class="" dir="auto">Comodidad</h2><p id="37d92e76-6b9d-8040-b111-d80f06627fbe" class="" dir="auto">Hacer más fácil usar la computadora.</p><p id="37d92e76-6b9d-8010-8d10-cadf647ec9a1" class="" dir="auto">Ejemplo:</p><ul id="37d92e76-6b9d-80fe-bdc5-fb0050f4ceb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GUI</li></ul><ul id="37d92e76-6b9d-803d-83a9-fdcf02dca32e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ventanas</li></ul><ul id="37d92e76-6b9d-80d4-83bf-de9c1db5ca1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">archivos</li></ul><hr id="37d92e76-6b9d-80bc-8abe-e7aaeb063534" dir="auto"/><h2 id="37d92e76-6b9d-801f-8991-d9bae5600b59" class="" dir="auto">Eficiencia</h2><p id="37d92e76-6b9d-80af-829e-f587f5b1550e" class="" dir="auto">Usar bien los recursos.</p><p id="37d92e76-6b9d-80a4-8cc3-c1228d8cf2f5" class="" dir="auto">Ejemplo:</p><ul id="37d92e76-6b9d-80dd-b683-d455249ff5c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">evitar CPU ociosa</li></ul><ul id="37d92e76-6b9d-8063-97eb-cc44e67b698c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">optimizar memoria</li></ul><hr id="37d92e76-6b9d-808b-974a-d0cf657b2f29" dir="auto"/><h2 id="37d92e76-6b9d-80c7-9ee5-fa665a32719f" class="" dir="auto">Evolución</h2><p id="37d92e76-6b9d-8067-a37f-f3dfcdc14222" class="" dir="auto">Permitir agregar nuevas funcionalidades sin romper las existentes.</p><p id="37d92e76-6b9d-8042-be7d-c5decf0dc0bf" class="" dir="auto">Ejemplo:</p><p id="37d92e76-6b9d-8012-b780-cbe6c2dc84b3" class="" dir="auto">Windows 11 sigue ejecutando programas muy viejos.</p><hr id="37d92e76-6b9d-80e9-8770-e976e0324c24" dir="auto"/><h1 id="37d92e76-6b9d-8040-991e-cb6c1c2ddf26" class="" dir="auto">5. Componentes de un Sistema Operativo</h1><p id="37d92e76-6b9d-8002-ae75-cdc0f99568cd" class="" dir="auto">La diapositiva separa:</p><h2 id="37d92e76-6b9d-80fc-b07a-ecde81ece680" class="" dir="auto">Kernel</h2><p id="37d92e76-6b9d-80c0-8a98-ce98d575e0bf" class="" dir="auto">Núcleo del sistema.</p><hr id="37d92e76-6b9d-806b-b8ed-e10da562b8fd" dir="auto"/><h2 id="37d92e76-6b9d-8002-a79f-f26d7d20cfce" class="" dir="auto">Shell</h2><p id="37d92e76-6b9d-80b5-bc58-fd485a890feb" class="" dir="auto">Interfaz con el usuario.</p><p id="37d92e76-6b9d-80b0-bcb3-efdaa15013b6" class="" dir="auto">Puede ser:</p><h3 id="37d92e76-6b9d-80fd-a639-ffc64a9a5182" class="" dir="auto">CLI</h3><p id="37d92e76-6b9d-8023-a041-f882645ba052" class="" dir="auto">Command Line Interface</p><p id="37d92e76-6b9d-80cb-9ffe-e56b7aa5683a" class="" dir="auto">Ejemplo:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37d92e76-6b9d-8027-98ee-fd289264f7f9" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ls
+cd
+mkdir</code></pre><hr id="37d92e76-6b9d-80be-bcc9-cd27f90192f4" dir="auto"/><h3 id="37d92e76-6b9d-80f9-8a8e-f3f6df9a3e7b" class="" dir="auto">GUI</h3><p id="37d92e76-6b9d-8041-887d-c49482a10154" class="" dir="auto">Graphical User Interface</p><p id="37d92e76-6b9d-800a-8706-c07b5e031808" class="" dir="auto">Ejemplo:</p><ul id="37d92e76-6b9d-80ad-b562-e43d9b9b2afb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Windows Explorer</li></ul><ul id="37d92e76-6b9d-80eb-b1eb-e17402ef3328" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GNOME</li></ul><ul id="37d92e76-6b9d-8037-a988-fad3a54bfc61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KDE</li></ul><hr id="37d92e76-6b9d-8013-8098-cf9cfc4249fe" dir="auto"/><h2 id="37d92e76-6b9d-80db-894c-f7e1d875b404" class="" dir="auto">Herramientas</h2><p id="37d92e76-6b9d-803b-8559-cf6ea86c35a2" class="" dir="auto">Programas auxiliares:</p><ul id="37d92e76-6b9d-802c-8d8e-ec3f3c6e1959" class="bulleted-list" dir="auto"><li style="list-style-type:disc">compiladores</li></ul><ul id="37d92e76-6b9d-80eb-b7cd-ef058288af7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">librerías</li></ul><ul id="37d92e76-6b9d-807c-8ae5-df3ffd7dceb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">editores</li></ul><hr id="37d92e76-6b9d-80b2-a0ef-c023f91af1ae" dir="auto"/><h1 id="37d92e76-6b9d-80e8-b700-c3c6e7ca23c2" class="" dir="auto">6. ¿Qué es el Kernel?</h1><p id="37d92e76-6b9d-80cb-9d94-ec8054c1cae2" class="" dir="auto">Esta es la parte más importante de la unidad.</p><p id="37d92e76-6b9d-8073-bbca-c8dcba998241" class="" dir="auto">Definición:</p><blockquote id="37d92e76-6b9d-8042-99d3-fad3f5fc8f9a" class="" dir="auto">Es la porción del sistema operativo que permanece en memoria y administra los recursos.</blockquote><h3 id="37d92e76-6b9d-80b9-9584-f74eb5b3dde7" class="" dir="auto">Funciones</h3><p id="37d92e76-6b9d-802e-97dc-fefb3892be11" class="" dir="auto">El kernel maneja:</p><ul id="37d92e76-6b9d-8064-ab24-cb994fa28835" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="37d92e76-6b9d-80a4-865e-dd2809ca9129" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="37d92e76-6b9d-80ba-bfee-e63c372169ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos</li></ul><ul id="37d92e76-6b9d-80da-a9cc-e424e366ca19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">concurrencia</li></ul><ul id="37d92e76-6b9d-800b-b15c-fb1bcc1c8fff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">entrada/salida</li></ul><hr id="37d92e76-6b9d-80e6-90b2-d1c589607c77" dir="auto"/><h2 id="37d92e76-6b9d-808f-8b15-cf3c79e4495f" class="" dir="auto">Idea clave</h2><p id="37d92e76-6b9d-80af-b056-c3fcd23ef067" class="" dir="auto">Si el SO fuera un país:</p><ul id="37d92e76-6b9d-80a2-84ae-fa468c953ff9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Usuario → ciudadano</li></ul><ul id="37d92e76-6b9d-8041-828d-e70b1b15c541" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aplicación → empresa</li></ul><ul id="37d92e76-6b9d-801d-bae8-d572f00eaa39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kernel → gobierno</li></ul><p id="37d92e76-6b9d-80e0-8ad3-ddecb0db9b7b" class="" dir="auto">Nadie puede usar recursos sin pasar por él.</p><hr id="37d92e76-6b9d-8038-8259-ea64d6722b88" dir="auto"/><h1 id="37d92e76-6b9d-80ff-a6a9-c342298bea05" class="" dir="auto">7. Kernel Linux</h1><p id="37d92e76-6b9d-803d-9907-dec0a99af056" class="" dir="auto">Linux usa un kernel de código abierto.</p><p id="37d92e76-6b9d-80ec-a675-e9cad23dea88" class="" dir="auto">Es responsable de:</p><ul id="37d92e76-6b9d-8026-909f-cb31bda1432c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar memoria</li></ul><ul id="37d92e76-6b9d-807b-bd52-d5c7cc8d9949" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar CPU</li></ul><ul id="37d92e76-6b9d-8072-b997-d3dfcc84fa8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">gestionar hardware</li></ul><p id="37d92e76-6b9d-806c-9ae2-c3e9844f74df" class="" dir="auto">Además:</p><blockquote id="37d92e76-6b9d-8054-8aa7-d8378033c251" class="" dir="auto">Es el encargado de que software y hardware trabajen juntos.</blockquote><hr id="37d92e76-6b9d-809d-8c0f-ed1ed8530383" dir="auto"/><h1 id="37d92e76-6b9d-804b-9c0c-e930b34a4c2f" class="" dir="auto">8. Llamadas al sistema (System Calls)</h1><p id="37d92e76-6b9d-80a6-a026-d0b7f65dc53e" class="" dir="auto">Concepto FUNDAMENTAL.</p><p id="37d92e76-6b9d-80c6-943f-c37b3a5c8f3e" class="" dir="auto">La diapositiva dice que el kernel ofrece acceso al hardware mediante llamadas al sistema.</p><hr id="37d92e76-6b9d-80ea-8dfe-c3defddcc2ca" dir="auto"/><h2 id="37d92e76-6b9d-80f7-897b-f69bc5a0142e" class="" dir="auto">¿Por qué existen?</h2><p id="37d92e76-6b9d-80cd-b9df-eb2c49dc9c03" class="" dir="auto">Porque una aplicación no puede acceder directamente al hardware.</p><p id="37d92e76-6b9d-8045-82f0-cf4e9116b560" class="" dir="auto">Entonces:</p><pre id="37d92e76-6b9d-8067-b2dc-ddad1ead3387" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Programa
+   ↓
+System Call
+   ↓
+Kernel
+   ↓
+Hardware</code></pre><hr id="37d92e76-6b9d-809d-a44a-ff0647b42515" dir="auto"/><h3 id="37d92e76-6b9d-80e5-b63c-ea8215d84a08" class="" dir="auto">Ejemplo</h3><p id="37d92e76-6b9d-8074-94e7-fb58bb9936ec" class="" dir="auto">Cuando hacés:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37d92e76-6b9d-807b-8bae-d22c29044d6d" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printf(&quot;Hola&quot;);</code></pre><p id="37d92e76-6b9d-802b-b029-e682373f3295" class="" dir="auto">eventualmente se ejecuta una syscall para escribir en pantalla.</p><hr id="37d92e76-6b9d-8026-876a-c6f50b552b4d" dir="auto"/><h3 id="37d92e76-6b9d-803f-98de-edea9a3b5410" class="" dir="auto">Otras syscalls famosas</h3><pre id="37d92e76-6b9d-80c9-a5d8-e3ea7f0290ba" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">open()
+read()
+write()
+fork()
+exec()</code></pre><p id="37d92e76-6b9d-80f5-9610-f1a06b25ed1d" class="" dir="auto">Las vas a estudiar más adelante.</p><hr id="37d92e76-6b9d-8060-8e09-e414dbac808d" dir="auto"/><h1 id="37d92e76-6b9d-809d-97bb-e97f2d046c72" class="" dir="auto">9. Modos de ejecución</h1><p id="37d92e76-6b9d-809d-8a45-e8b19c99f867" class="" dir="auto">Tema muy preguntado en exámenes.</p><p id="37d92e76-6b9d-8038-97a0-fc32d1914953" class="" dir="auto">La CPU trabaja en dos modos.</p><h2 id="37d92e76-6b9d-80c9-acb2-f9b7fee4d1a0" class="" dir="auto">Modo Usuario</h2><p id="37d92e76-6b9d-80a2-a548-f18e9969c80c" class="" dir="auto">Ejecutan los programas comunes.</p><p id="37d92e76-6b9d-8036-9057-db1339bbd70d" class="" dir="auto">Restricciones:</p><ul id="37d92e76-6b9d-80b7-93cd-f301bc9befdf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no acceden directamente al hardware</li></ul><ul id="37d92e76-6b9d-8031-a736-f73e027b1b2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no ejecutan instrucciones privilegiadas</li></ul><hr id="37d92e76-6b9d-800e-b7f5-f83f879d1a0f" dir="auto"/><h2 id="37d92e76-6b9d-8066-8d25-fc37dd614a36" class="" dir="auto">Modo Kernel (Supervisor)</h2><p id="37d92e76-6b9d-8013-99f3-cb06ff594175" class="" dir="auto">Ejecuta el núcleo.</p><p id="37d92e76-6b9d-806e-8995-ddaabfb74198" class="" dir="auto">Puede:</p><ul id="37d92e76-6b9d-804d-8e34-c4e52e569592" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceder a hardware</li></ul><ul id="37d92e76-6b9d-806d-bd5d-d95916d342c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">modificar memoria</li></ul><ul id="37d92e76-6b9d-806e-9b5f-d31a3e6a8607" class="bulleted-list" dir="auto"><li style="list-style-type:disc">programar CPU</li></ul><hr id="37d92e76-6b9d-8000-915f-efa0de90039b" dir="auto"/><h3 id="37d92e76-6b9d-8066-9404-cfab06090699" class="" dir="auto">Analogía</h3><p id="37d92e76-6b9d-80da-8d06-dc3674244fdc" class="" dir="auto">Un banco.</p><p id="37d92e76-6b9d-8071-b88c-ef6a75563a42" class="" dir="auto">Modo usuario:</p><pre id="37d92e76-6b9d-8019-9cef-f9b49deeae06" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Cliente</code></pre><p id="37d92e76-6b9d-8039-a0c7-ff5c39828bfc" class="" dir="auto">Modo kernel:</p><pre id="37d92e76-6b9d-8076-80aa-d23af2ab19f2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Empleado autorizado</code></pre><p id="37d92e76-6b9d-804b-8bc3-ee254b305fc1" class="" dir="auto">El cliente no puede abrir la bóveda.</p><p id="37d92e76-6b9d-80c7-9be4-dd42ab051255" class="" dir="auto">Debe pedirlo a un empleado.</p><hr id="37d92e76-6b9d-80d7-8daa-c502eed18888" dir="auto"/><h1 id="37d92e76-6b9d-802e-b0db-d1302e2756be" class="" dir="auto">10. Apoyo del hardware</h1><p id="37d92e76-6b9d-80bb-ba1b-c133da273c61" class="" dir="auto">El SO no puede funcionar solo.</p><p id="37d92e76-6b9d-8040-aac6-c9f50d58a90d" class="" dir="auto">Necesita ayuda del procesador.</p><hr id="37d92e76-6b9d-803b-8250-f761772c14fd" dir="auto"/><h2 id="37d92e76-6b9d-80b2-b2f2-dd092d1c1e32" class="" dir="auto">Modos de ejecución</h2><p id="37d92e76-6b9d-80ef-9e2a-c79f19c93d3e" class="" dir="auto">El hardware impone las restricciones.</p><hr id="37d92e76-6b9d-8070-a10a-e69814a26099" dir="auto"/><h2 id="37d92e76-6b9d-802c-bb3f-fa5160da74bc" class="" dir="auto">Interrupción de reloj (clock)</h2><p id="37d92e76-6b9d-8063-a61b-e861eb3b9162" class="" dir="auto">Pregunta típica:</p><blockquote id="37d92e76-6b9d-800c-833f-e5b3f335373e" class="" dir="auto">¿Por qué un proceso no puede quedarse para siempre con la CPU?</blockquote><p id="37d92e76-6b9d-80f8-abcd-ce5c603707a5" class="" dir="auto">Porque existe una interrupción periódica del reloj.</p><p id="37d92e76-6b9d-80cc-82ee-d86cb275ef6b" class="" dir="auto">Cada cierto tiempo:</p><pre id="37d92e76-6b9d-8050-8556-ebcbee5864a9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CLOCK
+ ↓
+Kernel recupera el control
+ ↓
+Decide quién sigue</code></pre><hr id="37d92e76-6b9d-8028-857e-fd96d6ad4e2e" dir="auto"/><h2 id="37d92e76-6b9d-8011-8e1a-cd1404560302" class="" dir="auto">Protección de memoria</h2><p id="37d92e76-6b9d-80c0-83f7-fd3128a7c0de" class="" dir="auto">Evita que un proceso invada la memoria de otro.</p><p id="37d92e76-6b9d-8037-b39d-e16bdba724d2" class="" dir="auto">Ejemplo:</p><p id="37d92e76-6b9d-80fb-91e0-fa217aa908de" class="" dir="auto">Chrome no puede leer la memoria de Spotify.</p><hr id="37d92e76-6b9d-80a1-8890-dfad2288c375" dir="auto"/><h1 id="37d92e76-6b9d-80bc-8f11-d572397a14a7" class="" dir="auto">11. Bit de modo</h1><p id="37d92e76-6b9d-8078-bf21-cee528519e67" class="" dir="auto">La CPU posee un bit que indica:</p><pre id="37d92e76-6b9d-8018-a76f-c0a522354416" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">0 → Usuario
+1 → Kernel</code></pre><p id="37d92e76-6b9d-8050-882b-fc2e7e4e1dc8" class="" dir="auto">(la representación exacta puede variar).</p><hr id="37d92e76-6b9d-801b-b972-cdd5248bb9f7" dir="auto"/><h2 id="37d92e76-6b9d-800e-929e-e2b35c4170e3" class="" dir="auto">Cambio de modo</h2><p id="37d92e76-6b9d-80fd-997b-e7dfd1e74e11" class="" dir="auto">Al arrancar:</p><pre id="37d92e76-6b9d-8018-81fa-eb3218105dc1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel Mode</code></pre><p id="37d92e76-6b9d-80d1-bf16-cb9a67308a30" class="" dir="auto">Cuando se ejecuta un proceso:</p><pre id="37d92e76-6b9d-806f-9d5d-d34392805888" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">User Mode</code></pre><p id="37d92e76-6b9d-80fa-806a-fd7056128e2e" class="" dir="auto">Cuando ocurre:</p><ul id="37d92e76-6b9d-808f-bbc7-faceeef331b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">interrupción</li></ul><ul id="37d92e76-6b9d-80c9-b1c6-ecbf3d416459" class="bulleted-list" dir="auto"><li style="list-style-type:disc">excepción</li></ul><ul id="37d92e76-6b9d-80e9-b6b3-d915cf31c684" class="bulleted-list" dir="auto"><li style="list-style-type:disc">syscall</li></ul><p id="37d92e76-6b9d-80c7-8e7c-fb22da2455c7" class="" dir="auto">se vuelve a:</p><pre id="37d92e76-6b9d-8009-abc6-ffe00218fe18" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel Mode</code></pre><hr id="37d92e76-6b9d-80fc-a480-e78cd97bca0b" dir="auto"/><h3 id="37d92e76-6b9d-801b-a98a-f8f9f86c4e25" class="" dir="auto">Pregunta de parcial</h3><p id="37d92e76-6b9d-80f0-ac3b-eefa9f31f1d9" class="" dir="auto"><strong>¿Puede un proceso de usuario cambiar directamente a modo kernel?</strong></p><p id="37d92e76-6b9d-804b-8b72-d4e50f0d4bf6" class="" dir="auto">Respuesta:</p><p id="37d92e76-6b9d-80ee-b4e1-f5ec3f326802" class="" dir="auto">❌ No.</p><p id="37d92e76-6b9d-8014-bd2b-e04982f71b1c" class="" dir="auto">Solo mediante:</p><ul id="37d92e76-6b9d-8003-b44a-fcb4a38a2aee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">interrupciones</li></ul><ul id="37d92e76-6b9d-809a-b186-ff435d7cf4f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">excepciones</li></ul><ul id="37d92e76-6b9d-804e-86fc-dd2f0832f254" class="bulleted-list" dir="auto"><li style="list-style-type:disc">system calls</li></ul><hr id="37d92e76-6b9d-801f-8d07-cf6caebcedfe" dir="auto"/><h1 id="37d92e76-6b9d-80b2-af43-c90864da3714" class="" dir="auto">12. Tipos de Kernel</h1><p id="37d92e76-6b9d-80b6-acfb-f2ed22f72183" class="" dir="auto">La segunda mitad del tema compara arquitecturas.</p><hr id="37d92e76-6b9d-809f-8b7e-d49266aa849d" dir="auto"/><h2 id="37d92e76-6b9d-806f-9378-de7a78ede6bb" class="" dir="auto">Kernel Monolítico</h2><p id="37d92e76-6b9d-8095-abe2-f94317dc3f7b" class="" dir="auto">Ejemplo:</p><ul id="37d92e76-6b9d-80e9-9dae-c17364140d52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Linux</li></ul><ul id="37d92e76-6b9d-8043-8a9d-c64df2b75814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Unix</li></ul><ul id="37d92e76-6b9d-80bb-b902-ddd1d0586580" class="bulleted-list" dir="auto"><li style="list-style-type:disc">FreeBSD</li></ul><h3 id="37d92e76-6b9d-80cb-9db7-c0f01edebf7d" class="" dir="auto">Idea</h3><p id="37d92e76-6b9d-807e-8d9e-e3944c6be990" class="" dir="auto">Todo está dentro del kernel:</p><ul id="37d92e76-6b9d-80a0-8ece-e73c9395de00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="37d92e76-6b9d-8085-8b73-f00257865cd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos</li></ul><ul id="37d92e76-6b9d-8024-9e29-d7faf9317562" class="bulleted-list" dir="auto"><li style="list-style-type:disc">drivers</li></ul><ul id="37d92e76-6b9d-800a-ac65-dffb17ec44f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sistema de archivos</li></ul><p id="37d92e76-6b9d-80f8-97f8-fd144484f576" class="" dir="auto">Todo corre en modo kernel.</p><h3 id="37d92e76-6b9d-8065-abcb-cc4d73f89951" class="" dir="auto">Ventaja</h3><p id="37d92e76-6b9d-8072-af71-c325239a4ecb" class="" dir="auto">Muy rápido.</p><h3 id="37d92e76-6b9d-80a4-8cd1-e0260ece506c" class="" dir="auto">Desventaja</h3><p id="37d92e76-6b9d-8042-b53b-e761b0ad24f2" class="" dir="auto">Más difícil de mantener.</p><hr id="37d92e76-6b9d-8027-956a-f20c2f010f9e" dir="auto"/><h2 id="37d92e76-6b9d-809e-b449-eb6ea9dbde68" class="" dir="auto">Microkernel</h2><p id="37d92e76-6b9d-8007-994f-e2b8f41748c1" class="" dir="auto">Ejemplos:</p><ul id="37d92e76-6b9d-80e1-a77f-ff98df1dbdd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Minix</li></ul><ul id="37d92e76-6b9d-8046-81b9-df1a461b29ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">QNX</li></ul><ul id="37d92e76-6b9d-805b-8b3e-ebb8854199e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">L4</li></ul><h3 id="37d92e76-6b9d-801a-8dfe-f481caa2e65f" class="" dir="auto">Idea</h3><p id="37d92e76-6b9d-8092-b5f8-dd43ef97ca11" class="" dir="auto">El kernel se reduce al mínimo.</p><p id="37d92e76-6b9d-80b5-9592-cd285a0701c4" class="" dir="auto">Solo deja:</p><ul id="37d92e76-6b9d-80b3-881a-fbac3082a504" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos</li></ul><ul id="37d92e76-6b9d-805f-ae1d-d7948f9336d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><ul id="37d92e76-6b9d-80e8-9948-c2c73307e86b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPC</li></ul><p id="37d92e76-6b9d-80fb-91b2-cc517c4b32a0" class="" dir="auto">El resto corre en modo usuario.</p><h3 id="37d92e76-6b9d-809b-a231-e250e1d57f7f" class="" dir="auto">Ventajas</h3><ul id="37d92e76-6b9d-80ea-9fa0-d1ced3029c9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más seguro</li></ul><ul id="37d92e76-6b9d-80a3-a14b-e57dbf006e14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más estable</li></ul><ul id="37d92e76-6b9d-80a5-a192-da4d955768ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">más modular</li></ul><h3 id="37d92e76-6b9d-80aa-83b0-d60b38086864" class="" dir="auto">Desventaja</h3><p id="37d92e76-6b9d-8081-a551-e6de332d98bb" class="" dir="auto">Menor rendimiento por los cambios frecuentes entre modos.</p><hr id="37d92e76-6b9d-8068-9850-f10a26d10225" dir="auto"/><h2 id="37d92e76-6b9d-8082-88aa-e27bd9a3cd9e" class="" dir="auto">Kernel Híbrido</h2><p id="37d92e76-6b9d-8063-b3f5-e5a3f29b8f21" class="" dir="auto">Ejemplos:</p><ul id="37d92e76-6b9d-809f-bc28-cfc0fe33757e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Windows</li></ul><ul id="37d92e76-6b9d-80c4-853b-dd8f6b1c8403" class="bulleted-list" dir="auto"><li style="list-style-type:disc">macOS</li></ul><h3 id="37d92e76-6b9d-806a-9e63-ed7cd19bad68" class="" dir="auto">Idea</h3><p id="37d92e76-6b9d-8045-af68-dcdfc3493d4c" class="" dir="auto">Mezcla ambos enfoques.</p><p id="37d92e76-6b9d-8091-9ab4-e7f90fc41952" class="" dir="auto">Busca:</p><pre id="37d92e76-6b9d-802c-8303-ffb2a5a8b444" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Rendimiento del monolítico
++
+Modularidad del microkernel</code></pre><hr id="37d92e76-6b9d-80e4-bd37-ecd3f48be8ca" dir="auto"/><h2 id="37d92e76-6b9d-80bb-988e-f209381f2711" class="" dir="auto">Exokernel</h2><p id="37d92e76-6b9d-80aa-8eb3-ec03ef834353" class="" dir="auto">Muy minimalista.</p><p id="37d92e76-6b9d-8009-9b97-d270ddecd87f" class="" dir="auto">Permite acceso más directo al hardware.</p><p id="37d92e76-6b9d-80b7-84fb-ca9fb5ceb563" class="" dir="auto">Pensado para sistemas especializados.</p><hr id="37d92e76-6b9d-8036-875f-cab83c095d35" dir="auto"/><h2 id="37d92e76-6b9d-8052-9864-ee62c3a30e73" class="" dir="auto">Kernel de Tiempo Real</h2><p id="37d92e76-6b9d-80aa-970d-c4f194201008" class="" dir="auto">Ejemplos:</p><ul id="37d92e76-6b9d-802a-84d8-f04519d488b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VxWorks</li></ul><ul id="37d92e76-6b9d-8013-8821-fc0ddbfaa198" class="bulleted-list" dir="auto"><li style="list-style-type:disc">QNX</li></ul><h3 id="37d92e76-6b9d-8014-bdd1-eea1564e32ab" class="" dir="auto">Objetivo</h3><p id="37d92e76-6b9d-8029-be2a-f993194904ec" class="" dir="auto">Garantizar tiempos de respuesta predecibles.</p><p id="37d92e76-6b9d-80ff-8da8-e36150879d06" class="" dir="auto">Ejemplo:</p><ul id="37d92e76-6b9d-8053-bd91-c456dc6f68c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">frenos ABS</li></ul><ul id="37d92e76-6b9d-80e4-ab71-cd377240ac6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">avión</li></ul><ul id="37d92e76-6b9d-80c9-9ea6-c3231f8f5933" class="bulleted-list" dir="auto"><li style="list-style-type:disc">robot industrial</li></ul><p id="37d92e76-6b9d-80a4-9009-f4467da76404" class="" dir="auto">No importa solo que la tarea termine.</p><p id="37d92e76-6b9d-8071-9d5f-cdbca5ee4e6e" class="" dir="auto">Importa que termine antes de un plazo determinado.</p><hr id="37d92e76-6b9d-8089-87c2-e207e8d8ead8" dir="auto"/><h1 id="37d92e76-6b9d-8067-b759-f992aea0ab93" class="" dir="auto">Resumen para examen</h1><p id="37d92e76-6b9d-80dc-a702-c35e2580a5df" class="" dir="auto">Si te preguntan &quot;¿qué debo llevarme de esta clase?&quot;, sería:</p><ol type="1" id="37d92e76-6b9d-80fa-9747-d2c3daa9ebf6" class="numbered-list" start="1" dir="auto"><li>El SO es intermediario entre usuario y hardware.</li></ol><ol type="1" id="37d92e76-6b9d-8030-b8bc-cfb775f14c88" class="numbered-list" start="2" dir="auto"><li>El Kernel es el núcleo del SO.</li></ol><ol type="1" id="37d92e76-6b9d-800c-990e-fe34fea14112" class="numbered-list" start="3" dir="auto"><li>Los procesos no acceden directamente al hardware.</li></ol><ol type="1" id="37d92e76-6b9d-806b-921e-d2eca7c7aa36" class="numbered-list" start="4" dir="auto"><li>Usan System Calls.</li></ol><ol type="1" id="37d92e76-6b9d-8034-87b3-e945ac2f5d9f" class="numbered-list" start="5" dir="auto"><li>Existen dos modos:<ul id="37d92e76-6b9d-803d-9a00-dd7997532cbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Usuario</li></ul><ul id="37d92e76-6b9d-800f-9010-e1480ab157de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kernel</li></ul></li></ol><ol type="1" id="37d92e76-6b9d-804a-8b54-cb590c0221b5" class="numbered-list" start="6" dir="auto"><li>Solo interrupciones, excepciones o syscalls permiten pasar a modo kernel.</li></ol><ol type="1" id="37d92e76-6b9d-801a-86e4-c90a8389d732" class="numbered-list" start="7" dir="auto"><li>El hardware ayuda mediante:<ul id="37d92e76-6b9d-8064-9909-ee4a4ffbaaa6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bit de modo</li></ul><ul id="37d92e76-6b9d-8032-8691-d907e1485593" class="bulleted-list" dir="auto"><li style="list-style-type:disc">interrupciones de reloj</li></ul><ul id="37d92e76-6b9d-8017-bab0-ce8205dc596d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">protección de memoria</li></ul></li></ol><ol type="1" id="37d92e76-6b9d-805f-839d-c8cbf3ff488c" class="numbered-list" start="8" dir="auto"><li>Linux usa un kernel monolítico.</li></ol><ol type="1" id="37d92e76-6b9d-80ea-bf67-c2a9afc8c494" class="numbered-list" start="9" dir="auto"><li>Windows y macOS usan kernels híbridos.</li></ol><ol type="1" id="37d92e76-6b9d-807c-b5a1-d05f49640e0a" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>Microkernel prioriza modularidad y seguridad; monolítico prioriza rendimiento.</li></ol><p id="39792e76-6b9d-8001-b658-c31a76d5f4c2" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

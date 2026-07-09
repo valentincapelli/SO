@@ -1,0 +1,795 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 4A</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="39292e76-6b9d-80e2-9b97-cdd04a3679ec" class="page sans"><header><h1 class="page-title" dir="auto">Practica 4A</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><hr id="39292e76-6b9d-8053-9363-fe7fea004e64" dir="auto"/><h1 id="39292e76-6b9d-8078-8ea7-d5cd1e89ef14" class="" dir="auto">Parte 1 - Conceptos teóricos</h1><h2 id="39292e76-6b9d-8048-84b1-d54edf2e1d03" class="" dir="auto">1. Defina virtualización. Investigue cuál fue la primera implementación que se realizó.</h2><p id="39292e76-6b9d-8019-b08a-fc5ef04b08b7" class="" dir="auto"><strong>Respuesta:</strong></p><p id="39292e76-6b9d-8063-89e2-f6a104d14435" class="" dir="auto">La <strong>virtualización</strong> es una técnica que permite crear una representación virtual de los recursos físicos de una computadora (CPU, memoria, almacenamiento y dispositivos), permitiendo ejecutar múltiples sistemas operativos aislados sobre un mismo hardware.</p><p id="39292e76-6b9d-80d3-9638-ca124b7f403e" class="" dir="auto">La primera implementación importante fue desarrollada por <strong>IBM</strong> en la década de 1960 para los mainframes <strong>IBM System/360 Model 67</strong>, utilizando el sistema operativo <strong>CP-40</strong>, que luego evolucionó a <strong>CP-67</strong> y posteriormente a <strong>VM/370</strong>.</p><hr id="39292e76-6b9d-80c7-a398-ef55a214f209" dir="auto"/><h2 id="39292e76-6b9d-80da-8cdd-ea3e3e10f074" class="" dir="auto">2. ¿Qué diferencia existe entre virtualización y emulación?</h2><p id="39292e76-6b9d-8005-98a5-efdae92f10c5" class="" dir="auto"><strong>Respuesta:</strong></p><p id="39292e76-6b9d-8064-be65-c344bd150d4e" class="" dir="auto">La principal diferencia es:</p><p id="39292e76-6b9d-80c8-ae70-eb75d6886192" class="" dir="auto"><strong>Virtualización</strong></p><ul id="39292e76-6b9d-8019-89ea-e025dfc09e77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecuta sistemas operativos de la <strong>misma arquitectura</strong> del procesador.</li></ul><ul id="39292e76-6b9d-805f-b90b-db66a5136d1e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Gran parte de las instrucciones se ejecutan directamente sobre el hardware.</li></ul><ul id="39292e76-6b9d-80c9-a351-d36077fdaf94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tiene alto rendimiento.</li></ul><p id="39292e76-6b9d-809b-b286-c74786a5f142" class="" dir="auto"><strong>Emulación</strong></p><ul id="39292e76-6b9d-8002-b971-faf10f85cf82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simula completamente otro hardware.</li></ul><ul id="39292e76-6b9d-8025-8c00-e89d0be2b9cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite ejecutar sistemas diseñados para arquitecturas diferentes.</li></ul><ul id="39292e76-6b9d-80fa-970a-c1036e1d4179" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cada instrucción debe traducirse.</li></ul><ul id="39292e76-6b9d-80a5-8ae7-fa39bcf5a30e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es considerablemente más lenta.</li></ul><p id="39292e76-6b9d-800d-aa12-cda147647ab8" class="" dir="auto">Ejemplo:</p><ul id="39292e76-6b9d-80b1-a8ca-eae6bed9618a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Virtualización: ejecutar Ubuntu dentro de VirtualBox sobre una PC Intel.</li></ul><ul id="39292e76-6b9d-8091-a4b0-d3957d64b90d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Emulación: ejecutar un sistema ARM sobre una PC Intel mediante QEMU.</li></ul><hr id="39292e76-6b9d-806b-bc8a-d5a4b5ee20b7" dir="auto"/><h2 id="39292e76-6b9d-80bf-abfe-f72be9d3b10d" class="" dir="auto">3.a ¿Qué es un hypervisor?</h2><p id="39292e76-6b9d-80d6-b35a-ef1b526dad4e" class="" dir="auto">Es el software encargado de crear, administrar y ejecutar máquinas virtuales.</p><p id="39292e76-6b9d-80a9-b6e8-ea5c8257708b" class="" dir="auto">Sus funciones principales son:</p><ul id="39292e76-6b9d-80ad-bffc-e114c26bc724" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar CPU;</li></ul><ul id="39292e76-6b9d-8082-8fda-fa03fd62a673" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar memoria;</li></ul><ul id="39292e76-6b9d-80f2-b5e8-fcc4219cf5b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">administrar dispositivos;</li></ul><ul id="39292e76-6b9d-8006-a0ea-c55e7830ca12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aislar las máquinas virtuales;</li></ul><ul id="39292e76-6b9d-8054-82b2-f32b67a61dbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">repartir los recursos físicos entre ellas.</li></ul><hr id="39292e76-6b9d-808d-811d-dfbb1423bcd2" dir="auto"/><h2 id="39292e76-6b9d-80d0-bc41-c87e4830238e" class="" dir="auto">3.b ¿Qué beneficios traen los hypervisors? ¿Cómo se clasifican?</h2><h3 id="39292e76-6b9d-80d0-b05b-c9dffdc6b084" class="" dir="auto">Beneficios</h3><ul id="39292e76-6b9d-8059-bac2-fc7fccd737ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mejor aprovechamiento del hardware.</li></ul><ul id="39292e76-6b9d-80d7-8869-dfa73df02c43" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Consolidación de servidores.</li></ul><ul id="39292e76-6b9d-8003-93eb-c92cc8c1c75e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aislamiento entre sistemas.</li></ul><ul id="39292e76-6b9d-8096-83b7-d5f7e3547f4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Facilidad para realizar copias de seguridad.</li></ul><ul id="39292e76-6b9d-8044-96a9-c72f8f1535f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Migración sencilla de máquinas virtuales.</li></ul><ul id="39292e76-6b9d-80d1-ae72-e0e0d8173dbe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mayor disponibilidad y flexibilidad.</li></ul><h3 id="39292e76-6b9d-800a-8b34-c040aded541a" class="" dir="auto">Clasificación</h3><p id="39292e76-6b9d-807b-9e1d-cddd8ffbdf6b" class="" dir="auto"><strong>Tipo 1 (Bare Metal)</strong></p><p id="39292e76-6b9d-80af-87d2-e8067072e246" class="" dir="auto">Se ejecutan directamente sobre el hardware.</p><p id="39292e76-6b9d-80e6-a5a0-dac803b38673" class="" dir="auto">Ejemplos:</p><ul id="39292e76-6b9d-80ec-9852-eb19475e1d3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware ESXi</li></ul><ul id="39292e76-6b9d-804c-9c64-c3e80f3527d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Xen</li></ul><ul id="39292e76-6b9d-8087-9125-c9aca3243814" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KVM</li></ul><ul id="39292e76-6b9d-8097-86be-cb9437d12ed6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hyper-V</li></ul><p id="39292e76-6b9d-806d-8238-d1c1a4b9667c" class="" dir="auto"><strong>Tipo 2 (Hosted)</strong></p><p id="39292e76-6b9d-80c4-ad2a-d550981a0c37" class="" dir="auto">Se ejecutan sobre un sistema operativo anfitrión.</p><p id="39292e76-6b9d-80a7-9380-f78eff30bc17" class="" dir="auto">Ejemplos:</p><ul id="39292e76-6b9d-80dc-854a-e94ef7af3277" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VirtualBox</li></ul><ul id="39292e76-6b9d-80ca-a661-fcd8e7642311" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware Workstation</li></ul><hr id="39292e76-6b9d-8089-8ff8-ce64d13bc5bc" dir="auto"/><h2 id="39292e76-6b9d-8066-a537-f8c3fd61917b" class="" dir="auto">4. ¿Qué es la Full Virtualization? ¿Y la virtualización asistida por hardware?</h2><h3 id="39292e76-6b9d-80a9-86dd-dbdfdd4bf02e" class="" dir="auto">Full Virtualization</h3><p id="39292e76-6b9d-80e7-ad69-ec1c82e47ad8" class="" dir="auto">Permite ejecutar un sistema operativo invitado <strong>sin modificarlo</strong>.</p><p id="39292e76-6b9d-800c-8742-d63e692f2a1a" class="" dir="auto">El hypervisor intercepta las instrucciones privilegiadas y las ejecuta de forma segura.</p><p id="39292e76-6b9d-8059-a6f7-f18309d15457" class="" dir="auto">El sistema operativo cree que se está ejecutando sobre hardware real.</p><hr id="39292e76-6b9d-8037-b5bc-d68f4060b0af" dir="auto"/><h3 id="39292e76-6b9d-80a3-9121-e66d02315c12" class="" dir="auto">Virtualización asistida por hardware</h3><p id="39292e76-6b9d-80ea-ad47-d0008b3b5920" class="" dir="auto">Es una mejora implementada por el procesador mediante tecnologías como:</p><ul id="39292e76-6b9d-80af-914d-fecfcf3b63e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Intel VT-x</li></ul><ul id="39292e76-6b9d-80c8-bb0b-dfb51c5ac8da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AMD-V</li></ul><p id="39292e76-6b9d-8055-b294-d34367e29814" class="" dir="auto">La CPU incorpora soporte específico para virtualización, reduciendo la intervención del hypervisor y mejorando el rendimiento.</p><hr id="39292e76-6b9d-80c7-be72-d8ae17ae93ce" dir="auto"/><h2 id="39292e76-6b9d-8095-a3a9-f1ad13fff4fa" class="" dir="auto">5. ¿Qué implica la técnica Binary Translation? ¿Y Trap-and-Emulate?</h2><h3 id="39292e76-6b9d-807d-99f6-faded8eaed7d" class="" dir="auto">Binary Translation</h3><p id="39292e76-6b9d-80b6-8fcf-d3675fb14547" class="" dir="auto">Consiste en analizar dinámicamente el código del sistema operativo invitado y reemplazar las instrucciones sensibles por otras seguras antes de ejecutarlas.</p><p id="39292e76-6b9d-808e-8924-f47418526a0f" class="" dir="auto">Fue utilizada por VMware para virtualizar arquitecturas x86 antes de que existiera VT-x.</p><hr id="39292e76-6b9d-8035-947f-f75d6bffb8d9" dir="auto"/><h3 id="39292e76-6b9d-80ed-9a47-dca386fbf9a4" class="" dir="auto">Trap-and-Emulate</h3><p id="39292e76-6b9d-80b3-8f39-d3249f8ec41d" class="" dir="auto">Cuando una máquina virtual intenta ejecutar una instrucción privilegiada:</p><ol type="1" id="39292e76-6b9d-807f-b67a-de999bae3bd6" class="numbered-list" start="1" dir="auto"><li>se produce un <strong>trap</strong> (interrupción);</li></ol><ol type="1" id="39292e76-6b9d-8054-9360-dbf4cd26977c" class="numbered-list" start="2" dir="auto"><li>el control pasa al hypervisor;</li></ol><ol type="1" id="39292e76-6b9d-8005-89eb-e4686268adb4" class="numbered-list" start="3" dir="auto"><li>el hypervisor ejecuta la operación de forma segura;</li></ol><ol type="1" id="39292e76-6b9d-8055-8456-fa0092d5babc" class="numbered-list" start="4" dir="auto"><li>devuelve el control al sistema invitado.</li></ol><hr id="39292e76-6b9d-809a-952f-ef384812a9b3" dir="auto"/><h2 id="39292e76-6b9d-804e-92aa-fb8a2314fd53" class="" dir="auto">6.a ¿Qué es la paravirtualización?</h2><p id="39292e76-6b9d-8092-9450-eefe73736aa6" class="" dir="auto">Es una técnica donde el sistema operativo invitado es <strong>modificado</strong> para comunicarse directamente con el hypervisor mediante <strong>hypercalls</strong>, evitando la necesidad de interceptar instrucciones privilegiadas.</p><hr id="39292e76-6b9d-8061-949b-db34737061c8" dir="auto"/><h2 id="39292e76-6b9d-8061-b926-ce0b3da2cd20" class="" dir="auto">6.b Mencione algún sistema que implemente paravirtualización.</h2><p id="39292e76-6b9d-8084-9ea6-dc394b1faa7a" class="" dir="auto">Ejemplos:</p><ul id="39292e76-6b9d-8003-93b8-e2c458041a5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Xen</li></ul><ul id="39292e76-6b9d-8063-b376-ee98fd08977f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VMware (drivers paravirtualizados)</li></ul><ul id="39292e76-6b9d-80a5-9e7f-f63690e59baa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">KVM mediante VirtIO</li></ul><hr id="39292e76-6b9d-8083-8bf9-c5de499751ed" dir="auto"/><h2 id="39292e76-6b9d-80cb-b88f-e9bb5a325e5f" class="" dir="auto">6.c ¿Qué beneficios trae respecto al resto de los modos de virtualización?</h2><p id="39292e76-6b9d-8060-9e21-ce79df47568f" class="" dir="auto">Las principales ventajas son:</p><ul id="39292e76-6b9d-804b-8cb3-c3fe2d2aac4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor overhead;</li></ul><ul id="39292e76-6b9d-800e-a8e7-c938540479c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mejor rendimiento;</li></ul><ul id="39292e76-6b9d-8085-89f6-cf0fb814fbfe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor cantidad de traps;</li></ul><ul id="39292e76-6b9d-80ae-b88f-c48c8f28da4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceso más eficiente a dispositivos virtuales.</li></ul><p id="39292e76-6b9d-80b6-a59d-d57bb2629f60" class="" dir="auto">La desventaja es que el sistema operativo invitado debe estar adaptado para soportar la paravirtualización.</p><hr id="39292e76-6b9d-80b8-b118-faf94168abf6" dir="auto"/><h2 id="39292e76-6b9d-805c-9bdf-ec215d5adda3" class="" dir="auto">7.a ¿Qué son los containers?</h2><p id="39292e76-6b9d-8058-923f-d27db12fe67b" class="" dir="auto">Los <strong>contenedores</strong> son entornos aislados de ejecución que permiten ejecutar aplicaciones junto con todas sus dependencias utilizando el <strong>mismo kernel del sistema operativo anfitrión</strong>.</p><p id="39292e76-6b9d-803e-b50b-e01a5654ba0b" class="" dir="auto">No virtualizan el hardware completo, sino únicamente el espacio de usuario.</p><hr id="39292e76-6b9d-800b-8eb5-c548771c193b" dir="auto"/><h2 id="39292e76-6b9d-80de-b179-da16d2920419" class="" dir="auto">7.b ¿Dependen del hardware subyacente?</h2><p id="39292e76-6b9d-80fd-b242-eaa3e738c9b7" class="" dir="auto">No directamente.</p><p id="39292e76-6b9d-8029-b585-ce5f940ee989" class="" dir="auto">Los contenedores utilizan el kernel del sistema operativo anfitrión y no necesitan emular el hardware.</p><p id="39292e76-6b9d-808a-afd0-fe557b26510b" class="" dir="auto">Por ello son más livianos que las máquinas virtuales.</p><hr id="39292e76-6b9d-80e4-922f-fdee9640935b" dir="auto"/><h2 id="39292e76-6b9d-804e-b3ca-e3e3c707e869" class="" dir="auto">7.c ¿Qué los diferencia del resto de las tecnologías estudiadas?</h2><p id="39292e76-6b9d-80f2-8009-ea41879ebd87" class="" dir="auto">Las principales diferencias son:</p><ul id="39292e76-6b9d-8079-b254-ef7e044422be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">no ejecutan un kernel propio;</li></ul><ul id="39292e76-6b9d-80f9-ac57-fc5f20a0a89a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">comparten el kernel del host;</li></ul><ul id="39292e76-6b9d-80b0-95d8-e5f2729b4f23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">consumen menos memoria;</li></ul><ul id="39292e76-6b9d-80c0-9e36-f9576d78d73c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">arrancan en pocos segundos;</li></ul><ul id="39292e76-6b9d-80c4-bc8f-f07fd793b2da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permiten ejecutar una gran cantidad de instancias con bajo consumo de recursos.</li></ul><hr id="39292e76-6b9d-809e-b1cf-e224c12cb091" dir="auto"/><h2 id="39292e76-6b9d-8083-a0c3-fe4bd583dc58" class="" dir="auto">7.d Investigue qué funcionalidades son necesarias para poder implementar containers.</h2><p id="39292e76-6b9d-8004-9554-ea2e48b9056c" class="" dir="auto">Linux implementa los contenedores mediante varios mecanismos:</p><ul id="39292e76-6b9d-8038-8732-d02cccddf3c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Namespaces:</strong> aíslan los recursos visibles (procesos, red, usuarios, hostname, etc.).</li></ul><ul id="39292e76-6b9d-80f7-b0c9-d20e77b78576" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>CGroups:</strong> limitan y controlan CPU, memoria y otros recursos.</li></ul><ul id="39292e76-6b9d-801e-9e91-c119e8abe467" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>chroot</strong> o mecanismos equivalentes: aíslan el sistema de archivos.</li></ul><ul id="39292e76-6b9d-8009-8cf4-c5d78a0f643a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>OverlayFS:</strong> permite construir sistemas de archivos por capas.</li></ul><ul id="39292e76-6b9d-804f-b3ea-cee2fe2d8d8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Capabilities:</strong> limitan los privilegios de los procesos.</li></ul><hr id="39292e76-6b9d-806e-94af-caa981a2391b" dir="auto"/><h1 id="39292e76-6b9d-805a-ac90-c097f708b522" class="" dir="auto">Parte 2 - Chroot</h1><h2 id="39292e76-6b9d-8001-a5b6-e695b3e8e7b6" class="" dir="auto">1. ¿Qué es el comando <code>chroot</code>? ¿Cuál es su finalidad?</h2><p id="39292e76-6b9d-80a6-a4f1-dd0e929ea730" class="" dir="auto"><strong>Respuesta:</strong></p><p id="39292e76-6b9d-8005-91e3-e62bdecf9f32" class="" dir="auto">El comando <code>chroot</code> (&quot;change root&quot;) cambia el directorio raíz (<code>/</code>) que un proceso y todos sus procesos hijos utilizan como referencia del sistema de archivos.</p><p id="39292e76-6b9d-8087-b2d8-e8ca5b75b6cd" class="" dir="auto">Su finalidad es <strong>aislar parcialmente un proceso</strong>, haciendo que solo pueda acceder a los archivos que se encuentran dentro del nuevo directorio raíz.</p><hr id="39292e76-6b9d-803f-a23d-ff81dd5203f9" dir="auto"/><h2 id="39292e76-6b9d-8054-9ce7-d60d28d89ccc" class="" dir="auto">2. Crear <code>/root/sobash</code> y ejecutar:</h2><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="39292e76-6b9d-8090-bc56-cb6caae8245d" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">chroot /root/sobash</code></pre><h3 id="39292e76-6b9d-8020-b5fd-d5228ecea09a" class="" dir="auto">¿Qué ocurre?</h3><p id="39292e76-6b9d-8030-8e4e-c28d72fa7a5f" class="" dir="auto">Se obtiene un error similar a:</p><pre id="39292e76-6b9d-801a-8267-e6ba80eb6dbc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">chroot: failed to run command &#x27;/bin/sh&#x27;: No such file or directory</code></pre><h3 id="39292e76-6b9d-8079-98d5-c3b6aacc4121" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-801a-9109-df3e2aace830" class="" dir="auto">Porque el directorio está vacío.</p><p id="39292e76-6b9d-80fc-8519-eecb49c42739" class="" dir="auto">Dentro del nuevo entorno no existe:</p><ul id="39292e76-6b9d-8057-9ba5-d8fc9af4f453" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/bin/bash</code></li></ul><ul id="39292e76-6b9d-80a9-9557-c24b0a3558a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/bin/sh</code></li></ul><ul id="39292e76-6b9d-80e7-aed4-d6546823f51d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">bibliotecas compartidas</li></ul><p id="39292e76-6b9d-80cb-b357-de064fd8d56d" class="" dir="auto">Por lo tanto no existe ninguna shell que ejecutar.</p><hr id="39292e76-6b9d-802f-be0c-c5500c602da8" dir="auto"/><h2 id="39292e76-6b9d-8012-ab69-d7b13a1f6a31" class="" dir="auto">3.</h2><p id="39292e76-6b9d-80ad-a71c-f313dcfa9476" class="" dir="auto">Crear:</p><pre id="39292e76-6b9d-803b-953a-ee6e33adbb15" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sobash/
+├── bin
+├── lib
+│   └── x86_64-linux-gnu
+└── lib64</code></pre><p id="39292e76-6b9d-805b-a6e4-e3c9bf41d8c7" class="" dir="auto">No tiene preguntas.</p><hr id="39292e76-6b9d-8035-9f2e-cdea0f525690" dir="auto"/><h2 id="39292e76-6b9d-8064-9da6-ce2c0ffb0c43" class="" dir="auto">4. Ejecutar</h2><pre id="39292e76-6b9d-8047-a183-d81041107a4b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ldd /bin/bash</code></pre><h3 id="39292e76-6b9d-8041-87cf-d926650acc9e" class="" dir="auto">¿En qué directorio se encuentra linux-vdso.so.1?</h3><p id="39292e76-6b9d-80b0-996c-eca4b7480b95" class="" dir="auto">No se encuentra en ningún directorio del disco.</p><h3 id="39292e76-6b9d-80fe-a72b-f78528e2c14d" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-800d-8677-c6e76855c7e0" class="" dir="auto">Porque <strong>linux-vdso.so.1</strong> es una biblioteca virtual creada dinámicamente por el kernel.</p><p id="39292e76-6b9d-804e-b595-c15ab256dc6e" class="" dir="auto">No existe físicamente.</p><p id="39292e76-6b9d-809f-92d2-cfd3548dc5d1" class="" dir="auto">El kernel la mapea automáticamente en la memoria de todos los procesos para acelerar ciertas system calls.</p><hr id="39292e76-6b9d-8095-8a7a-cd8476027f54" dir="auto"/><h2 id="39292e76-6b9d-80da-80fb-c190306df39e" class="" dir="auto">5.</h2><p id="39292e76-6b9d-8079-9fed-f99cdccc7ac4" class="" dir="auto">Copiar:</p><ul id="39292e76-6b9d-8069-996f-e9ab1b0e78c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>/bin/bash</code></li></ul><ul id="39292e76-6b9d-803d-aac3-c142c8c9a2e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">todas las bibliotecas indicadas por <code>ldd</code></li></ul><p id="39292e76-6b9d-804f-a3f8-cdd6302cc545" class="" dir="auto">y volver a ejecutar</p><pre id="39292e76-6b9d-805a-b5b5-e2e934c73469" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">chroot /root/sobash</code></pre><h3 id="39292e76-6b9d-808b-8f80-f9cc20277fa5" class="" dir="auto">¿Qué sucede?</h3><p id="39292e76-6b9d-8008-8cdb-c540a665a75c" class="" dir="auto">Ahora sí se abre una shell.</p><p id="39292e76-6b9d-807b-9797-dc86eb0226d5" class="" dir="auto">La terminal pasa a estar ejecutándose dentro del nuevo directorio raíz.</p><hr id="39292e76-6b9d-800d-bb8f-de38ff1a9b70" dir="auto"/><h2 id="39292e76-6b9d-80af-8ae7-e918d50c2093" class="" dir="auto">6.</h2><p id="39292e76-6b9d-8068-be97-ffa10006c4d8" class="" dir="auto">¿Puede ejecutar:</p><pre id="39292e76-6b9d-80df-90d5-e895f1005285" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cd</code></pre><p id="39292e76-6b9d-80f9-a0df-fedcff23dbd7" class="" dir="auto">Sí.</p><p id="39292e76-6b9d-809b-a003-f2c5fea533fb" class="" dir="auto">Porque es un <strong>builtin</strong> de bash.</p><hr id="39292e76-6b9d-806d-a55c-c3f7b5e3466c" dir="auto"/><p id="39292e76-6b9d-8004-9f97-e172e6a007da" class="" dir="auto">¿Puede ejecutar</p><pre id="39292e76-6b9d-80f8-88f0-ea1bc1a6ab9d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">echo</code></pre><p id="39292e76-6b9d-804f-add7-e80ec4b4cfed" class="" dir="auto">Sí.</p><p id="39292e76-6b9d-80f4-8004-f14a4f07d22e" class="" dir="auto">También es un builtin.</p><hr id="39292e76-6b9d-806c-b049-eee04fc7df2f" dir="auto"/><p id="39292e76-6b9d-804a-b114-dd12749b3aab" class="" dir="auto">¿Puede ejecutar</p><pre id="39292e76-6b9d-808e-b08f-f87e7356c5b6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">ls</code></pre><p id="39292e76-6b9d-8025-bb50-f30b59efec9d" class="" dir="auto">No.</p><p id="39292e76-6b9d-8014-a59b-da281df08844" class="" dir="auto">Obtendrá:</p><pre id="39292e76-6b9d-80f1-97a4-fe7ecb5c7390" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">bash: ls: command not found</code></pre><h3 id="39292e76-6b9d-8083-a054-f3137a0a7ab0" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-8059-881c-d861638e3adf" class="" dir="auto">Porque <code>ls</code> es un programa externo (<code>/bin/ls</code>) que todavía no existe dentro del chroot.</p><hr id="39292e76-6b9d-8053-bb2f-ef63e6ef1bd3" dir="auto"/><h2 id="39292e76-6b9d-8066-9d82-dc266efb5968" class="" dir="auto">7.</h2><p id="39292e76-6b9d-804d-b83f-c0eea4c58445" class="" dir="auto">¿Qué muestra</p><pre id="39292e76-6b9d-8074-b7fa-c883f5ee0d59" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">pwd</code></pre><p id="39292e76-6b9d-80d1-8e48-e08b35dcfc68" class="" dir="auto">Mostrará</p><pre id="39292e76-6b9d-80d9-936e-e250b315b79a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/</code></pre><p id="39292e76-6b9d-8079-9c77-ca73bfc64403" class="" dir="auto">o el directorio correspondiente dentro del chroot.</p><h3 id="39292e76-6b9d-80f4-b86b-d83c3df1609b" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-808f-96b0-d95bff2d8252" class="" dir="auto">Porque para ese proceso, el directorio</p><pre id="39292e76-6b9d-80fb-a1ac-e0efc6cc766c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/root/sobash</code></pre><p id="39292e76-6b9d-8046-8a77-c652fd56e2a7" class="" dir="auto">ahora es su nueva raíz.</p><p id="39292e76-6b9d-8067-9c39-f7a547abc4b7" class="" dir="auto">No sabe que realmente está dentro de ese directorio.</p><hr id="39292e76-6b9d-80fa-af58-de711f44c778" dir="auto"/><h2 id="39292e76-6b9d-800a-9ff7-e9440a6f67e0" class="" dir="auto">8.</h2><p id="39292e76-6b9d-80d1-babe-cc8e40b23f2f" class="" dir="auto">Salir usando</p><pre id="39292e76-6b9d-802a-b79b-d6def23303da" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">exit</code></pre><p id="39292e76-6b9d-805b-980a-e7bf8b14cce5" class="" dir="auto">Simplemente termina la shell y vuelve al sistema anfitrión.</p><hr id="39292e76-6b9d-80b6-9b98-d985b9bab8ea" dir="auto"/><h2 id="39292e76-6b9d-80c3-9db0-f8b36695f5ce" class="" dir="auto">9.d</h2><p id="39292e76-6b9d-8070-8e99-d3b215672625" class="" dir="auto">Buscar</p><pre id="39292e76-6b9d-807a-9a01-f69b7ef7adfa" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/home/so</code></pre><h3 id="39292e76-6b9d-804a-acf5-e7248f49eeda" class="" dir="auto">¿Qué sucede?</h3><p id="39292e76-6b9d-80cc-a427-eb8331d6a4b2" class="" dir="auto">No existe.</p><h3 id="39292e76-6b9d-8092-9f4f-f6fb21829c65" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-809c-86b4-f691cda86d05" class="" dir="auto">Porque el chroot sólo puede ver los archivos copiados dentro de él.</p><hr id="39292e76-6b9d-8050-9b14-f4495c6f36e0" dir="auto"/><h2 id="39292e76-6b9d-80f1-9af5-e420595725a2" class="" dir="auto">9.e</h2><p id="39292e76-6b9d-80db-9fed-cfd08ae9068b" class="" dir="auto">Ejecutar</p><pre id="39292e76-6b9d-8041-b9b0-f6a49bbea88b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ps aux</code></pre><h3 id="39292e76-6b9d-80ab-bd74-cdf7ed856cfa" class="" dir="auto">¿Qué procesos aparecen?</h3><p id="39292e76-6b9d-80a3-a7ea-e361e7a1aff6" class="" dir="auto">Generalmente:</p><p id="39292e76-6b9d-803b-a4e4-d76c1fb2e8a5" class="" dir="auto">muy pocos procesos o incluso ninguno además de la shell.</p><h3 id="39292e76-6b9d-80f3-a4bc-f41da2c8e67f" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-8052-be00-c7dd1587d519" class="" dir="auto">Porque <code>/proc</code> todavía no está montado.</p><p id="39292e76-6b9d-808f-bcb9-dbebf75de62f" class="" dir="auto">Entonces <code>ps</code> no puede leer la información de los procesos.</p><hr id="39292e76-6b9d-8017-a4e7-d83ae6279257" dir="auto"/><h2 id="39292e76-6b9d-80d4-a475-c09093ee9372" class="" dir="auto">9.f</h2><p id="39292e76-6b9d-8045-ab91-d364e2f1a3a9" class="" dir="auto">Montar</p><pre id="39292e76-6b9d-8041-a067-c8b277123fff" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">mount -t proc proc /proc</code></pre><p id="39292e76-6b9d-80de-8fa7-ec96af283267" class="" dir="auto">Volver a ejecutar</p><pre id="39292e76-6b9d-80eb-a391-cab2c88ce4fa" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ps aux</code></pre><h3 id="39292e76-6b9d-807b-b148-e99c05c0a1d7" class="" dir="auto">¿Qué sucede?</h3><p id="39292e76-6b9d-8012-a762-ef453895609b" class="" dir="auto">Ahora aparecen todos los procesos del sistema.</p><h3 id="39292e76-6b9d-8049-8c96-c9f6850ef07e" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-800f-85f9-c69e63f9dae0" class="" dir="auto">Porque ahora existe el pseudo filesystem <code>/proc</code>.</p><p id="39292e76-6b9d-80a4-8b57-dffae8084a4f" class="" dir="auto"><code>ps</code> obtiene la información leyendo <code>/proc</code>.</p><hr id="39292e76-6b9d-8096-ae52-cdf9b2eb1f9c" dir="auto"/><h2 id="39292e76-6b9d-804f-ab83-c0d064a677be" class="" dir="auto">9.g</h2><p id="39292e76-6b9d-80b3-9a1f-e2e5f1e9d478" class="" dir="auto">Entrar a</p><pre id="39292e76-6b9d-80cb-88de-f11b39bb55b4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/proc/1/root/home/so</code></pre><h3 id="39292e76-6b9d-8073-a870-c24cf77a2fc6" class="" dir="auto">¿Qué sucede?</h3><p id="39292e76-6b9d-80b0-a064-f48adecadef1" class="" dir="auto">Se puede acceder al sistema de archivos del host.</p><h3 id="39292e76-6b9d-80ae-ba50-f0c5a1356b2f" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-8005-b1d6-c586e14b8784" class="" dir="auto">Porque <code>/proc/1/root</code></p><p id="39292e76-6b9d-80b9-8089-dacbff47cc05" class="" dir="auto">es un enlace al directorio raíz del proceso PID 1.</p><p id="39292e76-6b9d-8014-86d6-e4f96e627800" class="" dir="auto">Esto demuestra que el aislamiento de chroot puede romperse.</p><hr id="39292e76-6b9d-807a-9bb0-e6f52adff262" dir="auto"/><h2 id="39292e76-6b9d-80ef-93a0-fa7d72f67e5e" class="" dir="auto">9.h</h2><p id="39292e76-6b9d-8046-9ca6-cca2de1e1469" class="" dir="auto">¿Qué conclusión puede sacar?</p><p id="39292e76-6b9d-801b-8d68-c1fea8b6351a" class="" dir="auto"><strong>Respuesta</strong></p><p id="39292e76-6b9d-8017-9470-cdcff214b601" class="" dir="auto">chroot <strong>no proporciona aislamiento completo</strong>.</p><p id="39292e76-6b9d-80bf-bc46-f231e6c7fcaf" class="" dir="auto">Sólo cambia el directorio raíz del proceso.</p><p id="39292e76-6b9d-80bc-8408-d6602f55df1b" class="" dir="auto">No aísla:</p><ul id="39292e76-6b9d-806a-9935-e9ebd95d63d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">procesos</li></ul><ul id="39292e76-6b9d-80ac-ae42-fed947fb0131" class="bulleted-list" dir="auto"><li style="list-style-type:disc">red</li></ul><ul id="39292e76-6b9d-80f2-b0e9-f32d9938298f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">usuarios</li></ul><ul id="39292e76-6b9d-8076-b34a-e00d9646b65e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">memoria</li></ul><p id="39292e76-6b9d-8050-95eb-c68cb24f0a22" class="" dir="auto">Por eso no es suficiente para implementar contenedores modernos.</p><hr id="39292e76-6b9d-8086-992b-fb259822e8ee" dir="auto"/><h1 id="39292e76-6b9d-80b8-bce8-fece44677bde" class="" dir="auto">Control Groups</h1><hr id="39292e76-6b9d-807e-b854-e4513546b371" dir="auto"/><h2 id="39292e76-6b9d-801d-8a9a-e7e7b309927d" class="" dir="auto">1.</h2><p id="39292e76-6b9d-8042-ad37-f86494117f0f" class="" dir="auto">¿Dónde están montados?</p><p id="39292e76-6b9d-80da-aa75-cb0d80d56376" class="" dir="auto">En</p><pre id="39292e76-6b9d-80d0-b368-e0fd593edfd8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">/sys/fs/cgroup</code></pre><hr id="39292e76-6b9d-806f-9f5a-cb6c829aa8e1" dir="auto"/><p id="39292e76-6b9d-803e-a07b-f65c32243e2c" class="" dir="auto">¿Qué versiones existen?</p><p id="39292e76-6b9d-80fb-971e-ef8a25ff234b" class="" dir="auto">Pueden existir:</p><ul id="39292e76-6b9d-80d9-89f8-f15e9d02e43b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CGroups v1</li></ul><ul id="39292e76-6b9d-80be-a467-cf4ee4f40d6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CGroups v2</li></ul><p id="39292e76-6b9d-806f-b218-e417430c2142" class="" dir="auto">La práctica hace trabajar con CGroups v1.</p><hr id="39292e76-6b9d-8043-bee0-f5e1d7ec1c5a" dir="auto"/><h2 id="39292e76-6b9d-809c-b4f0-e8d4383ffda3" class="" dir="auto">2.</h2><p id="39292e76-6b9d-806a-9f33-efa3d85236d8" class="" dir="auto">¿Existe algún controlador disponible en CGroups v2?</p><p id="39292e76-6b9d-80ab-968a-cafe982c3041" class="" dir="auto">Sí.</p><p id="39292e76-6b9d-80ba-bcf1-d7288b12806b" class="" dir="auto">Puede verificarse observando</p><pre id="39292e76-6b9d-8059-848a-cd71385b4332" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">cat /sys/fs/cgroup/cgroup.controllers</code></pre><p id="39292e76-6b9d-807f-b166-e17b7380844f" class="" dir="auto">o viendo si existe el archivo</p><pre id="39292e76-6b9d-80e5-a99c-fd91ada3e5f9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cgroup.controllers</code></pre><hr id="39292e76-6b9d-802b-b78b-fc3deb47b376" dir="auto"/><h2 id="39292e76-6b9d-80ec-b239-f0ca922a4220" class="" dir="auto">3.</h2><p id="39292e76-6b9d-8071-9109-f784c07be199" class="" dir="auto">¿Qué sucede si desmonta un controlador?</p><p id="39292e76-6b9d-802a-83aa-f0cb9b90ce89" class="" dir="auto">Por ejemplo</p><pre id="39292e76-6b9d-80a2-bba0-d361ae527848" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">umount /sys/fs/cgroup/rdma</code></pre><p id="39292e76-6b9d-80ed-8267-f442fe06b17e" class="" dir="auto">Ese subsistema deja de estar disponible.</p><p id="39292e76-6b9d-809c-b01a-ea86af7f05a9" class="" dir="auto">No podrán crearse nuevos grupos usando ese controlador.</p><hr id="39292e76-6b9d-8090-a938-e82dc4b0b961" dir="auto"/><h2 id="39292e76-6b9d-80b5-8916-fc8e13d60464" class="" dir="auto">4.</h2><p id="39292e76-6b9d-808b-a8b5-d85b5f35aef8" class="" dir="auto">Crear</p><pre id="39292e76-6b9d-80ee-9513-d590b4aba794" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cpualta
+cpubaja</code></pre><h3 id="39292e76-6b9d-802f-ab1c-fc15fb00b08d" class="" dir="auto">¿Qué contienen?</h3><p id="39292e76-6b9d-8059-b51a-d699ea4fc82f" class="" dir="auto">Cada directorio posee varios archivos como:</p><pre id="39292e76-6b9d-8019-ab0d-ece632a2e1ce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cpu.shares
+tasks
+cgroup.procs
+notify_on_release</code></pre><p id="39292e76-6b9d-80f8-a7f6-c4b4a3f1cd90" class="" dir="auto">Son archivos especiales mediante los cuales se configura el comportamiento del cgroup.</p><hr id="39292e76-6b9d-8019-a6ae-ff4cc53c3261" dir="auto"/><h2 id="39292e76-6b9d-801c-a20c-fdd346b3c3de" class="" dir="auto">5.</h2><p id="39292e76-6b9d-80e2-91e0-e358372210e3" class="" dir="auto">¿Qué versión se está usando?</p><p id="39292e76-6b9d-80f7-9f2a-d01a0f91e743" class="" dir="auto">CGroups versión 1.</p><p id="39292e76-6b9d-80cd-bb08-cc1972796f52" class="" dir="auto">Porque cada controlador posee su propio punto de montaje.</p><hr id="39292e76-6b9d-805f-85b3-cc1ee67348ef" dir="auto"/><h2 id="39292e76-6b9d-80ce-94d2-ee77a839333b" class="" dir="auto">6.</h2><p id="39292e76-6b9d-8082-aa1b-f838ca5db9e2" class="" dir="auto">Asignar</p><pre id="39292e76-6b9d-80ad-9374-c4134b3a3f54" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">717
+307</code></pre><h3 id="39292e76-6b9d-80ec-99fa-c4cbd6bbd1ce" class="" dir="auto">¿Qué significa?</h3><p id="39292e76-6b9d-805a-b102-dbe35363c63a" class="" dir="auto">No representan un porcentaje absoluto.</p><p id="39292e76-6b9d-80a3-a808-f5e8e09d9343" class="" dir="auto">Representan <strong>pesos relativos</strong>.</p><p id="39292e76-6b9d-804a-9c30-d41dda27f2e9" class="" dir="auto">El scheduler repartirá CPU aproximadamente:</p><pre id="39292e76-6b9d-80df-b40b-c43f7db4aed0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">717
+────────── ≈ 70%
+717+307
+
+307
+────────── ≈ 30%
+717+307</code></pre><hr id="39292e76-6b9d-80e8-91e4-f27e17ee123d" dir="auto"/><h2 id="39292e76-6b9d-80f6-a1bb-eab3411db964" class="" dir="auto">9.</h2><p id="39292e76-6b9d-80be-a147-f7cf04a590bc" class="" dir="auto">Antes de mover procesos a los cgroups</p><p id="39292e76-6b9d-80be-9cfc-dc38de6f7740" class="" dir="auto">¿Qué porcentaje obtiene cada proceso?</p><p id="39292e76-6b9d-805c-bcf2-ef55c73f8942" class="" dir="auto">Como ambos están fijados al mismo núcleo mediante <code>taskset</code>, cada proceso recibe aproximadamente:</p><pre id="39292e76-6b9d-806e-b0dd-d53ccae14a6a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">50 %
+50 %</code></pre><hr id="39292e76-6b9d-8003-a8c1-c0eb72bc2a52" dir="auto"/><h2 id="39292e76-6b9d-808c-8653-d2dc921ed08a" class="" dir="auto">11.</h2><p id="39292e76-6b9d-8025-a713-fe1a00a50a08" class="" dir="auto">Después de agregarlos</p><p id="39292e76-6b9d-80f5-9076-fe8b35e90037" class="" dir="auto">¿Qué ocurre?</p><p id="39292e76-6b9d-8010-8f8c-e3440a4c4cfe" class="" dir="auto">Ahora reciben aproximadamente</p><pre id="39292e76-6b9d-802d-a65d-f2bcc6ecbf48" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">70 %
+30 %</code></pre><p id="39292e76-6b9d-80d5-a915-dd089b759fe0" class="" dir="auto">respetando los valores de <code>cpu.shares</code>.</p><hr id="39292e76-6b9d-8068-9f11-ef175237fa1b" dir="auto"/><h2 id="39292e76-6b9d-80e8-8561-c7d789560851" class="" dir="auto">12.</h2><p id="39292e76-6b9d-807f-ad48-fb33cca5bdbb" class="" dir="auto">Eliminar el proceso del grupo alta</p><p id="39292e76-6b9d-80f5-87ad-c86fb0b58250" class="" dir="auto">¿Qué sucede?</p><p id="39292e76-6b9d-80c9-9788-ec67ebad99fb" class="" dir="auto">El proceso restante utiliza prácticamente el</p><pre id="39292e76-6b9d-8090-9b02-eae175f3c917" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">100 %</code></pre><p id="39292e76-6b9d-80fd-bd1d-d557b7bfaf56" class="" dir="auto">de la CPU.</p><p id="39292e76-6b9d-8088-8a9c-c7cf8cc87b87" class="" dir="auto">Porque ya no tiene con quién compartirla.</p><hr id="39292e76-6b9d-8057-aa33-c8d6196cdab8" dir="auto"/><h2 id="39292e76-6b9d-80fb-8494-ee32823131a7" class="" dir="auto">15.</h2><p id="39292e76-6b9d-8050-a6bb-ee8b04c9c911" class="" dir="auto">Agregar el shell al cgroup</p><p id="39292e76-6b9d-80fa-905f-dcee141a1f37" class="" dir="auto">¿Qué ocurre?</p><p id="39292e76-6b9d-80b7-bdfe-df988e64e69e" class="" dir="auto">Todos los procesos hijos creados desde esa terminal pertenecen automáticamente al mismo cgroup.</p><p id="39292e76-6b9d-8068-badb-db0ec1b13ad0" class="" dir="auto">No hace falta moverlos manualmente.</p><hr id="39292e76-6b9d-8027-ad86-fc08c911caa0" dir="auto"/><h2 id="39292e76-6b9d-8015-ab6d-f216d528757d" class="" dir="auto">16.</h2><p id="39292e76-6b9d-807d-9a85-c9062b2378f4" class="" dir="auto">Crear otro</p><pre id="39292e76-6b9d-8044-8b68-eb5c13fe69fd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">md5sum</code></pre><p id="39292e76-6b9d-803d-9c00-e3afd1df3fe1" class="" dir="auto">en termbaja.</p><h3 id="39292e76-6b9d-80c4-925d-cd642171b948" class="" dir="auto">¿Qué ocurre?</h3><p id="39292e76-6b9d-8015-a34f-e3ee28f06981" class="" dir="auto">Los dos procesos del grupo bajo comparten entre ellos el 30 % asignado.</p><p id="39292e76-6b9d-8072-a6d4-e9578a18e8e6" class="" dir="auto">Aproximadamente:</p><pre id="39292e76-6b9d-80ca-9b9b-c37d8949adea" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cpualta
+
+70 %
+
+cpubaja
+
+15 %
+15 %</code></pre><p id="39292e76-6b9d-8071-8bfa-fa888948d079" class="" dir="auto">Porque el 30 % corresponde al grupo completo, no a cada proceso individual.</p><hr id="39292e76-6b9d-801c-825a-d9aefbd7649a" dir="auto"/><h1 id="39292e76-6b9d-8069-babf-dd8a5e229a60" class="" dir="auto">Namespaces</h1><hr id="39292e76-6b9d-80df-aa4d-e61188ef7f17" dir="auto"/><h2 id="39292e76-6b9d-8023-9e6e-f3ddeed2db78" class="" dir="auto">1.</h2><p id="39292e76-6b9d-80eb-a926-c87266cc21f1" class="" dir="auto">¿Qué es un namespace?</p><p id="39292e76-6b9d-8057-a177-c9a9ebd43db2" class="" dir="auto">Es un mecanismo del kernel que aísla determinados recursos del sistema.</p><p id="39292e76-6b9d-8026-9f82-e28f3479fd19" class="" dir="auto">Cada conjunto de procesos tiene su propia visión del recurso aislado.</p><hr id="39292e76-6b9d-8086-935b-e0ce515a1e5c" dir="auto"/><h2 id="39292e76-6b9d-809d-8617-f087e89e2ffd" class="" dir="auto">2.</h2><p id="39292e76-6b9d-80bd-8aca-ffdd3e377ed8" class="" dir="auto">¿Qué namespaces existen?</p><p id="39292e76-6b9d-80a3-80bd-df1831ea4281" class="" dir="auto">Los principales son:</p><ul id="39292e76-6b9d-8091-a5d3-c56a1db35fc8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PID</li></ul><ul id="39292e76-6b9d-8026-a41f-c8c665e2411a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NET</li></ul><ul id="39292e76-6b9d-80b9-989d-c199bd0da9fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IPC</li></ul><ul id="39292e76-6b9d-80c9-b060-f66e09c8bca2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UTS</li></ul><ul id="39292e76-6b9d-80e3-9679-cb52387fc591" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MOUNT</li></ul><ul id="39292e76-6b9d-8015-8db3-cf7c2eb2b912" class="bulleted-list" dir="auto"><li style="list-style-type:disc">USER</li></ul><ul id="39292e76-6b9d-80de-9749-e2886c75c3cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CGROUP</li></ul><ul id="39292e76-6b9d-8010-b901-c9982560c068" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TIME</li></ul><hr id="39292e76-6b9d-80ee-b093-eeb8bbfb916a" dir="auto"/><h2 id="39292e76-6b9d-80c0-a831-d087df8260aa" class="" dir="auto">3.</h2><p id="39292e76-6b9d-8050-8cbc-cea2a1d1999c" class="" dir="auto">¿Cuáles son los namespaces Net, IPC y UTS al iniciar la VM?</p><p id="39292e76-6b9d-8037-a901-ff6bacdc997c" class="" dir="auto">Todos los procesos iniciales del sistema comparten los mismos namespaces.</p><p id="39292e76-6b9d-800b-a069-d5cd9e7f4704" class="" dir="auto">Por lo tanto tienen los mismos identificadores.</p><hr id="39292e76-6b9d-8089-8a5f-e4dc8aceaf1e" dir="auto"/><h2 id="39292e76-6b9d-80df-a70c-e67e8d4201bd" class="" dir="auto">4.</h2><p id="39292e76-6b9d-800b-9b93-f92d7e278250" class="" dir="auto">¿Cuáles son los namespaces del proceso <code>cron</code>?</p><p id="39292e76-6b9d-80cb-842a-ff0daccb7827" class="" dir="auto">Son iguales a los del sistema.</p><p id="39292e76-6b9d-8066-915f-d2cf7a8e344a" class="" dir="auto">Porque <code>cron</code> pertenece al namespace inicial creado durante el arranque.</p><hr id="39292e76-6b9d-80a7-b720-f88575a83be8" dir="auto"/><h2 id="39292e76-6b9d-8033-b221-fd134c31816e" class="" dir="auto">5.a</h2><p id="39292e76-6b9d-807e-b065-e1c926a2d1d8" class="" dir="auto">Crear</p><pre id="39292e76-6b9d-80a1-ab31-e9c062d17e73" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">unshare --uts sh</code></pre><hr id="39292e76-6b9d-8031-b582-f64d3f2de643" dir="auto"/><h3 id="39292e76-6b9d-8006-9c4b-f2ceb54b04e0" class="" dir="auto">b)</h3><p id="39292e76-6b9d-80b8-9867-fdd0abca1bb3" class="" dir="auto">¿Qué hostname tiene?</p><p id="39292e76-6b9d-8049-ae84-e7c854bfb97b" class="" dir="auto">Inicialmente el mismo que el host.</p><hr id="39292e76-6b9d-8066-8fad-f25c4be257de" dir="auto"/><h3 id="39292e76-6b9d-80fb-8cb5-c5a28f83174a" class="" dir="auto">c)</h3><p id="39292e76-6b9d-80ec-bdac-fd05db0418f6" class="" dir="auto">¿Qué muestra <code>lsns</code>?</p><p id="39292e76-6b9d-8013-8b74-fb17b963941f" class="" dir="auto">Aparece un nuevo namespace UTS con un identificador distinto.</p><hr id="39292e76-6b9d-80a8-870a-cfa5a0d14341" dir="auto"/><h3 id="39292e76-6b9d-804a-a975-c84a1796c531" class="" dir="auto">d)</h3><p id="39292e76-6b9d-809e-9efd-d22772445d0c" class="" dir="auto">Modificar hostname</p><p id="39292e76-6b9d-80a0-afaf-dd1cbe169333" class="" dir="auto">Sólo cambia dentro del nuevo namespace.</p><hr id="39292e76-6b9d-80e0-ae25-d56ed963ae98" dir="auto"/><h3 id="39292e76-6b9d-8099-a65b-cf40c4474e57" class="" dir="auto">e)</h3><p id="39292e76-6b9d-8087-9ffc-caf9068bf4e0" class="" dir="auto">Abrir otra terminal</p><p id="39292e76-6b9d-80fb-9f75-d414c17c9216" class="" dir="auto">¿Qué hostname tiene?</p><p id="39292e76-6b9d-80bd-80de-e5f0eb80baee" class="" dir="auto">El hostname original.</p><hr id="39292e76-6b9d-801f-85f1-e52bcfcab7de" dir="auto"/><h3 id="39292e76-6b9d-804d-bf76-c2640b419485" class="" dir="auto">f)</h3><p id="39292e76-6b9d-801c-8b72-fd10c5d86327" class="" dir="auto">Salir</p><p id="39292e76-6b9d-8056-ba98-ef78dec53dc3" class="" dir="auto">¿Qué ocurre?</p><p id="39292e76-6b9d-80c9-9d64-e300db4e3e03" class="" dir="auto">El hostname del host nunca cambió.</p><p id="39292e76-6b9d-80da-914d-f2c9cc2f23de" class="" dir="auto">Sólo cambió dentro del namespace.</p><hr id="39292e76-6b9d-8005-a3a1-fc931cb4c69e" dir="auto"/><h1 id="39292e76-6b9d-8039-84d5-f2f96b9bcfda" class="" dir="auto">PID Namespace</h1><h2 id="39292e76-6b9d-80d5-b701-c7f929c28c5e" class="" dir="auto">a)</h2><p id="39292e76-6b9d-80a0-a743-e2d234ec43c3" class="" dir="auto">Ejecutar</p><pre id="39292e76-6b9d-800f-889e-e7021d7c11b5" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">unshare --pid sh</code></pre><hr id="39292e76-6b9d-803e-b466-e6141b74b419" dir="auto"/><h2 id="39292e76-6b9d-8045-8724-f527789812ad" class="" dir="auto">b)</h2><p id="39292e76-6b9d-809e-a7b1-d6c1e3bc3d34" class="" dir="auto">¿Cuál es el PID?</p><p id="39292e76-6b9d-8096-8a8a-eb93d19fdf0d" class="" dir="auto">Al principio es el mismo del host.</p><p id="39292e76-6b9d-80b5-8e88-c566ef14dbb1" class="" dir="auto">Porque sigue utilizando el mismo <code>/proc</code>.</p><hr id="39292e76-6b9d-8096-99d6-c27240b5b81c" dir="auto"/><h2 id="39292e76-6b9d-8099-866c-f66b08eb5449" class="" dir="auto">c)</h2><p id="39292e76-6b9d-8011-9a49-ff491e426775" class="" dir="auto">Ejecutar</p><pre id="39292e76-6b9d-8072-8594-f035e713771a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">unshare --pid --fork --mount-proc</code></pre><hr id="39292e76-6b9d-801e-8d18-df4aed7be36c" dir="auto"/><h2 id="39292e76-6b9d-805f-916a-d2ca461541e0" class="" dir="auto">d)</h2><p id="39292e76-6b9d-80c9-a9c9-ec1fa89db6a8" class="" dir="auto">Ejecutar</p><pre id="39292e76-6b9d-8029-a253-fe39d995817e" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">ps -ef</code></pre><h3 id="39292e76-6b9d-8007-95a4-fc76f25d5752" class="" dir="auto">¿Qué sucede?</h3><p id="39292e76-6b9d-80c2-a7d2-f65e01af3629" class="" dir="auto">Ahora sólo aparecen los procesos del nuevo namespace.</p><p id="39292e76-6b9d-80b3-9c40-d0009f6a41cb" class="" dir="auto">Generalmente:</p><pre id="39292e76-6b9d-8037-90c5-ea0723674155" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PID 1
+sh
+
+PID 2
+ps</code></pre><h3 id="39292e76-6b9d-80ba-9abd-f0d21d55c61b" class="" dir="auto">¿Por qué?</h3><p id="39292e76-6b9d-80e6-b3e2-e12a248597a2" class="" dir="auto">Porque el nuevo <code>/proc</code> muestra únicamente los procesos pertenecientes a ese namespace.</p><hr id="39292e76-6b9d-8048-8abb-dd229a6fa4a7" dir="auto"/><h2 id="39292e76-6b9d-804e-a476-c9126090db3b" class="" dir="auto">e)</h2><p id="39292e76-6b9d-8057-af9e-d7fda45a9543" class="" dir="auto">Salir</p><p id="39292e76-6b9d-807a-917d-c207c471d9fa" class="" dir="auto">Simplemente desaparece el namespace.</p><p id="39292e76-6b9d-802d-8a80-eaca759b3cc5" class="" dir="auto">Todos los procesos que pertenecían a él terminan.</p><hr id="39292e76-6b9d-807a-af43-fa4cdeff3b30" dir="auto"/><h1 id="39292e76-6b9d-8065-b896-edd02352e604" class="" dir="auto">Resumen para el parcial</h1><p id="39292e76-6b9d-8052-a501-f0947a0d2052" class="" dir="auto">De esta práctica suelen salir preguntas muy concretas. Las respuestas clave son:</p><ul id="39292e76-6b9d-8064-870c-fad685d2ccb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>chroot</strong> solo cambia la raíz (<code>/</code>) de un proceso; <strong>no</strong> aísla procesos, red ni usuarios.</li></ul><ul id="39292e76-6b9d-80db-a721-d3ba2efc08da" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>CGroups</strong> limitan y administran recursos (CPU, memoria, I/O, etc.).</li></ul><ul id="39292e76-6b9d-8024-8da1-ed0751c584c6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Namespaces</strong> aíslan la vista que tiene un proceso del sistema (PIDs, red, hostname, usuarios, etc.).</li></ul><ul id="39292e76-6b9d-80ab-959d-e8974b1e7dff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Docker</strong> combina <strong>Namespaces + CGroups + aislamiento del sistema de archivos</strong> para implementar contenedores, ofreciendo un aislamiento mucho más completo que el que brinda <code>chroot</code> por sí solo.</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,777 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 1</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="32592e76-6b9d-809f-9e0d-ca62a1b5e60d" class="page sans"><header><h1 class="page-title" dir="auto">Practica 1</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><figure id="33c92e76-6b9d-80c9-86f3-eaf4990e083b" class="link-to-page"><a href="Practica%201/Explicacion%20practica%20apunte%2033c92e766b9d80c986f3eaf4990e083b.html" data-notion-page-id="33c92e76-6b9d-80c9-86f3-eaf4990e083b" data-notion-space-id="1404a70b-4aad-4d70-9d20-1a9a2266d33c">Explicacion practica apunte</a></figure><h2 id="32592e76-6b9d-80eb-b5a5-face331526cc" class="" dir="auto">Ejercicio 1</h2><p id="32992e76-6b9d-8003-a92b-e3dc182fe663" class="" dir="auto"><strong>GCC</strong> significa <strong>GNU Compiler Collection</strong>.</p><p id="32992e76-6b9d-80dd-84a7-eb368aadc9cb" class="" dir="auto">Es básicamente un <strong>compilador</strong>, es decir, un programa que toma código fuente (por ejemplo en C) y lo transforma en un programa ejecutable que la computadora puede correr.</p><p id="32992e76-6b9d-8027-b355-cde935e588e6" class="" dir="auto">GCC se encarga de:</p><ol type="1" id="32992e76-6b9d-80a0-813a-f097dec1997f" class="numbered-list" start="1" dir="auto"><li><strong>Compilar</strong> → convierte el código en lenguaje máquina</li></ol><ol type="1" id="32992e76-6b9d-80ce-98c0-c3b515ae39b7" class="numbered-list" start="2" dir="auto"><li><strong>Linkear</strong> → une todas las partes necesarias para crear el ejecutable</li></ol><h2 id="32992e76-6b9d-8017-bfbc-e252e0d277cf" class="" dir="auto">Ejercicio 2</h2><p id="32992e76-6b9d-80ee-8734-d7890276367d" class="" dir="auto"><code><strong>make</strong></code> es una herramienta (parte de GNU) que sirve para <strong>automatizar el proceso de compilación de programas</strong>.</p><p id="32992e76-6b9d-80b8-840a-e44058850e40" class="" dir="auto">Se usa principalmente en proyectos grandes donde hay muchos archivos fuente, para evitar compilar todo manualmente.</p><hr id="32992e76-6b9d-801c-a8dc-d8fc896a2469" dir="auto"/><p id="32992e76-6b9d-8030-9595-da238ea99b12" class="" dir="auto">⚙️ ¿Cómo funciona?</p><ul id="32992e76-6b9d-803d-b285-ea34016f4794" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>make</code> lee un archivo llamado <strong>Makefile</strong></li></ul><ul id="32992e76-6b9d-8090-9652-eddcccc3d9a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">En ese archivo hay reglas que indican:<ul id="32992e76-6b9d-80c9-a11b-ebff164ce8fd" class="bulleted-list" dir="auto"><li style="list-style-type:circle">qué archivos generar (targets)</li></ul><ul id="32992e76-6b9d-8029-8099-da5f5fdbc94a" class="bulleted-list" dir="auto"><li style="list-style-type:circle">de qué dependen (prerequisitos)</li></ul><ul id="32992e76-6b9d-800c-a8f2-c25eb0056b09" class="bulleted-list" dir="auto"><li style="list-style-type:circle">qué comandos ejecutar</li></ul></li></ul><hr id="32992e76-6b9d-80df-9380-d83c9cccceb0" dir="auto"/><p id="32992e76-6b9d-8077-b810-e20904bb9849" class="" dir="auto">🎯 ¿Para qué se usa?</p><ul id="32992e76-6b9d-802e-900a-ce39983d1296" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compilar programas (por ejemplo en C con GCC)</li></ul><ul id="32992e76-6b9d-80de-9500-dc9cccb7e46e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Evitar recompilar todo si no cambió nada</li></ul><ul id="32992e76-6b9d-8063-906f-dc53b3dd11a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Organizar proyectos grandes</li></ul><ul id="32992e76-6b9d-80e4-a13c-fc0297f6214c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ejecutar tareas automáticas (compilar, limpiar, correr, etc.)</li></ul><p id="32992e76-6b9d-80b5-8af6-dd2500915b9a" class="" dir="auto"><br/><code>make</code> es una herramienta que <strong>automatiza la compilación y construcción de programas usando un Makefile</strong>, ahorrando tiempo y evitando recompilaciones innecesarias.</p><h2 id="32992e76-6b9d-805d-92f0-df9c4150ad58" class="" dir="auto">Ejercicio 3</h2><p id="32992e76-6b9d-802d-94dc-f53b1ad9022c" class="" dir="auto">a_ No se volvieron a compilar los programas, ya que GCC que es el compilador para C, evita recompilar todo si no cambió nada.</p><p id="32992e76-6b9d-80d7-b6cf-f58bf7a590f8" class="" dir="auto">b_  Si, se vuelven a compilar porque se ha modificado el archivo.</p><p id="32592e76-6b9d-8042-b8e3-f43b58a5bff8" class="" dir="auto">c_ <code>run</code> es un target <em>phony</em> porque no genera un archivo con ese nombre, sino que solo ejecuta una acción. Al marcarlo como <code>.PHONY</code>, se evita que <code>make</code> lo interprete como un archivo existente y se asegura que la regla se ejecute siempre.</p><p id="32992e76-6b9d-808f-b237-d6e46860a136" class="" dir="auto">d_ El programa se compila porque GNU Make posee reglas implícitas para generar archivos objeto a partir de archivos fuente en C. Si existe <code>dlinkedlist.c</code>, Make puede generar automáticamente <code>dlinkedlist.o</code> usando una regla equivalente a <code>gcc -c dlinkedlist.c -o dlinkedlist.o</code>. La dependencia con <code>dlinkedlist.h</code> solo indica que si el header cambia, el objeto debe recompilarse. NO ENTENDI. CONSULTAR.</p><h2 id="32992e76-6b9d-80c2-b3f0-d2d36ae94db5" class="" dir="auto">Ejercicio 4</h2><p id="32992e76-6b9d-80c4-a2cc-d9b3b10e2aaf" class="" dir="auto">¿Qué es el kernel de GNU/Linux? ¿Cuáles son sus funciones principales dentro del<br/>Sistema Operativo?</p><p id="32992e76-6b9d-8078-b16d-f8807dedd018" class="" dir="auto">El kernel de GNU/Linux es el núcleo del sistema operativo encargado de gestionar el hardware y permitir la ejecución de programas. Actúa como intermediario entre las aplicaciones y el hardware del sistema. Sus funciones principales incluyen la administración de la memoria, la gestión del uso de la CPU, la administración de procesos, la gestión de dispositivos de entrada/salida y la comunicación entre procesos.</p><h2 id="32992e76-6b9d-805e-89e5-ff31b6b031fa" class="" dir="auto">Ejercicio 5</h2><p id="32992e76-6b9d-80bf-9974-cc333d5dd67f" class="" dir="auto">Explique brevemente la arquitectura del kernel Linux teniendo en cuenta: tipo de<br/>kernel, módulos, portabilidad, etc.</p><p id="32992e76-6b9d-80ad-8ab1-e15250f8b2e2" class="" dir="auto">El <strong>kernel Linux</strong> posee una arquitectura <strong>monolítica con soporte modular</strong>. Esto significa que la mayoría de los servicios del sistema operativo se ejecutan dentro del mismo núcleo en <strong>modo kernel (modo privilegiado)</strong>, lo que permite un acceso directo al hardware y un alto rendimiento.</p><p id="32992e76-6b9d-8003-89c4-f53e51a153ea" class="" dir="auto">Tipo de kernel</p><p id="32992e76-6b9d-8023-97fd-d1c491b66ee7" class="" dir="auto">Linux es principalmente un <strong>kernel monolítico</strong>, ya que incluye dentro del núcleo componentes como:</p><ul id="32992e76-6b9d-8084-8f6c-c279824f59e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">gestión de procesos</li></ul><ul id="32992e76-6b9d-80a5-b395-ecf219557a4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">gestión de memoria</li></ul><ul id="32992e76-6b9d-80c3-8180-fee532090696" class="bulleted-list" dir="auto"><li style="list-style-type:disc">sistema de archivos</li></ul><ul id="32992e76-6b9d-8090-a608-c10a42d4cd4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">controladores de dispositivos</li></ul><ul id="32992e76-6b9d-8065-86cf-dbe94ce40130" class="bulleted-list" dir="auto"><li style="list-style-type:disc">manejo de interrupciones</li></ul><p id="32992e76-6b9d-807a-89f8-e52f92f2dbf0" class="" dir="auto">Todos estos subsistemas forman un único bloque de código que se ejecuta en modo privilegiado.</p><p id="32992e76-6b9d-80e0-8564-eb269cfc1cf0" class="" dir="auto">Sin embargo, se lo suele considerar <strong>monolítico híbrido</strong>, porque permite <strong>extender su funcionalidad mediante módulos cargables</strong>.</p><p id="32992e76-6b9d-8015-8ad0-e42607da12c4" class="" dir="auto">Módulos del kernel</p><p id="32992e76-6b9d-800e-a7a6-c1469e8d272c" class="" dir="auto">Los <strong>módulos del kernel</strong> son fragmentos de código que pueden <strong>cargarse o descargarse dinámicamente</strong> en el kernel sin necesidad de reiniciar el sistema.</p><p id="32992e76-6b9d-8021-b819-f2f9671558b2" class="" dir="auto">Esto permite:</p><ul id="32992e76-6b9d-8074-b3e1-d016d0bbad70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">agregar soporte para hardware o drivers</li></ul><ul id="32992e76-6b9d-8022-8c0f-d37a5a8e6de3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">extender funcionalidades del kernel</li></ul><ul id="32992e76-6b9d-808f-9ae2-ecb78192aac6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">actualizar partes del sistema sin recompilar todo el kernel</li></ul><p id="32992e76-6b9d-80d0-9401-fc14c461abf9" class="" dir="auto">Los módulos se ejecutan también en <strong>modo kernel</strong> y forman parte del núcleo mientras están cargados.</p><p id="32992e76-6b9d-80ee-a926-ff60f2d82873" class="" dir="auto">Portabilidad</p><p id="32992e76-6b9d-804b-aec8-d605bb35b6e9" class="" dir="auto">El kernel Linux está diseñado para ser <strong>portable</strong>, es decir, puede ejecutarse en distintas arquitecturas de hardware.</p><p id="32992e76-6b9d-8075-bbe5-e4836108f62f" class="" dir="auto">Esto es posible porque:</p><ul id="32992e76-6b9d-8079-a986-deaa83ac05ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el código está mayormente escrito en <strong>lenguaje C</strong></li></ul><ul id="32992e76-6b9d-8060-913a-d57438a38e69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">existe una estructura del código que separa las partes dependientes del hardware</li></ul><p id="32992e76-6b9d-80b3-a1dd-dd7e7cf5d49b" class="" dir="auto">Gracias a esto Linux puede funcionar en múltiples arquitecturas como <strong>x86, ARM, PowerPC, entre otras</strong>.</p><h2 id="32592e76-6b9d-8076-bc10-c1fa26aeb9e8" class="" dir="auto">Ejercicio 6</h2><p id="32992e76-6b9d-80fd-b1d3-c630c686006f" class="" dir="auto"> ¿Cómo se define el versionado de los kernels Linux en la actualidad?</p><p id="32992e76-6b9d-802a-a679-f052b2ee9455" class="" dir="auto">Actualmente, el <strong>versionado del kernel Linux</strong> se define mediante un esquema de <strong>tres números principales</strong>, con el siguiente formato:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js" integrity="sha512-m3JYEI6gx5fh9jF10FjGoMzVKcV2N6nchcDcqPCdI1L3R2WQV7br2XVNR8iTLb2daOMRl3zldbcfT40xU2ntVw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="32992e76-6b9d-80dc-ad69-e56e01d7d744" class="code code-wrap" data-notion-code-syntax="jsx"><code class="language-jsx" style="white-space:pre-wrap;word-break:break-all">A.B.C[-rcX]</code></pre><p id="32992e76-6b9d-80e6-817c-ecf2e28c0247" class="" dir="auto">donde:</p><ul id="32992e76-6b9d-8063-a352-d804895afedf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>A (versión mayor):</strong> cambia con poca frecuencia, generalmente cuando hay cambios importantes en el kernel.</li></ul><ul id="32992e76-6b9d-8014-b35a-d1f1fb1f6e94" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>B (revisión menor):</strong> cambia cuando se agregan nuevas funcionalidades, mejoras o soporte para nuevo hardware.</li></ul><ul id="32992e76-6b9d-80cf-97cd-cdf7d25fdc64" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>C (número de revisión o parche):</strong> indica correcciones de errores (bugfixes) y pequeños ajustes sin agregar nuevas características.</li></ul><ul id="32992e76-6b9d-8050-8de9-c79673f266d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>rcX (release candidate):</strong> indica versiones de prueba previas a una versión estable, utilizadas para pruebas antes del lanzamiento final.</li></ul><p id="32992e76-6b9d-8081-a73c-f5407ab8b4fd" class="" dir="auto">
+</p><h2 id="32592e76-6b9d-801e-ba45-fbbd4c3c0a63" class="" dir="auto">Ejercicio 7</h2><p id="32992e76-6b9d-80ed-b20e-c740891d31c4" class="" dir="auto">¿Cuáles son los motivos por los que un usuario/a GNU/Linux puede querer<br/>re-compilar el kernel?</p><p id="32992e76-6b9d-80ef-939d-dd4386efc29f" class="" dir="auto">Un usuario/a de <strong>GNU/Linux</strong> puede querer <strong>recompilar el kernel</strong> por varios motivos relacionados con adaptar el sistema a sus necesidades o mejorar su funcionamiento.</p><p id="32992e76-6b9d-803b-9823-fb13c458745a" class="" dir="auto">Motivos principales</p><p id="32992e76-6b9d-809e-a289-e18bff29fe25" class="" dir="auto"><strong>1. Soporte para nuevo hardware</strong></p><p id="32992e76-6b9d-8062-a454-c7abbbc8dcc7" class="" dir="auto">Recompilar el kernel permite agregar soporte para dispositivos que no están incluidos en el kernel actual, como por ejemplo una nueva placa de video o dispositivos específicos.</p><p id="32992e76-6b9d-80d8-9282-f00d214bd7a2" class="" dir="auto"><strong>2. Agregar nuevas funcionalidades</strong></p><p id="32992e76-6b9d-800a-a1a3-e2fde35f2764" class="" dir="auto">Se puede habilitar soporte para nuevas características del sistema, como sistemas de archivos adicionales u otras funcionalidades del kernel.</p><p id="32992e76-6b9d-807b-a03a-db95ef2cd2ee" class="" dir="auto"><strong>3. Optimizar el funcionamiento del sistema</strong></p><p id="32992e76-6b9d-8010-b2d6-f31261afeccb" class="" dir="auto">Permite configurar el kernel específicamente para el hardware del sistema, lo que puede mejorar el rendimiento.</p><p id="32992e76-6b9d-8047-8ca2-fde24e54aea6" class="" dir="auto"><strong>4. Adaptar el kernel al sistema</strong></p><p id="32992e76-6b9d-80e2-a016-ef2fffe1f46a" class="" dir="auto">Se puede eliminar soporte para hardware que no se utiliza, reduciendo el tamaño del kernel y el uso de recursos.</p><p id="32992e76-6b9d-80d9-9da6-e939208d1c1c" class="" dir="auto"><strong>5. Corrección de errores o problemas de seguridad</strong></p><p id="32992e76-6b9d-80a9-bd1a-c6dd3784f368" class="" dir="auto">Compilar una versión más nueva del kernel puede incluir correcciones de bugs o vulnerabilidades de seguridad.</p><h2 id="32592e76-6b9d-80b1-be28-fc8c3c3d4660" class="" dir="auto">Ejercicio 8</h2><p id="32992e76-6b9d-8003-b57f-daf23b2b95f6" class="" dir="auto">¿Cuáles son las distintas opciones y menús para realizar la configuración de<br/>opciones de compilación de un kernel? Cite diferencias, necesidades (paquetes<br/>adicionales de software que se pueden requerir), pro y contras de cada una de<br/>ellas.</p><p id="32992e76-6b9d-8045-afcb-ef451d433a97" class="" dir="auto">Para configurar las <strong>opciones de compilación del kernel Linux</strong> se utilizan herramientas que generan el archivo <code><strong>.config</strong></code>, donde se definen qué características, drivers y módulos se incluirán en el kernel.</p><p id="32992e76-6b9d-80c0-a362-dc58728ff355" class="" dir="auto">Las principales opciones son las siguientes:</p><hr id="32992e76-6b9d-8057-88a3-fca0b6b6c0f1" dir="auto"/><p id="32992e76-6b9d-8014-8c69-f703f3da0823" class="" dir="auto">1. <code>make config</code></p><p id="32992e76-6b9d-809e-83c8-ef3d9258a8e7" class="" dir="auto"><strong>Descripción</strong></p><p id="32992e76-6b9d-808c-b287-ee62d41952bf" class="" dir="auto">Es una interfaz <strong>de texto simple y secuencial</strong>. Presenta las opciones una por una en la terminal y el usuario debe responder a cada pregunta para configurar el kernel.</p><p id="32992e76-6b9d-801b-9a6f-f740714867fa" class="" dir="auto"><strong>Requisitos</strong></p><ul id="32992e76-6b9d-8052-aa9d-f93fa540ef26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No requiere paquetes adicionales ni interfaz gráfica.</li></ul><p id="32992e76-6b9d-80ec-9863-c0ad3c4727dd" class="" dir="auto"><strong>Ventajas</strong></p><ul id="32992e76-6b9d-8058-a7b3-dfd0b445f858" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Muy simple.</li></ul><ul id="32992e76-6b9d-8076-949f-f4eeb6e3ef3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Funciona en cualquier terminal.</li></ul><p id="32992e76-6b9d-80e0-b820-f233fbbcfde0" class="" dir="auto"><strong>Desventajas</strong></p><ul id="32992e76-6b9d-80ea-a9cd-e6eb53aa8fc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Proceso <strong>largo y tedioso</strong>.</li></ul><ul id="32992e76-6b9d-803c-9aff-c05a4c881d2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No permite navegar fácilmente entre opciones.</li></ul><ul id="32992e76-6b9d-8037-8df1-f9c0e5595b81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Difícil modificar configuraciones previas.</li></ul><hr id="32992e76-6b9d-808b-82e3-d6ef94450ce9" dir="auto"/><p id="32992e76-6b9d-805a-8f42-ca093040336b" class="" dir="auto">2. <code>make menuconfig</code></p><p id="32992e76-6b9d-809a-9a86-cb744302f824" class="" dir="auto"><strong>Descripción</strong></p><p id="32992e76-6b9d-8081-8990-d058d80d0b63" class="" dir="auto">Es una interfaz <strong>basada en menús dentro de la terminal</strong>, que permite navegar entre distintas categorías de configuración.</p><p id="32992e76-6b9d-80f1-9677-f0ab6ee0cb6a" class="" dir="auto"><strong>Requisitos</strong></p><ul id="32992e76-6b9d-8006-bce2-f8a5c9f00e32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requiere la biblioteca <code><strong>ncurses</strong></code>.</li></ul><p id="32992e76-6b9d-8025-a051-c9bda34cc07e" class="" dir="auto"><strong>Ventajas</strong></p><ul id="32992e76-6b9d-80a1-99e7-c91a2ee9064a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mucho más <strong>cómodo e intuitivo</strong> que <code>make config</code>.</li></ul><ul id="32992e76-6b9d-80ed-9017-ced34cca3106" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Permite navegar entre opciones y modificar configuraciones fácilmente.</li></ul><ul id="32992e76-6b9d-8096-8871-d816a24ce44a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Es la herramienta <strong>más utilizada</strong>.</li></ul><p id="32992e76-6b9d-80c9-a778-f379373d694a" class="" dir="auto"><strong>Desventajas</strong></p><ul id="32992e76-6b9d-80b8-88c3-d179f8490940" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Necesita tener instalada la librería <code>ncurses</code>.</li></ul><hr id="32992e76-6b9d-8074-9ae4-c379be1d0012" dir="auto"/><p id="32992e76-6b9d-80ad-b8cb-c42c6b6539a0" class="" dir="auto">3. <code>make xconfig</code></p><p id="32992e76-6b9d-80ce-a034-e3fc55b55eb1" class="" dir="auto"><strong>Descripción</strong></p><p id="32992e76-6b9d-80a1-8a10-e9e7af2005ea" class="" dir="auto">Proporciona una <strong>interfaz gráfica (GUI)</strong> con ventanas para seleccionar las opciones de configuración del kernel.</p><p id="32992e76-6b9d-8028-8ebe-e666c994551d" class="" dir="auto"><strong>Requisitos</strong></p><ul id="32992e76-6b9d-80fc-831b-dfd2c3f97f90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requiere un entorno gráfico (X).</li></ul><ul id="32992e76-6b9d-8085-8798-e9c184a97c9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Puede necesitar bibliotecas gráficas adicionales.</li></ul><p id="32992e76-6b9d-805c-8029-cc815e9c5ecb" class="" dir="auto"><strong>Ventajas</strong></p><ul id="32992e76-6b9d-80a7-a63b-d6e5691f04a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Interfaz <strong>más visual y fácil de usar</strong>.</li></ul><ul id="32992e76-6b9d-8017-a4b9-d5d7cdcd9fda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Navegación más clara entre opciones.</li></ul><p id="32992e76-6b9d-809d-80f8-f846de8da764" class="" dir="auto"><strong>Desventajas</strong></p><ul id="32992e76-6b9d-8043-8675-d7cae5a8b0a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No disponible en sistemas sin entorno gráfico.</li></ul><ul id="32992e76-6b9d-8066-9a2f-fd1528e6ef44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requiere más dependencias.</li></ul><hr id="32992e76-6b9d-80ad-af6a-d59952a4d645" dir="auto"/><p id="32992e76-6b9d-803f-9c8e-efedc642dd30" class="" dir="auto">Resumen comparativo</p><table id="32992e76-6b9d-80ed-9649-c4a0980ebdaa" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="32992e76-6b9d-8035-97bf-d2a86c3ce135" dir="ltr"><th id="tw&gt;D" class="simple-table-header-color simple-table-header">Método</th><th id="z~dB" class="simple-table-header-color simple-table-header">Tipo de interfaz</th><th id="W&lt;@n" class="simple-table-header-color simple-table-header">Requisitos</th><th id="LV}f" class="simple-table-header-color simple-table-header">Ventajas</th><th id="\Zn^" class="simple-table-header-color simple-table-header">Desventajas</th></tr></thead><tbody><tr id="32992e76-6b9d-803b-b035-cf18db59a83b" dir="ltr"><td id="tw&gt;D" class=""><code>make config</code></td><td id="z~dB" class="">Texto secuencial</td><td id="W&lt;@n" class="">Ninguno</td><td id="LV}f" class="">Simple, funciona en cualquier terminal</td><td id="\Zn^" class="">Muy tedioso y poco práctico</td></tr><tr id="32992e76-6b9d-8033-99b6-fb38fa738ee0" dir="ltr"><td id="tw&gt;D" class=""><code>make menuconfig</code></td><td id="z~dB" class="">Menú en terminal</td><td id="W&lt;@n" class=""><code>ncurses</code></td><td id="LV}f" class="">Intuitivo y flexible</td><td id="\Zn^" class="">Requiere librería adicional</td></tr><tr id="32992e76-6b9d-8071-9f55-fbf87f997e57" dir="ltr"><td id="tw&gt;D" class=""><code>make xconfig</code></td><td id="z~dB" class="">Gráfica</td><td id="W&lt;@n" class="">Entorno gráfico</td><td id="LV}f" class="">Más visual y fácil de usar</td><td id="\Zn^" class="">No disponible en sistemas sin GUI</td></tr></tbody></table><h2 id="32592e76-6b9d-80f4-95e5-f606e0c2c277" class="" dir="auto">Ejercicio 9</h2><ol type="1" id="32992e76-6b9d-80cf-9ce0-f0fc9c019497" class="numbered-list" start="1" dir="auto"><li>Indique qué tarea realiza cada uno de los siguientes comandos durante la tarea de<br/>configuración/compilación del kernel:<br/>a. make menuconfig<br/>b. make clean<br/>c. make (investigue la funcionalidad del parámetro -j)<br/>d. make modules (utilizado en antiguos kernels, actualmente no es necesario)<br/>e. make modules_install<br/>f. make install</li></ol><p id="38292e76-6b9d-80e6-be26-c642762f1b19" class="" dir="auto">
+</p><ul id="32c92e76-6b9d-8078-b8ec-c92d951be573" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>make menuconfig</strong></code>: configura las opciones del kernel mediante una interfaz de menús y genera el archivo <code>.config</code>.</li></ul><ul id="32c92e76-6b9d-806a-8b86-fdcc09ecbfd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>make clean</strong></code>: elimina archivos generados en compilaciones previas.</li></ul><ul id="32c92e76-6b9d-809a-a716-fe6508209a13" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>make</strong></code>: compila el kernel según las reglas del Makefile; <code>j</code> permite ejecutar compilaciones en paralelo usando varios hilos.</li></ul><ul id="32c92e76-6b9d-8068-987d-c67624b68ef8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>make modules</strong></code>: compila los módulos seleccionados (actualmente suele estar incluido en <code>make</code>).</li></ul><ul id="32c92e76-6b9d-80a1-931e-ed4d41caf55d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>make modules_install</strong></code>: instala los módulos compilados en <code>/lib/modules/</code>.</li></ul><ul id="32c92e76-6b9d-8050-a1d1-c6710e3bdc6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>make install</strong></code>: instala el kernel compilado y archivos asociados en <code>/boot</code>.</li></ul><p id="32c92e76-6b9d-80dc-973a-d2225afca18e" class="" dir="auto">
+</p><h2 id="32c92e76-6b9d-80da-aa55-f9d820e6bd45" class="" dir="auto">Ejercicio 10</h2><p id="32c92e76-6b9d-806d-86b5-c67fe1a3b7ce" class="" dir="auto">Una vez que el kernel fue compilado, ¿dónde queda ubicada su imagen? ¿dónde<br/>debería ser reubicada? ¿Existe algún comando que realice esta copia en forma<br/>automática?</p><p id="38292e76-6b9d-80f1-af7e-c59466ad66ab" class="" dir="auto">Luego de compilar el kernel, su imagen queda ubicada en el directorio <code>arch/&lt;arquitectura&gt;/boot/</code> dentro del árbol de código fuente (por ejemplo <code>arch/x86/boot/bzImage</code>). Esta imagen debe copiarse al directorio <code>/boot</code> para que el sistema pueda utilizarla durante el arranque. El comando <code>make install</code> permite realizar esta copia automáticamente.</p><p id="32c92e76-6b9d-8023-a9f4-fb0dfd82ff37" class="" dir="auto">
+</p><h2 id="32c92e76-6b9d-80ca-bb44-c0d4922a7f3a" class="" dir="auto">Ejercicio 11</h2><p id="32c92e76-6b9d-806f-a5e1-d62baf3c1d0a" class="" dir="auto">¿A qué hace referencia el archivo initramfs? ¿Cuál es su funcionalidad? ¿Bajo<br/>qué condiciones puede no ser necesario?</p><p id="32c92e76-6b9d-8065-a91c-c5ece3bf493a" class="" dir="auto">El initramfs es un sistema de archivos temporal cargado en memoria durante el arranque del sistema. Contiene drivers, módulos y programas necesarios para que el kernel pueda iniciar el sistema y montar el filesystem raíz. Una vez que el sistema arranca correctamente, este sistema de archivos se desmonta. Puede no ser necesario si el kernel tiene incorporados todos los drivers necesarios para acceder directamente al sistema de archivos raíz.</p><p id="32c92e76-6b9d-806a-b838-f28e76662da0" class="" dir="auto">
+</p><h2 id="32c92e76-6b9d-806e-88c9-edcc42411034" class="" dir="auto">Ejercicio 12</h2><p id="32e92e76-6b9d-80b3-9ecc-f8d7f373c736" class="" dir="auto">¿Cuál es la razón por la que una vez compilado el nuevo kernel, es necesario<br/>reconfigurar el gestor de arranque que tengamos instalado?</p><p id="32e92e76-6b9d-80a3-9d99-f32fe83c7bcf" class="" dir="auto">La razón es que el <strong>gestor de arranque (bootloader)</strong> necesita saber <strong>qué kernel debe cargar cuando el sistema inicia</strong>.</p><p id="32e92e76-6b9d-8066-91de-f183a049d510" class="" dir="auto">Cuando se compila un nuevo kernel, su imagen se copia normalmente al directorio <code><strong>/boot</strong></code>, pero el gestor de arranque (por ejemplo <strong>GRUB</strong>) tiene una <strong>lista de kernels disponibles y sus rutas</strong> dentro de su archivo de configuración. Si no se actualiza esa configuración, el sistema seguirá intentando arrancar con el <strong>kernel anterior</strong>.</p><p id="32e92e76-6b9d-804e-b418-f5c8bcb516e0" class="" dir="auto">Por eso es necesario <strong>reconfigurar o actualizar el gestor de arranque</strong>, para que:</p><ul id="32e92e76-6b9d-8044-942b-cbe214aaf38d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">detecte el <strong>nuevo kernel instalado</strong></li></ul><ul id="32e92e76-6b9d-8086-8b83-d94cd9843817" class="bulleted-list" dir="auto"><li style="list-style-type:disc">agregue una <strong>entrada de arranque</strong> para esa versión</li></ul><ul id="32e92e76-6b9d-8084-bd70-eef81d79de89" class="bulleted-list" dir="auto"><li style="list-style-type:disc">permita seleccionarlo al iniciar el sistema.</li></ul><p id="32e92e76-6b9d-8020-a38a-c109245e9ad0" class="" dir="auto">En muchos sistemas esto se realiza con herramientas que <strong>regeneran automáticamente la configuración del bootloader</strong>.</p><p id="32e92e76-6b9d-80f0-9903-ed3f6954206e" class="" dir="auto">
+</p><h2 id="32e92e76-6b9d-80d3-aa08-cf6653dfe36e" class="" dir="auto">Ejercicio 13</h2><p id="32e92e76-6b9d-80c1-bd23-e982ef187529" class="" dir="auto">¿Qué es un módulo del kernel? ¿Cuáles son los comandos principales para el<br/>manejo de módulos del kernel?</p><p id="32e92e76-6b9d-8081-845d-fcefa567704c" class="" dir="auto">Un <strong>módulo del kernel</strong> es un <strong>fragmento de código que puede cargarse o descargarse dinámicamente en el kernel en tiempo de ejecución</strong>, sin necesidad de recompilar o reiniciar el sistema.</p><p id="32e92e76-6b9d-8051-8f06-d1388d2b185e" class="" dir="auto">Los módulos se utilizan principalmente para <strong>extender la funcionalidad del kernel</strong>, por ejemplo agregando:</p><ul id="32e92e76-6b9d-8029-80dc-d0a2f2418dbc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>drivers de dispositivos</strong></li></ul><ul id="32e92e76-6b9d-80ad-a2d5-cb317dd01fa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>soporte para sistemas de archivos</strong></li></ul><ul id="32e92e76-6b9d-8091-96a1-e4df8c706d6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>funcionalidades de red</strong></li></ul><p id="32e92e76-6b9d-8067-889e-cedb4107e217" class="" dir="auto">Cuando un módulo se carga, pasa a ejecutarse en <strong>modo kernel</strong>, formando parte del núcleo mientras está activo.</p><hr id="32e92e76-6b9d-8053-8aac-ec924894c456" dir="auto"/><h3 id="32e92e76-6b9d-808d-a301-e6479170ed95" class="" dir="auto">Comandos principales para manejar módulos del kernel</h3><p id="32e92e76-6b9d-8000-8dd6-f6d844486949" class="" dir="auto"><strong>1. </strong><code><strong>lsmod</strong></code></p><p id="32e92e76-6b9d-809a-a0a9-ed2124d2120d" class="" dir="auto">Muestra la <strong>lista de módulos actualmente cargados en el kernel</strong>.</p><pre id="32e92e76-6b9d-8035-afbe-f4d7234b17ce" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">lsmod</code></pre><hr id="32e92e76-6b9d-805e-b23f-cdd72a8813ae" dir="auto"/><p id="32e92e76-6b9d-80c0-a107-c556f5fa1ef8" class="" dir="auto"><strong>2. </strong><code><strong>insmod</strong></code></p><p id="32e92e76-6b9d-80ec-8b0b-d89584621d7a" class="" dir="auto">Permite <strong>cargar manualmente un módulo en el kernel</strong> a partir de su archivo <code>.ko</code>.</p><pre id="32e92e76-6b9d-8004-a533-d924cc02e3d2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">insmod modulo.ko</code></pre><hr id="32e92e76-6b9d-8018-9555-e5c5635b538e" dir="auto"/><p id="32e92e76-6b9d-805c-aef4-f13eeadbf56b" class="" dir="auto"><strong>3. </strong><code><strong>rmmod</strong></code></p><p id="32e92e76-6b9d-806a-b6ff-dabc409bb0dc" class="" dir="auto">Permite <strong>remover un módulo cargado del kernel</strong>.</p><pre id="32e92e76-6b9d-80b2-91a6-eb54c4929ee0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rmmod modulo</code></pre><hr id="32e92e76-6b9d-80f3-aca0-eb2d82b5b86b" dir="auto"/><p id="32e92e76-6b9d-803b-8ac2-dafae5f97656" class="" dir="auto"><strong>4. </strong><code><strong>modprobe</strong></code></p><p id="32e92e76-6b9d-80f4-b102-c0711abf3bf4" class="" dir="auto">Carga o elimina módulos <strong>resolviendo automáticamente sus dependencias</strong>, por lo que es más utilizado que <code>insmod</code>.</p><pre id="32e92e76-6b9d-80b0-86e5-e70d10723df3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">modprobe modulo</code></pre><p id="32e92e76-6b9d-8071-b693-f41d17a4ad0a" class="" dir="auto">También puede utilizarse para eliminar módulos:</p><pre id="32e92e76-6b9d-808e-9939-e24746e219e3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">modprobe-r modulo</code></pre><p id="32e92e76-6b9d-8052-8cd8-d61630d0a6fe" class="" dir="auto">
+</p><h2 id="32e92e76-6b9d-8096-a307-f2700fcf5b6d" class="" dir="auto">Ejercicio 14</h2><p id="32e92e76-6b9d-8037-bcb2-ff96ccaf78c1" class="" dir="auto">¿Qué es un parche del kernel? ¿Cuáles son las razones principales por las cuáles<br/>se deberían aplicar parches en el kernel? ¿A través de qué comando se realiza la<br/>aplicación de parches en el kernel?</p><p id="32e92e76-6b9d-8068-ab11-cb13e717b10e" class="" dir="auto">Un <strong>parche (patch) del kernel</strong> es un <strong>archivo que contiene las diferencias entre dos versiones del código fuente del kernel</strong>, y que permite <strong>modificar o actualizar el código existente</strong> aplicando cambios específicos sin tener que descargar nuevamente todo el código fuente.</p><p id="32e92e76-6b9d-805b-a48d-efbde2ae9a83" class="" dir="auto">Los parches suelen distribuirse como archivos <code>.patch</code> o <code>.diff</code> que indican qué líneas deben agregarse, eliminarse o modificarse en el código.</p><hr id="32e92e76-6b9d-80de-8e48-ecc28a822da6" dir="auto"/><p id="32e92e76-6b9d-800e-8adf-c07787190049" class="" dir="auto">Razones principales para aplicar parches al kernel</p><p id="32e92e76-6b9d-8035-877b-db8beeba49f6" class="" dir="auto">Las principales razones son:</p><p id="32e92e76-6b9d-8095-91b8-f3db284f3f4c" class="" dir="auto"><strong>1. Corrección de errores (bugs)</strong></p><p id="32e92e76-6b9d-80fd-aaf4-ee8699371393" class="" dir="auto">Permiten solucionar fallas detectadas en el kernel.</p><p id="32e92e76-6b9d-805d-9c30-e4be5f61ef76" class="" dir="auto"><strong>2. Correcciones de seguridad</strong></p><p id="32e92e76-6b9d-80d9-8d78-ee274f41b4e8" class="" dir="auto">Se aplican para arreglar <strong>vulnerabilidades</strong> que podrían comprometer el sistema.</p><p id="32e92e76-6b9d-80af-91e2-ebeef02d9ef6" class="" dir="auto"><strong>3. Agregar nuevas funcionalidades</strong></p><p id="32e92e76-6b9d-800c-bde7-ef958bcf24be" class="" dir="auto">Algunos parches agregan nuevas características o mejoras.</p><p id="32e92e76-6b9d-8052-a3b7-df18589578f3" class="" dir="auto"><strong>4. Soporte para nuevo hardware</strong></p><p id="32e92e76-6b9d-8092-9532-df349dd774f7" class="" dir="auto">Se pueden agregar drivers o compatibilidad con nuevos dispositivos.</p><p id="32e92e76-6b9d-8080-9de4-ee223add5359" class="" dir="auto"><strong>5. Mejoras de rendimiento o estabilidad</strong></p><p id="32e92e76-6b9d-8098-a85c-c1683a1f2daa" class="" dir="auto">Algunos parches optimizan el funcionamiento del sistema.</p><hr id="32e92e76-6b9d-808f-ab0b-c5ff5eb3a6de" dir="auto"/><p id="32e92e76-6b9d-80c5-9bcd-f01070c06d44" class="" dir="auto">Comando para aplicar parches</p><p id="32e92e76-6b9d-8041-bb0d-e886fa0063cc" class="" dir="auto">La aplicación de parches se realiza con el comando <code><strong>patch</strong></code>, que modifica automáticamente los archivos del código fuente según las diferencias especificadas en el archivo de parche.</p><p id="32e92e76-6b9d-80d7-a8c0-ff8e901ce0a0" class="" dir="auto">Ejemplo:</p><pre id="32e92e76-6b9d-8058-8d8d-d2192c7c7d7f" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">patch-p1 &lt; parche.patch</code></pre><p id="32e92e76-6b9d-8056-9531-e8569d7ca9ab" class="" dir="auto">Este comando aplica los cambios contenidos en el archivo <code>parche.patch</code> al código fuente del kernel.</p><p id="32e92e76-6b9d-808c-95c2-e651eed2be32" class="" dir="auto">
+</p><h2 id="32e92e76-6b9d-8007-9b3d-f43d0d6fd8ea" class="" dir="auto">Ejercicio 15</h2><p id="32e92e76-6b9d-80be-922e-ddd5b62c1943" class="" dir="auto">Investigue la característica Energy-aware Scheduling incorporada en el kernel 5.0 y explique brevemente con sus palabras: <br/>a. ¿Qué característica principal tiene un procesador ARM big.LITTLE? <br/>b. En un procesador ARM big.LITTLE y con esta característica habilitada. Cuando se despierta un proceso ¿a qué procesador lo asigna el scheduler? <br/>c. ¿A qué tipo de dispositivos opinás que beneficia más esta característica? <br/>Ver <a href="https://docs.kernel.org/scheduler/sched-energy.html">https://docs.kernel.org/scheduler/sched-energy.html</a></p><p id="32e92e76-6b9d-80fe-8bc1-fbb8a9046ae3" class="" dir="auto">La característica <strong>Energy-aware Scheduling (EAS)</strong> fue incorporada al kernel <strong>Linux 5.0</strong> para que el scheduler pueda tomar decisiones considerando <strong>el consumo de energía además del rendimiento</strong>, especialmente en arquitecturas heterogéneas como ARM big.LITTLE.</p><hr id="32e92e76-6b9d-8067-95ab-f1284ae7b71a" dir="auto"/><p id="32e92e76-6b9d-804c-9431-feb40660ca78" class="" dir="auto">a. ¿Qué característica principal tiene un procesador ARM big.LITTLE?</p><p id="32e92e76-6b9d-808c-9542-d9dbae178883" class="" dir="auto">Un procesador <strong>ARM big.LITTLE</strong> tiene una arquitectura <strong>heterogénea</strong>, es decir, combina <strong>dos tipos de núcleos distintos</strong>:</p><ul id="32e92e76-6b9d-8066-9d27-e9da1931d2c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Big cores:</strong> más potentes y rápidos, pero consumen más energía.</li></ul><ul id="32e92e76-6b9d-8089-9e1c-cc12b7a3fa16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>LITTLE cores:</strong> menos potentes, pero mucho más eficientes energéticamente.</li></ul><p id="32e92e76-6b9d-80e9-aa7f-d7c86bb38079" class="" dir="auto">La idea es ejecutar tareas <strong>ligeras en los núcleos LITTLE</strong> para ahorrar energía y utilizar <strong>los núcleos BIG cuando se necesita más rendimiento</strong>.</p><hr id="32e92e76-6b9d-80a2-a6af-cb2c982f3eb1" dir="auto"/><p id="32e92e76-6b9d-80f4-8149-e657b958f4c8" class="" dir="auto">b. Cuando se despierta un proceso ¿a qué procesador lo asigna el scheduler?</p><p id="32e92e76-6b9d-8000-9716-ed97092bbb38" class="" dir="auto">Con <strong>Energy-aware Scheduling habilitado</strong>, cuando un proceso se despierta el scheduler:</p><ol type="1" id="32e92e76-6b9d-8004-a778-e0501b5bf012" class="numbered-list" start="1" dir="auto"><li>Analiza <strong>las CPUs disponibles y su capacidad</strong>.</li></ol><ol type="1" id="32e92e76-6b9d-80f5-a0f1-dc3b1e07682b" class="numbered-list" start="2" dir="auto"><li>Utiliza un <strong>modelo de energía (Energy Model)</strong> que estima el consumo energético.</li></ol><ol type="1" id="32e92e76-6b9d-80a1-8f41-e4073de4c117" class="numbered-list" start="3" dir="auto"><li>Selecciona la CPU que <strong>permita ejecutar la tarea con el menor consumo de energía sin afectar demasiado el rendimiento</strong>.</li></ol><p id="32e92e76-6b9d-8019-8657-e03b3c5a58e1" class="" dir="auto">En la práctica:</p><ul id="32e92e76-6b9d-8025-8559-c4a5f2edf7c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si la tarea es <strong>liviana</strong>, normalmente se asigna a un <strong>núcleo LITTLE</strong>.</li></ul><ul id="32e92e76-6b9d-80a4-b6d7-c1ed14d3131a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Si la tarea requiere <strong>más potencia de cálculo</strong>, se asigna a un <strong>núcleo BIG</strong>.</li></ul><hr id="32e92e76-6b9d-8032-8611-ef88281a190e" dir="auto"/><p id="32e92e76-6b9d-8066-ba67-d473c5c35205" class="" dir="auto">c. ¿A qué tipo de dispositivos beneficia más esta característica?</p><p id="32e92e76-6b9d-8005-b8c5-c95e340e27a8" class="" dir="auto">Beneficia principalmente a dispositivos donde <strong>la eficiencia energética es muy importante</strong>, por ejemplo:</p><ul id="32e92e76-6b9d-8092-af07-ec0c8bfc51fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Smartphones</strong></li></ul><ul id="32e92e76-6b9d-802d-a164-df6465b5d263" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tablets</strong></li></ul><ul id="32e92e76-6b9d-80af-9df8-d96096529528" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Dispositivos embebidos</strong></li></ul><ul id="32e92e76-6b9d-8027-a8a8-dfc462b466e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Laptops ARM</strong></li></ul><p id="32e92e76-6b9d-80f4-b28c-df6166fe15e3" class="" dir="auto">En estos dispositivos el objetivo es <strong>maximizar la duración de la batería</strong>, ejecutando tareas en los núcleos más eficientes cuando sea posible.</p><p id="32e92e76-6b9d-80ef-8572-f2238d1aa220" class="" dir="auto">
+</p><h2 id="32e92e76-6b9d-80b8-9e71-c2240ad15c32" class="" dir="auto">Ejercicio 16</h2><p id="32e92e76-6b9d-8072-b477-f44a28d46fed" class="" dir="auto">Investigue la system call memfd_secret() incorporada en el kernel 5.14 y explique<br/>brevemente con sus palabras<br/>a. ¿Cuál es su propósito?<br/>b. ¿Para qué puede ser utilizada?<br/>c. ¿El kernel puede acceder al contenido de regiones de memoria creadas con<br/>esta system call?<br/>El siguiente artículo contiene bastante información al respecto:<br/><a href="https://lwn.net/Articles/865256/">https://lwn.net/Articles/865256/</a></p><p id="32e92e76-6b9d-80cb-b429-daf85448aeba" class="" dir="auto">a. ¿Cuál es su propósito?</p><p id="32e92e76-6b9d-8082-8df0-f3b92209a814" class="" dir="auto">El propósito de <code>memfd_secret()</code> es permitir que un proceso de <strong>espacio de usuario cree una región de memoria “secreta” que no pueda ser accedida por otros procesos ni por el propio kernel</strong>.</p><p id="32e92e76-6b9d-8032-9488-d7f8b9558960" class="" dir="auto">Para lograr esto, las páginas de memoria usadas por esa región se <strong>remueven del mapeo directo del kernel</strong>, evitando que otras partes del sistema puedan leerlas accidentalmente o mediante herramientas del sistema.</p><p id="32e92e76-6b9d-80c8-b3f3-f103d7df1ace" class="" dir="auto">En otras palabras, proporciona un mecanismo para <strong>guardar datos extremadamente sensibles en RAM de forma más segura</strong>.</p><hr id="32e92e76-6b9d-8016-bcdb-d3bca3346802" dir="auto"/><p id="32e92e76-6b9d-8063-8a50-ff05e930a157" class="" dir="auto">b. ¿Para qué puede ser utilizada?</p><p id="32e92e76-6b9d-8069-9ec4-f388ed849df1" class="" dir="auto">Se utiliza principalmente para <strong>proteger información sensible almacenada en memoria</strong>, por ejemplo:</p><ul id="32e92e76-6b9d-8022-9ed1-e219996868a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>claves criptográficas</strong> (como claves privadas SSL/TLS)</li></ul><ul id="32e92e76-6b9d-80f5-b9e3-cfba56bed3ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>contraseñas o credenciales</strong></li></ul><ul id="32e92e76-6b9d-80eb-8a1d-fa3366999e75" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>tokens de autenticación</strong></li></ul><ul id="32e92e76-6b9d-804d-a05f-ed4ff891447f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>datos sensibles manejados por aplicaciones de seguridad</strong></li></ul><p id="32e92e76-6b9d-80c6-a38f-cb56d9bbb23e" class="" dir="auto">El objetivo es reducir el riesgo de que esos datos puedan ser <strong>filtrados desde la memoria del sistema</strong> por errores, ataques o herramientas de depuración.</p><hr id="32e92e76-6b9d-8086-a6b6-c44e77acd1d9" dir="auto"/><p id="32e92e76-6b9d-809d-976b-f5820bacab3f" class="" dir="auto">c. ¿El kernel puede acceder al contenido de regiones de memoria creadas con esta system call?</p><p id="32e92e76-6b9d-8065-bba5-de41287c8e25" class="" dir="auto">En condiciones normales <strong>no</strong>.</p><p id="32e92e76-6b9d-80a7-b1dc-f3f4f6e08af6" class="" dir="auto">Las páginas de memoria creadas con <code>memfd_secret()</code> se eliminan del <strong>direct mapping del kernel</strong>, por lo que <strong>ni el kernel ni otros procesos pueden acceder directamente a ese contenido</strong>.</p><p id="32e92e76-6b9d-80f3-9b13-fbe4e928ab67" class="" dir="auto">Solo el proceso que creó la región (y procesos relacionados como hijos tras un <code>fork</code>) pueden acceder a ella.</p><p id="32e92e76-6b9d-80ae-b683-e1fbe56ea968" class="" dir="auto">Sin embargo, esta protección <strong>no es absoluta</strong>:</p><ul id="32e92e76-6b9d-80ed-88db-fbbab1df3bb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">si un atacante logra ejecutar código dentro del kernel o con privilegios muy altos, podría potencialmente acceder a esa memoria.</li></ul><p id="32e92e76-6b9d-80b5-83dd-d199982d0105" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

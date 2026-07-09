@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Clase 11 - Deadlocks</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="39792e76-6b9d-80d5-b30a-e368c9713cf9" class="page sans"><header><h1 class="page-title" dir="auto">Clase 11 - Deadlocks</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="39792e76-6b9d-8051-9f61-ed82a28e684c" class="" dir="auto">Perfecto. Ya conozco el nivel con el que venimos trabajando en Sistemas Operativos, así que te la voy a explicar <strong>como si estuviera dando la clase en la facultad</strong>, enfocándome en lo que suele tomar el profesor en el examen. El tema es <strong>Deadlocks (Interbloqueos)</strong>.</p><hr id="39792e76-6b9d-80d0-97ef-f56d8ac3fea6" dir="auto"/><h1 id="39792e76-6b9d-80aa-8661-c5182767e19c" class="" dir="auto">1. ¿Qué es un Deadlock?</h1><p id="39792e76-6b9d-80f9-abff-d7879a6f9974" class="" dir="auto">La definición más importante es:</p><blockquote id="39792e76-6b9d-809d-bdfc-e38b0914886a" class="" dir="auto"><strong>Un deadlock ocurre cuando un conjunto de procesos queda bloqueado porque cada uno espera un recurso que está siendo retenido por otro proceso del mismo conjunto.</strong></blockquote><p id="39792e76-6b9d-8017-98ae-e2176c0818df" class="" dir="auto">La palabra clave es <strong>espera circular</strong>.</p><h2 id="39792e76-6b9d-8016-b995-f17d0201ae4c" class="" dir="auto">Ejemplo clásico</h2><p id="39792e76-6b9d-80e7-a394-c9cea2facb16" class="" dir="auto">Supongamos dos procesos:</p><p id="39792e76-6b9d-80b3-a324-d59a23435403" class="" dir="auto"><strong>Proceso A</strong></p><ol type="1" id="39792e76-6b9d-802c-8ce1-f78fcd80427a" class="numbered-list" start="1" dir="auto"><li>Obtiene la impresora.</li></ol><ol type="1" id="39792e76-6b9d-8085-9383-dd160ecc21ab" class="numbered-list" start="2" dir="auto"><li>Pide el scanner.</li></ol><p id="39792e76-6b9d-80ef-9117-c7eddcf7d5f7" class="" dir="auto"><strong>Proceso B</strong></p><ol type="1" id="39792e76-6b9d-80b0-b67b-e82745f2f277" class="numbered-list" start="1" dir="auto"><li>Obtiene el scanner.</li></ol><ol type="1" id="39792e76-6b9d-80bb-bc67-f90ce9b618d5" class="numbered-list" start="2" dir="auto"><li>Pide la impresora.</li></ol><p id="39792e76-6b9d-8086-b172-c16b30389fbf" class="" dir="auto">Resultado:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="39792e76-6b9d-801a-9a9b-fc9766aa941b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">A → espera Scanner
+B → espera Impresora</code></pre><p id="39792e76-6b9d-80ab-bbe2-d6359131134e" class="" dir="auto">Pero:</p><ul id="39792e76-6b9d-80e1-bd8c-fa0fa4868cb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A tiene la impresora.</li></ul><ul id="39792e76-6b9d-80b6-b4d8-c3f202f18218" class="bulleted-list" dir="auto"><li style="list-style-type:disc">B tiene el scanner.</li></ul><p id="39792e76-6b9d-8017-95f7-e9f401d5d5f6" class="" dir="auto">Ninguno puede continuar.</p><p id="39792e76-6b9d-8043-9b89-e41ac2ceaa9f" class="" dir="auto"><strong>Los dos quedan bloqueados para siempre.</strong></p><hr id="39792e76-6b9d-8006-bb08-fab4a194ae4f" dir="auto"/><h1 id="39792e76-6b9d-8085-a580-f159339a3f3f" class="" dir="auto">2. Recursos</h1><p id="39792e76-6b9d-8061-995c-e9deb4a1ee5c" class="" dir="auto">El deadlock siempre involucra recursos.</p><p id="39792e76-6b9d-8041-8036-e5eb59a9da22" class="" dir="auto">Los recursos pueden ser:</p><h3 id="39792e76-6b9d-80fc-b3e6-fe06d320b4c4" class="" dir="auto">Recursos físicos</h3><ul id="39792e76-6b9d-8023-8d0c-f14390334fc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="39792e76-6b9d-80b9-9f13-ddd8f20bd9a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memoria</li></ul><ul id="39792e76-6b9d-802d-b30f-e28b48d74fb8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Impresora</li></ul><ul id="39792e76-6b9d-80ff-a957-c02b00aea294" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Disco</li></ul><h3 id="39792e76-6b9d-803b-8dda-ee992174db02" class="" dir="auto">Recursos lógicos</h3><ul id="39792e76-6b9d-80a8-98cc-fd7fb60a249a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Archivos</li></ul><ul id="39792e76-6b9d-80d5-af56-e74d97eb9281" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Semáforos</li></ul><ul id="39792e76-6b9d-80b0-9d7d-e098eefc36d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Locks de base de datos</li></ul><hr id="39792e76-6b9d-8070-8677-c7d15385c6ce" dir="auto"/><h2 id="39792e76-6b9d-806e-b99e-f1a08e342db2" class="" dir="auto">Recursos apropiativos (preemptible)</h2><p id="39792e76-6b9d-80c4-8b88-f1da9ffb66cb" class="" dir="auto">Son recursos que el SO puede quitar sin romper nada.</p><p id="39792e76-6b9d-8066-9e49-f604218f533d" class="" dir="auto">Ejemplos:</p><ul id="39792e76-6b9d-805c-ba9b-e1a9b25c58da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU</li></ul><ul id="39792e76-6b9d-804a-84e9-d4eb222abb9d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memoria</li></ul><p id="39792e76-6b9d-80d8-b76f-c399b30cf043" class="" dir="auto">El SO puede sacar la CPU a un proceso y dársela a otro.</p><hr id="39792e76-6b9d-8074-aa03-f418461cfbaf" dir="auto"/><h2 id="39792e76-6b9d-80f7-8d1d-f05b0d219356" class="" dir="auto">Recursos no apropiativos</h2><p id="39792e76-6b9d-80bd-aa95-fb668c8b3f68" class="" dir="auto">No pueden quitarse mientras están siendo usados.</p><p id="39792e76-6b9d-8018-818d-e99eb22546ce" class="" dir="auto">Ejemplos:</p><ul id="39792e76-6b9d-8073-b1cd-cd463abbb190" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Impresora</li></ul><ul id="39792e76-6b9d-80ea-a5c3-e43c68d74c5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Escritura en CD</li></ul><ul id="39792e76-6b9d-80bb-ac7d-c23d430c5a7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scanner</li></ul><p id="39792e76-6b9d-802b-80f9-f996cf6f3e06" class="" dir="auto">Si quitás el recurso en medio de una operación, el proceso falla.</p><hr id="39792e76-6b9d-809c-9a78-e65fd62f6beb" dir="auto"/><h1 id="39792e76-6b9d-8054-ac01-d22cd1bd59e5" class="" dir="auto">3. Ciclo de vida de un recurso</h1><p id="39792e76-6b9d-801e-8596-e5588d589e95" class="" dir="auto">Todo proceso utiliza un recurso de la siguiente manera:</p><pre id="39792e76-6b9d-80d5-b524-ffe51b598013" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Solicitar
+     ↓
+Usar
+     ↓
+Liberar</code></pre><p id="39792e76-6b9d-8017-8446-c640a17b0246" class="" dir="auto">Si el recurso está ocupado:</p><pre id="39792e76-6b9d-8022-b437-dde8a740b49a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Solicitar
+
+↓
+
+Esperar
+
+↓
+
+Volver a intentar</code></pre><hr id="39792e76-6b9d-8065-99c0-c6fe09a77bde" dir="auto"/><h1 id="39792e76-6b9d-80e2-b858-ee3c6bb1b3a1" class="" dir="auto">4. Grafo de asignación de recursos</h1><p id="39792e76-6b9d-804d-b6c4-d4e50ed12533" class="" dir="auto">Es la representación gráfica del estado del sistema.</p><p id="39792e76-6b9d-800e-9940-de7ebf30cbe2" class="" dir="auto">Hay dos tipos de nodos.</p><h2 id="39792e76-6b9d-8046-8fe0-ceb8f7180b9e" class="" dir="auto">Procesos</h2><pre id="39792e76-6b9d-806a-acd2-d1cb1c564129" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">P1
+P2
+P3</code></pre><h2 id="39792e76-6b9d-802e-8f4c-f7d4532b4e01" class="" dir="auto">Recursos</h2><pre id="39792e76-6b9d-80d0-a044-f27851f46e50" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">R1
+R2
+R3</code></pre><p id="39792e76-6b9d-8074-94ca-de8861577235" class="" dir="auto">Cada recurso puede tener una o varias instancias.</p><hr id="39792e76-6b9d-808d-9f30-ecbbe3a68d3d" dir="auto"/><h2 id="39792e76-6b9d-806d-8609-d611bb1c5f9a" class="" dir="auto">Flechas</h2><h3 id="39792e76-6b9d-80d6-b4c8-d5b9ad191d90" class="" dir="auto">Proceso → Recurso</h3><p id="39792e76-6b9d-8076-9703-d1b61d1f454b" class="" dir="auto">Significa:</p><pre id="39792e76-6b9d-8097-bced-ea38e75d7913" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">P1 ------&gt; R1</code></pre><p id="39792e76-6b9d-801f-9ca4-dbc381d41d2f" class="" dir="auto"><strong>P1 está solicitando R1.</strong></p><hr id="39792e76-6b9d-8069-a614-cc2f599025a9" dir="auto"/><h3 id="39792e76-6b9d-80eb-b21a-fe558aed5f8d" class="" dir="auto">Recurso → Proceso</h3><pre id="39792e76-6b9d-8055-a6f0-c12de2ba2d10" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">R1 ------&gt; P1</code></pre><p id="39792e76-6b9d-8083-a6ab-ee9d5183d9c4" class="" dir="auto">Significa:</p><p id="39792e76-6b9d-8048-bf46-e9eb258bad3b" class="" dir="auto"><strong>R1 está asignado a P1.</strong></p><hr id="39792e76-6b9d-8035-9f04-f557822aaa46" dir="auto"/><h1 id="39792e76-6b9d-80a2-91ed-d85a5b13e511" class="" dir="auto">5. ¿Cómo detecto un deadlock?</h1><p id="39792e76-6b9d-8075-87d4-ff434549f125" class="" dir="auto">Hay dos casos.</p><hr id="39792e76-6b9d-8011-8ca6-d008476f4d03" dir="auto"/><h2 id="39792e76-6b9d-80c0-8083-ce393d86f904" class="" dir="auto">Caso 1: una sola instancia por recurso</h2><p id="39792e76-6b9d-8025-b9ba-fcd97c9b750e" class="" dir="auto">Ejemplo:</p><p id="39792e76-6b9d-8032-adce-d44b3f0f02ca" class="" dir="auto">Una sola impresora.</p><p id="39792e76-6b9d-806e-a392-e01c3d4d9c56" class="" dir="auto">Una sola grabadora.</p><p id="39792e76-6b9d-80df-b330-f4aa8a4ed32c" class="" dir="auto">En este caso:</p><h2 id="39792e76-6b9d-807c-8956-c2b849be838e" class="" dir="auto">Si hay un ciclo</h2><p id="39792e76-6b9d-800d-b612-f6eaad39efe8" class="" dir="auto">↓</p><p id="39792e76-6b9d-8048-952b-e18437920c2a" class="" dir="auto"><strong>Hay deadlock.</strong></p><p id="39792e76-6b9d-807c-880c-f04ccfe5ac0d" class="" dir="auto">Es inmediato.</p><hr id="39792e76-6b9d-8029-8590-c7b152930675" dir="auto"/><h2 id="39792e76-6b9d-8009-b08d-c6ebba1da5de" class="" dir="auto">Caso 2: varias instancias</h2><p id="39792e76-6b9d-80af-a885-c2a4164e80de" class="" dir="auto">Ejemplo:</p><p id="39792e76-6b9d-80f1-92db-e03bfcf3c334" class="" dir="auto">Hay:</p><ul id="39792e76-6b9d-8047-ac5c-e902670e9d8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">4 impresoras</li></ul><ul id="39792e76-6b9d-805f-ad21-ea212bcc12df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3 scanners</li></ul><p id="39792e76-6b9d-8021-ae8d-dd8e4745ef24" class="" dir="auto">Puede haber un ciclo...</p><p id="39792e76-6b9d-8086-9f1f-fa07c822438a" class="" dir="auto">...pero todavía existir otra impresora libre.</p><p id="39792e76-6b9d-800f-9dfd-e16b5776f849" class="" dir="auto">Entonces:</p><p id="39792e76-6b9d-8014-be80-c9cab279dcd2" class="" dir="auto"><strong>Un ciclo NO implica necesariamente deadlock.</strong></p><p id="39792e76-6b9d-80d8-8831-d0c43223698a" class="" dir="auto">Solo indica que <strong>puede haberlo</strong>.</p><hr id="39792e76-6b9d-80a5-a51b-c5c1265454d8" dir="auto"/><h1 id="39792e76-6b9d-807d-85ae-d1a45886a11b" class="" dir="auto">6. Las cuatro condiciones de Coffman</h1><p id="39792e76-6b9d-800b-9c1e-ce6499621d72" class="" dir="auto">Esta es probablemente la parte más importante de toda la clase.</p><p id="39792e76-6b9d-80da-8713-d3ea137e88b9" class="" dir="auto">Para que exista deadlock deben cumplirse <strong>las cuatro simultáneamente</strong>.</p><hr id="39792e76-6b9d-80fe-9558-c9ac84a03da8" dir="auto"/><h2 id="39792e76-6b9d-80fe-98d6-c4b377fdfb6f" class="" dir="auto">1. Exclusión mutua</h2><p id="39792e76-6b9d-8071-9239-cf0e6726d7ee" class="" dir="auto">Solo un proceso puede usar el recurso.</p><p id="39792e76-6b9d-8038-b16a-fce41206a231" class="" dir="auto">Ejemplo:</p><p id="39792e76-6b9d-80cf-8f8b-e53637832976" class="" dir="auto">Solo un proceso puede usar una impresora.</p><hr id="39792e76-6b9d-80e4-8355-ec8d99c99616" dir="auto"/><h2 id="39792e76-6b9d-803a-ba9c-ff600f51b50d" class="" dir="auto">2. Retención y espera</h2><p id="39792e76-6b9d-80cf-8b9b-f928ea9bf861" class="" dir="auto">Un proceso:</p><ul id="39792e76-6b9d-8063-ab60-ce1d9e46a36d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">conserva recursos</li></ul><ul id="39792e76-6b9d-80fe-9e08-d8209d56f5e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mientras espera otros.</li></ul><p id="39792e76-6b9d-8080-bea1-d7cdb36610dc" class="" dir="auto">Ejemplo:</p><pre id="39792e76-6b9d-803d-bff7-c7bf10a03cb9" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Tengo impresora
+
+↓
+
+Espero scanner</code></pre><hr id="39792e76-6b9d-806b-ab7e-fe53cf3dd1f8" dir="auto"/><h2 id="39792e76-6b9d-80a6-ab13-e6427d781f0f" class="" dir="auto">3. No apropiación</h2><p id="39792e76-6b9d-80c2-84f6-d9f854678801" class="" dir="auto">El SO no puede quitar el recurso.</p><p id="39792e76-6b9d-80b0-9f6c-f127035eb660" class="" dir="auto">Debe esperar que el proceso lo libere.</p><hr id="39792e76-6b9d-8051-9853-e59f32b335a9" dir="auto"/><h2 id="39792e76-6b9d-80db-8b58-d016acf42261" class="" dir="auto">4. Espera circular</h2><p id="39792e76-6b9d-80ad-a1a8-e8d81347a881" class="" dir="auto">Existe un ciclo.</p><pre id="39792e76-6b9d-8010-9fa8-db0cd9c0bc0b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">P1 espera P2
+
+↓
+
+P2 espera P3
+
+↓
+
+P3 espera P1</code></pre><p id="39792e76-6b9d-80f4-846d-fafd994c7bb1" class="" dir="auto">Si falta una sola condición:</p><p id="39792e76-6b9d-808d-b4fb-e96b39366a24" class="" dir="auto"><strong>No puede existir deadlock.</strong></p><hr id="39792e76-6b9d-80a4-b523-de0a083f2d58" dir="auto"/><h1 id="39792e76-6b9d-80ad-8457-d84b9aa5f182" class="" dir="auto">7. ¿Cómo manejar deadlocks?</h1><p id="39792e76-6b9d-8042-8fba-d4c967c853e7" class="" dir="auto">Hay cuatro enfoques.</p><h2 id="39792e76-6b9d-8091-b147-c04c5568b644" class="" dir="auto">A) Ignorarlo</h2><p id="39792e76-6b9d-80d4-929a-d5b853a386c9" class="" dir="auto">El SO supone que nunca ocurrirá.</p><p id="39792e76-6b9d-800d-be5c-cb271446fb55" class="" dir="auto">Muchos sistemas hacen esto.</p><hr id="39792e76-6b9d-8072-9d5f-f687e99a5929" dir="auto"/><h2 id="39792e76-6b9d-808b-8e00-cc2b40120e5f" class="" dir="auto">B) Prevención (Prevention)</h2><p id="39792e76-6b9d-8028-9a6f-ce541ec213bc" class="" dir="auto">La idea es sencilla:</p><p id="39792e76-6b9d-80fa-811b-e3b5e65e418f" class="" dir="auto">Romper alguna condición de Coffman.</p><p id="39792e76-6b9d-803b-8ca9-fea262b2a8ec" class="" dir="auto">Si una condición no se cumple...</p><p id="39792e76-6b9d-80df-831e-d7c2dafa93cd" class="" dir="auto">No puede haber deadlock.</p><hr id="39792e76-6b9d-80e9-98e8-da7c590e9647" dir="auto"/><h3 id="39792e76-6b9d-8011-8405-d776d645d6df" class="" dir="auto">Romper exclusión mutua</h3><p id="39792e76-6b9d-80a0-8f3c-fb830ceacad3" class="" dir="auto">Hacer recursos compartibles.</p><p id="39792e76-6b9d-8006-bd7d-d4119ae6bc27" class="" dir="auto">Ejemplo:</p><p id="39792e76-6b9d-805d-8024-c4d5c35a5472" class="" dir="auto">Un spooler de impresión.</p><p id="39792e76-6b9d-8061-bcda-eb41b3264f7b" class="" dir="auto">Los procesos no usan directamente la impresora.</p><p id="39792e76-6b9d-80ca-ad7c-f42b8deb7957" class="" dir="auto">Todos envían trabajos al spooler.</p><hr id="39792e76-6b9d-8060-abbc-d8a4bf93692a" dir="auto"/><h3 id="39792e76-6b9d-80b2-b621-f97dfb7250ed" class="" dir="auto">Romper retención y espera</h3><p id="39792e76-6b9d-80de-83bc-c0a2863fcd33" class="" dir="auto">Dos posibilidades:</p><ol type="1" id="39792e76-6b9d-808b-9564-dfe869504551" class="numbered-list" start="1" dir="auto"><li></li></ol><p id="39792e76-6b9d-803a-9669-e2ae1fa5ac22" class="" dir="auto">Antes de empezar:</p><pre id="39792e76-6b9d-80dd-9f4c-c002e6013dba" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Pedí TODOS los recursos.</code></pre><p id="39792e76-6b9d-8014-8099-f58c872a6485" class="" dir="auto">o</p><ol type="1" id="39792e76-6b9d-8055-97f5-c75c3abff6d9" class="numbered-list" start="1" dir="auto"><li></li></ol><p id="39792e76-6b9d-80e8-911d-cb5a22b6fd6e" class="" dir="auto">Solo pedir recursos cuando no tenés ninguno.</p><p id="39792e76-6b9d-8016-b660-cec28ce66ffc" class="" dir="auto">Problema:</p><p id="39792e76-6b9d-80df-8bd4-f30666230d3a" class="" dir="auto">Muy mala utilización de recursos.</p><hr id="39792e76-6b9d-804a-8be5-d0e20613a16d" dir="auto"/><h3 id="39792e76-6b9d-80a5-9317-c40901614286" class="" dir="auto">Romper no apropiación</h3><p id="39792e76-6b9d-80d5-a49d-e636cb33f15b" class="" dir="auto">Quitar recursos.</p><p id="39792e76-6b9d-8075-bf72-ed4059168041" class="" dir="auto">No siempre puede hacerse.</p><p id="39792e76-6b9d-800b-acae-f996bfa169ad" class="" dir="auto">Ejemplo:</p><p id="39792e76-6b9d-808c-ad8d-eb59d65c80b2" class="" dir="auto">No podés quitar una impresora en medio de una impresión.</p><hr id="39792e76-6b9d-80f3-a017-fdd3101b6087" dir="auto"/><h3 id="39792e76-6b9d-8042-a638-e4964d29b582" class="" dir="auto">Romper espera circular</h3><p id="39792e76-6b9d-80fb-9115-fddef2acd4fa" class="" dir="auto">La solución más usada.</p><p id="39792e76-6b9d-8068-a1ac-e0b621887672" class="" dir="auto">Se asigna un número a cada recurso.</p><p id="39792e76-6b9d-8057-913b-caead34eb76e" class="" dir="auto">Ejemplo:</p><pre id="39792e76-6b9d-80eb-8990-c4dc3151ff24" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CD = 1
+
+Disco = 2
+
+Impresora = 3</code></pre><p id="39792e76-6b9d-80c2-9b06-c7750dd761d3" class="" dir="auto">Los procesos solo pueden pedir recursos en orden creciente.</p><p id="39792e76-6b9d-80cd-97e2-cbe8c5f4809b" class="" dir="auto">Entonces nunca aparece un ciclo.</p><hr id="39792e76-6b9d-80ec-8d18-cab6c97d7e32" dir="auto"/><h1 id="39792e76-6b9d-8089-a86b-d3ca70f75ccc" class="" dir="auto">8. Evitación (Avoidance)</h1><p id="39792e76-6b9d-803c-97c7-d621409dd7c8" class="" dir="auto">Es diferente de prevención.</p><p id="39792e76-6b9d-806f-bf80-c2a274ab3141" class="" dir="auto">No rompe condiciones.</p><p id="39792e76-6b9d-80d3-8ddd-d05eb45c4d6c" class="" dir="auto">Hace algo más inteligente.</p><p id="39792e76-6b9d-800d-a7bc-ffd40d940985" class="" dir="auto">Antes de asignar un recurso pregunta:</p><blockquote id="39792e76-6b9d-80e8-a658-cf1ee1c6c33e" class="" dir="auto">Si asigno este recurso...</blockquote><p id="39792e76-6b9d-8075-9952-f912326ee8a9" class="" dir="auto">¿el sistema sigue siendo seguro?</p><p id="39792e76-6b9d-808f-86e3-c433b0c736a1" class="" dir="auto">Si la respuesta es:</p><p id="39792e76-6b9d-80b4-a81c-f89ec40da22e" class="" dir="auto">&quot;No&quot;</p><p id="39792e76-6b9d-80de-a2b7-f193017fa1bd" class="" dir="auto">↓</p><p id="39792e76-6b9d-80c0-9931-e829069acd79" class="" dir="auto">No asigna el recurso.</p><p id="39792e76-6b9d-80d7-8b81-c30094d2d128" class="" dir="auto">Así evita entrar en deadlock.</p><hr id="39792e76-6b9d-8036-b3cd-db5ad061979f" dir="auto"/><h1 id="39792e76-6b9d-803b-9bbc-f7a3df0d496e" class="" dir="auto">9. Estado seguro</h1><p id="39792e76-6b9d-80b8-bd40-f5c9261bc7eb" class="" dir="auto">Concepto muy preguntado.</p><p id="39792e76-6b9d-8076-9c50-fc661959b13f" class="" dir="auto">Un sistema está en estado seguro si existe un orden en el cual todos los procesos pueden terminar.</p><p id="39792e76-6b9d-8006-9d7d-cd100b0b5eee" class="" dir="auto">Ejemplo:</p><pre id="39792e76-6b9d-803f-b373-dc691226d2e8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">P2
+
+↓
+
+P1
+
+↓
+
+P3</code></pre><p id="39792e76-6b9d-8071-88bd-d350ec774404" class="" dir="auto">Si esa secuencia existe:</p><p id="39792e76-6b9d-8094-8575-cfdec171d96a" class="" dir="auto">El sistema es seguro.</p><hr id="39792e76-6b9d-8039-967c-c608be557620" dir="auto"/><h2 id="39792e76-6b9d-80bc-98e0-d1a52499d540" class="" dir="auto">Importante</h2><pre id="39792e76-6b9d-8048-9708-ca86380b1036" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Estado seguro
+
+↓
+
+NO hay deadlock</code></pre><p id="39792e76-6b9d-80fa-a80a-cfe96711481b" class="" dir="auto">Pero:</p><pre id="39792e76-6b9d-8052-9941-eb91882ffcd8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Estado inseguro
+
+↓
+
+Puede haber deadlock</code></pre><p id="39792e76-6b9d-8057-93a5-d66149790ca5" class="" dir="auto">No significa que ya exista.</p><p id="39792e76-6b9d-8010-b705-df5de99def93" class="" dir="auto">Solo que existe la posibilidad.</p><hr id="39792e76-6b9d-80a5-b106-d1229b9f8321" dir="auto"/><h1 id="39792e76-6b9d-8084-8856-db3e8d2a33a8" class="" dir="auto">10. Algoritmo del Banquero</h1><p id="39792e76-6b9d-804b-b03c-f9f78b2217ef" class="" dir="auto">Se usa cuando existen varias instancias de un recurso.</p><p id="39792e76-6b9d-80a5-ad8e-fbe2afcadc16" class="" dir="auto">El proceso informa:</p><blockquote id="39792e76-6b9d-80f6-88d2-e58585529c74" class="" dir="auto">Como máximo voy a necesitar:</blockquote><ul id="39792e76-6b9d-808d-9c4c-c08914b688e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">3 impresoras</li></ul><ul id="39792e76-6b9d-800a-8989-e00d20b0df51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">2 scanners</li></ul><ul id="39792e76-6b9d-80ef-8614-c66444bfd651" class="bulleted-list" dir="auto"><li style="list-style-type:disc">5 cintas</li></ul><p id="39792e76-6b9d-80a0-b8ef-cb5e8cc17694" class="" dir="auto">El SO decide cuándo entregarlas.</p><p id="39792e76-6b9d-8082-89b9-cefd3fc89b2b" class="" dir="auto">Solo entrega recursos si después de hacerlo el sistema continúa siendo seguro.</p><p id="39792e76-6b9d-8059-8157-f196b8671015" class="" dir="auto">Es un algoritmo teórico muy conocido.</p><hr id="39792e76-6b9d-80ad-844f-f0af483f3702" dir="auto"/><h1 id="39792e76-6b9d-808c-ad3b-e2ecfb38b469" class="" dir="auto">11. Detección de deadlocks</h1><p id="39792e76-6b9d-802f-92ac-d7e61dc7d50c" class="" dir="auto">Otra estrategia.</p><p id="39792e76-6b9d-806a-8734-e487d4e9cb71" class="" dir="auto">No intenta evitarlos.</p><p id="39792e76-6b9d-8073-8457-d937d7827cee" class="" dir="auto">Los deja ocurrir.</p><p id="39792e76-6b9d-8007-9c43-db591c43b640" class="" dir="auto">Cada cierto tiempo ejecuta un algoritmo que verifica si existe un deadlock.</p><p id="39792e76-6b9d-8096-bf84-d34db1da7adf" class="" dir="auto">Si lo encuentra...</p><p id="39792e76-6b9d-800a-8d7a-ee8dd1e35dbe" class="" dir="auto">Debe recuperarse.</p><hr id="39792e76-6b9d-8048-8f62-fedf130ffe53" dir="auto"/><h1 id="39792e76-6b9d-80ed-acb4-cc0e24bfa55e" class="" dir="auto">12. Recuperación</h1><p id="39792e76-6b9d-8071-9a5c-c831b50e91d9" class="" dir="auto">Hay dos formas.</p><h2 id="39792e76-6b9d-80e4-a5ab-fcf482da0b41" class="" dir="auto">Opción 1</h2><p id="39792e76-6b9d-80b3-9a65-fdcfb9405474" class="" dir="auto">Matar procesos.</p><p id="39792e76-6b9d-806a-b1d4-c88dad1f7c22" class="" dir="auto">Puede:</p><ul id="39792e76-6b9d-8096-b259-ccbd4e6df94c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">matar todos</li></ul><p id="39792e76-6b9d-8002-be29-eb0d6ff8cf95" class="" dir="auto">o</p><ul id="39792e76-6b9d-8007-b60a-fa6db79e85c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">matar uno por uno hasta romper el ciclo.</li></ul><hr id="39792e76-6b9d-8040-8962-c4ea6c0866f4" dir="auto"/><h2 id="39792e76-6b9d-80cb-844c-e51ec397ac4a" class="" dir="auto">Opción 2</h2><p id="39792e76-6b9d-80a3-ae80-d47f2d9a6fe7" class="" dir="auto">Quitar recursos (expropiación)</p><p id="39792e76-6b9d-80de-bf10-fa8c6aa19f7b" class="" dir="auto">Solo funciona para recursos apropiativos.</p><hr id="39792e76-6b9d-80b2-bea5-c63ee4d0d5ac" dir="auto"/><h1 id="39792e76-6b9d-8072-9bcd-d58aa33fc5d0" class="" dir="auto">13. ¿Cómo elegir qué proceso matar?</h1><p id="39792e76-6b9d-8044-af5e-d300ce66da46" class="" dir="auto">Se intenta minimizar el costo.</p><p id="39792e76-6b9d-800a-8145-fa2234aaed13" class="" dir="auto">Por ejemplo:</p><ul id="39792e76-6b9d-8009-b537-da243d3c7634" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor prioridad</li></ul><ul id="39792e76-6b9d-80e5-b094-c4d93385bace" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor CPU utilizada</li></ul><ul id="39792e76-6b9d-80d5-b861-f9d8ebd5db7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mayor tiempo restante</li></ul><ul id="39792e76-6b9d-8053-8a75-f988a8d2854c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">menor cantidad de recursos asignados</li></ul><p id="39792e76-6b9d-80e8-9adc-e3571658a288" class="" dir="auto">Y evitar matar siempre el mismo proceso para que no haya <strong>inanición (starvation)</strong>.</p><hr id="39792e76-6b9d-80c1-9eac-c41b46e9a51b" dir="auto"/><h1 id="39792e76-6b9d-805a-9be8-d56f73ff9f83" class="" dir="auto">Lo que más suele tomar el profesor</h1><p id="39792e76-6b9d-8011-8161-ec11977dd3d1" class="" dir="auto">Si yo tuviera que apostar qué entra en el parcial, diría:</p><p id="39792e76-6b9d-8034-a7ba-ddbe52f45a2c" class="" dir="auto">⭐⭐⭐⭐⭐ <strong>Definición de deadlock.</strong></p><p id="39792e76-6b9d-8079-81c3-f41fe7a5e536" class="" dir="auto">⭐⭐⭐⭐⭐ <strong>Las cuatro condiciones de Coffman (de memoria).</strong></p><p id="39792e76-6b9d-804c-9d5d-c122fdb5638b" class="" dir="auto">⭐⭐⭐⭐⭐ <strong>Prevención vs Evitación.</strong></p><p id="39792e76-6b9d-807e-9345-ff4006d6750c" class="" dir="auto">⭐⭐⭐⭐⭐ <strong>Estado seguro vs estado inseguro.</strong></p><p id="39792e76-6b9d-802c-8455-c6f00c29839d" class="" dir="auto">⭐⭐⭐⭐ <strong>Algoritmo del Banquero (conceptualmente, no necesariamente resolverlo).</strong></p><p id="39792e76-6b9d-8028-8ece-cb63239952e5" class="" dir="auto">⭐⭐⭐⭐ <strong>Recursos apropiativos vs no apropiativos.</strong></p><p id="39792e76-6b9d-8000-9afc-e152cbc42434" class="" dir="auto">⭐⭐⭐ <strong>Métodos de recuperación.</strong></p><hr id="39792e76-6b9d-8034-9fc9-ddb30f22b27e" dir="auto"/><h2 id="39792e76-6b9d-800f-88b6-fc3c854f971f" class="" dir="auto">Resumen para memorizar</h2><ul id="39792e76-6b9d-80c9-a7eb-cf2eacd92b86" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Deadlock:</strong> procesos esperando recursos entre sí formando una espera circular.</li></ul><ul id="39792e76-6b9d-80bb-9a5d-fc34c3b9143d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>4 condiciones de Coffman:</strong> exclusión mutua, retención y espera, no apropiación y espera circular.</li></ul><ul id="39792e76-6b9d-80e0-b5ae-cfdecb7384b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Prevención:</strong> impedir que se cumpla alguna condición de Coffman.</li></ul><ul id="39792e76-6b9d-80a2-b347-c30dd5c00683" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Evitación:</strong> asignar recursos solo si el sistema permanece en un estado seguro.</li></ul><ul id="39792e76-6b9d-8091-ae27-cae16c53fc02" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Estado seguro:</strong> existe una secuencia en la que todos los procesos pueden finalizar.</li></ul><ul id="39792e76-6b9d-80cd-852a-d0f3a2f00dd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Estado inseguro:</strong> no hay secuencia segura; puede derivar en deadlock.</li></ul><ul id="39792e76-6b9d-80e4-9bda-de0bc9cc8242" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Algoritmo del Banquero:</strong> verifica si otorgar recursos mantiene el sistema en un estado seguro.</li></ul><ul id="39792e76-6b9d-80f1-bd58-cbbb889fdcf7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Recuperación:</strong> abortar procesos o expropiar recursos (cuando sea posible).</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

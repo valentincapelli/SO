@@ -1,0 +1,776 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Practica 6</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="38c92e76-6b9d-80e4-a67d-c3db8d3efd85" class="page sans"><header><h1 class="page-title" dir="auto">Practica 6</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h1 id="38c92e76-6b9d-8097-a085-de61cf4c06fc" class="" dir="auto">A - Conceptos teóricos</h1><h2 id="38c92e76-6b9d-80ff-8556-fe317dcae541" class="" dir="auto">1. Explique las características principales y formas de comunicación entre procesos en:</h2><h3 id="38c92e76-6b9d-8040-b36e-d117b5ee2baf" class="" dir="auto">a. Multiprocesadores con memoria compartida</h3><p id="38c92e76-6b9d-8043-af82-f169cace1401" class="" dir="auto">En un multiprocesador con memoria compartida existen varias CPUs (o núcleos) que acceden a una misma memoria principal. Todos los procesadores comparten el mismo espacio de direcciones, por lo que los procesos o hilos pueden comunicarse leyendo y escribiendo variables compartidas en memoria.</p><p id="38c92e76-6b9d-80f5-bfcb-c8f1cfb0e48e" class="" dir="auto">La ventaja es que la comunicación es muy rápida, ya que no requiere enviar mensajes por una red. Sin embargo, al compartir memoria pueden producirse accesos concurrentes a las mismas estructuras de datos, por lo que es necesario utilizar mecanismos de sincronización como mutex, locks o instrucciones atómicas (por ejemplo, <strong>Test and Set Lock - TSL</strong>) para evitar condiciones de carrera. Además, debe mantenerse la coherencia de caché cuando distintas CPUs poseen copias de un mismo dato.</p><hr id="38c92e76-6b9d-8015-ba3e-f359df3c905e" dir="auto"/><h3 id="38c92e76-6b9d-80d5-8513-ca094abba907" class="" dir="auto">b. Multicomputadora con memoria independiente / pasaje de mensajes</h3><p id="38c92e76-6b9d-8010-949e-d10b68313cbb" class="" dir="auto">En una multicomputadora cada nodo posee su propia CPU y su propia memoria privada. No existe memoria compartida entre los nodos, por lo que los procesos no pueden intercambiar información mediante variables compartidas.</p><p id="38c92e76-6b9d-80ac-9c5e-ff776101fda0" class="" dir="auto">La comunicación se realiza mediante <strong>pasaje de mensajes</strong>, utilizando primitivas como:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="38c92e76-6b9d-80ae-af96-eb3bb976edfc" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">send(destino, mensaje);
+receive(origen, mensaje);</code></pre><p id="38c92e76-6b9d-809c-bc8f-c2ad94f4dbe0" class="" dir="auto">Los mensajes pueden enviarse de forma bloqueante o no bloqueante. Este modelo escala mejor que la memoria compartida porque elimina problemas de coherencia de caché, aunque la comunicación es más lenta al depender de la red.</p><hr id="38c92e76-6b9d-8057-ab2d-f391917efdd0" dir="auto"/><h3 id="38c92e76-6b9d-80a1-b767-f21fac5bdb35" class="" dir="auto">c. Sistemas Distribuidos</h3><p id="38c92e76-6b9d-8025-9d0e-dd629696b4fa" class="" dir="auto">Un sistema distribuido es un conjunto de computadoras independientes que para el usuario aparentan ser un único sistema.</p><p id="38c92e76-6b9d-807c-a6e3-ff2c8740a8ab" class="" dir="auto">Cada nodo posee:</p><ul id="38c92e76-6b9d-801d-9a75-f26a84cea370" class="bulleted-list" dir="auto"><li style="list-style-type:disc">su propio hardware,</li></ul><ul id="38c92e76-6b9d-801b-b075-c2c796e69c5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">su propio sistema operativo,</li></ul><ul id="38c92e76-6b9d-8000-aaed-fa4d425582d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">su propia memoria,</li></ul><ul id="38c92e76-6b9d-80dd-af29-f09c022afee2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">incluso puede tener distinto sistema de archivos.</li></ul><p id="38c92e76-6b9d-8098-9018-fd265610cc3b" class="" dir="auto">La comunicación también se realiza mediante pasaje de mensajes.</p><p id="38c92e76-6b9d-80aa-9f2d-d85982768f59" class="" dir="auto">Como pueden existir distintos sistemas operativos y arquitecturas, se utiliza una capa denominada <strong>middleware</strong>, que proporciona una interfaz común y oculta las diferencias entre los nodos.</p><hr id="38c92e76-6b9d-8011-850b-f5bf9c8bc089" dir="auto"/><h1 id="38c92e76-6b9d-80bd-94f9-c26c638bef8d" class="" dir="auto">2. Indique en qué CPU/s se ejecuta el Sistema Operativo en sistemas de tipo:</h1><h2 id="38c92e76-6b9d-8054-a387-d12d1ce387c7" class="" dir="auto">a. Maestro-esclavo</h2><p id="38c92e76-6b9d-8058-a9d3-feb9595a3524" class="" dir="auto">En un sistema maestro-esclavo el Sistema Operativo se ejecuta únicamente en la <strong>CPU maestra</strong>.</p><p id="38c92e76-6b9d-8025-b267-de1420275069" class="" dir="auto">Las CPUs esclavas solamente ejecutan procesos de usuario y todas las operaciones del kernel son realizadas por la CPU maestra.</p><p id="38c92e76-6b9d-80fd-bd9d-fb00679e038d" class="" dir="auto">Esto simplifica el diseño, pero convierte a la CPU maestra en un cuello de botella.</p><hr id="38c92e76-6b9d-800e-b821-d09e6f91cd4b" dir="auto"/><h2 id="38c92e76-6b9d-804e-9acb-c2ce736b493e" class="" dir="auto">b. SMP</h2><p id="38c92e76-6b9d-80ef-8d92-c306721092f4" class="" dir="auto">En un sistema <strong>SMP (Symmetric Multiprocessing)</strong> todas las CPUs ejecutan la misma copia del Sistema Operativo.</p><p id="38c92e76-6b9d-807f-a1c4-f2f93bcfe56b" class="" dir="auto">Cualquier CPU puede:</p><ul id="38c92e76-6b9d-80f0-ba45-c316e528db01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ejecutar código del kernel,</li></ul><ul id="38c92e76-6b9d-8013-a418-db088fc8c1ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">atender interrupciones,</li></ul><ul id="38c92e76-6b9d-8089-8057-cac9d0f3d5b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">realizar llamadas al sistema,</li></ul><ul id="38c92e76-6b9d-805e-bfd7-f4b72f01f0a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">planificar procesos.</li></ul><p id="38c92e76-6b9d-80cc-945e-c78873cc24e0" class="" dir="auto">No existe una CPU privilegiada.</p><hr id="38c92e76-6b9d-8068-b6e9-cd4cc8f053bb" dir="auto"/><h1 id="38c92e76-6b9d-80e9-be34-c8787fafbd47" class="" dir="auto">3. ¿Qué puede ocurrir si el kernel quiere acceder en paralelo a una estructura de datos compartida en un SMP? ¿Qué mecanismo permite manejar esta situación?</h1><p id="38c92e76-6b9d-8005-bf86-ca86f61f38dd" class="" dir="auto">Si dos o más CPUs modifican simultáneamente una estructura compartida del kernel (por ejemplo, la cola de procesos listos), puede producirse una <strong>condición de carrera</strong>.</p><p id="38c92e76-6b9d-80a1-b9d5-fd7dc49695eb" class="" dir="auto">Como consecuencia:</p><ul id="38c92e76-6b9d-80a0-84f8-c0a95deaa56b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">pueden perderse actualizaciones,</li></ul><ul id="38c92e76-6b9d-8080-809c-eb877f1add77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">corromperse la estructura,</li></ul><ul id="38c92e76-6b9d-802a-960c-edbdcaa8664c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">producirse resultados inconsistentes.</li></ul><p id="38c92e76-6b9d-8033-a0d0-de50c3bb6c0e" class="" dir="auto">Para evitar este problema se utilizan mecanismos de <strong>exclusión mutua</strong>, como:</p><ul id="38c92e76-6b9d-8046-8943-c799f4662055" class="bulleted-list" dir="auto"><li style="list-style-type:disc">spinlocks,</li></ul><ul id="38c92e76-6b9d-8026-bb94-f7e4f3a462cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">mutex,</li></ul><ul id="38c92e76-6b9d-801b-8991-c7f69840198d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">instrucciones atómicas (TSL).</li></ul><p id="38c92e76-6b9d-804c-8ec4-fe64c4cbe8cd" class="" dir="auto">Estos mecanismos garantizan que solamente una CPU pueda ingresar a la sección crítica a la vez.</p><hr id="38c92e76-6b9d-8042-a344-c4c6dbb62be5" dir="auto"/><h1 id="38c92e76-6b9d-805d-b62a-c581da8bbab7" class="" dir="auto">4. ¿En una arquitectura SMP puede haber un impacto negativo por migrar un hilo de una CPU a otra?</h1><p id="38c92e76-6b9d-8044-9722-e81fe723a82f" class="" dir="auto">Sí.</p><p id="38c92e76-6b9d-80ab-b3dc-fa761e909822" class="" dir="auto">Cuando un hilo se ejecuta durante cierto tiempo en una CPU, gran parte de los datos y del código que utiliza quedan almacenados en la caché de ese procesador.</p><p id="38c92e76-6b9d-801f-be08-c64e5dcdcb5b" class="" dir="auto">Si el scheduler migra ese hilo hacia otra CPU:</p><ul id="38c92e76-6b9d-80ff-b0b9-d696f2b6a330" class="bulleted-list" dir="auto"><li style="list-style-type:disc">la nueva CPU no posee esos datos en su caché,</li></ul><ul id="38c92e76-6b9d-8021-a5ee-eac7036a3d2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">deberá volver a cargarlos desde memoria principal,</li></ul><ul id="38c92e76-6b9d-80f2-8bb0-dca55404f09a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">aumenta el número de cache misses,</li></ul><ul id="38c92e76-6b9d-8042-8479-ecc5c33247ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disminuye el rendimiento.</li></ul><p id="38c92e76-6b9d-80f3-91dd-dcecc83ad60d" class="" dir="auto">Por este motivo Linux intenta mantener la <strong>afinidad de CPU (CPU Affinity)</strong>, ejecutando un hilo preferentemente sobre el mismo núcleo donde venía ejecutándose.</p><hr id="38c92e76-6b9d-807b-b8cd-c70305e58637" dir="auto"/><h1 id="38c92e76-6b9d-801f-b78d-c075c2b77ffd" class="" dir="auto">B - Práctica guiada</h1><h2 id="38c92e76-6b9d-804d-9d3d-d4280cddc5d9" class="" dir="auto">1. Utilice lscpu para determinar cuántos cores lógicos tiene su computadora.</h2><p id="38c92e76-6b9d-80cc-b024-fc5411d65742" class="" dir="auto">Esta respuesta depende del equipo donde se ejecute.</p><p id="38c92e76-6b9d-8027-9371-e86dc2839056" class="" dir="auto">El comando es:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="38c92e76-6b9d-80f5-a981-f4af1be63a5f" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">lscpu</code></pre><p id="38c92e76-6b9d-8056-94cf-ec5209bc67cb" class="" dir="auto">Debe observarse el campo:</p><pre id="38c92e76-6b9d-8096-9707-d1ca403f365b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU(s):</code></pre><p id="38c92e76-6b9d-8012-9678-e5050ede1fb5" class="" dir="auto">Ese valor representa la cantidad de <strong>cores lógicos</strong>.</p><p id="38c92e76-6b9d-802b-a6c3-c9d29c32daf4" class="" dir="auto">Recordemos:</p><pre id="38c92e76-6b9d-802a-adce-fc802cb19d8d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Cores lógicos =
+Sockets × Cores físicos × HyperThreads</code></pre><hr id="38c92e76-6b9d-8020-bdbb-d0bd6df02a71" dir="auto"/><h1 id="38c92e76-6b9d-80a7-812c-ca84f6cef455" class="" dir="auto">2. Analice affinity.c</h1><p id="38c92e76-6b9d-802f-b1e1-e4110b7ece7c" class="" dir="auto">Este ejercicio busca mostrar el funcionamiento del scheduler de Linux.</p><p id="38c92e76-6b9d-8027-a6e7-e292418d6fa5" class="" dir="auto">El programa crea varios hilos y periódicamente consulta sobre qué CPU lógica está ejecutándose cada uno mediante:</p><pre id="38c92e76-6b9d-80fd-b0c6-ef13add404bc" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">sched_getcpu()</code></pre><p id="38c92e76-6b9d-802d-8387-c743e7ca76ca" class="" dir="auto">El objetivo es observar cómo Linux puede migrar los hilos entre distintos núcleos.</p><hr id="38c92e76-6b9d-80b1-a3be-dd074ef83175" dir="auto"/><h1 id="38c92e76-6b9d-806c-8095-fdbfff4beb3b" class="" dir="auto">3. Compile los programas</h1><pre id="38c92e76-6b9d-8045-afd9-f5a89c714b2a" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make</code></pre><p id="38c92e76-6b9d-802b-a4b4-ccce2f13ee81" class="" dir="auto">No requiere respuesta.</p><hr id="38c92e76-6b9d-80e9-9f99-fae571b1672d" dir="auto"/><h1 id="38c92e76-6b9d-806d-be93-c8638ee54ffe" class="" dir="auto">4. Ejecute ./affinity</h1><h2 id="38c92e76-6b9d-80cc-a1a6-f422ab5cf549" class="" dir="auto">a. ¿Qué información muestra?</h2><p id="38c92e76-6b9d-806b-aec0-ef0f0f3ba7e4" class="" dir="auto">Muestra para cada hilo:</p><ul id="38c92e76-6b9d-80a0-9355-db9ec24d8503" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el identificador del hilo,</li></ul><ul id="38c92e76-6b9d-80d5-931d-c0a43190b170" class="bulleted-list" dir="auto"><li style="list-style-type:disc">la CPU lógica donde está ejecutándose en cada instante.</li></ul><p id="38c92e76-6b9d-80f2-8856-f26664090db6" class="" dir="auto">Permite observar las decisiones del scheduler.</p><hr id="38c92e76-6b9d-80b1-8535-d33cf82201ee" dir="auto"/><h2 id="38c92e76-6b9d-8049-a96d-e14acf82cbc9" class="" dir="auto">b. ¿Los hilos se ejecutan siempre en el mismo core desde su creación?</h2><p id="38c92e76-6b9d-806a-92a8-c8fd644aaf1a" class="" dir="auto">No.</p><p id="38c92e76-6b9d-8090-b078-e84f0d821232" class="" dir="auto">El scheduler puede migrarlos entre distintos cores para balancear la carga del sistema.</p><p id="38c92e76-6b9d-8064-94bb-ed6c0c58e0e1" class="" dir="auto">Sin embargo, Linux intenta evitar migraciones innecesarias para aprovechar la caché de cada CPU (CPU Affinity).</p><hr id="38c92e76-6b9d-8088-ba06-edb891909a28" dir="auto"/><h2 id="38c92e76-6b9d-80ce-86fc-f06e188cf5d2" class="" dir="auto">c. ¿Qué muestra el grep?</h2><pre id="38c92e76-6b9d-803c-9f2d-e40fb556d1d4" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">./affinity | grep &quot;thread 4&quot;</code></pre><p id="38c92e76-6b9d-8014-8608-e45441c491e3" class="" dir="auto">Permite observar únicamente el comportamiento del hilo 4.</p><p id="38c92e76-6b9d-8097-9de2-ded33b5c82c4" class="" dir="auto">Así es más sencillo verificar si el scheduler cambia ese hilo de CPU durante la ejecución.</p><hr id="38c92e76-6b9d-804f-8496-c23bd7868ce4" dir="auto"/><h1 id="38c92e76-6b9d-803c-8d44-fdf1c167a89e" class="" dir="auto">5. Utilice taskset</h1><pre id="38c92e76-6b9d-80c6-ac49-c951afb81a74" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">taskset -c 0 ./affinity</code></pre><h2 id="38c92e76-6b9d-8078-958c-c8d17f9d5b84" class="" dir="auto">a. ¿Cuánto tarda comparativamente?</h2><p id="38c92e76-6b9d-80e8-92f5-dfcfd25079c0" class="" dir="auto">La respuesta depende de la computadora, pero conceptualmente:</p><p id="38c92e76-6b9d-80ad-8ed1-c28207e2bebb" class="" dir="auto">Generalmente tarda <strong>más</strong>.</p><p id="38c92e76-6b9d-802f-9c86-ddddc3afe62a" class="" dir="auto">¿Por qué?</p><p id="38c92e76-6b9d-809a-8f77-c28bd3b28b81" class="" dir="auto">Porque todos los hilos deben ejecutarse únicamente sobre el <strong>core 0</strong>, mientras que el resto de los núcleos permanecen ociosos.</p><p id="38c92e76-6b9d-801a-9e7e-f68e72ca49df" class="" dir="auto">Sin taskset:</p><pre id="38c92e76-6b9d-8041-8315-e23b89f60280" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU0
+CPU1
+CPU2
+CPU3</code></pre><p id="38c92e76-6b9d-80b8-afd4-d30fe24d0963" class="" dir="auto">todos trabajan en paralelo.</p><p id="38c92e76-6b9d-801a-8aec-cfd479227f47" class="" dir="auto">Con taskset:</p><pre id="38c92e76-6b9d-8057-9802-ef0258a3a351" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">CPU0  ← todos los hilos
+
+CPU1 vacío
+CPU2 vacío
+CPU3 vacío</code></pre><p id="38c92e76-6b9d-8019-90de-f05d8b7eb98a" class="" dir="auto">Se pierde paralelismo y aumenta el tiempo de ejecución.</p><hr id="38c92e76-6b9d-804f-b120-e42cfd117491" dir="auto"/><h1 id="38c92e76-6b9d-80af-bf5f-f42c808329c9" class="" dir="auto">6. affinity_half_and_half.c</h1><h2 id="38c92e76-6b9d-80da-a0c1-da5a203e5fd9" class="" dir="auto">a. ¿En qué core se ejecutarán los procesos con rank &lt; THREADS / 2?</h2><p id="38c92e76-6b9d-80f3-b587-f0fcd682712f" class="" dir="auto">Según el código explicado en la práctica, los hilos cuyo:</p><pre id="38c92e76-6b9d-80ef-ab0f-c9c34b9a89c4" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">rank &lt; THREADS / 2</code></pre><p id="38c92e76-6b9d-809d-a63e-d1e16ccbc1bf" class="" dir="auto">se fijan mediante <strong>sched_setaffinity()</strong> al <strong>core 0</strong>.</p><p id="38c92e76-6b9d-8080-acbf-c9859fd945d8" class="" dir="auto">Mientras que la otra mitad se fija al <strong>core 1</strong> (o al segundo conjunto de CPUs definido por el programa).</p><p id="38c92e76-6b9d-80cd-99e8-ea7fa605feb3" class="" dir="auto">El objetivo es dividir la carga entre dos grupos de procesadores.</p><hr id="38c92e76-6b9d-804d-8b4f-c5ac5b502e88" dir="auto"/><h2 id="38c92e76-6b9d-8032-a1e3-de3b68314f17" class="" dir="auto">b. ¿Qué se observa al ejecutar el programa?</h2><p id="38c92e76-6b9d-809b-a902-e67d8a7f4661" class="" dir="auto">A diferencia del ejercicio anterior, ahora los hilos aparecen distribuidos entre los cores definidos mediante <strong>CPU Affinity</strong>.</p><p id="38c92e76-6b9d-80a3-8235-cb2a025e10cb" class="" dir="auto">El scheduler ya no puede ejecutarlos sobre cualquier CPU.</p><p id="38c92e76-6b9d-8051-944f-c343cb46294b" class="" dir="auto">Cada hilo solamente podrá ejecutarse sobre los cores permitidos por su máscara de afinidad.</p><hr id="38c92e76-6b9d-8045-b0a1-db4997da7fba" dir="auto"/><h2 id="38c92e76-6b9d-80c1-b4ab-f78eefc34704" class="" dir="auto">c. ¿Los hilos que arrancan en un core permanecen toda la ejecución allí? ¿Por qué?</h2><p id="38c92e76-6b9d-8011-9c69-e0ba18b1d8f2" class="" dir="auto">Sí, siempre que el programa haya fijado correctamente su afinidad mediante <code>sched_setaffinity()</code>.</p><p id="38c92e76-6b9d-80df-99b0-d4f36f27a3a4" class="" dir="auto">El scheduler de Linux respeta la máscara de afinidad y únicamente puede planificar el hilo sobre los cores incluidos en dicha máscara.</p><p id="38c92e76-6b9d-805f-b412-e2fd3080330e" class="" dir="auto">Esto además mejora el rendimiento porque:</p><ul id="38c92e76-6b9d-8015-9daa-f17a2d8dfb24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se aprovecha la caché del procesador,</li></ul><ul id="38c92e76-6b9d-8049-9129-d780f6d241ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">disminuyen los cache misses,</li></ul><ul id="38c92e76-6b9d-80a5-845c-c3e5ec01fade" class="bulleted-list" dir="auto"><li style="list-style-type:disc">se reducen las migraciones entre CPUs.</li></ul><hr id="38c92e76-6b9d-804b-a3c1-fa3101e0f164" dir="auto"/><h1 id="38c92e76-6b9d-8072-851f-dba3c559081c" class="" dir="auto">Resumen para el parcial</h1><p id="38c92e76-6b9d-80e5-87ee-e88c6f8ba307" class="" dir="auto">Los conceptos más importantes que evalúa esta práctica son:</p><ul id="38c92e76-6b9d-8075-bd68-efd23fe289d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Diferencias entre <strong>multiprocesadores</strong>, <strong>multicomputadoras</strong> y <strong>sistemas distribuidos</strong>.</li></ul><ul id="38c92e76-6b9d-80f8-a847-d2785aeb24b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Diferencias entre <strong>SMP</strong> y <strong>maestro-esclavo</strong>.</li></ul><ul id="38c92e76-6b9d-8035-bbe1-fc9f461961ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Problemas de acceso concurrente a memoria compartida y uso de <strong>locks</strong>.</li></ul><ul id="38c92e76-6b9d-80c3-8a69-eaf7b163ba0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>CPU Affinity</strong> y por qué mejora el rendimiento.</li></ul><ul id="38c92e76-6b9d-80fe-ad08-d538681825cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Funcionamiento del <strong>scheduler</strong> de Linux: una <strong>runqueue por core</strong>, balanceo de carga y migración de hilos cuando es necesario, intentando mantener la afinidad para aprovechar las cachés.</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

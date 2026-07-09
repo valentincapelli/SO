@@ -1,0 +1,844 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Explicacion practica 2 - System calls</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="37f92e76-6b9d-80fd-a240-f52a28c173a8" class="page sans"><header><h1 class="page-title" dir="auto">Explicacion practica 2 - System calls</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="37f92e76-6b9d-806f-a524-fb927ae004a6" class="" dir="auto">Esta clase es una de las más importantes de Kernel Linux porque explica <strong>cómo un programa de usuario logra pedirle servicios al Sistema Operativo</strong>.</p><p id="37f92e76-6b9d-802f-8c2a-e9870f41da5b" class="" dir="auto">La idea central de toda la clase es:</p><blockquote id="37f92e76-6b9d-8079-bafd-cb5aacd1be08" class="" dir="auto"><strong>Las aplicaciones NO pueden ejecutar instrucciones privilegiadas directamente.</strong><p id="37f92e76-6b9d-80fd-8544-e4884574ef9b" class="" dir="auto">Para hacerlo deben pedirle al kernel mediante una <strong>System Call (Syscall)</strong>.</p></blockquote><hr id="37f92e76-6b9d-80f3-9fec-eb2a5a6a9f88" dir="auto"/><h1 id="37f92e76-6b9d-8069-97b2-c1e31ab9a4ce" class="" dir="auto">1. Recordemos dónde estamos</h1><p id="37f92e76-6b9d-804c-9b68-d90cb3d92cd1" class="" dir="auto">En una computadora existen dos modos de ejecución:</p><h2 id="37f92e76-6b9d-80e3-9eb7-cd1948c1b434" class="" dir="auto">User Mode</h2><p id="37f92e76-6b9d-8004-ae12-c2bbbecf3896" class="" dir="auto">Donde corren:</p><ul id="37f92e76-6b9d-80e4-9166-f0612a1fc92e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Firefox</li></ul><ul id="37f92e76-6b9d-80db-aaf9-cacbaf0c0dd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Chrome</li></ul><ul id="37f92e76-6b9d-804b-b8a5-cc4cb54504f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">VS Code</li></ul><ul id="37f92e76-6b9d-8035-9132-e35f2c7b9097" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tu programa en C</li></ul><p id="37f92e76-6b9d-80cc-8b5f-f4faf7a62674" class="" dir="auto">Tiene permisos limitados.</p><hr id="37f92e76-6b9d-8031-98ec-cc969b821ef7" dir="auto"/><h2 id="37f92e76-6b9d-8032-8a54-c15015612155" class="" dir="auto">Kernel Mode</h2><p id="37f92e76-6b9d-805f-961f-ff47a855072b" class="" dir="auto">Donde corre el Sistema Operativo.</p><p id="37f92e76-6b9d-8006-a775-d8accc47d748" class="" dir="auto">Puede:</p><ul id="37f92e76-6b9d-808f-96a5-c5d9fc0d6319" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceder al hardware</li></ul><ul id="37f92e76-6b9d-8096-914f-cc06c79224b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">manejar memoria</li></ul><ul id="37f92e76-6b9d-8011-adbe-fd858fde269e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">crear procesos</li></ul><ul id="37f92e76-6b9d-8053-b13a-c1bfeee53c16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">acceder a discos</li></ul><p id="37f92e76-6b9d-805f-afb3-dd36f5b33414" class="" dir="auto">Tiene privilegios totales.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="37f92e76-6b9d-80df-b576-dfdb5c194675" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Aplicación
+(User Mode)
+      ↓
+System Call
+      ↓
+Kernel
+(Kernel Mode)
+      ↓
+Hardware</code></pre><p id="37f92e76-6b9d-8077-95f7-c4aa312798c9" class="" dir="auto">Toda la clase gira alrededor de este esquema.</p><hr id="37f92e76-6b9d-80b3-b840-e4324c2d89fd" dir="auto"/><h1 id="37f92e76-6b9d-8063-a6d4-f23164322be4" class="" dir="auto">2. Linux es enorme</h1><p id="37f92e76-6b9d-806a-b285-e46cd450c4be" class="" dir="auto">La diapositiva muestra algunos números interesantes.</p><p id="37f92e76-6b9d-80f9-8018-c6d0d487da48" class="" dir="auto">El kernel Linux tiene aproximadamente:</p><pre id="37f92e76-6b9d-809a-99ad-e201cd413233" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">40 millones de líneas</code></pre><p id="37f92e76-6b9d-80df-9757-e60d72e85c2c" class="" dir="auto">y casi:</p><pre id="37f92e76-6b9d-80de-a807-e5fc6ad752d6" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">69%</code></pre><p id="37f92e76-6b9d-8058-a75d-eb7a65a1ead0" class="" dir="auto">del código son drivers.</p><hr id="37f92e76-6b9d-809d-b06d-ff06065e809e" dir="auto"/><h2 id="37f92e76-6b9d-807f-a59a-fe58e798cd67" class="" dir="auto">¿Por qué importa?</h2><p id="37f92e76-6b9d-8018-8732-c338681b2ce9" class="" dir="auto">Porque los drivers son la parte más propensa a errores.</p><p id="37f92e76-6b9d-804b-8527-d74fa5eeba80" class="" dir="auto">La clase menciona que históricamente:</p><blockquote id="37f92e76-6b9d-80f2-bc8e-e91cb5512117" class="" dir="auto">Los drivers tenían aproximadamente 7 veces más bugs que el resto del kernel.</blockquote><p id="37f92e76-6b9d-8061-8250-d5e9527b9514" class="" dir="auto">Por eso muchas veces un problema de hardware termina provocando un crash del sistema.</p><hr id="37f92e76-6b9d-8055-8d5a-df2d1e30b362" dir="auto"/><h1 id="37f92e76-6b9d-809c-bf94-d5a8701ba1c2" class="" dir="auto">3. Kernel Monolítico</h1><p id="37f92e76-6b9d-8047-ab2c-cc60c197045a" class="" dir="auto">Linux utiliza una arquitectura:</p><pre id="37f92e76-6b9d-80fc-aa17-f8b2b881ccec" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Monolithic Kernel</code></pre><hr id="37f92e76-6b9d-8051-a199-d271131434eb" dir="auto"/><h2 id="37f92e76-6b9d-8085-b22a-f84c0b72db94" class="" dir="auto">¿Qué significa?</h2><p id="37f92e76-6b9d-803f-9274-d3931a471f6c" class="" dir="auto">Que todos los componentes importantes viven dentro del mismo espacio de memoria.</p><p id="37f92e76-6b9d-8099-803d-ddfe429af9a9" class="" dir="auto">Por ejemplo:</p><pre id="37f92e76-6b9d-8087-aa00-ee7e123ebf28" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Scheduler
+Memory Manager
+Drivers
+File Systems
+Networking</code></pre><p id="37f92e76-6b9d-80d6-a824-fb2b9fd23cc1" class="" dir="auto">Todo corre dentro del kernel.</p><hr id="37f92e76-6b9d-8093-9e9e-da2c09361e90" dir="auto"/><h3 id="37f92e76-6b9d-8035-81a1-e550f262efe5" class="" dir="auto">Visualmente</h3><pre id="37f92e76-6b9d-8038-b830-ed23c7a31ab1" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">+----------------------+
+| Drivers              |
+| Scheduler            |
+| Memory Manager       |
+| File System          |
++----------------------+
+        Kernel</code></pre><hr id="37f92e76-6b9d-805b-9b9e-f61b898e3070" dir="auto"/><h2 id="37f92e76-6b9d-801e-8a77-ee6c055ad330" class="" dir="auto">Ventaja</h2><p id="37f92e76-6b9d-807c-b555-d16a4af50a54" class="" dir="auto">Muy rápido.</p><p id="37f92e76-6b9d-802c-ba0b-f675930b9812" class="" dir="auto">Los componentes se comunican mediante memoria compartida.</p><hr id="37f92e76-6b9d-80b7-9508-f6842e0146e3" dir="auto"/><h2 id="37f92e76-6b9d-8020-8319-ce962cc0c16d" class="" dir="auto">Desventaja</h2><p id="37f92e76-6b9d-80db-b2b3-d5458f1ed7cf" class="" dir="auto">Si algo falla:</p><pre id="37f92e76-6b9d-8035-9b3c-d118c9ea5b45" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Driver USB
+   ↓
+Kernel
+   ↓
+Sistema entero</code></pre><p id="37f92e76-6b9d-80dd-8297-d7d75df69b68" class="" dir="auto">puede caerse todo el sistema.</p><hr id="37f92e76-6b9d-80bd-bb02-fe9eaff1af24" dir="auto"/><h1 id="37f92e76-6b9d-8073-a16c-ef29968e0410" class="" dir="auto">4. Kernel Panic</h1><p id="37f92e76-6b9d-8031-9dc2-d4fcd80798f2" class="" dir="auto">En Linux el equivalente a la pantalla azul de Windows es:</p><pre id="37f92e76-6b9d-80d3-94c7-ea5c29aef925" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel Panic</code></pre><p id="37f92e76-6b9d-80e6-aed6-e14a86a1c8af" class="" dir="auto">Ocurre cuando el kernel detecta un error fatal y no puede continuar.</p><hr id="37f92e76-6b9d-8034-80b1-d24ec698c41a" dir="auto"/><p id="37f92e76-6b9d-80b9-a8ed-e4be26a5f17f" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80fe-9d18-ee931e17b920" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Driver defectuoso
+      ↓
+Corrupción de memoria
+      ↓
+Kernel Panic</code></pre><hr id="37f92e76-6b9d-80ed-985f-efc1bf00a97e" dir="auto"/><h1 id="37f92e76-6b9d-80c0-991a-e65b1a9d1edb" class="" dir="auto">5. Microkernel</h1><p id="37f92e76-6b9d-8082-a1a7-e57c15cd2bd7" class="" dir="auto">La clase lo compara con el modelo monolítico.</p><hr id="37f92e76-6b9d-80a3-bebd-c6224b3c035a" dir="auto"/><h2 id="37f92e76-6b9d-80ff-969d-f2b6e98a2d5f" class="" dir="auto">Idea</h2><p id="37f92e76-6b9d-8030-ac4a-e8c76c02a7f0" class="" dir="auto">Mover muchos componentes fuera del kernel.</p><pre id="37f92e76-6b9d-8063-9897-c31dff76a086" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel pequeño
++
+Procesos de usuario</code></pre><hr id="37f92e76-6b9d-8020-97a0-c80d7d6414a2" dir="auto"/><p id="37f92e76-6b9d-80c8-a1da-e71602f03bd6" class="" dir="auto">Por ejemplo:</p><pre id="37f92e76-6b9d-8053-9d36-c6ebec4f3b24" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Driver de red
+Driver USB
+File System</code></pre><p id="37f92e76-6b9d-8054-93bc-e4b3cdd7c3df" class="" dir="auto">podrían ejecutarse como procesos independientes.</p><hr id="37f92e76-6b9d-8063-8ec3-c5764ab1ec7f" dir="auto"/><h1 id="37f92e76-6b9d-80a4-9287-dcc85e945136" class="" dir="auto">Ventaja</h1><p id="37f92e76-6b9d-808d-a534-e0239cf6da23" class="" dir="auto">Si un driver falla:</p><pre id="37f92e76-6b9d-8052-96ab-c0428f4f5f3d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Driver muere</code></pre><p id="37f92e76-6b9d-8037-b02b-c56f1cf5e8f2" class="" dir="auto">pero no necesariamente cae todo el sistema.</p><hr id="37f92e76-6b9d-8056-ab5f-e729a49510e6" dir="auto"/><h1 id="37f92e76-6b9d-804f-bdcf-fc4547d9627d" class="" dir="auto">Desventaja</h1><p id="37f92e76-6b9d-807d-9e8e-f0f9a314c6e6" class="" dir="auto">Hay mucha comunicación entre procesos.</p><p id="37f92e76-6b9d-8050-b5fd-d36fc1513650" class="" dir="auto">Esto implica:</p><pre id="37f92e76-6b9d-802e-a392-dbc2c765e3e3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Más cambios de contexto
+Más IPC
+Menor performance</code></pre><hr id="37f92e76-6b9d-8019-a9ed-e57455467b01" dir="auto"/><h1 id="37f92e76-6b9d-8034-9966-ef931277ac91" class="" dir="auto">6. Debate Tanenbaum vs Torvalds</h1><p id="37f92e76-6b9d-8016-95f2-eb1f51b4263a" class="" dir="auto">Pregunta clásica de examen.</p><hr id="37f92e76-6b9d-80ea-902c-e59a34332c1d" dir="auto"/><h2 id="37f92e76-6b9d-8080-ac3b-ed40ac39e576" class="" dir="auto">Andrew Tanenbaum</h2><p id="37f92e76-6b9d-804a-b358-cdc278eda594" class="" dir="auto">Creador de Minix.</p><p id="37f92e76-6b9d-805d-b47d-c5c65a4c0368" class="" dir="auto">Defendía:</p><pre id="37f92e76-6b9d-8044-8caa-c2970c60d40c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Microkernel</code></pre><hr id="37f92e76-6b9d-8084-8003-deb6d9e88844" dir="auto"/><h2 id="37f92e76-6b9d-80af-a25d-e8738e487171" class="" dir="auto">Linus Torvalds</h2><p id="37f92e76-6b9d-804b-a4f2-c2dbb95d9cc7" class="" dir="auto">Creador de Linux.</p><p id="37f92e76-6b9d-8043-a48c-e68a305fcad3" class="" dir="auto">Defendía:</p><pre id="37f92e76-6b9d-8076-b60b-ed5dd1b119bd" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Kernel monolítico</code></pre><hr id="37f92e76-6b9d-80c3-8734-ec008fa2c1d4" dir="auto"/><p id="37f92e76-6b9d-8095-8ed5-cda53bae7016" class="" dir="auto">Tanenbaum decía:</p><blockquote id="37f92e76-6b9d-809a-8516-c669e04141d5" class="" dir="auto">Linux era un diseño anticuado.</blockquote><p id="37f92e76-6b9d-801a-aa4f-e10e784a33da" class="" dir="auto">Torvalds respondía:</p><blockquote id="37f92e76-6b9d-80db-b75f-ec1933c55ac6" class="" dir="auto">Sí, pero es mucho más eficiente.</blockquote><hr id="37f92e76-6b9d-8040-9231-cd30d2e6ec98" dir="auto"/><h3 id="37f92e76-6b9d-8042-8edd-d9209f493cec" class="" dir="auto">Curiosidad</h3><p id="37f92e76-6b9d-809c-aee8-dcf89b309af6" class="" dir="auto">Treinta años después:</p><ul id="37f92e76-6b9d-80ae-8d00-ec44b82a58e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Linux domina servidores</li></ul><ul id="37f92e76-6b9d-80fc-9ba4-df19affa59e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Android usa Linux</li></ul><ul id="37f92e76-6b9d-80fe-b743-d9e50367c439" class="bulleted-list" dir="auto"><li style="list-style-type:disc">supercomputadoras usan Linux</li></ul><p id="37f92e76-6b9d-802f-b0ca-e8208d55b8e6" class="" dir="auto">Lo cual le dio bastante la razón a Torvalds desde el punto de vista práctico.</p><hr id="37f92e76-6b9d-806f-925a-f2afd9f11941" dir="auto"/><h1 id="37f92e76-6b9d-8088-812b-e080d55d4272" class="" dir="auto">7. API del Sistema Operativo</h1><p id="37f92e76-6b9d-805a-9f03-c4b2f03cec12" class="" dir="auto">Ahora entramos al tema principal.</p><hr id="37f92e76-6b9d-8043-a833-d2084c8c71ea" dir="auto"/><h2 id="37f92e76-6b9d-80cf-918a-e4559ad103d0" class="" dir="auto">Problema</h2><p id="37f92e76-6b9d-806e-8271-e6aa14d3d97d" class="" dir="auto">Supongamos que querés leer un archivo.</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-80c0-a5e9-e6297c3982a5" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">fopen(&quot;archivo.txt&quot;);</code></pre><p id="37f92e76-6b9d-8012-b30b-ce8b5fb53ee3" class="" dir="auto">¿Cómo llega eso al disco?</p><hr id="37f92e76-6b9d-80b1-8770-f2c1f6a20aa8" dir="auto"/><p id="37f92e76-6b9d-80db-b11b-f483b23ac8b0" class="" dir="auto">La aplicación NO habla con el hardware.</p><p id="37f92e76-6b9d-801b-99b2-c5c49e39d272" class="" dir="auto">Habla con:</p><pre id="37f92e76-6b9d-80e9-a632-df67ede0fb4b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">libc</code></pre><p id="37f92e76-6b9d-801b-9c90-f8038ee05140" class="" dir="auto">y libc habla con el kernel.</p><hr id="37f92e76-6b9d-8045-b547-c74dba697246" dir="auto"/><h1 id="37f92e76-6b9d-80bb-b26c-f8a6c5a282bc" class="" dir="auto">8. ¿Qué es libc?</h1><p id="37f92e76-6b9d-809f-accb-c49c303742c8" class="" dir="auto">Es la biblioteca estándar de C.</p><p id="37f92e76-6b9d-8036-9f32-ee890a8ab92a" class="" dir="auto">Proporciona funciones como:</p><pre id="37f92e76-6b9d-805b-b212-f2cda70c430e" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printf()
+open()
+read()
+write()
+fork()</code></pre><hr id="37f92e76-6b9d-801b-a4d7-c090065cc4ae" dir="auto"/><p id="37f92e76-6b9d-80b9-8f31-c284b575614e" class="" dir="auto">La mayoría son wrappers.</p><p id="37f92e76-6b9d-80cf-8fb7-cbd3346f3f9f" class="" dir="auto">Es decir:</p><pre id="37f92e76-6b9d-809c-97bb-e751797b92c8" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Función amigable
+        ↓
+System Call
+        ↓
+Kernel</code></pre><hr id="37f92e76-6b9d-8049-8fb4-fa35bbe38cc8" dir="auto"/><h1 id="37f92e76-6b9d-8061-9019-f7344ea6d743" class="" dir="auto">9. POSIX</h1><p id="37f92e76-6b9d-806a-b573-e99d88e6e8c7" class="" dir="auto">Otro concepto importante.</p><p id="37f92e76-6b9d-80ce-ad16-c8e84b7d322b" class="" dir="auto">POSIX define una interfaz estándar para sistemas Unix.</p><hr id="37f92e76-6b9d-809c-aa08-d566d44bc936" dir="auto"/><p id="37f92e76-6b9d-8070-9d2a-d089ab8185c6" class="" dir="auto">Gracias a POSIX:</p><p id="37f92e76-6b9d-803c-b380-f6f58bcc393a" class="" dir="auto">este código</p><pre id="37f92e76-6b9d-80ae-969a-fba6055521a2" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">open(&quot;archivo.txt&quot;);</code></pre><p id="37f92e76-6b9d-802b-941e-fce57d4c807e" class="" dir="auto">funciona en:</p><ul id="37f92e76-6b9d-8053-960b-e25d8ea23b21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Linux</li></ul><ul id="37f92e76-6b9d-801f-870b-f86dfc4f77e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">BSD</li></ul><ul id="37f92e76-6b9d-80d5-91b0-f942d844a8cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">macOS</li></ul><p id="37f92e76-6b9d-806a-b65f-dbe0ce3d8dad" class="" dir="auto">sin cambios.</p><hr id="37f92e76-6b9d-8036-8e99-d05706c7bc1c" dir="auto"/><h1 id="37f92e76-6b9d-805b-9837-f6bc5f2c5a59" class="" dir="auto">10. ¿Qué es una System Call?</h1><p id="37f92e76-6b9d-8091-a17e-e90bca814cca" class="" dir="auto">Definición de examen:</p><blockquote id="37f92e76-6b9d-8076-a63a-db021e2e3314" class="" dir="auto">Una System Call es un mecanismo mediante el cual un proceso solicita un servicio al kernel.</blockquote><hr id="37f92e76-6b9d-8027-b467-f8ec176997c9" dir="auto"/><p id="37f92e76-6b9d-8066-a589-da5f46f5e275" class="" dir="auto">Ejemplos:</p><pre id="37f92e76-6b9d-8031-9cc3-ed122fb84853" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">read()
+write()
+fork()
+execve()
+getpid()
+chmod()</code></pre><hr id="37f92e76-6b9d-808d-8a61-ce3969836ed5" dir="auto"/><h1 id="37f92e76-6b9d-80dd-bc93-d52410602c3b" class="" dir="auto">11. Ejemplo: getpid()</h1><p id="37f92e76-6b9d-80e4-8778-cf624f938d02" class="" dir="auto">Supongamos:</p><pre id="37f92e76-6b9d-8004-ab3b-f8827a0dfcfa" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">getpid();</code></pre><p id="37f92e76-6b9d-80ab-9e4e-f60373f3389e" class="" dir="auto">Queremos saber:</p><pre id="37f92e76-6b9d-803e-b0e1-ff4eeb67d046" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">PID actual</code></pre><hr id="37f92e76-6b9d-80af-8412-e1591e3ee96f" dir="auto"/><p id="37f92e76-6b9d-80a5-bc01-f929c7364d8e" class="" dir="auto">El proceso no conoce esa información.</p><p id="37f92e76-6b9d-80ee-a193-c2fb24fbae49" class="" dir="auto">La conoce el kernel.</p><p id="37f92e76-6b9d-80d0-b367-ca8ef5d5193d" class="" dir="auto">Entonces:</p><pre id="37f92e76-6b9d-809b-8a24-e1089a5a911d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Programa
+     ↓
+System Call getpid
+     ↓
+Kernel
+     ↓
+PID</code></pre><hr id="37f92e76-6b9d-80c2-8b19-ec76f50a3c6e" dir="auto"/><h1 id="37f92e76-6b9d-8031-95e7-dcb125118b23" class="" dir="auto">12. Wrappers</h1><p id="37f92e76-6b9d-8050-a5b6-d29199a34f4c" class="" dir="auto">Normalmente usamos:</p><pre id="37f92e76-6b9d-8056-94d3-f94f01be945b" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">gettimeofday();</code></pre><p id="37f92e76-6b9d-8040-af45-d3705ddde769" class="" dir="auto">o</p><pre id="37f92e76-6b9d-80c3-97fa-fe29d374ef49" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">chmod();</code></pre><hr id="37f92e76-6b9d-8097-9986-d0caa6f86ab3" dir="auto"/><p id="37f92e76-6b9d-80f5-8283-fca284031bbf" class="" dir="auto">Pero internamente eso termina llamando a una syscall.</p><hr id="37f92e76-6b9d-8006-9c78-d0f56f725bcb" dir="auto"/><p id="37f92e76-6b9d-8057-b42b-e79f6fb5f7a2" class="" dir="auto">Por ejemplo:</p><pre id="37f92e76-6b9d-80b9-b5f3-daa2aca81111" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">chmod(&quot;/etc/passwd&quot;,0444);</code></pre><p id="37f92e76-6b9d-8084-80c7-d407ed89fc2e" class="" dir="auto">es un wrapper.</p><hr id="37f92e76-6b9d-8008-a0b2-cddb3812bfc2" dir="auto"/><h1 id="37f92e76-6b9d-80e3-a45d-f5bda8b8f422" class="" dir="auto">13. syscall()</h1><p id="37f92e76-6b9d-80ba-a981-d21f471a5b55" class="" dir="auto">Linux permite invocar directamente una syscall.</p><pre id="37f92e76-6b9d-800c-aa71-e4804ca4c307" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">syscall(SYS_getpid);</code></pre><hr id="37f92e76-6b9d-800e-8c68-ea63fef96c8d" dir="auto"/><p id="37f92e76-6b9d-805c-90b4-c1ffc9e0e52d" class="" dir="auto">Es equivalente a:</p><pre id="37f92e76-6b9d-8037-8144-ca5dfd3fdd5d" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">getpid();</code></pre><p id="37f92e76-6b9d-80b1-a618-eb39726e82a2" class="" dir="auto">pero sin usar el wrapper.</p><hr id="37f92e76-6b9d-80f9-a860-cf2982d00b3c" dir="auto"/><h1 id="37f92e76-6b9d-801c-97d2-cd9b3bc47229" class="" dir="auto">14. ¿Cómo entra al kernel?</h1><p id="37f92e76-6b9d-8040-b3f1-cfad2e11367d" class="" dir="auto">Acá está la parte importante de arquitectura.</p><hr id="37f92e76-6b9d-80e9-bfce-f10c25047142" dir="auto"/><p id="37f92e76-6b9d-80c3-8ff3-f6ad94121062" class="" dir="auto">El programa ejecuta:</p><pre id="37f92e76-6b9d-80cc-b949-c1947b8c0ba3" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">syscall(...)</code></pre><hr id="37f92e76-6b9d-807e-aaf6-d2ec8d0498ed" dir="auto"/><p id="37f92e76-6b9d-809a-b205-c0911eae79e5" class="" dir="auto">La libc prepara:</p><ul id="37f92e76-6b9d-8032-9ef0-d2dcbea7dc29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">número de syscall</li></ul><ul id="37f92e76-6b9d-80a5-b56e-c7037f7e93ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">parámetros</li></ul><p id="37f92e76-6b9d-802f-87e8-c56ea5939304" class="" dir="auto">y los carga en registros.</p><hr id="37f92e76-6b9d-800c-87d3-ff8d33ecaf37" dir="auto"/><p id="37f92e76-6b9d-80b6-9c37-c148336e1996" class="" dir="auto">Luego ejecuta una instrucción especial.</p><hr id="37f92e76-6b9d-802a-8aa2-c52975ea2fd6" dir="auto"/><h1 id="37f92e76-6b9d-805a-911f-f5d09db9ea77" class="" dir="auto">Según la arquitectura</h1><h2 id="37f92e76-6b9d-80e8-9ea2-cd59d551387d" class="" dir="auto">x86 viejo</h2><pre id="37f92e76-6b9d-80fb-9342-c5970e567db4" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">int 0x80</code></pre><hr id="37f92e76-6b9d-8097-a75d-f47ff1ec412f" dir="auto"/><h2 id="37f92e76-6b9d-800c-9aa7-ff7ea6574721" class="" dir="auto">x86_64</h2><pre id="37f92e76-6b9d-8014-94e4-f784fd78c964" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">syscall</code></pre><hr id="37f92e76-6b9d-809c-b890-e109aa609f37" dir="auto"/><h2 id="37f92e76-6b9d-8001-a04e-f8c212afb5e4" class="" dir="auto">ARM</h2><pre id="37f92e76-6b9d-807c-a865-c2136b5c85e0" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">svc</code></pre><hr id="37f92e76-6b9d-8042-be6a-ff9e23efd812" dir="auto"/><p id="37f92e76-6b9d-80a7-a185-f967bff253f1" class="" dir="auto">Estas instrucciones provocan:</p><pre id="37f92e76-6b9d-8037-bb03-ce10f9f61f74" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Cambio de modo
+User → Kernel</code></pre><hr id="37f92e76-6b9d-804b-b7f8-e49b9e81d37c" dir="auto"/><h1 id="37f92e76-6b9d-80e8-b11b-e79b2cca14a1" class="" dir="auto">15. ¿Qué pasa dentro del kernel?</h1><p id="37f92e76-6b9d-808f-b0b3-ca26cc924a1b" class="" dir="auto">Linux tiene una tabla llamada:</p><pre id="37f92e76-6b9d-80c2-842f-c1d6bfaf64ac" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">syscall table</code></pre><hr id="37f92e76-6b9d-80f4-8039-c7ed7d7b0ae7" dir="auto"/><p id="37f92e76-6b9d-8032-aec9-e216c28bfffa" class="" dir="auto">Funciona como:</p><pre id="37f92e76-6b9d-8053-81b6-f16a89acab01" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Número → Función</code></pre><p id="37f92e76-6b9d-804d-bbbc-eda038d43f96" class="" dir="auto">Ejemplo ficticio:</p><table id="37f92e76-6b9d-8087-ad41-c83c2989ddee" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="37f92e76-6b9d-80c6-bd4a-d24c5704cfaa" dir="ltr"><th id="ncSZ" class="simple-table-header-color simple-table-header">Número</th><th id="ahjC" class="simple-table-header-color simple-table-header">Función</th></tr></thead><tbody><tr id="37f92e76-6b9d-8016-9ad6-e125d6770c49" dir="ltr"><td id="ncSZ" class="">39</td><td id="ahjC" class="">getpid</td></tr><tr id="37f92e76-6b9d-80dd-8e3f-d36edee654ef" dir="ltr"><td id="ncSZ" class="">0</td><td id="ahjC" class="">read</td></tr><tr id="37f92e76-6b9d-8084-bd63-ef4920942b25" dir="ltr"><td id="ncSZ" class="">1</td><td id="ahjC" class="">write</td></tr></tbody></table><hr id="37f92e76-6b9d-80f0-8e71-d8120693e1d4" dir="auto"/><p id="37f92e76-6b9d-80eb-9d26-f0a3b46e99d8" class="" dir="auto">Cuando llega:</p><pre id="37f92e76-6b9d-8083-a8e9-c241200683b0" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">39</code></pre><p id="37f92e76-6b9d-803f-b2eb-dbd289d8566c" class="" dir="auto">el kernel busca:</p><pre id="37f92e76-6b9d-8040-be48-e1119e08bd8d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">sys_getpid()</code></pre><p id="37f92e76-6b9d-8042-be59-c1957846f228" class="" dir="auto">y la ejecuta.</p><hr id="37f92e76-6b9d-80e7-80e0-c1317bbf7a5e" dir="auto"/><h1 id="37f92e76-6b9d-8082-9467-dcf7765b685c" class="" dir="auto">16. Flujo completo de una syscall</h1><p id="37f92e76-6b9d-808c-b41b-edce2467c1f7" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-8062-a5be-f06af173d0ff" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">getpid();</code></pre><hr id="37f92e76-6b9d-8095-83ef-e9fb3d8ea60d" dir="auto"/><p id="37f92e76-6b9d-80eb-9ae0-d92dd841cb56" class="" dir="auto">Paso 1</p><p id="37f92e76-6b9d-80a9-80ce-fde03a1524a3" class="" dir="auto">Programa llama:</p><pre id="37f92e76-6b9d-802d-a412-f0d7cfbc9462" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">getpid()</code></pre><hr id="37f92e76-6b9d-805f-8e4c-c65da9503833" dir="auto"/><p id="37f92e76-6b9d-800f-b6c3-d9eebb2fa29a" class="" dir="auto">Paso 2</p><p id="37f92e76-6b9d-80f8-a8a4-d1ad8f2a31d7" class="" dir="auto">libc llama:</p><pre id="37f92e76-6b9d-80dd-b091-e52ad1f56fcb" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">syscall(SYS_getpid)</code></pre><hr id="37f92e76-6b9d-8019-9b91-ee8a78fee34c" dir="auto"/><p id="37f92e76-6b9d-80d8-964a-e728dd79d0fc" class="" dir="auto">Paso 3</p><p id="37f92e76-6b9d-807c-8b59-f6ba6a75dc52" class="" dir="auto">Se ejecuta:</p><pre id="37f92e76-6b9d-8082-b693-f63f19b9949b" class="code code-wrap" data-notion-code-syntax="nasm"><code class="language-nasm" style="white-space:pre-wrap;word-break:break-all">syscall</code></pre><hr id="37f92e76-6b9d-80fb-8b31-ebbddc80e221" dir="auto"/><p id="37f92e76-6b9d-809f-83be-f1efa89854dd" class="" dir="auto">Paso 4</p><p id="37f92e76-6b9d-80c4-81d9-c517e3031a82" class="" dir="auto">Cambio:</p><pre id="37f92e76-6b9d-8065-9f85-f21cfb69fc46" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">User Mode
+→
+Kernel Mode</code></pre><hr id="37f92e76-6b9d-80e6-9735-efe334b766fe" dir="auto"/><p id="37f92e76-6b9d-80ec-a1f5-cce620544057" class="" dir="auto">Paso 5</p><p id="37f92e76-6b9d-80d4-9899-cc36a866e413" class="" dir="auto">Kernel busca:</p><pre id="37f92e76-6b9d-80f6-a8a7-d89ba353d12a" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">39 → sys_getpid</code></pre><hr id="37f92e76-6b9d-8084-9423-f97587a50a10" dir="auto"/><p id="37f92e76-6b9d-8056-b397-fd365f71bb21" class="" dir="auto">Paso 6</p><p id="37f92e76-6b9d-8073-9dde-dcabe65909a6" class="" dir="auto">Ejecuta.</p><hr id="37f92e76-6b9d-806d-a2e4-dac018dece01" dir="auto"/><p id="37f92e76-6b9d-804f-8a3a-f2442cf4dd0b" class="" dir="auto">Paso 7</p><p id="37f92e76-6b9d-8005-909e-e5f81c44da56" class="" dir="auto">Retorna.</p><hr id="37f92e76-6b9d-8019-889a-d05fbf70db93" dir="auto"/><p id="37f92e76-6b9d-8090-bc6d-ce19f6ba433f" class="" dir="auto">Paso 8</p><p id="37f92e76-6b9d-80f1-91fd-e14e4aa45f6d" class="" dir="auto">Vuelve a User Mode.</p><hr id="37f92e76-6b9d-8071-8271-d198966d966f" dir="auto"/><h1 id="37f92e76-6b9d-8059-9971-d8bdcff62c5e" class="" dir="auto">17. Crear una nueva syscall</h1><p id="37f92e76-6b9d-805d-92ca-fe109341ed99" class="" dir="auto">Esto es exactamente lo que harán en la práctica.</p><hr id="37f92e76-6b9d-804c-be0c-c5795864c9d2" dir="auto"/><h2 id="37f92e76-6b9d-80f7-8bfb-c7d8b773c451" class="" dir="auto">Paso 1</h2><p id="37f92e76-6b9d-80d5-9b9a-d589659ed289" class="" dir="auto">Elegir un número único.</p><p id="37f92e76-6b9d-80f5-8147-d4cb13c9808f" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80dd-99d6-f9da8c6170ff" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">351</code></pre><hr id="37f92e76-6b9d-802a-a6d9-fbc418aff557" dir="auto"/><h2 id="37f92e76-6b9d-8029-a531-efa21113fff4" class="" dir="auto">Paso 2</h2><p id="37f92e76-6b9d-800b-b9eb-c2f3b42b59ac" class="" dir="auto">Agregarla a:</p><pre id="37f92e76-6b9d-8058-aa09-d0c335db9ef2" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">arch/x86/entry/syscalls/syscall_64.tbl</code></pre><hr id="37f92e76-6b9d-8009-bb5e-ed4fd6e9ac34" dir="auto"/><p id="37f92e76-6b9d-801a-ae6a-d4a3fb25fd53" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80f1-ab3c-cac1526cb663" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">351 common newcall __x64_sys_newcall</code></pre><hr id="37f92e76-6b9d-8006-a1cd-d195dc22e8e7" dir="auto"/><h2 id="37f92e76-6b9d-806b-b549-d9e9b6b1ab12" class="" dir="auto">Paso 3</h2><p id="37f92e76-6b9d-8036-9101-c6bc75e2206c" class="" dir="auto">Declararla.</p><pre id="37f92e76-6b9d-8095-895b-de606428beeb" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">asmlinkage long sys_newcall(int i);</code></pre><hr id="37f92e76-6b9d-80d1-ada5-e19f7e5bad8f" dir="auto"/><h1 id="37f92e76-6b9d-80e9-a26b-fd9a89c58c69" class="" dir="auto">18. ¿Qué es asmlinkage?</h1><p id="37f92e76-6b9d-80b0-b620-fb49752c7281" class="" dir="auto">Pregunta típica.</p><p id="37f92e76-6b9d-8057-bf33-e13fdf649892" class="" dir="auto">Le indica al compilador:</p><blockquote id="37f92e76-6b9d-808f-8232-cf5684d96653" class="" dir="auto">Cómo llegan los parámetros a la syscall.</blockquote><hr id="37f92e76-6b9d-8041-8156-e7ead6fae391" dir="auto"/><p id="37f92e76-6b9d-80d3-8065-cc4406b4a339" class="" dir="auto">Históricamente en x86:</p><pre id="37f92e76-6b9d-80f3-bbbd-c556e2475bcc" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Parámetros por stack</code></pre><hr id="37f92e76-6b9d-8094-9374-f87854b015e0" dir="auto"/><p id="37f92e76-6b9d-802f-8c93-c06f432da10f" class="" dir="auto">Por eso las syscalls suelen declararse:</p><pre id="37f92e76-6b9d-8076-8172-cafcfa40aed7" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">asmlinkage long sys_algo(...);</code></pre><hr id="37f92e76-6b9d-80f6-a4e3-f599ebb11b11" dir="auto"/><h1 id="37f92e76-6b9d-80e2-bb49-eb2b69bb3faa" class="" dir="auto">19. ¿Por qué printk y no printf?</h1><p id="37f92e76-6b9d-80e3-8dea-f9bff5d9d9c4" class="" dir="auto">Muy importante.</p><p id="37f92e76-6b9d-8000-8a46-d8bea4952db7" class="" dir="auto">Dentro del kernel NO existe:</p><pre id="37f92e76-6b9d-80c9-a743-f21c3c4ab7d7" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printf()</code></pre><hr id="37f92e76-6b9d-8050-ae90-db1684f69438" dir="auto"/><p id="37f92e76-6b9d-8056-97b0-fcf2ad9ceec1" class="" dir="auto">Se utiliza:</p><pre id="37f92e76-6b9d-80b9-a9d1-f654fc283577" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">printk()</code></pre><hr id="37f92e76-6b9d-8046-9770-f6b8d6aa1426" dir="auto"/><p id="37f92e76-6b9d-8029-bd1b-f6550284cf35" class="" dir="auto">Porque:</p><ul id="37f92e76-6b9d-808e-8609-f1ee592c1e3d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el kernel no usa libc</li></ul><ul id="37f92e76-6b9d-8044-9d24-fc1876f8f687" class="bulleted-list" dir="auto"><li style="list-style-type:disc">el kernel tiene su propio sistema de logs</li></ul><hr id="37f92e76-6b9d-8076-9252-f8429b106014" dir="auto"/><p id="37f92e76-6b9d-80bc-bd63-fea3f30b3177" class="" dir="auto">Para ver esos mensajes:</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" integrity="sha512-whYhDwtTmlC/NpZlCr6PSsAaLOrfjVg/iXAnC4H/dtiHawpShhT2SlIMbpIhT/IL/NrpdMm+Hq2C13+VKpHTYw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="37f92e76-6b9d-802b-951b-df4691d046bd" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">dmesg</code></pre><hr id="37f92e76-6b9d-80f0-9005-dca5ff6b1a2d" dir="auto"/><h1 id="37f92e76-6b9d-80f9-a26e-cde22cba763c" class="" dir="auto">20. Después hay que recompilar</h1><p id="37f92e76-6b9d-80cb-a761-d9806c0da8b7" class="" dir="auto">Como modificaste el kernel:</p><pre id="37f92e76-6b9d-805f-a4a3-d202ca7e259e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Nueva syscall
+      ↓
+Nuevo kernel</code></pre><p id="37f92e76-6b9d-80c1-9c60-c426f5120bf5" class="" dir="auto">tenés que repetir todo lo aprendido en la práctica anterior:</p><pre id="37f92e76-6b9d-803b-8943-e83cf12fba5b" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">make
+make modules_install
+make install
+update-grub</code></pre><hr id="37f92e76-6b9d-80f6-9368-de6cf2572530" dir="auto"/><h1 id="37f92e76-6b9d-80ba-a16a-f6e8f545a9b2" class="" dir="auto">21. strace</h1><p id="37f92e76-6b9d-8005-b277-f74344d12c76" class="" dir="auto">Herramienta extremadamente importante.</p><p id="37f92e76-6b9d-8026-b3bf-db348dde5484" class="" dir="auto">Permite ver qué syscalls ejecuta un programa.</p><pre id="37f92e76-6b9d-803e-94fa-fb3c1e5e3918" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">strace programa</code></pre><hr id="37f92e76-6b9d-80d9-aea2-c98338270cd8" dir="auto"/><p id="37f92e76-6b9d-8085-a76e-f2855f7468b5" class="" dir="auto">Ejemplo:</p><pre id="37f92e76-6b9d-80b0-bc71-d9355b7f07f1" class="code code-wrap" data-notion-code-syntax="bash"><code class="language-bash" style="white-space:pre-wrap;word-break:break-all">strace ls</code></pre><p id="37f92e76-6b9d-806e-82c5-e70cd1242573" class="" dir="auto">Vas a ver:</p><pre id="37f92e76-6b9d-8084-8c33-c503e44d3b04" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">open()
+read()
+mmap()
+write()
+close()</code></pre><hr id="37f92e76-6b9d-804a-b191-c3124ee3052c" dir="auto"/><p id="37f92e76-6b9d-8094-bdb9-f66da4071f5d" class="" dir="auto">Es como una radiografía de la interacción entre el programa y el kernel.</p><hr id="37f92e76-6b9d-806e-97af-deab0bc8887b" dir="auto"/><h1 id="37f92e76-6b9d-805c-831a-ddf5ffe5d7a1" class="" dir="auto">Lo más importante para el parcial</h1><p id="37f92e76-6b9d-8097-a8f2-f24c9769af53" class="" dir="auto">Si tu profesor toma teoría, casi seguro preguntará:</p><h3 id="37f92e76-6b9d-80eb-bc94-da254c792a03" class="" dir="auto">Conceptos</h3><ul id="37f92e76-6b9d-80fb-b844-c1983ca5a5f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Kernel monolítico.</li></ul><ul id="37f92e76-6b9d-803d-a943-ff40f767c0f9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Microkernel.</li></ul><ul id="37f92e76-6b9d-8069-a3c2-f2292d8921b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Debate Tanenbaum vs Torvalds.</li></ul><ul id="37f92e76-6b9d-809d-8e06-edd1e267c3a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">libc.</li></ul><ul id="37f92e76-6b9d-8029-9b23-e9f717068d16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">POSIX.</li></ul><ul id="37f92e76-6b9d-80b9-a882-d322af8b536b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Qué es una System Call.</li></ul><ul id="37f92e76-6b9d-80eb-847f-fd4315189aa0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cambio de modo Usuario → Kernel.</li></ul><ul id="37f92e76-6b9d-807b-931f-e8a98ccf8f23" class="bulleted-list" dir="auto"><li style="list-style-type:disc">syscall table.</li></ul><ul id="37f92e76-6b9d-805d-a9eb-cfa293ed7821" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wrapper vs syscall explícita.</li></ul><ul id="37f92e76-6b9d-80ea-af80-ff68ac9d5827" class="bulleted-list" dir="auto"><li style="list-style-type:disc">asmlinkage.</li></ul><ul id="37f92e76-6b9d-80f0-9bb1-f07e090d633d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">printk vs printf.</li></ul><ul id="37f92e76-6b9d-804d-a6f0-f6e65673346a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">strace.</li></ul><h3 id="37f92e76-6b9d-8048-8ab8-fcfcf14e6497" class="" dir="auto">Pregunta típica</h3><blockquote id="37f92e76-6b9d-8017-8135-d2e1f34222bf" class="" dir="auto">Explique qué ocurre desde que un proceso ejecuta <code>getpid()</code> hasta que obtiene el resultado.</blockquote><p id="37f92e76-6b9d-8003-8141-ef5d57b3916c" class="" dir="auto">Y deberías responder:</p><pre id="37f92e76-6b9d-804c-98f9-d549b51c1c5b" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Proceso
+ ↓
+Wrapper de libc
+ ↓
+Instrucción syscall
+ ↓
+Cambio a modo kernel
+ ↓
+Búsqueda en syscall table
+ ↓
+Ejecución de sys_getpid
+ ↓
+Retorno del valor
+ ↓
+Vuelta a modo usuario</code></pre><p id="37f92e76-6b9d-8067-a8fc-e3c7b61488de" class="" dir="auto">Esa respuesta sola resume prácticamente toda la clase.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
